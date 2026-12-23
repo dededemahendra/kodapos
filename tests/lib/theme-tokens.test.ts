@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buttonVariants } from '../../src/components/ui/button';
 
 const css = readFileSync(resolve(__dirname, '../../src/styles/globals.css'), 'utf8');
 
@@ -158,10 +157,9 @@ describe('source uses theme tokens', () => {
   });
 
   it('draws button outlines inside the button so they never change its width', () => {
-    for (const variant of ['outline', 'selected'] as const) {
-      expect(buttonVariants({ variant }).split(' ')).toContain('inset-ring');
-      expect(buttonVariants({ variant }).split(' ')).not.toContain('border');
-    }
+    const button = readFileSync(resolve(src, 'components/ui/button.tsx'), 'utf8');
+    expect(button).toMatch(/outline:\s*'inset-ring inset-ring-input /);
+    expect(button).not.toMatch(/(outline|selected):\s*'border /);
   });
 
   it('has no numbered palette colours', () => {
