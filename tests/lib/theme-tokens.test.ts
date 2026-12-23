@@ -348,6 +348,14 @@ describe('source uses theme tokens', () => {
     expect(read('components/ui/table.tsx')).toContain('in-data-app-panel:before:h-[4px]');
   });
 
+  it('gives floating menus the same corners as fields', () => {
+    for (const name of ['select', 'popover', 'dropdown-menu']) {
+      const menu = read(`components/ui/${name}.tsx`);
+      expect(menu, name).toContain('rounded-[8px]');
+      expect(menu, name).not.toMatch(/rounded-(sm|md)\b/);
+    }
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);
