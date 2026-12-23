@@ -2,7 +2,7 @@ import { useAuthActions } from '@convex-dev/auth/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { type FormEvent, useState } from 'react';
-import { AuthCard } from '~/components/auth/auth-card';
+import { AuthCard, authButtonClass, authFieldClass } from '~/components/auth/auth-card';
 import { OtpInput } from '~/components/auth/otp-input';
 import { Button } from '~/components/ui/button';
 import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
@@ -61,19 +61,26 @@ function OperatorLogin() {
     <AuthCard title={<Trans>Masuk operator</Trans>}>
       {!sent ? (
         <form onSubmit={onSend}>
-          <FieldGroup>
+          <FieldGroup className="gap-4">
             <Field>
-              <FieldLabel htmlFor="email">Email</FieldLabel>
+              <FieldLabel htmlFor="email" className="sr-only">
+                Email
+              </FieldLabel>
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={t`nama@email.com`}
+                placeholder={t`Masukkan email Anda`}
+                className={authFieldClass}
               />
             </Field>
             {error && <FieldError>{error}</FieldError>}
-            <Button type="submit" className="w-full" disabled={submitting || email.length === 0}>
+            <Button
+              type="submit"
+              className={authButtonClass}
+              disabled={submitting || email.length === 0}
+            >
               {submitting && <Spinner data-icon="inline-start" />}
               <Trans>Kirim kode</Trans>
             </Button>

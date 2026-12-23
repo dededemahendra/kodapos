@@ -4291,8 +4291,12 @@ msgid "Masuk dengan PIN dulu untuk menerima pesanan."
 msgstr "Sign in with a PIN first to accept orders."
 
 #: src/routes/_public/signin.tsx
-msgid "Masuk ke akun"
-msgstr "Sign in to your account"
+#~ msgid "Masuk ke akun"
+#~ msgstr "Sign in to your account"
+
+#: src/routes/_public/signin.tsx
+msgid "Masuk ke kodapos"
+msgstr "Sign in to kodapos"
 
 #: src/routes/_admin/login.tsx
 msgid "Masuk operator"
@@ -4314,6 +4318,11 @@ msgstr "Arrived after the shift closed"
 #: src/routes/_pos/settings/staff.tsx
 msgid "Masukkan angka yang valid."
 msgstr "Enter a valid number."
+
+#: src/routes/_admin/login.tsx
+#: src/routes/_public/signin.tsx
+msgid "Masukkan email Anda"
+msgstr "Enter your email"
 
 #: src/components/sale/promo-picker-dialog.tsx
 #: src/routes/_admin/login.tsx
@@ -4880,8 +4889,8 @@ msgid "nama@contoh.com"
 msgstr "name@example.com"
 
 #: src/routes/_admin/login.tsx
-msgid "nama@email.com"
-msgstr "name@email.com"
+#~ msgid "nama@email.com"
+#~ msgstr "name@email.com"
 
 #: src/components/latest-change.tsx
 #~ msgid "Navigasi sidebar & dasbor."

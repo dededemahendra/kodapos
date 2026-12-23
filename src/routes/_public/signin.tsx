@@ -3,7 +3,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import {
   type ChangeEvent,
   type FocusEvent,
@@ -12,7 +12,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import { AuthCard } from '~/components/auth/auth-card';
+import {
+  AuthCard,
+  authButtonClass,
+  authFieldClass,
+  authLinkClass,
+} from '~/components/auth/auth-card';
 import { OtpInput } from '~/components/auth/otp-input';
 import { RedirectWhenAuthenticated } from '~/components/auth/redirect-when-authenticated';
 import { Button } from '~/components/ui/button';
@@ -26,9 +31,11 @@ import {
   validateEmail,
   validatePasswordRequired,
   validatePasswordSignup,
+  validateWhileEditing,
 } from '~/lib/auth-validation';
 import { seo } from '~/lib/seo';
 import { headTitle, usePageTitle } from '~/lib/use-page-title';
+import { cn } from '~/lib/utils';
 
 // `email`/`code` no longer live in the query string: the magic link now carries
 // them in the URL FRAGMENT (#) so they never reach a server log / Referer. Only
@@ -193,21 +200,25 @@ function SigninCard({
 
   // field handlers
   function handleEmailBlur(_: FocusEvent<HTMLInputElement>): void {
-    setEmail((prev) => ({ ...prev, touched: true, error: validateEmail(prev.value) }));
+    setEmail((prev) => ({
+      ...prev,
+      touched: true,
+      error: validateWhileEditing(prev.value, validateEmail),
+    }));
   }
   function handleEmailChange(e: ChangeEvent<HTMLInputElement>): void {
     const value = e.target.value;
     setEmail((prev) => ({
       ...prev,
       value,
-      error: prev.touched ? validateEmail(value) : prev.error,
+      error: prev.touched ? validateWhileEditing(value, validateEmail) : prev.error,
     }));
   }
   function handlePasswordBlur(_: FocusEvent<HTMLInputElement>): void {
     setPassword((prev) => ({
       ...prev,
       touched: true,
-      error: validatePasswordRequired(prev.value),
+      error: validateWhileEditing(prev.value, validatePasswordRequired),
     }));
   }
   function handlePasswordChange(e: ChangeEvent<HTMLInputElement>): void {
@@ -215,14 +226,14 @@ function SigninCard({
     setPassword((prev) => ({
       ...prev,
       value,
-      error: prev.touched ? validatePasswordRequired(value) : prev.error,
+      error: prev.touched ? validateWhileEditing(value, validatePasswordRequired) : prev.error,
     }));
   }
   function handleNewPasswordBlur(_: FocusEvent<HTMLInputElement>): void {
     setNewPassword((prev) => ({
       ...prev,
       touched: true,
-      error: validatePasswordSignup(prev.value),
+      error: validateWhileEditing(prev.value, validatePasswordSignup),
     }));
   }
   function handleNewPasswordChange(e: ChangeEvent<HTMLInputElement>): void {
@@ -230,7 +241,7 @@ function SigninCard({
     setNewPassword((prev) => ({
       ...prev,
       value,
-      error: prev.touched ? validatePasswordSignup(value) : prev.error,
+      error: prev.touched ? validateWhileEditing(value, validatePasswordSignup) : prev.error,
     }));
   }
 
@@ -391,12 +402,10 @@ function SigninCard({
 
   const emailField = (autoFocus?: boolean) => (
     <Field>
-      <FieldLabel htmlFor="email">Email</FieldLabel>
+      <FieldLabel htmlFor="email" className="sr-only">
+        Email
+      </FieldLabel>
       <div className="relative">
-        <Mail
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-          aria-hidden="true"
-        />
         <Input
           id="email"
           name="email"
@@ -404,8 +413,8 @@ function SigninCard({
           autoComplete="email"
           // biome-ignore lint/a11y/noAutofocus: focusing the first field on a single-purpose auth card aids the keyboard flow
           autoFocus={autoFocus}
-          placeholder="nama@email.com"
-          className={`pl-9 ${email.error ? 'border-destructive' : ''}`}
+          placeholder={t`Masukkan email Anda`}
+          className={cn(authFieldClass, email.error && 'border-destructive')}
           value={email.value}
           onBlur={handleEmailBlur}
           onChange={handleEmailChange}
@@ -421,39 +430,37 @@ function SigninCard({
     mode === 'reset' ? (
       <Trans>Atur ulang sandi</Trans>
     ) : mode === 'otp' ? (
-      <Trans>Masuk dengan kode</Trans>
+      codeSent ? (
+        <Trans>Masukkan kode</Trans>
+      ) : (
+        <Trans>Masuk ke kodapos</Trans>
+      )
     ) : (
-      <Trans>Masuk ke akun</Trans>
+      <Trans>Masuk ke kodapos</Trans>
     );
 
   return (
     <AuthCard title={title}>
-      {info && (
-        <p className="mb-4 rounded-md bg-muted px-3 py-2 text-center text-sm text-muted-foreground">
-          {info}
-        </p>
-      )}
+      {info && <p className="-mt-3 mb-6 text-center text-sm text-muted-foreground">{info}</p>}
 
       {/* PASSWORD MODE */}
       {mode === 'password' && (
         <>
           <form onSubmit={onPasswordSubmit}>
-            <FieldGroup>
+            <FieldGroup className="gap-4">
               {emailField()}
               <Field>
-                <FieldLabel htmlFor="password">Password</FieldLabel>
+                <FieldLabel htmlFor="password" className="sr-only">
+                  Password
+                </FieldLabel>
                 <div className="relative">
-                  <Lock
-                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                    aria-hidden="true"
-                  />
                   <Input
                     id="password"
                     name="password"
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="current-password"
                     placeholder={t`Masukkan sandi`}
-                    className={`pl-9 pr-9 ${password.error ? 'border-destructive' : ''}`}
+                    className={cn(authFieldClass, 'pr-10', password.error && 'border-destructive')}
                     value={password.value}
                     onBlur={handlePasswordBlur}
                     onChange={handlePasswordChange}
@@ -474,31 +481,32 @@ function SigninCard({
                 )}
               </Field>
 
-              <div className="flex justify-end">
-                <Button
-                  type="button"
-                  variant="link"
-                  className="h-auto p-0 text-sm"
-                  onClick={() => switchMode('reset')}
-                >
-                  <Trans>Lupa sandi?</Trans>
-                </Button>
-              </div>
-
               {authError && <FieldError>{authError}</FieldError>}
 
-              <Button type="submit" className="w-full" disabled={submitting || passwordInvalid}>
+              <Button
+                type="submit"
+                className={authButtonClass}
+                disabled={submitting || passwordInvalid}
+              >
                 {submitting && <Spinner data-icon="inline-start" />}
                 {submitting ? <Trans>Memproses…</Trans> : <Trans>Masuk</Trans>}
               </Button>
             </FieldGroup>
           </form>
 
-          <div className="mt-4 text-center">
+          <div className="mt-6 flex flex-col items-center gap-4">
             <Button
               type="button"
               variant="link"
-              className="h-auto p-0 text-sm"
+              className={authLinkClass}
+              onClick={() => switchMode('reset')}
+            >
+              <Trans>Lupa sandi?</Trans>
+            </Button>
+            <Button
+              type="button"
+              variant="link"
+              className={authLinkClass}
               onClick={() => switchMode('otp')}
             >
               <Trans>Masuk dengan kode</Trans>
@@ -512,12 +520,12 @@ function SigninCard({
         <>
           {!codeSent ? (
             <form onSubmit={onSendCode}>
-              <FieldGroup>
+              <FieldGroup className="gap-4">
                 {emailField(true)}
                 {authError && <FieldError>{authError}</FieldError>}
                 <Button
                   type="submit"
-                  className="w-full"
+                  className={authButtonClass}
                   disabled={submitting || email.value.length === 0}
                 >
                   {submitting && <Spinner data-icon="inline-start" />}
@@ -527,9 +535,6 @@ function SigninCard({
             </form>
           ) : (
             <div className="space-y-4">
-              <p className="text-center text-sm text-muted-foreground">
-                <Trans>Masukkan kode</Trans>
-              </p>
               <OtpInput
                 digits={8}
                 onComplete={(code) => void onOtpComplete(code)}
@@ -540,7 +545,7 @@ function SigninCard({
                 <Button
                   type="button"
                   variant="link"
-                  className="h-auto p-0 text-sm"
+                  className={authLinkClass}
                   onClick={() => void onResend()}
                   disabled={cooldown > 0 || submitting}
                 >
@@ -554,11 +559,11 @@ function SigninCard({
             </div>
           )}
 
-          <div className="mt-4 text-center">
+          <div className="mt-6 text-center">
             <Button
               type="button"
               variant="link"
-              className="h-auto p-0 text-sm"
+              className={authLinkClass}
               onClick={() => switchMode('password')}
             >
               <Trans>Pakai sandi</Trans>
@@ -572,12 +577,12 @@ function SigninCard({
         <>
           {!codeSent ? (
             <form onSubmit={onSendCode}>
-              <FieldGroup>
+              <FieldGroup className="gap-4">
                 {emailField(true)}
                 {authError && <FieldError>{authError}</FieldError>}
                 <Button
                   type="submit"
-                  className="w-full"
+                  className={authButtonClass}
                   disabled={submitting || email.value.length === 0}
                 >
                   {submitting && <Spinner data-icon="inline-start" />}
@@ -587,7 +592,7 @@ function SigninCard({
             </form>
           ) : (
             <form onSubmit={onResetSubmit}>
-              <FieldGroup>
+              <FieldGroup className="gap-4">
                 <div className="space-y-2">
                   <p className="text-center text-sm text-muted-foreground">
                     <Trans>Masukkan kode</Trans>
@@ -599,17 +604,17 @@ function SigninCard({
                     <Trans>Sandi baru</Trans>
                   </FieldLabel>
                   <div className="relative">
-                    <Lock
-                      className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                      aria-hidden="true"
-                    />
                     <Input
                       id="new-password"
                       name="new-password"
                       type={showPassword ? 'text' : 'password'}
                       autoComplete="new-password"
                       placeholder={t`Minimal 8 karakter`}
-                      className={`pl-9 pr-9 ${newPassword.error ? 'border-destructive' : ''}`}
+                      className={cn(
+                        authFieldClass,
+                        'pr-10',
+                        newPassword.error && 'border-destructive'
+                      )}
                       value={newPassword.value}
                       onBlur={handleNewPasswordBlur}
                       onChange={handleNewPasswordChange}
@@ -630,7 +635,7 @@ function SigninCard({
                   )}
                 </Field>
                 {authError && <FieldError>{authError}</FieldError>}
-                <Button type="submit" className="w-full" disabled={submitting}>
+                <Button type="submit" className={authButtonClass} disabled={submitting}>
                   {submitting && <Spinner data-icon="inline-start" />}
                   <Trans>Atur ulang sandi</Trans>
                 </Button>
@@ -638,7 +643,7 @@ function SigninCard({
                   <Button
                     type="button"
                     variant="link"
-                    className="h-auto p-0 text-sm"
+                    className={authLinkClass}
                     onClick={() => void onResend()}
                     disabled={cooldown > 0 || submitting}
                   >
@@ -653,11 +658,11 @@ function SigninCard({
             </form>
           )}
 
-          <div className="mt-4 text-center">
+          <div className="mt-6 text-center">
             <Button
               type="button"
               variant="link"
-              className="h-auto p-0 text-sm"
+              className={authLinkClass}
               onClick={() => switchMode('password')}
             >
               <Trans>Kembali</Trans>

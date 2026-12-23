@@ -186,6 +186,8 @@ describe('source uses theme tokens', () => {
     expect(
       find(/bg-gradient-to|(radial|linear)-gradient\(/, [
         'components/marketing/hero.tsx',
+        // Faint wash behind the sign-in column, as on the reference's own page.
+        'components/auth/auth-card.tsx',
         // Screenshot frame on feature pages, the same fade as the hero.
         'components/marketing/shot.tsx',
         // Mask that softens the dot pattern's edge, not a colour gradient.
