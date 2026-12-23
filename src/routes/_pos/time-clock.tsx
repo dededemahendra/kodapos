@@ -5,7 +5,8 @@ import { api } from 'convex/_generated/api';
 import type { Id } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
 import { Clock, Wallet } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '~/components/ui/button';
 import { DataTable } from '~/components/ui/data-table';
 import {
@@ -25,11 +26,13 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { Toolbar } from '~/components/ui/toolbar';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
 import { usePermissions } from '~/lib/permissions';
 import { toast } from '~/lib/toast';
+import { cn } from '~/lib/utils';
 
 export const Route = createFileRoute('/_pos/time-clock')({
   component: TimeClockPage,
@@ -41,16 +44,74 @@ function formatMinutes(m: number) {
   return `${Math.floor(m / 60)}j ${m % 60}m`;
 }
 
+type View = 'attendance' | 'hours' | 'payroll';
+
 function TimeClockPage() {
+  const { isOwner } = usePermissions();
+  const [view, setView] = useState<View>('attendance');
+  const [preset, setPreset] = useState<Preset>('last7');
+  // Each view puts its own controls at the right end of the toolbar.
+  const [actions, setActions] = useState<HTMLElement | null>(null);
+  const report = { preset, onPreset: setPreset, actions };
+
   return (
-    <main className="p-6">
+    <main className="p-4">
       <PageHeader title={<Trans>Jam Kerja</Trans>} />
-      <div className="space-y-8">
-        <ClockSection />
-        <ReportSection />
-        <PayrollSection />
-      </div>
+      {isOwner ? (
+        <Toolbar
+          filters={[
+            { value: 'attendance', label: <Trans>Absen</Trans> },
+            { value: 'hours', label: <Trans>Jam kerja</Trans> },
+            { value: 'payroll', label: <Trans>Payroll</Trans> },
+          ]}
+          active={view}
+          onFilter={(v) => setView(v as View)}
+        >
+          <div ref={setActions} className="flex items-center gap-[8px]" />
+        </Toolbar>
+      ) : null}
+      {view === 'attendance' ? <ClockSection /> : null}
+      {view === 'hours' ? <ReportSection {...report} /> : null}
+      {view === 'payroll' ? <PayrollSection {...report} /> : null}
     </main>
+  );
+}
+
+type ReportProps = {
+  preset: Preset;
+  onPreset: (preset: Preset) => void;
+  actions: HTMLElement | null;
+};
+
+function PeriodSelect({ preset, onPreset }: Omit<ReportProps, 'actions'>) {
+  return (
+    <Select value={preset} onValueChange={(v) => onPreset(v as Preset)}>
+      <SelectTrigger className="h-8 w-28">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="today">
+          <Trans>Hari ini</Trans>
+        </SelectItem>
+        <SelectItem value="last7">
+          <Trans>7 hari</Trans>
+        </SelectItem>
+        <SelectItem value="last30">
+          <Trans>30 hari</Trans>
+        </SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function Total({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex justify-end gap-2 px-2 pt-3 text-[13px]">
+      <span className="text-muted-foreground">
+        <Trans>Total</Trans>
+      </span>
+      <span className="font-semibold tabular-nums">{children}</span>
+    </div>
   );
 }
 
@@ -67,6 +128,7 @@ function ClockSection() {
 
   const inByCashier = new Map(inNow.map((r) => [r.cashierId, r] as const));
   const active = staff.filter((s) => !s.archived);
+  const total = active.length;
 
   async function onClockIn(cashierId: Id<'cafeStaff'>) {
     try {
@@ -86,19 +148,30 @@ function ClockSection() {
     }
   }
 
+  const working = active.filter((s) => inByCashier.has(s._id)).length;
+
   return (
-    <div className="space-y-2">
-      {active.map((s) => {
-        const open = inByCashier.get(s._id);
-        return (
-          <div
-            key={s._id}
-            className="flex items-center justify-between gap-4 rounded-lg border bg-card p-4 text-card-foreground"
-          >
-            <span className="truncate font-medium">{s.name}</span>
-            {open ? (
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-muted-foreground">
+    <div className="flex flex-col gap-2">
+      <p className="px-1 text-xs text-muted-foreground tabular-nums">
+        <Trans>
+          {working} dari {total} sedang bekerja
+        </Trans>
+      </p>
+      <ul className="divide-y overflow-hidden rounded-[10px] border bg-card">
+        {active.map((s) => {
+          const open = inByCashier.get(s._id);
+          return (
+            <li key={s._id} className="flex h-11 items-center gap-3 px-3 text-[13px]">
+              <span
+                aria-hidden
+                className={cn(
+                  'size-1.5 shrink-0 rounded-full',
+                  open ? 'bg-success' : 'bg-muted-foreground/40'
+                )}
+              />
+              <span className="min-w-0 flex-1 truncate font-medium">{s.name}</span>
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {open ? (
                   <Trans>
                     Masuk sejak{' '}
                     {new Date(open.clockInAt).toLocaleTimeString('id-ID', {
@@ -106,24 +179,37 @@ function ClockSection() {
                       minute: '2-digit',
                     })}
                   </Trans>
-                </span>
-                <Button type="button" variant="outline" onClick={() => onClockOut(s._id)}>
-                  <Trans>Clock out</Trans>
-                </Button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-muted-foreground">
+                ) : (
                   <Trans>Belum masuk</Trans>
-                </span>
-                <Button type="button" onClick={() => onClockIn(s._id)}>
-                  <Trans>Clock in</Trans>
-                </Button>
+                )}
+              </span>
+              <div className="flex w-24 justify-end">
+                {open ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    className="h-7 text-muted-foreground"
+                    onClick={() => onClockOut(s._id)}
+                  >
+                    <Trans>Clock out</Trans>
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="h-7"
+                    onClick={() => onClockIn(s._id)}
+                  >
+                    <Trans>Clock in</Trans>
+                  </Button>
+                )}
               </div>
-            )}
-          </div>
-        );
-      })}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
@@ -134,10 +220,8 @@ type ReportRow = {
   totalMinutes: number;
 };
 
-function ReportSection() {
-  const { isOwner } = usePermissions();
+function ReportSection({ preset, onPreset, actions }: ReportProps) {
   const { t } = useLingui();
-  const [preset, setPreset] = useState<Preset>('last7');
   const report = useQuery(api.timeClock.report, { range: { preset } });
 
   const columns = useMemo<ColumnDef<ReportRow, unknown>[]>(
@@ -163,8 +247,6 @@ function ReportSection() {
     []
   );
 
-  if (!isOwner) return null;
-
   function exportCSV() {
     if (!report) return;
     const csv = toCSV(
@@ -183,34 +265,25 @@ function ReportSection() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Select value={preset} onValueChange={(v) => setPreset(v as Preset)}>
-          <SelectTrigger className="w-40">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="today">
-              <Trans>Hari ini</Trans>
-            </SelectItem>
-            <SelectItem value="last7">
-              <Trans>7 hari</Trans>
-            </SelectItem>
-            <SelectItem value="last30">
-              <Trans>30 hari</Trans>
-            </SelectItem>
-          </SelectContent>
-        </Select>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={exportCSV}
-          disabled={!report || report.rows.length === 0}
-        >
-          <Trans>Unduh CSV</Trans>
-        </Button>
-      </div>
+    <>
+      {actions
+        ? createPortal(
+            <>
+              <PeriodSelect preset={preset} onPreset={onPreset} />
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-8 text-muted-foreground"
+                onClick={exportCSV}
+                disabled={!report || report.rows.length === 0}
+              >
+                <Trans>Unduh CSV</Trans>
+              </Button>
+            </>,
+            actions
+          )
+        : null}
 
       {report === undefined ? (
         <div className="flex justify-center py-12">
@@ -233,13 +306,10 @@ function ReportSection() {
       ) : (
         <>
           <DataTable columns={columns} data={report.rows} emptyState={null} />
-          <div className="text-sm">
-            <Trans>Total</Trans>:{' '}
-            <span className="font-semibold tabular-nums">{formatMinutes(report.totalMinutes)}</span>
-          </div>
+          <Total>{formatMinutes(report.totalMinutes)}</Total>
         </>
       )}
-    </div>
+    </>
   );
 }
 
@@ -252,10 +322,8 @@ type PayrollRow = {
   payIDR: number;
 };
 
-function PayrollSection() {
-  const { isOwner } = usePermissions();
+function PayrollSection({ preset, onPreset, actions }: ReportProps) {
   const { t } = useLingui();
-  const [preset, setPreset] = useState<Preset>('last7');
   const payroll = useQuery(api.timeClock.payroll, { range: { preset } });
 
   const columns = useMemo<ColumnDef<PayrollRow, unknown>[]>(
@@ -285,8 +353,6 @@ function PayrollSection() {
     ],
     []
   );
-
-  if (!isOwner) return null;
 
   function exportCSV() {
     if (!payroll) return;
@@ -341,50 +407,35 @@ function PayrollSection() {
   const isEmpty = payroll !== undefined && payroll.rows.length === 0;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold">
-            <Trans>Payroll</Trans>
-          </span>
-          <Select value={preset} onValueChange={(v) => setPreset(v as Preset)}>
-            <SelectTrigger className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="today">
-                <Trans>Hari ini</Trans>
-              </SelectItem>
-              <SelectItem value="last7">
-                <Trans>7 hari</Trans>
-              </SelectItem>
-              <SelectItem value="last30">
-                <Trans>30 hari</Trans>
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={exportCSV}
-            disabled={!payroll || payroll.rows.length === 0}
-          >
-            <Trans>Unduh CSV</Trans>
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => void exportPDF()}
-            disabled={!payroll || payroll.rows.length === 0}
-          >
-            <Trans>Unduh PDF</Trans>
-          </Button>
-        </div>
-      </div>
+    <>
+      {actions
+        ? createPortal(
+            <>
+              <PeriodSelect preset={preset} onPreset={onPreset} />
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-8 text-muted-foreground"
+                onClick={exportCSV}
+                disabled={!payroll || payroll.rows.length === 0}
+              >
+                <Trans>Unduh CSV</Trans>
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-8 text-muted-foreground"
+                onClick={() => void exportPDF()}
+                disabled={!payroll || payroll.rows.length === 0}
+              >
+                <Trans>Unduh PDF</Trans>
+              </Button>
+            </>,
+            actions
+          )
+        : null}
 
       {payroll === undefined ? (
         <div className="flex justify-center py-12">
@@ -407,12 +458,9 @@ function PayrollSection() {
       ) : (
         <>
           <DataTable columns={columns} data={payroll.rows} emptyState={null} />
-          <div className="text-sm">
-            <Trans>Total</Trans>:{' '}
-            <span className="font-semibold tabular-nums">{formatIDR(payroll.totalPayIDR)}</span>
-          </div>
+          <Total>{formatIDR(payroll.totalPayIDR)}</Total>
         </>
       )}
-    </div>
+    </>
   );
 }

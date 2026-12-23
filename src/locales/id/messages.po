@@ -277,6 +277,10 @@ msgstr "{points} poin"
 #~ msgid "{selfOrderCount} pesanan masuk menunggu"
 #~ msgstr "{selfOrderCount} pesanan masuk menunggu"
 
+#: src/routes/_pos/time-clock.tsx
+msgid "{working} dari {total} sedang bekerja"
+msgstr "{working} dari {total} sedang bekerja"
+
 #: src/routes/_pos/settings/profile.tsx
 msgid "@namakafe"
 msgstr "@namakafe"
@@ -435,6 +439,10 @@ msgstr "80 mm"
 #: src/components/dashboard-activity.tsx
 #~ msgid "About 2 hours ago"
 #~ msgstr "About 2 hours ago"
+
+#: src/routes/_pos/time-clock.tsx
+msgid "Absen"
+msgstr "Absen"
 
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Accurate"
@@ -3420,6 +3428,10 @@ msgstr "Jalankan kafe Anda, bukan kasirnya."
 #: src/routes/_pos/time-clock.tsx
 msgid "Jam"
 msgstr "Jam"
+
+#: src/routes/_pos/time-clock.tsx
+msgid "Jam kerja"
+msgstr "Jam kerja"
 
 #: src/components/app-shared.tsx
 #: src/routes/_pos/time-clock.tsx
