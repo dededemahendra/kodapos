@@ -324,3 +324,23 @@ html[data-density="comfortable"] {
     width: 100%;
   }
 }
+
+/* The native stepper is a square box with no way to round it, so draw our own.
+   The top half still counts up and the bottom half down. */
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 22px;
+  margin-left: 6px;
+  border-radius: 6px;
+  background: var(--secondary)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16' fill='none' stroke='%23ababab' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6l3-3 3 3M2 10l3 3 3-3'/%3E%3C/svg%3E")
+    center no-repeat;
+  cursor: pointer;
+  opacity: 0;
+}
+input[type='number']:hover::-webkit-inner-spin-button,
+input[type='number']:focus::-webkit-inner-spin-button {
+  opacity: 1;
+}
