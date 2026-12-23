@@ -2694,12 +2694,12 @@ msgid "Ganti kasir"
 msgstr "Switch cashier"
 
 #: src/components/theme-toggle.tsx
-msgid "Ganti ke mode gelap"
-msgstr "Switch to dark mode"
+#~ msgid "Ganti ke mode gelap"
+#~ msgstr "Switch to dark mode"
 
 #: src/components/theme-toggle.tsx
-msgid "Ganti ke mode terang"
-msgstr "Switch to light mode"
+#~ msgid "Ganti ke mode terang"
+#~ msgstr "Switch to light mode"
 
 #: src/components/sale/sale-screen.tsx
 msgid "Ganti keranjang saat ini?"
@@ -2719,12 +2719,12 @@ msgid "Ganti PIN untuk {staffName}"
 msgstr "Change PIN for {staffName}"
 
 #: src/components/app-header.tsx
-msgid "Ganti tema"
-msgstr "Toggle theme"
+#~ msgid "Ganti tema"
+#~ msgstr "Toggle theme"
 
 #: src/routes/_pos/settings/general.tsx
-msgid "Gelap"
-msgstr "Dark"
+#~ msgid "Gelap"
+#~ msgstr "Dark"
 
 #: src/routes/_pos/settings/integrations.tsx
 msgid "GoFood"
@@ -5783,8 +5783,8 @@ msgid "Pilih tanggal"
 msgstr "Pick dates"
 
 #: src/routes/_pos/settings/general.tsx
-msgid "Pilih tema terang, gelap, atau ikuti sistem."
-msgstr "Choose a light or dark theme, or follow the system."
+#~ msgid "Pilih tema terang, gelap, atau ikuti sistem."
+#~ msgstr "Choose a light or dark theme, or follow the system."
 
 #: src/routes/_pos/shift/open.tsx
 msgid "Pilih ulang"
@@ -6772,7 +6772,6 @@ msgid "Sisa {0} {1}, ambang {2}"
 msgstr "{0} {1} left, threshold {2}"
 
 #: src/components/inventory/stock-take-dialog.tsx
-#: src/routes/_pos/settings/general.tsx
 msgid "Sistem"
 msgstr "System"
 
@@ -7383,8 +7382,8 @@ msgid "Telusuri dokumentasi lengkap untuk panduan langkah demi langkah."
 msgstr "Browse the full documentation for step-by-step guides."
 
 #: src/routes/_pos/settings/general.tsx
-msgid "Tema"
-msgstr "Theme"
+#~ msgid "Tema"
+#~ msgstr "Theme"
 
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Tempel kunci dari dasbor Xendit Anda. Kunci disimpan aman di server."
@@ -7411,8 +7410,8 @@ msgid "Terakhir diperbarui"
 msgstr "Last updated"
 
 #: src/routes/_pos/settings/general.tsx
-msgid "Terang"
-msgstr "Light"
+#~ msgid "Terang"
+#~ msgstr "Light"
 
 #: src/components/sale/manual-discount-dialog.tsx
 msgid "Terapkan"

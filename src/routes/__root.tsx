@@ -1,4 +1,4 @@
-// biome-ignore-all lint/security/noDangerouslySetInnerHtml: two static build-time script constants (theme + auth redirect), never user input
+// biome-ignore-all lint/security/noDangerouslySetInnerHtml: a static build-time script constant (auth redirect), never user input
 import { ConvexAuthProvider } from '@convex-dev/auth/react';
 import { msg } from '@lingui/core/macro';
 import { I18nProvider } from '@lingui/react';
@@ -13,14 +13,9 @@ import { isCustomerSurface } from '~/lib/analytics/policy';
 import { authStorage } from '~/lib/auth-storage';
 import { convex } from '~/lib/convex';
 import { i18n } from '~/lib/i18n';
-import { applyDensity, applyTheme, getDensity, getTheme } from '~/lib/preferences';
+import { applyDensity, getDensity } from '~/lib/preferences';
 import { usePageTitle } from '~/lib/use-page-title';
 import globalsCss from '~/styles/globals.css?url';
-
-// Runs in <head> before paint to set the `.dark` class from the stored theme
-// preference, avoiding a light/dark flash on first render. Self-invoking, no
-// imports, wrapped in try/catch so storage being unavailable never breaks paint.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('kodapos.theme');var dark=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
 // Runs in <head> before React (and before the marketing page renders/hydrates):
 // if the visitor lands on the site root `/` while already signed in, jump
@@ -51,7 +46,7 @@ export const Route = createRootRoute({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap',
       },
     ],
   }),
@@ -108,10 +103,10 @@ function RootErrorBoundary({ error, reset }: { error: unknown; reset: () => void
           )}
         </p>
         <div className="flex gap-3">
-          <button onClick={reset} className="text-primary underline text-sm">
+          <button onClick={reset} className="text-foreground underline text-sm">
             <Trans>Coba lagi</Trans>
           </button>
-          <Link to="/dashboard" className="text-primary underline text-sm">
+          <Link to="/dashboard" className="text-foreground underline text-sm">
             <Trans>Ke dasbor</Trans>
           </Link>
         </div>
@@ -146,7 +141,7 @@ function NotFoundBody() {
       <p className="text-muted-foreground text-sm">
         <Trans>URL yang kamu buka tidak ada di kodapos.</Trans>
       </p>
-      <Link to="/" className="text-primary underline">
+      <Link to="/" className="text-foreground underline">
         <Trans>Kembali ke beranda</Trans>
       </Link>
     </main>
@@ -156,15 +151,6 @@ function NotFoundBody() {
 function RootComponent() {
   useEffect(() => {
     applyDensity(getDensity());
-    applyTheme(getTheme());
-
-    // Keep "system" theme tracking OS changes live.
-    const mql = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-      if (getTheme() === 'system') applyTheme('system');
-    };
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
   }, []);
 
   return (
@@ -183,13 +169,12 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="id" className="dark">
       <head>
         {/* Auth redirect runs first: a signed-in visitor to `/` is sent to the
             dashboard before the marketing page renders. */}
         <script dangerouslySetInnerHTML={{ __html: AUTH_REDIRECT_SCRIPT }} />
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body translate="no">
         {children}

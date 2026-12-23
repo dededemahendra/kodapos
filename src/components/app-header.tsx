@@ -1,6 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouterState } from '@tanstack/react-router';
-import { MoonIcon, Search, SunIcon } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AppBreadcrumbs } from '~/components/app-breadcrumbs';
 import { navLinks } from '~/components/app-shared';
@@ -12,7 +12,6 @@ import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
 import { Kbd } from '~/components/ui/kbd';
 import { Separator } from '~/components/ui/separator';
-import { applyTheme, storeTheme } from '~/lib/preferences';
 import { cn } from '~/lib/utils';
 
 export function AppHeader() {
@@ -22,13 +21,6 @@ export function AppHeader() {
     (item) => item.path && (path === item.path || path.startsWith(`${item.path}/`))
   );
 
-  // Resolved dark state, synced from the documentElement class on mount (the
-  // no-flash head script already set it before paint).
-  const [isDark, setIsDark] = useState(false);
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains('dark'));
-  }, []);
-
   // The palette opens on either Cmd+K or Ctrl+K; show the modifier that matches
   // the user's platform instead of a hardcoded ⌘. Resolved on mount to keep SSR
   // output stable.
@@ -36,13 +28,6 @@ export function AppHeader() {
   useEffect(() => {
     setIsMac(/Mac|iPhone|iPad|iPod/.test(navigator.platform));
   }, []);
-
-  function toggleTheme() {
-    const next = isDark ? 'light' : 'dark';
-    storeTheme(next);
-    applyTheme(next);
-    setIsDark(next === 'dark');
-  }
 
   function openCommandPalette() {
     document.dispatchEvent(
@@ -65,10 +50,6 @@ export function AppHeader() {
           orientation="vertical"
         />
         <AppBreadcrumbs page={activeItem ?? null} />
-        {/* No text-muted-foreground here: that token is tuned for the page
-				    background, and the secondary chip is a near-white surface in dark
-				    mode, which put the label at 1.96:1 (3.08:1 light). The variant's
-				    own text-secondary-foreground reads 12.55:1 / 6.39:1. */}
         <Badge variant="secondary" className="hidden font-medium sm:inline-flex">
           <Trans>Akses awal</Trans>
         </Badge>
@@ -95,9 +76,6 @@ export function AppHeader() {
           onClick={openCommandPalette}
         >
           <Search />
-        </Button>
-        <Button aria-label={t`Ganti tema`} size="icon-sm" variant="ghost" onClick={toggleTheme}>
-          {isDark ? <SunIcon /> : <MoonIcon />}
         </Button>
         <NotificationsMenu />
         <Separator className="h-4 data-[orientation=vertical]:self-center" orientation="vertical" />

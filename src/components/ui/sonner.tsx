@@ -1,14 +1,12 @@
 import type * as React from 'react';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 
-// App-wide toast surface. Mounted once in the POS layout. The app uses a
-// light-by-default tweakcn theme with a `.dark` variant and no next-themes,
-// so we let sonner follow the OS via theme="system" and map its surface
-// colors to our CSS tokens so toasts match popovers/borders everywhere.
+// App-wide toast surface, mounted once in the POS layout. Surface colors map to
+// our CSS tokens so toasts match popovers and borders everywhere.
 export function Toaster({ style, ...props }: ToasterProps) {
   return (
     <Sonner
-      theme="system"
+      theme="dark"
       className="toaster group"
       style={
         {

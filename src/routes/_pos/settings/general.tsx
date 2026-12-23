@@ -23,13 +23,9 @@ import { Switch } from '~/components/ui/switch';
 import { LOCALES, type Locale } from '~/lib/locale';
 import {
   applyDensity,
-  applyTheme,
   type Density,
   getDensity,
-  getTheme,
   storeDensity,
-  storeTheme,
-  type Theme,
   useBoolPreference,
   usePreference,
 } from '~/lib/preferences';
@@ -205,13 +201,9 @@ function RegionSection({
 function AppearanceSection({
   density,
   handleDensity,
-  theme,
-  handleTheme,
 }: {
   density: Density;
   handleDensity: (v: string) => void;
-  theme: Theme;
-  handleTheme: (v: string) => void;
 }) {
   return (
     <Card>
@@ -236,31 +228,6 @@ function AppearanceSection({
                   </SelectItem>
                   <SelectItem value="comfortable">
                     <Trans>Nyaman</Trans>
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            }
-          />
-
-          <RowSep />
-
-          <SettingRow
-            label={<Trans>Tema</Trans>}
-            description={<Trans>Pilih tema terang, gelap, atau ikuti sistem.</Trans>}
-            control={
-              <Select value={theme} onValueChange={handleTheme}>
-                <SelectTrigger className="w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="system">
-                    <Trans>Sistem</Trans>
-                  </SelectItem>
-                  <SelectItem value="light">
-                    <Trans>Terang</Trans>
-                  </SelectItem>
-                  <SelectItem value="dark">
-                    <Trans>Gelap</Trans>
                   </SelectItem>
                 </SelectContent>
               </Select>
@@ -592,14 +559,6 @@ function GeneralSettings() {
   }
 
   // Tampilan — tema (live)
-  const [theme, setThemeState] = useState<Theme>(() => getTheme());
-  function handleTheme(v: string) {
-    const t = v as Theme;
-    setThemeState(t);
-    storeTheme(t);
-    applyTheme(t);
-  }
-
   // Bahasa & Wilayah
   const [timezone, setTimezone] = usePreference<string>('timezone', 'Asia/Jakarta');
   const [dateFormat, setDateFormat] = usePreference<string>('dateFormat', 'dmy-short');
@@ -644,8 +603,6 @@ function GeneralSettings() {
       <AppearanceSection
         density={density}
         handleDensity={handleDensity}
-        theme={theme}
-        handleTheme={handleTheme}
       />
 
       <EmailSummarySection />
