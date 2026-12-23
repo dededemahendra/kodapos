@@ -1308,6 +1308,10 @@ msgstr "Belum ada transaksi."
 msgid "Belum ada varian. Tambahkan untuk menawarkan pilihan ukuran/harga."
 msgstr "Belum ada varian. Tambahkan untuk menawarkan pilihan ukuran/harga."
 
+#: src/lib/form-errors.ts
+msgid "Belum bisa diproses"
+msgstr "Belum bisa diproses"
+
 #: src/routes/_pos/settings/receipt.tsx
 msgid "Belum dipasangkan"
 msgstr "Belum dipasangkan"
@@ -1323,6 +1327,10 @@ msgstr "Belum pernah dipakai"
 #: src/routes/_public/signin.tsx
 #~ msgid "Belum punya akun?"
 #~ msgstr "Belum punya akun?"
+
+#: src/components/ui/sonner.tsx
+msgid "belum sesuai"
+msgstr "belum sesuai"
 
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Belum terhubung"
@@ -8246,6 +8254,10 @@ msgstr "Wajib"
 #: src/components/sale/modifier-picker-dialog.tsx
 msgid "Wajib (pilih {0}{1})"
 msgstr "Wajib (pilih {0}{1})"
+
+#: src/components/ui/sonner.tsx
+msgid "wajib diisi"
+msgstr "wajib diisi"
 
 #: src/routes/_pos/settings/general.tsx
 msgid "Wajib PIN untuk void/refund"
