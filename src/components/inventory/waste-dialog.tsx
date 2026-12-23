@@ -13,6 +13,7 @@ import {
 } from '~/components/ui/dialog';
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
+import { Reveal } from '~/components/ui/reveal';
 import {
   Select,
   SelectContent,
@@ -118,14 +119,16 @@ export function WasteDialog({
                 </SelectContent>
               </Select>
             </Field>
-            {selected && (
-              <div className="rounded-md bg-muted px-3 py-2 text-sm">
-                <Trans>Stok saat ini:</Trans>{' '}
-                <span className="font-semibold tabular-nums">
-                  {selected.currentStockQty} {selected.canonicalUnit}
-                </span>
-              </div>
-            )}
+            <Reveal open={Boolean(selected)}>
+              {selected && (
+                <div className="rounded-md bg-muted px-3 py-2 text-sm">
+                  <Trans>Stok saat ini:</Trans>{' '}
+                  <span className="font-semibold tabular-nums">
+                    {selected.currentStockQty} {selected.canonicalUnit}
+                  </span>
+                </div>
+              )}
+            </Reveal>
             <Field>
               <FieldLabel htmlFor="waste-qty">
                 <Trans>Jumlah dibuang</Trans>
@@ -169,12 +172,14 @@ export function WasteDialog({
                 maxLength={200}
               />
             </Field>
-            {selected && qtyNum > 0 && (
-              <div className="text-sm text-muted-foreground">
-                <Trans>Perkiraan kerugian:</Trans>{' '}
-                <span className="font-semibold tabular-nums">{formatIDR(estLoss)}</span>
-              </div>
-            )}
+            <Reveal open={Boolean(selected && qtyNum > 0)}>
+              {selected && qtyNum > 0 && (
+                <div className="text-sm text-muted-foreground">
+                  <Trans>Perkiraan kerugian:</Trans>{' '}
+                  <span className="font-semibold tabular-nums">{formatIDR(estLoss)}</span>
+                </div>
+              )}
+            </Reveal>
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

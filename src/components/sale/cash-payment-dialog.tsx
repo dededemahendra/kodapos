@@ -7,6 +7,7 @@ import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { Reveal } from '~/components/ui/reveal';
 import { Spinner } from '~/components/ui/spinner';
 import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
@@ -293,15 +294,17 @@ export function CashPaymentDialog({
             />
           )}
 
-          <div className="rounded-md bg-muted px-3 py-2 space-y-1">
-            {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-success">
-                <span>
-                  <Trans>Poin ditukar</Trans>
-                </span>
-                <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
-              </div>
-            ) : null}
+          <div className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2">
+            <Reveal open={redeemIDR > 0}>
+              {redeemIDR > 0 ? (
+                <div className="flex justify-between text-xs text-success">
+                  <span>
+                    <Trans>Poin ditukar</Trans>
+                  </span>
+                  <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
+                </div>
+              ) : null}
+            </Reveal>
             <div className="text-center">
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>

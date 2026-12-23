@@ -1,9 +1,10 @@
-'use client';
+import { Reveal } from '~/components/ui/reveal';
+
+('use client');
 
 import { useLingui } from '@lingui/react';
 import { Link, useRouterState } from '@tanstack/react-router';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { SidebarNavGroup, SidebarNavItem } from '~/components/app-shared';
 import {
   SidebarGroup,
@@ -20,30 +21,6 @@ import { cn } from '~/lib/utils';
 
 const rowClass =
   'h-[28px] gap-[6px] rounded-[8px] px-[8px] py-0 text-[13px] font-[500] tracking-normal data-[active=true]:font-[500] [&>svg]:size-[14px]';
-
-// Opening eases out over 200ms; closing is quicker so it never feels in the way.
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-
-/** Slides its content open and shut by height, fading with it. */
-function Reveal({ open, children }: { open: boolean; children: ReactNode }) {
-  return (
-    <MotionConfig reducedMotion="user">
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            className="overflow-hidden"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0, transition: { duration: 0.15, ease: EASE_OUT } }}
-            transition={{ duration: 0.2, ease: EASE_OUT }}
-          >
-            {children}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </MotionConfig>
-  );
-}
 
 function Caret({ open }: { open: boolean }) {
   return (

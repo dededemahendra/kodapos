@@ -17,6 +17,7 @@ import {
 } from '~/components/ui/empty';
 import { Field, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
+import { Reveal } from '~/components/ui/reveal';
 import {
   Sheet,
   SheetContent,
@@ -166,44 +167,50 @@ export function CustomerDetailSheet({
               </Button>
             </div>
 
-            {adjusting ? (
-              <form onSubmit={onAdjust} className="mt-4 space-y-3 rounded-md border p-3">
-                <Field>
-                  <FieldLabel htmlFor="adjust-points">
-                    <Trans>Poin (boleh negatif)</Trans>
-                  </FieldLabel>
-                  <Input
-                    id="adjust-points"
-                    type="number"
-                    step={1}
-                    value={points}
-                    onChange={(e) => setPoints(e.target.value)}
-                    required
-                    autoFocus
-                  />
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="adjust-note">
-                    <Trans>Catatan</Trans>
-                  </FieldLabel>
-                  <Input id="adjust-note" value={note} onChange={(e) => setNote(e.target.value)} />
-                </Field>
-                <div className="flex justify-end gap-2">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setAdjusting(false)}
-                  >
-                    <Trans>Batal</Trans>
-                  </Button>
-                  <Button type="submit" size="sm" disabled={submitting}>
-                    {submitting && <Spinner data-icon="inline-start" />}
-                    {submitting ? <Trans>Menyimpan…</Trans> : <Trans>Simpan</Trans>}
-                  </Button>
-                </div>
-              </form>
-            ) : null}
+            <Reveal open={adjusting}>
+              {adjusting ? (
+                <form onSubmit={onAdjust} className="mt-4 space-y-3 rounded-md border p-3">
+                  <Field>
+                    <FieldLabel htmlFor="adjust-points">
+                      <Trans>Poin (boleh negatif)</Trans>
+                    </FieldLabel>
+                    <Input
+                      id="adjust-points"
+                      type="number"
+                      step={1}
+                      value={points}
+                      onChange={(e) => setPoints(e.target.value)}
+                      required
+                      autoFocus
+                    />
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="adjust-note">
+                      <Trans>Catatan</Trans>
+                    </FieldLabel>
+                    <Input
+                      id="adjust-note"
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                    />
+                  </Field>
+                  <div className="flex justify-end gap-2">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setAdjusting(false)}
+                    >
+                      <Trans>Batal</Trans>
+                    </Button>
+                    <Button type="submit" size="sm" disabled={submitting}>
+                      {submitting && <Spinner data-icon="inline-start" />}
+                      {submitting ? <Trans>Menyimpan…</Trans> : <Trans>Simpan</Trans>}
+                    </Button>
+                  </div>
+                </form>
+              ) : null}
+            </Reveal>
 
             <h3 className="mt-6 mb-2 text-xs font-medium uppercase text-muted-foreground">
               <Trans>Riwayat poin</Trans>

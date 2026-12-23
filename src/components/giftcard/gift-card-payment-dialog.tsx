@@ -10,6 +10,7 @@ import { usePaymentTotals } from '~/components/sale/use-payment-totals';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
+import { Reveal } from '~/components/ui/reveal';
 import { Spinner } from '~/components/ui/spinner';
 import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
@@ -139,15 +140,17 @@ export function GiftCardPaymentDialog({
             onChange={setCustomer}
           />
 
-          <div className="rounded-md bg-muted px-3 py-2 space-y-1">
-            {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-success">
-                <span>
-                  <Trans>Poin ditukar</Trans>
-                </span>
-                <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
-              </div>
-            ) : null}
+          <div className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2">
+            <Reveal open={redeemIDR > 0}>
+              {redeemIDR > 0 ? (
+                <div className="flex justify-between text-xs text-success">
+                  <span>
+                    <Trans>Poin ditukar</Trans>
+                  </span>
+                  <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
+                </div>
+              ) : null}
+            </Reveal>
             <div className="text-center">
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
@@ -158,7 +161,7 @@ export function GiftCardPaymentDialog({
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="flex flex-col gap-1.5">
             <Input
               autoFocus
               placeholder={t`Kode kartu`}
@@ -166,31 +169,35 @@ export function GiftCardPaymentDialog({
               onChange={(e) => setCode(e.target.value)}
               className="uppercase tabular-nums"
             />
-            {lookupPending ? (
-              <p className="text-xs text-muted-foreground">
-                <Trans>Memeriksa kartu…</Trans>
-              </p>
-            ) : trimmed && card === null ? (
-              <p className="text-xs text-destructive">
-                <Trans>Kartu hadiah tidak ditemukan.</Trans>
-              </p>
-            ) : card && !isActive ? (
-              <p className="text-xs text-destructive">
-                <Trans>Kartu hadiah tidak aktif.</Trans>
-              </p>
-            ) : card ? (
-              <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">
-                  <Trans>Saldo</Trans>
-                </span>
-                <span className="font-semibold tabular-nums">{formatIDR(balanceIDR)}</span>
-              </div>
-            ) : null}
-            {insufficient ? (
-              <p className="text-xs text-warning">
-                <Trans>Saldo kurang — gunakan Bagi pembayaran.</Trans>
-              </p>
-            ) : null}
+            <Reveal open={Boolean(lookupPending || card || (trimmed && card === null))}>
+              {lookupPending ? (
+                <p className="text-xs text-muted-foreground">
+                  <Trans>Memeriksa kartu…</Trans>
+                </p>
+              ) : trimmed && card === null ? (
+                <p className="text-xs text-destructive">
+                  <Trans>Kartu hadiah tidak ditemukan.</Trans>
+                </p>
+              ) : card && !isActive ? (
+                <p className="text-xs text-destructive">
+                  <Trans>Kartu hadiah tidak aktif.</Trans>
+                </p>
+              ) : card ? (
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">
+                    <Trans>Saldo</Trans>
+                  </span>
+                  <span className="font-semibold tabular-nums">{formatIDR(balanceIDR)}</span>
+                </div>
+              ) : null}
+            </Reveal>
+            <Reveal open={insufficient}>
+              {insufficient ? (
+                <p className="text-xs text-warning">
+                  <Trans>Saldo kurang — gunakan Bagi pembayaran.</Trans>
+                </p>
+              ) : null}
+            </Reveal>
           </div>
 
           <Button type="button" onClick={confirm} disabled={!canPay} className="w-full" size="lg">

@@ -298,7 +298,7 @@ describe('source uses theme tokens', () => {
   it('animates sidebar sections and sub-menus open and shut, unless motion is reduced', () => {
     const nav = read('components/nav-group.tsx');
     expect(nav.match(/<Reveal open=/g)).toHaveLength(2);
-    expect(nav).toContain('<MotionConfig reducedMotion="user">');
+    expect(read('components/ui/reveal.tsx')).toContain('<MotionConfig reducedMotion="user">');
     expect(nav).not.toContain("!expanded && 'hidden'");
     expect(read('routes/_pos.tsx')).toContain('md:transition-[margin]');
   });
@@ -363,6 +363,19 @@ describe('source uses theme tokens', () => {
       expect(read(`components/ui/${name}.tsx`), name).toContain('compact:h-[28px]');
     }
     expect(read('components/ui/dropdown-menu.tsx')).toContain('compact:[&_svg]:size-[14px]');
+  });
+
+  it('slides fields and rows in and out of pop-ups', () => {
+    for (const file of [
+      'promo/promo-form-dialog',
+      'inventory/waste-dialog',
+      'sale/cash-payment-dialog',
+      'sale/split-payment-dialog',
+      'customer/customer-detail-sheet',
+    ]) {
+      expect(read(`components/${file}.tsx`), file).toContain("from '~/components/ui/reveal'");
+    }
+    expect(read('components/inventory/purchase-order-form-dialog.tsx')).toContain('<RevealList>');
   });
 
   it('underlines the current tab', () => {

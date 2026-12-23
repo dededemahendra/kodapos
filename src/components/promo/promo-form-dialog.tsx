@@ -15,6 +15,7 @@ import {
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover';
+import { Reveal } from '~/components/ui/reveal';
 import {
   Select,
   SelectContent,
@@ -242,42 +243,46 @@ export function PromoFormDialog({
                 </SelectContent>
               </Select>
             </Field>
-            {scope === 'item' && (
-              <Field>
-                <FieldLabel>
-                  <Trans>Item target</Trans>
-                </FieldLabel>
-                <TargetPicker
-                  options={(items ?? []).map((i) => ({ id: i._id, name: i.name }))}
-                  selected={targetItemIds}
-                  onToggle={(id) =>
-                    setTargetItemIds((prev) =>
-                      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-                    )
-                  }
-                  placeholder={t`Pilih item`}
-                  countLabel={(n) => t`${n} item dipilih`}
-                />
-              </Field>
-            )}
-            {scope === 'category' && (
-              <Field>
-                <FieldLabel>
-                  <Trans>Kategori target</Trans>
-                </FieldLabel>
-                <TargetPicker
-                  options={(categories ?? []).map((c) => ({ id: c._id, name: c.name }))}
-                  selected={targetCategoryIds}
-                  onToggle={(id) =>
-                    setTargetCategoryIds((prev) =>
-                      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-                    )
-                  }
-                  placeholder={t`Pilih kategori`}
-                  countLabel={(n) => t`${n} kategori dipilih`}
-                />
-              </Field>
-            )}
+            <Reveal open={scope === 'item'}>
+              {scope === 'item' && (
+                <Field>
+                  <FieldLabel>
+                    <Trans>Item target</Trans>
+                  </FieldLabel>
+                  <TargetPicker
+                    options={(items ?? []).map((i) => ({ id: i._id, name: i.name }))}
+                    selected={targetItemIds}
+                    onToggle={(id) =>
+                      setTargetItemIds((prev) =>
+                        prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+                      )
+                    }
+                    placeholder={t`Pilih item`}
+                    countLabel={(n) => t`${n} item dipilih`}
+                  />
+                </Field>
+              )}
+            </Reveal>
+            <Reveal open={scope === 'category'}>
+              {scope === 'category' && (
+                <Field>
+                  <FieldLabel>
+                    <Trans>Kategori target</Trans>
+                  </FieldLabel>
+                  <TargetPicker
+                    options={(categories ?? []).map((c) => ({ id: c._id, name: c.name }))}
+                    selected={targetCategoryIds}
+                    onToggle={(id) =>
+                      setTargetCategoryIds((prev) =>
+                        prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+                      )
+                    }
+                    placeholder={t`Pilih kategori`}
+                    countLabel={(n) => t`${n} kategori dipilih`}
+                  />
+                </Field>
+              )}
+            </Reveal>
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
