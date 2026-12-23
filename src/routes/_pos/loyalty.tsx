@@ -396,7 +396,7 @@ function LoyaltyPage() {
     <main className="p-4">
       <PageHeader title={<Trans>Loyalitas</Trans>} />
 
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+      <div className="flex flex-col gap-6">
         <div className="grid grid-cols-2 gap-3">
           <Stat label={<Trans>Anggota</Trans>} value={stats?.memberCount} />
           <Stat label={<Trans>Poin beredar</Trans>} value={stats?.pointsOutstanding} />

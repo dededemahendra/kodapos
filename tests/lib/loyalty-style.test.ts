@@ -21,8 +21,8 @@ describe('switches', () => {
 describe('loyalty page', () => {
   const page = read('routes/_pos/loyalty.tsx');
 
-  it('is one centred column without boxed card sections', () => {
-    expect(page).toContain('mx-auto');
+  it('uses the full width, without boxed card sections', () => {
+    expect(page).not.toContain('max-w-');
     expect(page).not.toContain('<Card');
     expect(page).not.toContain('<SettingsSection');
   });
