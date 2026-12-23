@@ -2169,6 +2169,10 @@ msgstr "Details for receipts and points."
 msgid "Detail kontak"
 msgstr "Contact details"
 
+#: src/components/customer/customer-detail-sheet.tsx
+msgid "Detail pelanggan dan riwayat poin."
+msgstr "Customer details and point history."
+
 #: src/components/inventory/purchase-order-detail.tsx
 msgid "Detail pesanan beli dan penerimaan barang."
 msgstr "Purchase order details and goods receipt."

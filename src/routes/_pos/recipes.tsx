@@ -9,6 +9,7 @@ import { useMemo, useState } from 'react';
 import { RecipeEditor } from '~/components/inventory/recipe-editor';
 import { RequirePermission } from '~/components/permission/require-permission';
 import { DataTable } from '~/components/ui/data-table';
+import { DetailPanel } from '~/components/ui/detail-panel';
 import {
   Empty,
   EmptyDescription,
@@ -17,13 +18,6 @@ import {
   EmptyTitle,
 } from '~/components/ui/empty';
 import { PageHeader } from '~/components/ui/page-header';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from '~/components/ui/sheet';
 import { StatusBadge } from '~/components/ui/status-badge';
 import { Toolbar } from '~/components/ui/toolbar';
 import { formatIDR } from '~/lib/money';
@@ -213,26 +207,19 @@ function RecipesInner() {
         initialSort={[{ id: 'name', desc: false }]}
       />
 
-      <Sheet
+      <DetailPanel
         open={editRow !== null}
         onOpenChange={(o) => {
           if (!o) setEditRow(null);
         }}
+        recordKey={editRow?.itemId ?? null}
+        title={editRow?.name}
+        description={<Trans>Sunting bahan dan jumlah untuk resep item ini.</Trans>}
       >
-        <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
-          <SheetHeader>
-            <SheetTitle>
-              <Trans>Resep</Trans> — {editRow?.name}
-            </SheetTitle>
-            <SheetDescription className="sr-only">
-              <Trans>Sunting bahan dan jumlah untuk resep item ini.</Trans>
-            </SheetDescription>
-          </SheetHeader>
-          <div className="mt-4">
-            {editRow ? <RecipeEditor menuItemId={editRow.itemId} /> : null}
-          </div>
-        </SheetContent>
-      </Sheet>
+        <div className="mt-4">
+          {editRow ? <RecipeEditor key={editRow.itemId} menuItemId={editRow.itemId} /> : null}
+        </div>
+      </DetailPanel>
     </main>
   );
 }

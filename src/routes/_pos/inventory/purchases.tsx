@@ -9,6 +9,7 @@ import { useMemo, useState } from 'react';
 import { PurchaseForm } from '~/components/inventory/purchase-form';
 import { Button } from '~/components/ui/button';
 import { DataTable } from '~/components/ui/data-table';
+import { DetailPanel } from '~/components/ui/detail-panel';
 import {
   Empty,
   EmptyDescription,
@@ -18,13 +19,6 @@ import {
 } from '~/components/ui/empty';
 import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { PageHeader } from '~/components/ui/page-header';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from '~/components/ui/sheet';
 import { formatDate } from '~/lib/formater';
 import { formatIDR } from '~/lib/money';
 
@@ -137,74 +131,74 @@ function PurchaseDetailSheet({
 }) {
   const detail = useQuery(api.purchases.get, viewId ? { id: viewId } : 'skip');
   return (
-    <Sheet open={viewId !== null} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-md">
-        <SheetHeader>
-          <SheetTitle>
-            <Trans>Pembelian</Trans>
-            {detail?.supplierName ? ` — ${detail.supplierName}` : ''}
-          </SheetTitle>
-          <SheetDescription className="sr-only">
-            <Trans>Rincian baris pembelian.</Trans>
-          </SheetDescription>
-        </SheetHeader>
-        <div className="mt-4 text-sm">
-          {detail === undefined ? (
-            <ListSkeleton rows={4} />
-          ) : detail === null ? (
-            <p className="text-muted-foreground">
-              <Trans>Pembelian tidak ditemukan.</Trans>
+    <DetailPanel
+      open={viewId !== null}
+      onOpenChange={onOpenChange}
+      recordKey={viewId}
+      title={
+        <>
+          <Trans>Pembelian</Trans>
+          {detail?.supplierName ? ` — ${detail.supplierName}` : ''}
+        </>
+      }
+      description={<Trans>Rincian baris pembelian.</Trans>}
+    >
+      <div className="mt-4 text-sm">
+        {detail === undefined ? (
+          <ListSkeleton rows={4} />
+        ) : detail === null ? (
+          <p className="text-muted-foreground">
+            <Trans>Pembelian tidak ditemukan.</Trans>
+          </p>
+        ) : (
+          <>
+            <p className="mb-2 text-xs tabular-nums text-muted-foreground">
+              {formatDate(new Date(detail.at).toISOString(), 'day-month')}
             </p>
-          ) : (
-            <>
-              <p className="mb-2 text-xs tabular-nums text-muted-foreground">
-                {formatDate(new Date(detail.at).toISOString(), 'day-month')}
-              </p>
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                    <th className="py-2">
-                      <Trans>Bahan</Trans>
-                    </th>
-                    <th className="py-2 text-right">
-                      <Trans>Qty</Trans>
-                    </th>
-                    <th className="py-2 text-right">
-                      <Trans>Biaya/satuan</Trans>
-                    </th>
-                    <th className="py-2 text-right">
-                      <Trans>Subtotal</Trans>
-                    </th>
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
+                  <th className="py-2">
+                    <Trans>Bahan</Trans>
+                  </th>
+                  <th className="py-2 text-right">
+                    <Trans>Qty</Trans>
+                  </th>
+                  <th className="py-2 text-right">
+                    <Trans>Biaya/satuan</Trans>
+                  </th>
+                  <th className="py-2 text-right">
+                    <Trans>Subtotal</Trans>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {detail.lines.map((l, i) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: purchase lines are an immutable snapshot in stored order
+                  <tr key={i} className="border-b border-border/50">
+                    <td className="py-2">{l.ingredientName}</td>
+                    <td className="py-2 text-right tabular-nums">
+                      {l.qty} {l.unit}
+                    </td>
+                    <td className="py-2 text-right tabular-nums">
+                      {formatIDR(Math.round(l.unitCostIDR))}
+                    </td>
+                    <td className="py-2 text-right tabular-nums">
+                      {formatIDR(Math.round(l.subtotalIDR))}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {detail.lines.map((l, i) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: purchase lines are an immutable snapshot in stored order
-                    <tr key={i} className="border-b border-border/50">
-                      <td className="py-2">{l.ingredientName}</td>
-                      <td className="py-2 text-right tabular-nums">
-                        {l.qty} {l.unit}
-                      </td>
-                      <td className="py-2 text-right tabular-nums">
-                        {formatIDR(Math.round(l.unitCostIDR))}
-                      </td>
-                      <td className="py-2 text-right tabular-nums">
-                        {formatIDR(Math.round(l.subtotalIDR))}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <div className="mt-2 flex justify-between border-t border-border pt-2">
-                <span className="text-muted-foreground">
-                  <Trans>Total</Trans>
-                </span>
-                <span className="font-semibold tabular-nums">{formatIDR(detail.totalIDR)}</span>
-              </div>
-            </>
-          )}
-        </div>
-      </SheetContent>
-    </Sheet>
+                ))}
+              </tbody>
+            </table>
+            <div className="mt-2 flex justify-between border-t border-border pt-2">
+              <span className="text-muted-foreground">
+                <Trans>Total</Trans>
+              </span>
+              <span className="font-semibold tabular-nums">{formatIDR(detail.totalIDR)}</span>
+            </div>
+          </>
+        )}
+      </div>
+    </DetailPanel>
   );
 }

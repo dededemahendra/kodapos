@@ -9,6 +9,7 @@ import { AppStatusBar } from '~/components/app-status-bar';
 import { CommandPalette } from '~/components/command-palette';
 import { RegisterTopBar } from '~/components/sale/register-top-bar';
 import { Button } from '~/components/ui/button';
+import { DetailPanelSlot } from '~/components/ui/detail-panel';
 import { LoadingCounter } from '~/components/ui/loading-counter';
 import { SidebarInset, SidebarProvider } from '~/components/ui/sidebar';
 import { currentHostApp } from '~/lib/host';
@@ -72,12 +73,15 @@ function PosLayout() {
                 className="min-w-0 md:peer-data-[state=collapsed]:ml-[8px] md:transition-[margin] md:duration-200 md:ease-linear motion-reduce:transition-none md:mt-[8px] md:mr-[8px] md:mb-[40px] md:h-[calc(100svh-48px)] md:overflow-hidden md:rounded-[12px] md:border"
               >
                 <AppHeader />
-                <div
-                  data-app-scroll
-                  data-scroll-restoration-id="app-panel"
-                  className="flex min-h-0 flex-1 flex-col md:overflow-y-auto"
-                >
-                  <Outlet />
+                <div className="flex min-h-0 flex-1">
+                  <div
+                    data-app-scroll
+                    data-scroll-restoration-id="app-panel"
+                    className="flex min-h-0 min-w-0 flex-1 flex-col md:overflow-y-auto"
+                  >
+                    <Outlet />
+                  </div>
+                  <DetailPanelSlot />
                 </div>
               </SidebarInset>
               <AppStatusBar />

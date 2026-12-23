@@ -133,8 +133,8 @@ export function RecipeEditor({ menuItemId }: { menuItemId: Id<'menuItems'> }) {
             ) : (
               <FieldGroup>
                 {lines.map((line) => (
-                  <div key={line.key} className="flex items-end gap-2">
-                    <div className="flex-1">
+                  <div key={line.key} className="flex flex-wrap items-end gap-2">
+                    <div className="min-w-40 flex-1">
                       <Field>
                         <FieldLabel>
                           <Trans>Bahan</Trans>
