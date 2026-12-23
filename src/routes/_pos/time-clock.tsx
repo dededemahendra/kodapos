@@ -53,6 +53,8 @@ function TimeClockPage() {
   // Each view puts its own controls at the right end of the toolbar.
   const [actions, setActions] = useState<HTMLElement | null>(null);
   const report = { preset, onPreset: setPreset, actions };
+  // The role can change while a view is open, so it is checked on every render.
+  const shown: View = isOwner ? view : 'attendance';
 
   return (
     <main className="p-4">
@@ -70,9 +72,9 @@ function TimeClockPage() {
           <div ref={setActions} className="flex items-center gap-[8px]" />
         </Toolbar>
       ) : null}
-      {view === 'attendance' ? <ClockSection /> : null}
-      {view === 'hours' ? <ReportSection {...report} /> : null}
-      {view === 'payroll' ? <PayrollSection {...report} /> : null}
+      {shown === 'attendance' ? <ClockSection /> : null}
+      {shown === 'hours' ? <ReportSection {...report} /> : null}
+      {shown === 'payroll' ? <PayrollSection {...report} /> : null}
     </main>
   );
 }

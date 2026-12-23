@@ -24,4 +24,9 @@ describe('time clock page', () => {
   it('shares one period between hours and payroll', () => {
     expect(page.match(/useState<Preset>/g)).toHaveLength(1);
   });
+
+  it('drops back to attendance when the viewer stops being the owner', () => {
+    expect(page).toContain("const shown: View = isOwner ? view : 'attendance';");
+    expect(page).not.toMatch(/\{view === '/);
+  });
 });
