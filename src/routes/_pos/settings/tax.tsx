@@ -248,7 +248,7 @@ function SettingsTax() {
   // ---------------------------------------------------------------------------
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6">
       <SettingsPageHeader
         title={<Trans>Pajak & Pembayaran</Trans>}
         description={<Trans>Atur pajak, biaya layanan, dan metode pembayaran.</Trans>}

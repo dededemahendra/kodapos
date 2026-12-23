@@ -137,7 +137,7 @@ function StaffSettingsPage() {
     );
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6">
       <SettingsPageHeader
         title={<Trans>Staf</Trans>}
         description={<Trans>Kelola kasir, kontak, izin akses, dan PIN.</Trans>}

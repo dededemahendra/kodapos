@@ -539,7 +539,7 @@ function SettingsReceipt() {
         {/* ---------------------------------------------------------------- */}
         {/* Right column — live receipt preview                               */}
         {/* ---------------------------------------------------------------- */}
-        <div className="lg:sticky lg:top-4">
+        <div className="lg:sticky lg:top-0 lg:self-start lg:max-h-[calc(100dvh-112px)] lg:overflow-y-auto">
           <p className="text-muted-foreground text-xs mb-2">
             <Trans>Pratinjau</Trans>
           </p>

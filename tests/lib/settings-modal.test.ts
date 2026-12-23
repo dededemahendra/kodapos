@@ -69,3 +69,28 @@ describe('settings in the sidebar', () => {
     }
   });
 });
+
+describe('receipt preview', () => {
+  it('stays in view while the settings beside it scroll', () => {
+    // A grid column is stretched to the row's height unless told otherwise, so
+    // `sticky` alone never moves.
+    expect(read('routes/_pos/settings/receipt.tsx')).toContain('lg:sticky lg:top-0 lg:self-start');
+  });
+});
+
+describe('settings width', () => {
+  it('fills the pop-up instead of sitting in a narrow column', () => {
+    expect(read('components/settings/settings-modal.tsx')).not.toContain('max-w-2xl');
+    for (const page of ['general', 'profile', 'tax', 'receipt', 'staff', 'members']) {
+      expect(read(`routes/_pos/settings/${page}.tsx`), page).not.toContain('max-w-2xl');
+    }
+  });
+});
+
+describe('scrollbars', () => {
+  it('are thin everywhere', () => {
+    const css = read('styles/globals.css');
+    expect(css).toMatch(/::-webkit-scrollbar \{\s*width: 4px;\s*height: 4px;/);
+    expect(css).toContain('scrollbar-width: thin');
+  });
+});
