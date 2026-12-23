@@ -67,12 +67,15 @@ describe('theme tokens', () => {
     expect(css).not.toMatch(/^\.dark\s*\{/m);
   });
 
-  it.each(['heading', 'selected', 'selected-foreground', 'success', 'warning'])(
-    'exposes %s as a Tailwind colour',
-    (name) => {
-      expect(css).toContain(`--color-${name}: var(--${name});`);
-    }
-  );
+  it.each([
+    'heading',
+    'selected',
+    'selected-foreground',
+    'success',
+    'warning',
+  ])('exposes %s as a Tailwind colour', (name) => {
+    expect(css).toContain(`--color-${name}: var(--${name});`);
+  });
 
   it.each([
     ['foreground', 'background'],

@@ -57,7 +57,7 @@ export function ChatInput({
   const hasText = value.trim().length > 0;
 
   return (
-    <div className="relative rounded-2xl border bg-card shadow-sm transition-shadow focus-within:shadow-md focus-within:ring-1 focus-within:ring-ring/40">
+    <div className="relative rounded-lg border bg-card transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring/40">
       <textarea
         ref={ref}
         value={value}
@@ -77,7 +77,7 @@ export function ChatInput({
         // disabled — it is the only way out of a long generation.
         disabled={streaming ? false : disabled || !hasText}
         aria-label={streaming ? stopLabel : sendLabel}
-        className="absolute bottom-2.5 right-2.5 size-9 rounded-xl"
+        className="absolute bottom-2.5 right-2.5 size-9 rounded-md"
       >
         {streaming ? <Square className="size-3.5 fill-current" /> : <ArrowUp className="size-4" />}
       </Button>

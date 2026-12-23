@@ -47,7 +47,7 @@ export function Toolbar({
             className={cn(
               'text-sm px-3 py-1.5 rounded-md',
               active === f.value
-                ? 'bg-accent text-primary font-medium'
+                ? 'bg-accent text-accent-foreground font-medium'
                 : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >

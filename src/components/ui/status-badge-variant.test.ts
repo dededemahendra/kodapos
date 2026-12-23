@@ -9,8 +9,9 @@ describe('statusBadgeClasses', () => {
     for (const c of classes) expect(c.length).toBeGreaterThan(0);
   });
 
-  it('uses primary tones for success and destructive tones for danger', () => {
-    expect(statusBadgeClasses('success')).toContain('text-primary');
+  it('maps each status to its semantic colour', () => {
+    expect(statusBadgeClasses('success')).toContain('text-success');
+    expect(statusBadgeClasses('warn')).toContain('text-warning');
     expect(statusBadgeClasses('danger')).toContain('text-destructive');
     expect(statusBadgeClasses('muted')).toContain('text-muted-foreground');
   });

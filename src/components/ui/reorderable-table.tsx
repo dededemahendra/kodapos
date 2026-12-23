@@ -76,7 +76,7 @@ export function ReorderableTable<T>({
   }
 
   return (
-    <div className="rounded-md border bg-card">
+    <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>

@@ -600,10 +600,7 @@ function GeneralSettings() {
         setTimeFormat={setTimeFormat}
       />
 
-      <AppearanceSection
-        density={density}
-        handleDensity={handleDensity}
-      />
+      <AppearanceSection density={density} handleDensity={handleDensity} />
 
       <EmailSummarySection />
 
