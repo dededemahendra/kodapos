@@ -238,7 +238,9 @@ function SuppliersInner() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Pemasok diarsipkan.`);
+            toast.success(t`Pemasok diarsipkan.`, {
+              description: t`Tidak muncul lagi di pilihan.`,
+            });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan pemasok.`;
             toast.error(message);

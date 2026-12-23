@@ -84,7 +84,7 @@ export function WasteDialog({
         wasteReason: reason,
         ...(note.trim() ? { note: note.trim() } : {}),
       });
-      toast.success(t`Limbah dicatat.`);
+      toast.success(t`Limbah dicatat.`, { description: t`Stok sudah dikurangi.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mencatat limbah.`;

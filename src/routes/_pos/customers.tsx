@@ -230,7 +230,9 @@ function CustomersPage() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Pelanggan diarsipkan.`);
+            toast.success(t`Pelanggan diarsipkan.`, {
+              description: t`Tidak muncul lagi di pilihan.`,
+            });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan pelanggan.`;
             toast.error(message);

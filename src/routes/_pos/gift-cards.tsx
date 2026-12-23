@@ -220,7 +220,9 @@ function GiftCardsInner() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Kartu hadiah diarsipkan.`);
+            toast.success(t`Kartu hadiah diarsipkan.`, {
+              description: t`Tidak bisa dipakai di kasir.`,
+            });
           } catch (err) {
             const message =
               err instanceof Error ? err.message : t`Gagal mengarsipkan kartu hadiah.`;

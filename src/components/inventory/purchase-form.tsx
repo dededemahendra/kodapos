@@ -102,7 +102,7 @@ export function PurchaseForm({
         ...(supplier.trim() ? { supplierName: supplier.trim() } : {}),
         lines: parsed,
       });
-      toast.success(t`Pembelian dicatat.`);
+      toast.success(t`Pembelian dicatat.`, { description: t`Stok sudah bertambah.` });
       reset();
       onOpenChange(false);
     } catch (err) {

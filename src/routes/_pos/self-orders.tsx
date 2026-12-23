@@ -43,7 +43,7 @@ function SelfOrdersPage() {
     setAcceptingId(id);
     try {
       await acceptPaid({ id, cashierId });
-      toast.success(t`Pesanan diterima.`);
+      toast.success(t`Pesanan diterima.`, { description: t`Siap diproses.` });
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menerima pesanan.`;
       toast.error(message);
@@ -176,7 +176,7 @@ function SelfOrdersPage() {
           if (!rejectTarget) return;
           try {
             await reject({ id: rejectTarget });
-            toast.success(t`Pesanan ditolak.`);
+            toast.success(t`Pesanan ditolak.`, { description: t`Pesanan tidak akan diproses.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal menolak pesanan.`;
             toast.error(message);

@@ -56,7 +56,7 @@ export function IncomeDialog({
         amountIDR: amountValue,
         ...(note.trim() ? { note: note.trim() } : {}),
       });
-      toast.success(t`Pendapatan dicatat.`);
+      toast.success(t`Pendapatan dicatat.`, { description: t`Masuk ke laporan.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mencatat pendapatan.`;

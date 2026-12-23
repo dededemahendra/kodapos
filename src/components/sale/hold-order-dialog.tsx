@@ -96,7 +96,7 @@ export function HoldOrderDialog({
           : {}),
         ...(selectedTableId ? { tableId: selectedTableId } : {}),
       });
-      toast.success(t`Pesanan ditahan.`);
+      toast.success(t`Pesanan ditahan.`, { description: t`Buka lagi lewat Ditahan.` });
       onHeld(); // parent clears the cart + closes
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal menahan pesanan.`);

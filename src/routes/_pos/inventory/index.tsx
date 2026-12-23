@@ -369,7 +369,7 @@ function InventoryIndex() {
           if (!archiveRow) return;
           try {
             await archive({ id: archiveRow._id });
-            toast.success(t`Bahan diarsipkan.`);
+            toast.success(t`Bahan diarsipkan.`, { description: t`Tidak muncul lagi di pilihan.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan bahan.`;
             toast.error(message);

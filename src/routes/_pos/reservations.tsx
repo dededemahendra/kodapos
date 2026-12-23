@@ -111,7 +111,7 @@ function ReservationsPage() {
     async (id: ReservationRow['id'], next: ReservationStatus, successMsg: string) => {
       try {
         await setStatus({ id, status: next });
-        toast.success(successMsg);
+        toast.success(successMsg, { description: t`Status reservasi berubah.` });
       } catch (err) {
         toast.error(err instanceof Error ? err.message : t`Gagal memperbarui status.`);
       }
@@ -319,7 +319,7 @@ function ReservationsPage() {
           if (!removeTarget) return;
           try {
             await remove({ id: removeTarget.id });
-            toast.success(t`Reservasi dihapus.`);
+            toast.success(t`Reservasi dihapus.`, { description: t`Tidak tampil lagi di daftar.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal menghapus reservasi.`;
             toast.error(message);

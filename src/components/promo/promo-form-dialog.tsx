@@ -149,10 +149,10 @@ export function PromoFormDialog({
           ...codeArg,
           ...targetArg,
         });
-        toast.success(t`Promo diperbarui.`);
+        toast.success(t`Promo diperbarui.`, { description: t`Berlaku di kasir.` });
       } else {
         await create({ name, type, value: parsedValue, scope, ...codeArg, ...targetArg });
-        toast.success(t`Promo ditambahkan.`);
+        toast.success(t`Promo ditambahkan.`, { description: t`Berlaku di kasir.` });
       }
       onOpenChange(false);
     } catch (err) {

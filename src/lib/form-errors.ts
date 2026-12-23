@@ -1,11 +1,10 @@
-import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { useCallback } from 'react';
-import { toast } from '~/lib/toast';
+import { ERROR_TITLE, toast } from '~/lib/toast';
 
 /** One id, so a new form error replaces the last one instead of stacking. */
 export const FORM_ERROR_ID = 'form-error';
-export const FORM_ERROR_TITLE = msg`Belum bisa diproses`;
+export const FORM_ERROR_TITLE = ERROR_TITLE;
 
 export function fieldProblem(validity: { valueMissing: boolean }): 'missing' | 'invalid' {
   return validity.valueMissing ? 'missing' : 'invalid';

@@ -54,7 +54,7 @@ export function TableManageDialog({
     setCreating(true);
     try {
       await create({ name });
-      toast.success(t`Meja disimpan.`);
+      toast.success(t`Meja disimpan.`, { description: t`Daftar meja diperbarui.` });
       setNewName('');
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan meja.`;
@@ -81,7 +81,7 @@ export function TableManageDialog({
     setSavingEdit(true);
     try {
       await update({ id: table._id, name });
-      toast.success(t`Meja disimpan.`);
+      toast.success(t`Meja disimpan.`, { description: t`Daftar meja diperbarui.` });
       cancelEdit();
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan meja.`;
@@ -218,7 +218,7 @@ export function TableManageDialog({
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Meja disimpan.`);
+            toast.success(t`Meja disimpan.`, { description: t`Daftar meja diperbarui.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal menyimpan meja.`;
             toast.error(message);

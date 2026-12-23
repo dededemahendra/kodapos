@@ -71,7 +71,7 @@ function ClockSection() {
   async function onClockIn(cashierId: Id<'cafeStaff'>) {
     try {
       await clockIn({ cashierId });
-      toast.success(t`Berhasil clock in.`);
+      toast.success(t`Berhasil clock in.`, { description: t`Jam masuk tercatat.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal clock in.`);
     }
@@ -80,7 +80,7 @@ function ClockSection() {
   async function onClockOut(cashierId: Id<'cafeStaff'>) {
     try {
       await clockOut({ cashierId });
-      toast.success(t`Berhasil clock out.`);
+      toast.success(t`Berhasil clock out.`, { description: t`Jam pulang tercatat.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal clock out.`);
     }

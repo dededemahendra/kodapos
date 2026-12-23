@@ -129,7 +129,7 @@ export function RefundDialog({
         lines,
         ...(reason.trim() ? { reason: reason.trim() } : {}),
       });
-      toast.success(t`Pesanan direfund.`);
+      toast.success(t`Pesanan direfund.`, { description: t`Tercatat di riwayat.` });
       onOpenChange(false);
       onDone();
     } catch (err) {

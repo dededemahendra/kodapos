@@ -82,7 +82,7 @@ function PromosInner() {
           ...(p.targetItemIds ? { targetItemIds: p.targetItemIds } : {}),
           ...(p.targetCategoryIds ? { targetCategoryIds: p.targetCategoryIds } : {}),
         });
-        toast.success(t`Promo diduplikat.`);
+        toast.success(t`Promo diduplikat.`, { description: t`Salinannya tanpa kode.` });
       } catch (err) {
         toast.error(err instanceof Error ? err.message : t`Gagal menyimpan promo.`);
       }
@@ -331,7 +331,7 @@ function PromosInner() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Promo diarsipkan.`);
+            toast.success(t`Promo diarsipkan.`, { description: t`Tidak bisa dipakai di kasir.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan promo.`;
             toast.error(message);

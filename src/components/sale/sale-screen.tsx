@@ -184,7 +184,9 @@ export function SaleScreen({
     dispatch({ type: 'clearCart' });
     setCurrentTable(null);
     setPriceCategoryId(null);
-    toast.success(t`Penjualan disimpan di perangkat. Akan dikirim saat online.`);
+    toast.success(t`Penjualan disimpan di perangkat.`, {
+      description: t`Akan dikirim saat online.`,
+    });
   }
 
   // Refresh the offline snapshot whenever the register data changes while the

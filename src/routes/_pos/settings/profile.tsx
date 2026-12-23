@@ -205,7 +205,9 @@ function SettingsProfile() {
     try {
       const res = await geocodeFromCity();
       if (res.status === 'ok') {
-        toast.success(t`Lokasi cuaca diperbarui.`);
+        toast.success(t`Lokasi cuaca diperbarui.`, {
+          description: t`Prakiraan memakai lokasi ini.`,
+        });
       } else if (res.status === 'error') {
         // Open-Meteo unreachable — don't mislead the owner into thinking their
         // city is wrong.

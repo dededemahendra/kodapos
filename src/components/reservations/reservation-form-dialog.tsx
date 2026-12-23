@@ -163,7 +163,7 @@ export function ReservationFormDialog({
           ...(customerId ? { customerId } : {}),
           ...(tableId ? { tableId } : {}),
         });
-        toast.success(t`Reservasi diperbarui.`);
+        toast.success(t`Reservasi diperbarui.`, { description: t`Perubahan sudah tersimpan.` });
       } else {
         await create({
           customerName: trimmedName,
@@ -175,7 +175,7 @@ export function ReservationFormDialog({
           ...(customerId ? { customerId } : {}),
           ...(tableId ? { tableId } : {}),
         });
-        toast.success(t`Reservasi dibuat.`);
+        toast.success(t`Reservasi dibuat.`, { description: t`Tampil di daftar reservasi.` });
       }
       onOpenChange(false);
     } catch (err) {

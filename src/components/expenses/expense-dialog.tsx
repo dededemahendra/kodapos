@@ -66,7 +66,7 @@ export function ExpenseDialog({
         amountIDR: amountValue,
         ...(note.trim() ? { note: note.trim() } : {}),
       });
-      toast.success(t`Pengeluaran dicatat.`);
+      toast.success(t`Pengeluaran dicatat.`, { description: t`Masuk ke laporan.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mencatat pengeluaran.`;

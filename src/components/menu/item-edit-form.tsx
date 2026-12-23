@@ -99,7 +99,7 @@ export function ItemEditForm(props: ItemEditFormProps) {
     if (props.itemId === 'new') return;
     try {
       await createVariant({ menuItemId: props.itemId, name: t`Varian baru`, priceIDR });
-      toast.success(t`Varian ditambahkan.`);
+      toast.success(t`Varian ditambahkan.`, { description: t`Bisa dipilih di kasir.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal menambah varian.`);
     }
@@ -469,7 +469,7 @@ function VariantEditRow(props: {
       return;
     try {
       await props.onSave(trimmed, price, bc);
-      toast.success(t`Varian diperbarui.`);
+      toast.success(t`Varian diperbarui.`, { description: t`Berlaku di kasir.` });
     } catch (err) {
       // Revert to the server value and surface the validation error.
       setName(props.variant.name);
@@ -482,7 +482,7 @@ function VariantEditRow(props: {
   async function assign() {
     try {
       await props.onAssignBarcode();
-      toast.success(t`Barcode dibuat.`);
+      toast.success(t`Barcode dibuat.`, { description: t`Siap dicetak.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal membuat barcode.`);
     }
@@ -491,7 +491,7 @@ function VariantEditRow(props: {
   async function remove() {
     try {
       await props.onRemove();
-      toast.success(t`Varian dihapus.`);
+      toast.success(t`Varian dihapus.`, { description: t`Tidak dijual lagi.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal menghapus varian.`);
     }

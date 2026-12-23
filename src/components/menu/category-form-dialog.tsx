@@ -51,10 +51,10 @@ export function CategoryFormDialog({
     try {
       if (isEdit && category) {
         await update({ id: category._id, name });
-        toast.success(t`Kategori diperbarui.`);
+        toast.success(t`Kategori diperbarui.`, { description: t`Sudah tersimpan di menu.` });
       } else {
         await create({ name });
-        toast.success(t`Kategori ditambahkan.`);
+        toast.success(t`Kategori ditambahkan.`, { description: t`Sudah tersimpan di menu.` });
       }
       onOpenChange(false);
     } catch (err) {

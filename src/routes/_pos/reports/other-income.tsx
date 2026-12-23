@@ -216,7 +216,7 @@ function OtherIncomeReport() {
           if (!delId) return;
           try {
             await remove({ id: delId });
-            toast.success(t`Pendapatan dihapus.`);
+            toast.success(t`Pendapatan dihapus.`, { description: t`Tidak dihitung di laporan.` });
           } catch (err) {
             toast.error(err instanceof Error ? err.message : t`Gagal menghapus.`);
             throw err;

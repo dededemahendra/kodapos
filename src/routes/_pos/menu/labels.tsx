@@ -80,7 +80,7 @@ function LabelsContent() {
   async function onAssign(id: Id<'menuItems'>) {
     try {
       await assignBarcode({ id });
-      toast.success(t`Barcode dibuat.`);
+      toast.success(t`Barcode dibuat.`, { description: t`Siap dicetak.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal membuat barcode.`);
     }
@@ -89,7 +89,7 @@ function LabelsContent() {
   async function onAssignAll() {
     try {
       const { assigned } = await assignMissing({});
-      toast.success(t`${assigned} barcode dibuat.`);
+      toast.success(t`${assigned} barcode dibuat.`, { description: t`Siap dicetak.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal membuat barcode.`);
     }

@@ -52,7 +52,7 @@ export function GiftCardIssueDialog({
         throw new Error(t`Saldo kartu harus lebih dari 0.`);
       }
       await issue({ code, balanceIDR });
-      toast.success(t`Kartu hadiah diterbitkan.`);
+      toast.success(t`Kartu hadiah diterbitkan.`, { description: t`Kartu siap dipakai.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menerbitkan kartu hadiah.`;
@@ -152,7 +152,7 @@ export function GiftCardTopupDialog({
         throw new Error(t`Jumlah pengisian harus lebih dari 0.`);
       }
       await topup({ id: card._id, amountIDR });
-      toast.success(t`Saldo kartu ditambahkan.`);
+      toast.success(t`Saldo kartu ditambahkan.`, { description: t`Saldo baru bisa dipakai.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mengisi saldo kartu.`;

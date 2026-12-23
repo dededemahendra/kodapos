@@ -91,7 +91,9 @@ export function IngredientForm({
         lastCostPerUnitIDR: Number.parseInt(lastCostPerUnitIDR, 10) || 0,
         barcode: barcode.trim(),
       });
-      toast.success(isEdit ? t`Bahan diperbarui.` : t`Bahan ditambahkan.`);
+      toast.success(isEdit ? t`Bahan diperbarui.` : t`Bahan ditambahkan.`, {
+        description: t`Bisa dipakai di resep.`,
+      });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan bahan.`;
@@ -197,7 +199,9 @@ export function IngredientForm({
                 }
                 onConfirm={async () => {
                   await archive({ id: ingredientId });
-                  toast.success(t`Bahan diarsipkan.`);
+                  toast.success(t`Bahan diarsipkan.`, {
+                    description: t`Tidak muncul lagi di pilihan.`,
+                  });
                   onOpenChange(false);
                 }}
               />

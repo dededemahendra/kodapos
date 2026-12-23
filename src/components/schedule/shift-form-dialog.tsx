@@ -103,7 +103,7 @@ export function ShiftFormDialog({
           endTime,
           note,
         });
-        toast.success(t`Jadwal diperbarui.`);
+        toast.success(t`Jadwal diperbarui.`, { description: t`Tampil di jadwal staf.` });
       } else {
         await create({
           staffId: staffId as Id<'cafeStaff'>,
@@ -112,7 +112,7 @@ export function ShiftFormDialog({
           endTime,
           ...(note.trim() ? { note } : {}),
         });
-        toast.success(t`Jadwal dibuat.`);
+        toast.success(t`Jadwal dibuat.`, { description: t`Tampil di jadwal staf.` });
       }
       onOpenChange(false);
     } catch (err) {

@@ -245,7 +245,7 @@ function ModifierGroupsPage() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Grup diarsipkan.`);
+            toast.success(t`Grup diarsipkan.`, { description: t`Tidak muncul lagi di kasir.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan grup.`;
             toast.error(message);

@@ -230,7 +230,7 @@ export function CategoryTable() {
           if (!archiveTarget) return;
           try {
             await archiveCategory({ id: archiveTarget._id });
-            toast.success(t`Kategori diarsipkan.`);
+            toast.success(t`Kategori diarsipkan.`, { description: t`Tidak muncul lagi di menu.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan kategori.`;
             toast.error(message);

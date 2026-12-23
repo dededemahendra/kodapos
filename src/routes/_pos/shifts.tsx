@@ -65,7 +65,7 @@ function EmailSummaryButton({
     setSending(true);
     try {
       await send({ shiftId, to });
-      toast.success(t`Ringkasan dikirim.`);
+      toast.success(t`Ringkasan dikirim.`, { description: t`Cek kotak masuk penerima.` });
       setOpen(false);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal mengirim ringkasan.`);

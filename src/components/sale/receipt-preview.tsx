@@ -371,7 +371,9 @@ export function ReceiptPreview({
                       setSending(true);
                       try {
                         await sendReceipt({ orderId, to });
-                        toast.success(t`Struk dikirim ke email.`);
+                        toast.success(t`Struk dikirim ke email.`, {
+                          description: t`Minta pelanggan cek kotak masuk.`,
+                        });
                       } catch (err) {
                         toast.error(err instanceof Error ? err.message : t`Gagal mengirim email.`);
                       } finally {
@@ -412,7 +414,9 @@ export function ReceiptPreview({
                       setWaSending(true);
                       try {
                         await sendWaReceipt({ orderId, to });
-                        toast.success(t`Struk dikirim via WhatsApp.`);
+                        toast.success(t`Struk dikirim via WhatsApp.`, {
+                          description: t`Minta pelanggan cek WhatsApp.`,
+                        });
                       } catch (err) {
                         toast.error(
                           err instanceof Error ? err.message : t`Gagal mengirim WhatsApp.`
@@ -488,7 +492,7 @@ export function ReceiptPreview({
                     ...(reason.trim() ? { reason: reason.trim() } : {}),
                     ...(cashierId ? { cashierId } : {}),
                   });
-                  toast.success(t`Pesanan dibatalkan.`);
+                  toast.success(t`Pesanan dibatalkan.`, { description: t`Tercatat di riwayat.` });
                   setConfirmOpen(false);
                   onDone();
                 } catch (err) {

@@ -83,7 +83,7 @@ export function CustomerDetailSheet({
     setError(null);
     try {
       await adjustPoints({ id: customerId, points: parsed, note });
-      toast.success(t`Poin disesuaikan.`);
+      toast.success(t`Poin disesuaikan.`, { description: t`Saldo poin sudah berubah.` });
       setAdjusting(false);
       setPoints('');
       setNote('');

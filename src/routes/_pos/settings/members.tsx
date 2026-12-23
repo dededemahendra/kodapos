@@ -148,7 +148,7 @@ function InviteDialog({
         email: email.trim(),
         cafeIds: Array.from(checkedCafeIds),
       });
-      toast.success(t`Undangan terkirim.`);
+      toast.success(t`Undangan terkirim.`, { description: t`Minta mereka cek email.` });
       handleClose(false);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal mengirim undangan.`);
@@ -265,7 +265,7 @@ function EditOutletsDialog({
         memberId: member.memberId,
         cafeIds: Array.from(checkedCafeIds),
       });
-      toast.success(t`Outlet berhasil diperbarui.`);
+      toast.success(t`Outlet berhasil diperbarui.`, { description: t`Akses langsung berubah.` });
       onClose();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal memperbarui outlet.`);

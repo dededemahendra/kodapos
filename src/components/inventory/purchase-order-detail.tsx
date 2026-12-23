@@ -110,7 +110,7 @@ export function PurchaseOrderDetail({
     setSubmitting(true);
     try {
       await receive({ id, lines: receiveRows });
-      toast.success(t`Barang diterima.`);
+      toast.success(t`Barang diterima.`, { description: t`Stok sudah bertambah.` });
       // Keep the sheet open; the get/list queries refetch live so the user
       // sees the updated received/sisa values.
     } catch (err) {
@@ -125,7 +125,9 @@ export function PurchaseOrderDetail({
     if (!id) return;
     try {
       await cancel({ id });
-      toast.success(t`Pesanan beli dibatalkan.`);
+      toast.success(t`Pesanan beli dibatalkan.`, {
+        description: t`Sisa pesanan tidak akan diterima.`,
+      });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal membatalkan pesanan beli.`;

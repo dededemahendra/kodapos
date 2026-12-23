@@ -101,7 +101,9 @@ export function PurchaseOrderFormDialog({
         ...(supplierId !== NO_SUPPLIER ? { supplierId: supplierId as Id<'suppliers'> } : {}),
         lines: parsed,
       });
-      toast.success(t`Pesanan beli dibuat.`);
+      toast.success(t`Pesanan beli dibuat.`, {
+        description: t`Stok bertambah saat barang diterima.`,
+      });
       reset();
       onOpenChange(false);
     } catch (err) {

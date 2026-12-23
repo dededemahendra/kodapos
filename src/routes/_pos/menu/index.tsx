@@ -267,7 +267,11 @@ function ItemsListPage() {
                     onSelect: async () => {
                       try {
                         await setActive({ id: r._id, isActive: !r.isActive });
-                        toast.success(r.isActive ? t`Item dinonaktifkan.` : t`Item diaktifkan.`);
+                        toast.success(r.isActive ? t`Item dinonaktifkan.` : t`Item diaktifkan.`, {
+                          description: r.isActive
+                            ? t`Tidak muncul di kasir.`
+                            : t`Muncul lagi di kasir.`,
+                        });
                       } catch (err) {
                         toast.error(
                           err instanceof Error ? err.message : t`Gagal memperbarui item.`
@@ -283,7 +287,10 @@ function ItemsListPage() {
                       try {
                         await setSoldOut({ id: r._id, soldOut: !r.soldOut });
                         toast.success(
-                          r.soldOut ? t`Item ditandai tersedia.` : t`Item ditandai habis.`
+                          r.soldOut ? t`Item ditandai tersedia.` : t`Item ditandai habis.`,
+                          {
+                            description: r.soldOut ? t`Bisa dipesan lagi.` : t`Tidak bisa dipesan.`,
+                          }
                         );
                       } catch (err) {
                         toast.error(
@@ -450,7 +457,7 @@ function ItemsListPage() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Item diarsipkan.`);
+            toast.success(t`Item diarsipkan.`, { description: t`Tidak muncul lagi di kasir.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan item.`;
             toast.error(message);

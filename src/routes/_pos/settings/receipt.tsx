@@ -608,7 +608,7 @@ function ThermalPrinterSection() {
         .cut()
         .encode();
       await printBytes(bytes);
-      toast.success(t`Tes cetak terkirim.`);
+      toast.success(t`Tes cetak terkirim.`, { description: t`Cek printer Anda.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal mencetak.`);
     } finally {

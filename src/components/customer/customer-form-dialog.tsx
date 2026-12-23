@@ -55,10 +55,10 @@ export function CustomerFormDialog({
     try {
       if (isEdit && customer) {
         await update({ id: customer._id, name, phone, note });
-        toast.success(t`Pelanggan diperbarui.`);
+        toast.success(t`Pelanggan diperbarui.`, { description: t`Bisa dipilih di kasir.` });
       } else {
         await create({ name, phone, note });
-        toast.success(t`Pelanggan ditambahkan.`);
+        toast.success(t`Pelanggan ditambahkan.`, { description: t`Bisa dipilih di kasir.` });
       }
       onOpenChange(false);
     } catch (err) {

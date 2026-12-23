@@ -52,10 +52,10 @@ export function SupplierFormDialog({
     try {
       if (isEdit && supplier) {
         await update({ id: supplier._id, name, phone });
-        toast.success(t`Pemasok diperbarui.`);
+        toast.success(t`Pemasok diperbarui.`, { description: t`Bisa dipilih saat membuat PO.` });
       } else {
         await create({ name, phone });
-        toast.success(t`Pemasok ditambahkan.`);
+        toast.success(t`Pemasok ditambahkan.`, { description: t`Bisa dipilih saat membuat PO.` });
       }
       onOpenChange(false);
     } catch (err) {

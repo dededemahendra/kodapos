@@ -73,7 +73,7 @@ export function StockAdjustDialog({
         reasonLabel: reason,
         ...(note.trim() ? { note: note.trim() } : {}),
       });
-      toast.success(t`Stok dicatat.`);
+      toast.success(t`Stok dicatat.`, { description: t`Jumlah stok sudah diperbarui.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mencatat stok.`;

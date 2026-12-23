@@ -261,7 +261,7 @@ function ExpensesReport() {
           if (!delId) return;
           try {
             await remove({ id: delId });
-            toast.success(t`Pengeluaran dihapus.`);
+            toast.success(t`Pengeluaran dihapus.`, { description: t`Tidak dihitung di laporan.` });
           } catch (err) {
             toast.error(err instanceof Error ? err.message : t`Gagal menghapus.`);
             throw err;

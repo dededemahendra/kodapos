@@ -215,7 +215,7 @@ function RewardsSection() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Reward diarsipkan.`);
+            toast.success(t`Reward diarsipkan.`, { description: t`Tidak bisa ditukar lagi.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan reward.`;
             toast.error(message);
@@ -286,7 +286,9 @@ function LoyaltyPage() {
         redeemBlockIDR: draft.redeemBlockIDR,
         tiers,
       });
-      toast.success(t`Pengaturan loyalitas disimpan.`);
+      toast.success(t`Pengaturan loyalitas disimpan.`, {
+        description: t`Berlaku untuk penjualan berikutnya.`,
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : t`Gagal menyimpan.`);
       throw e;

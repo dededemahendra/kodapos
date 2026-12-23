@@ -128,7 +128,9 @@ export function StockTakeDialog({
         counts: payload,
         ...(note.trim() ? { note: note.trim() } : {}),
       });
-      toast.success(t`Stok opname selesai · ${res.adjusted} bahan disesuaikan.`);
+      toast.success(t`Stok opname selesai.`, {
+        description: t`${res.adjusted} bahan disesuaikan.`,
+      });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan stok opname.`;
