@@ -65,6 +65,7 @@
     "date-fns": "^4.4.0",
     "idb": "^8.0.3",
     "input-otp": "^1.4.2",
+    "inter-ui": "4.1.1",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
     "lucide-react": "^1.16.0",
