@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
 import type { Id } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
-import { Tags } from 'lucide-react';
+import { Plus, Tags } from 'lucide-react';
 import { useState } from 'react';
 import { ConfirmArchive } from '~/components/menu/confirm-archive';
 import { PriceCategoryFormDialog } from '~/components/menu/price-category-form-dialog';
@@ -15,6 +15,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
+import { PageHeader } from '~/components/ui/page-header';
 import { Spinner } from '~/components/ui/spinner';
 import { toast } from '~/lib/toast';
 
@@ -50,11 +51,15 @@ export function PriceCategoryTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
-        <Button onClick={openCreate}>
-          <Trans>Kategori harga baru</Trans>
-        </Button>
-      </div>
+      <PageHeader
+        title={<Trans>Kategori Harga</Trans>}
+        actions={
+          <Button onClick={openCreate}>
+            <Plus />
+            <Trans>Kategori harga baru</Trans>
+          </Button>
+        }
+      />
 
       {categories.length === 0 ? (
         <Empty>
@@ -66,36 +71,20 @@ export function PriceCategoryTable() {
               <Trans>Belum ada kategori harga.</Trans>
             </EmptyTitle>
             <EmptyDescription>
-              <Trans>
-                Buat kategori seperti Turis atau Member untuk memakai harga berbeda pada menu yang
-                sama. Harga menu Anda sekarang tetap menjadi harga standar.
-              </Trans>
-            </EmptyDescription>
-            {/*
-              Which price is Standard decides whether the TV menu board and the QR
-              self-order page stay honest. Both surfaces show Standard prices and
-              know nothing about categories, so if Standard is the cheaper local
-              price, a tourist reads that number and is charged more at the till.
-              The sparse-override model nudges owners exactly the wrong way here,
-              because leaving existing prices alone and adding "Turis" on top is
-              the obvious move, and existing prices are usually the local ones.
-              Saying so at the moment someone creates their first category is the
-              only place this lands before the mistake is made.
-            */}
-            <EmptyDescription>
-              <Trans>
-                Jadikan harga standar sebagai harga tertinggi, lalu buat kategori yang lebih murah
-                (misalnya Lokal). Layar menu dan halaman pesan mandiri selalu menampilkan harga
-                standar, jadi kalau harga standar lebih murah, tamu membaca satu harga dan membayar
-                harga lain.
-              </Trans>
+              <Trans>Harga berbeda untuk menu yang sama, misalnya Turis atau Member.</Trans>
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
       ) : (
-        <ul className="divide-y divide-border rounded-md border border-border">
+        <ul
+          data-app-list
+          className="divide-y divide-border rounded-md border border-border compact:divide-y-0 compact:border-0"
+        >
           {categories.map((c) => (
-            <li key={c._id} className="flex items-center justify-between px-4 py-3">
+            <li
+              key={c._id}
+              className="flex items-center justify-between px-4 py-3 compact:h-[44px] compact:rounded-[8px] compact:py-0 compact:text-[13px] compact:hover:bg-row"
+            >
               <Link
                 to="/menu/price-categories/$categoryId"
                 params={{ categoryId: c._id }}

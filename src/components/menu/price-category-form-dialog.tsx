@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -68,6 +69,19 @@ export function PriceCategoryFormDialog({
             <DialogTitle>
               {isEdit ? <Trans>Ubah kategori harga</Trans> : <Trans>Kategori harga baru</Trans>}
             </DialogTitle>
+            {/*
+              The menu board and QR self-order page only know Standard prices, so a
+              cheaper Standard means a guest reads one price and pays another. Said
+              while creating a category, before that mistake is made.
+            */}
+            {isEdit ? null : (
+              <DialogDescription>
+                <Trans>
+                  Layar menu dan pesan mandiri memakai harga standar, jadi jadikan itu yang
+                  tertinggi.
+                </Trans>
+              </DialogDescription>
+            )}
           </DialogHeader>
           <FieldGroup className="py-4">
             <Field>

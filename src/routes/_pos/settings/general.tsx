@@ -580,13 +580,7 @@ function GeneralSettings() {
     <div className="space-y-6 max-w-2xl">
       <SettingsPageHeader
         title={<Trans>Umum</Trans>}
-        description={
-          <Trans>
-            Bahasa, kepadatan tampilan, dan format tanggal &amp; waktu berlaku langsung. Pengaturan
-            struk &amp; pembayaran kini ada di halaman Struk &amp; Printer dan Pajak &amp;
-            Pembayaran.
-          </Trans>
-        }
+        description={<Trans>Perubahan berlaku langsung.</Trans>}
       />
 
       <RegionSection
