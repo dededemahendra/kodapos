@@ -2186,6 +2186,10 @@ msgstr "Opened at"
 msgid "Digit {0}"
 msgstr "Digit {0}"
 
+#: src/routes/_pos/kitchen.tsx
+msgid "Dimasak"
+msgstr "Cooking"
+
 #: src/components/marketing/testimonials.tsx
 msgid "Dipakai pemilik kafe seperti Anda"
 msgstr "Used by cafe owners like you"
