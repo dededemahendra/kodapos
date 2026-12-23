@@ -56,7 +56,7 @@ export function NavGroup({ label, items }: SidebarNavGroup) {
           <button
             type="button"
             aria-expanded={expanded}
-            className="mb-[2px] h-[28px] gap-[6px] rounded-[8px] px-[9px] text-[12px] [font-weight:500] tracking-normal hover:bg-sidebar-accent"
+            className="mb-[2px] h-[28px] gap-[6px] rounded-[8px] px-[9px] text-[12px] [font-weight:500] tracking-normal text-sidebar-foreground hover:bg-sidebar-accent hover:text-heading"
             onClick={() => setExpanded((v) => !v)}
           >
             {i18n._(label)}
@@ -133,15 +133,16 @@ function CollapsibleNavItem({
             key="content"
             transition={{ duration: 0.22, ease: 'easeInOut' }}
           >
-            <SidebarMenuSub className="mx-0 translate-x-0 gap-px border-0 py-0 pt-px pr-0 pl-[37px]">
+            <SidebarMenuSub className="mx-0 translate-x-0 gap-px border-0 py-0 pt-px pr-0 pl-[18px]">
               {subItems.map((sub) => (
                 <SidebarMenuSubItem key={sub.path ?? sub.title.id}>
                   <SidebarMenuSubButton
                     asChild
-                    className="h-[28px] translate-x-0 rounded-[8px] px-[8px] text-[13px] font-[500] tracking-normal text-sidebar-foreground"
+                    className="h-[28px] translate-x-0 gap-[6px] rounded-[8px] px-[8px] text-[13px] font-[500] tracking-normal text-sidebar-foreground [&>svg]:size-[14px] [&>svg]:text-current"
                     isActive={exact(sub.path)}
                   >
                     <Link onClick={closeMobile} to={sub.path as string}>
+                      {sub.icon}
                       <span>{i18n._(sub.title)}</span>
                     </Link>
                   </SidebarMenuSubButton>

@@ -71,7 +71,7 @@
   --chart-5: #27a644; /* green */
 
   --sidebar: #090909;
-  --sidebar-foreground: #ababab;
+  --sidebar-foreground: #929294;
   --sidebar-primary: #e5e5e6;
   --sidebar-primary-foreground: #08090a;
   --sidebar-accent: #232325;
@@ -83,6 +83,7 @@
   --pill: #1c1c1c;
   --pill-active: #29292b;
   --pill-border: #262626;
+  --pill-foreground: #ababab;
 
   --radius: 12px;
   --spacing: 0.25rem;
@@ -144,6 +145,7 @@
   --color-pill: var(--pill);
   --color-pill-active: var(--pill-active);
   --color-pill-border: var(--pill-border);
+  --color-pill-foreground: var(--pill-foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --shadow-2xs: var(--shadow-2xs);

@@ -286,6 +286,15 @@ describe('source uses theme tokens', () => {
     }
   });
 
+  it('greys the sidebar like the reference and gives every entry an icon', () => {
+    expect(screen.sidebar).toBe('#090909');
+    expect(screen['sidebar-foreground']).toBe('#929294');
+    const nav = read('components/app-shared.tsx');
+    const entries = [...nav.matchAll(/path: '\/[^']*'/g)].length;
+    expect([...nav.matchAll(/icon: </g)].length).toBeGreaterThanOrEqual(entries);
+    expect(read('components/nav-group.tsx')).toContain('{sub.icon}');
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);
