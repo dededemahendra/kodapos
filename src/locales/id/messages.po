@@ -1146,6 +1146,10 @@ msgstr "Bayar di kasir"
 msgid "Bayar sekarang (QRIS)"
 msgstr "Bayar sekarang (QRIS)"
 
+#: src/routes/_pos/time-clock.tsx
+msgid "Bekerja"
+msgstr "Bekerja"
+
 #: src/routes/_pos/loyalty.tsx
 msgid "Belanja minimum"
 msgstr "Belanja minimum"
@@ -4534,10 +4538,13 @@ msgstr "Masuk operator"
 msgid "Masuk sebagai pemilik"
 msgstr "Masuk sebagai pemilik"
 
-#. placeholder {0}: new Date(open.clockInAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', })
 #: src/routes/_pos/time-clock.tsx
-msgid "Masuk sejak {0}"
-msgstr "Masuk sejak {0}"
+msgid "Masuk sejak"
+msgstr "Masuk sejak"
+
+#: src/routes/_pos/time-clock.tsx
+#~ msgid "Masuk sejak {0}"
+#~ msgstr "Masuk sejak {0}"
 
 #: src/routes/_pos/reports/reconciliation.tsx
 msgid "Masuk setelah shift ditutup"
@@ -7180,6 +7187,7 @@ msgstr "Statis dan dinamis, langsung dari kasir tanpa alat tambahan."
 #: src/routes/_pos/recipes.tsx
 #: src/routes/_pos/reservations.tsx
 #: src/routes/_pos/suppliers.tsx
+#: src/routes/_pos/time-clock.tsx
 msgid "Status"
 msgstr "Status"
 

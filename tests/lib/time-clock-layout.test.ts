@@ -12,9 +12,15 @@ describe('time clock page', () => {
     expect(page).not.toContain('space-y-8');
   });
 
-  it('lists staff in one divided list, not a card each', () => {
-    expect(page).toContain('divide-y');
-    expect(page).not.toContain('bg-card p-4');
+  it('lists staff in the same table as other pages, filterable', () => {
+    expect(page.match(/<DataTable/g)).toHaveLength(3);
+    expect(page).toContain('meta: { filter:');
+    expect(page).not.toContain('<ul');
+  });
+
+  it('eases the next view in, without sliding for people who want less motion', () => {
+    expect(page).toContain('<MotionConfig reducedMotion="user">');
+    expect(page).toContain('key={shown}');
   });
 
   it('keeps the row buttons quiet, so nine of them do not shout', () => {
