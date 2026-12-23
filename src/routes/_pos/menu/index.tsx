@@ -1,5 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
 import type { Doc, Id } from 'convex/_generated/dataModel';
@@ -8,7 +8,9 @@ import {
   Archive,
   Ban,
   CircleCheck,
+  Copy,
   Monitor,
+  Pencil,
   Plus,
   Power,
   Upload,
@@ -64,6 +66,7 @@ function ItemsListPage() {
   const [importOpen, setImportOpen] = useState(false);
 
   const categories = useQuery(api.menu.categories.list, {});
+  const navigate = useNavigate();
   const bulkImportItems = useMutation(api.menu.items.bulkImport);
   const allItems = useQuery(api.menu.items.list, {
     includeArchived: true,
@@ -244,8 +247,16 @@ function ItemsListPage() {
                 label={t`Aksi baris`}
                 items={[
                   {
+                    label: <Trans>Ubah</Trans>,
+                    icon: <Pencil />,
+                    shortcut: 'E',
+                    onSelect: () =>
+                      navigate({ to: '/menu/items/$itemId', params: { itemId: r._id } }),
+                  },
+                  {
                     label: r.isActive ? <Trans>Nonaktifkan</Trans> : <Trans>Aktifkan</Trans>,
                     icon: <Power />,
+                    shortcut: 'N',
                     onSelect: async () => {
                       try {
                         await setActive({ id: r._id, isActive: !r.isActive });
@@ -260,6 +271,7 @@ function ItemsListPage() {
                   {
                     label: r.soldOut ? <Trans>Tandai tersedia</Trans> : <Trans>Tandai habis</Trans>,
                     icon: r.soldOut ? <CircleCheck /> : <Ban />,
+                    shortcut: 'H',
                     onSelect: async () => {
                       try {
                         await setSoldOut({ id: r._id, soldOut: !r.soldOut });
@@ -274,9 +286,16 @@ function ItemsListPage() {
                     },
                   },
                   {
+                    label: <Trans>Salin nama</Trans>,
+                    icon: <Copy />,
+                    shortcut: 'C',
+                    copy: r.name,
+                  },
+                  {
                     label: <Trans>Arsipkan</Trans>,
                     icon: <Archive />,
                     destructive: true,
+                    shortcut: 'Backspace',
                     separatorBefore: true,
                     onSelect: () => setArchiveTarget(r),
                   },

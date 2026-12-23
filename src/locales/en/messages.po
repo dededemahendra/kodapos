@@ -123,6 +123,11 @@ msgstr "{0, plural, one {# cash sale has not reached the server yet.} other {# c
 msgid "{0} · {1}× poin"
 msgstr "{0} · {1}× points"
 
+#. placeholder {0}: p.name
+#: src/routes/_pos/promos.tsx
+msgid "{0} (salinan)"
+msgstr "{0} (copy)"
+
 #. placeholder {0}: formatIDR(line.unitPriceIDR)
 #: src/components/sale/cart-line-row.tsx
 msgid "{0} / item"
@@ -2096,6 +2101,10 @@ msgstr "Booked"
 msgid "Direfund {0}"
 msgstr "Refunded {0}"
 
+#: src/components/ui/row-actions.tsx
+msgid "Disalin"
+msgstr "Copied"
+
 #: src/components/loyalty/reward-form-dialog.tsx
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/manual-discount-dialog.tsx
@@ -2174,6 +2183,10 @@ msgstr "Support over WhatsApp"
 #: src/components/marketing/why-indonesia.tsx
 msgid "Dukungan WhatsApp"
 msgstr "WhatsApp support"
+
+#: src/routes/_pos/promos.tsx
+msgid "Duplikat"
+msgstr "Duplicate"
 
 #: src/components/reservations/reservation-form-dialog.tsx
 msgid "Durasi (menit)"
@@ -2628,6 +2641,7 @@ msgid "Gagal menyimpan profil."
 msgstr "Failed to save profile."
 
 #: src/components/promo/promo-form-dialog.tsx
+#: src/routes/_pos/promos.tsx
 msgid "Gagal menyimpan promo."
 msgstr "Failed to save promo."
 
@@ -6062,6 +6076,10 @@ msgstr "Promos & Discounts"
 msgid "Promo diarsipkan."
 msgstr "Promo archived."
 
+#: src/routes/_pos/promos.tsx
+msgid "Promo diduplikat."
+msgstr "Promo duplicated."
+
 #: src/components/promo/promo-form-dialog.tsx
 msgid "Promo diperbarui."
 msgstr "Promo updated."
@@ -6396,9 +6414,30 @@ msgstr "Balance: {balance} points"
 #~ msgid "Sales"
 #~ msgstr "Sales"
 
+#: src/routes/_pos/gift-cards.tsx
+#: src/routes/_pos/promos.tsx
+msgid "Salin kode"
+msgstr "Copy code"
+
 #: src/components/settings/mcp-access-card.tsx
 msgid "Salin konfigurasi"
 msgstr "Copy configuration"
+
+#: src/components/menu/category-table.tsx
+#: src/routes/_pos/customers.tsx
+#: src/routes/_pos/inventory/index.tsx
+#: src/routes/_pos/loyalty.tsx
+#: src/routes/_pos/menu/index.tsx
+#: src/routes/_pos/menu/modifiers.index.tsx
+#: src/routes/_pos/promos.tsx
+#: src/routes/_pos/suppliers.tsx
+msgid "Salin nama"
+msgstr "Copy name"
+
+#: src/routes/_pos/customers.tsx
+#: src/routes/_pos/suppliers.tsx
+msgid "Salin nomor HP"
+msgstr "Copy phone number"
 
 #: src/components/settings/mcp-access-card.tsx
 msgid "Salin token"
@@ -7713,6 +7752,10 @@ msgstr "No staff found."
 msgid "Tidak ada undangan tertunda."
 msgstr "No pending invitations."
 
+#: src/components/ui/row-actions.tsx
+msgid "Tidak bisa menyalin."
+msgstr "Couldn't copy."
+
 #: src/components/onboarding/steps/profile-step.tsx
 msgid "Tidak dapat melewati penyiapan. Coba lagi."
 msgstr "Could not skip setup. Please try again."
@@ -7981,6 +8024,7 @@ msgstr "That cash is already in the drawer, so {queuedCashText} has been added t
 #: src/components/tables/table-manage-dialog.tsx
 #: src/routes/_pos/customers.tsx
 #: src/routes/_pos/loyalty.tsx
+#: src/routes/_pos/menu/index.tsx
 #: src/routes/_pos/promos.tsx
 #: src/routes/_pos/reservations.tsx
 #: src/routes/_pos/schedule.tsx

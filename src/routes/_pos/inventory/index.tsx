@@ -7,6 +7,7 @@ import { useMutation, useQuery } from 'convex/react';
 import {
   Archive,
   ClipboardList,
+  Copy,
   History,
   Package,
   PackagePlus,
@@ -184,22 +185,32 @@ function InventoryIndex() {
                 {
                   label: <Trans>Catat stok masuk</Trans>,
                   icon: <PackagePlus />,
+                  shortcut: 'S',
                   onSelect: () => setAdjustId(row.original._id),
                 },
                 {
                   label: <Trans>Ubah bahan</Trans>,
                   icon: <Pencil />,
+                  shortcut: 'E',
                   onSelect: () => setEditId(row.original._id),
                 },
                 {
                   label: <Trans>Lihat riwayat</Trans>,
                   icon: <History />,
+                  shortcut: 'R',
                   onSelect: () => setHistoryRow(row.original),
+                },
+                {
+                  label: <Trans>Salin nama</Trans>,
+                  icon: <Copy />,
+                  shortcut: 'C',
+                  copy: row.original.name,
                 },
                 {
                   label: <Trans>Arsipkan</Trans>,
                   icon: <Archive />,
                   destructive: true,
+                  shortcut: 'Backspace',
                   separatorBefore: true,
                   onSelect: () => setArchiveRow(row.original),
                 },

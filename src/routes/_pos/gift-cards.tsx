@@ -4,7 +4,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
 import type { Doc } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
-import { Archive, Gift, Plus, Wallet } from 'lucide-react';
+import { Archive, Copy, Gift, Plus, Wallet } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import {
   GiftCardIssueDialog,
@@ -110,12 +110,20 @@ function GiftCardsInner() {
                   {
                     label: <Trans>Isi saldo</Trans>,
                     icon: <Wallet />,
+                    shortcut: 'E',
                     onSelect: () => openTopup(row.original),
+                  },
+                  {
+                    label: <Trans>Salin kode</Trans>,
+                    icon: <Copy />,
+                    shortcut: 'C',
+                    copy: row.original.code,
                   },
                   {
                     label: <Trans>Arsipkan</Trans>,
                     icon: <Archive />,
                     destructive: true,
+                    shortcut: 'Backspace',
                     separatorBefore: true,
                     onSelect: () => setArchiveTarget(row.original),
                   },

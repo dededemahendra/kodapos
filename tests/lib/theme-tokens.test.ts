@@ -359,10 +359,10 @@ describe('source uses theme tokens', () => {
   it('keeps desktop menu items as short as fields', () => {
     expect(css).toContain("body:has([data-app-panel]) [role='menu'] *");
     expect(css).toContain("body:has([data-app-panel]) [role='listbox'] *");
-    for (const name of ['dropdown-menu', 'select']) {
-      expect(read(`components/ui/${name}.tsx`), name).toContain('compact:h-[28px]');
-    }
-    expect(read('components/ui/dropdown-menu.tsx')).toContain('compact:[&_svg]:size-[14px]');
+    expect(read('components/ui/select.tsx')).toContain('compact:h-[28px]');
+    const menu = read('components/ui/dropdown-menu.tsx');
+    expect(menu).toContain('compact:h-[24px] compact:py-0 compact:text-[12px]');
+    expect(menu).toContain('compact:[&_svg]:size-[12px]');
   });
 
   it('slides fields and rows in and out of pop-ups', () => {

@@ -5,7 +5,7 @@ import { api } from 'convex/_generated/api';
 import type { Doc } from 'convex/_generated/dataModel';
 import type { LoyaltyTier } from 'convex/lib/loyalty';
 import { useMutation, useQuery } from 'convex/react';
-import { Archive, Award, Gift, Pencil, Plus, X } from 'lucide-react';
+import { Archive, Award, Copy, Gift, Pencil, Plus, X } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { RewardFormDialog } from '~/components/loyalty/reward-form-dialog';
 import { RowSep, SettingRow, SettingsSection } from '~/components/settings/primitives';
@@ -128,12 +128,20 @@ function RewardsSection() {
                 {
                   label: <Trans>Ubah</Trans>,
                   icon: <Pencil />,
+                  shortcut: 'E',
                   onSelect: () => openEdit(row.original),
+                },
+                {
+                  label: <Trans>Salin nama</Trans>,
+                  icon: <Copy />,
+                  shortcut: 'C',
+                  copy: row.original.name,
                 },
                 {
                   label: <Trans>Arsipkan</Trans>,
                   icon: <Archive />,
                   destructive: true,
+                  shortcut: 'Backspace',
                   separatorBefore: true,
                   onSelect: () => setArchiveTarget(row.original),
                 },
