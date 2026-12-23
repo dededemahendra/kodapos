@@ -338,6 +338,12 @@ describe('source uses theme tokens', () => {
     expect(read('components/ui/dialog.tsx')).toContain('compact:gap-[12px] compact:p-[20px]');
   });
 
+  it('does not highlight a row that only holds an empty-table message', () => {
+    const table = read('components/ui/table.tsx');
+    expect(table).toContain('has-[>td[colspan]]:hover:bg-transparent');
+    expect(table).toContain('in-data-app-panel:has-[>td[colspan]]:hover:[&>td]:bg-transparent');
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);

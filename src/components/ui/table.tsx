@@ -57,6 +57,8 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
       className={cn(
         'border-b transition-colors hover:bg-accent/40 data-[state=selected]:bg-accent',
         'in-data-app-panel:border-b-0 in-data-app-panel:hover:bg-transparent in-data-app-panel:[&>td:first-child]:rounded-l-[8px] in-data-app-panel:[&>td:last-child]:rounded-r-[8px] in-data-app-panel:hover:[&>td]:bg-row',
+        // A lone spanning cell is the empty-table message, not a row to pick.
+        'has-[>td[colspan]]:hover:bg-transparent in-data-app-panel:has-[>td[colspan]]:hover:[&>td]:bg-transparent',
         className
       )}
       {...props}
