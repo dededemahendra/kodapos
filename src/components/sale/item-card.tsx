@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Doc, Id } from 'convex/_generated/dataModel';
 import { AlertTriangle } from 'lucide-react';
+import { pressClass } from '~/components/ui/press';
 import { StatusBadge } from '~/components/ui/status-badge';
 import { formatIDR } from '~/lib/money';
 
@@ -27,7 +28,7 @@ export function ItemCard({
     <button
       type="button"
       onClick={onTap}
-      className={`flex flex-col text-left rounded-[8px] border border-border bg-background p-2 transition-colors hover:bg-accent ${
+      className={`flex flex-col text-left rounded-[8px] border border-border bg-background p-2 hover:bg-accent ${pressClass} ${
         soldOut ? 'opacity-60' : ''
       }`}
     >
