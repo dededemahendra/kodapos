@@ -12,7 +12,6 @@ import {
 import { SaveBar } from '~/components/settings/save-bar';
 import { useEditableState } from '~/components/settings/use-editable-state';
 import { Button } from '~/components/ui/button';
-import { FieldGroup } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import {
   Select,
@@ -349,7 +348,7 @@ function SettingsReceipt() {
         <div className="space-y-6">
           {/* 1. Konten struk */}
           <SettingsSection title={<Trans>Konten struk</Trans>}>
-            <FieldGroup>
+            <div>
               <SettingRow
                 label={<Trans>Teks header</Trans>}
                 control={
@@ -473,12 +472,12 @@ function SettingsReceipt() {
                   />
                 }
               />
-            </FieldGroup>
+            </div>
           </SettingsSection>
 
           {/* 2. Tampilan */}
           <SettingsSection title={<Trans>Tampilan</Trans>}>
-            <FieldGroup>
+            <div>
               <SettingRow
                 label={<Trans>Ukuran kertas</Trans>}
                 control={
@@ -527,7 +526,7 @@ function SettingsReceipt() {
                   </Select>
                 }
               />
-            </FieldGroup>
+            </div>
           </SettingsSection>
 
           {/* Error + SaveBar */}
@@ -618,7 +617,7 @@ function ThermalPrinterSection() {
 
   return (
     <SettingsSection title={<Trans>Pencetak termal (USB)</Trans>}>
-      <FieldGroup>
+      <div>
         <SettingRow
           label={<Trans>Gunakan pencetak termal</Trans>}
           description={
@@ -736,7 +735,7 @@ function ThermalPrinterSection() {
             </Button>
           }
         />
-      </FieldGroup>
+      </div>
     </SettingsSection>
   );
 }

@@ -14,6 +14,7 @@ import { isCustomerSurface } from '~/lib/analytics/policy';
 import { authStorage } from '~/lib/auth-storage';
 import { convex } from '~/lib/convex';
 import { i18n } from '~/lib/i18n';
+import { applyInterfacePreferences } from '~/lib/interface-preferences';
 import { applyDensity, getDensity } from '~/lib/preferences';
 import { usePageTitle } from '~/lib/use-page-title';
 import globalsCss from '~/styles/globals.css?url';
@@ -142,6 +143,7 @@ function NotFoundBody() {
 function RootComponent() {
   useEffect(() => {
     applyDensity(getDensity());
+    applyInterfacePreferences();
   }, []);
 
   return (

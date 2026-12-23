@@ -1,16 +1,27 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { api } from 'convex/_generated/api';
+import { useQuery } from 'convex/react';
+import { SettingsModal } from '~/components/settings/settings-modal';
 
 export const Route = createFileRoute('/_pos/settings')({
   component: SettingsLayout,
 });
 
-// No settings-level rail here: the main app sidebar's "Pengaturan" submenu
-// already navigates between settings pages, and the General page provides its
-// own section rail. This avoids a redundant double sidebar.
 function SettingsLayout() {
+  const cafe = useQuery(api.cafes.myCafe, {});
+
+  // Onboarding walks through these pages as full screens of its own.
+  if (cafe && !cafe.setupCompletedAt) {
+    return (
+      <div className="p-6">
+        <Outlet />
+      </div>
+    );
+  }
+
   return (
-    <div className="p-6">
+    <SettingsModal>
       <Outlet />
-    </div>
+    </SettingsModal>
   );
 }

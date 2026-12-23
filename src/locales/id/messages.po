@@ -494,6 +494,10 @@ msgstr "AI tidak memberi jawaban. Coba lagi."
 msgid "Akan dikirim saat online."
 msgstr "Akan dikirim saat online."
 
+#: src/components/settings/settings-modal.tsx
+msgid "Akses"
+msgstr "Akses"
+
 #: src/components/app-status-bar.tsx
 msgid "Akses awal"
 msgstr "Akses awal"
@@ -799,6 +803,10 @@ msgstr "atau"
 msgid "atau pilih promo"
 msgstr "atau pilih promo"
 
+#: src/components/settings/settings-modal.tsx
+msgid "Atur aplikasi dan outlet Anda."
+msgstr "Atur aplikasi dan outlet Anda."
+
 #: src/routes/_pos/loyalty.tsx
 #~ msgid "Atur cara pelanggan memperoleh dan menukar poin."
 #~ msgstr "Atur cara pelanggan memperoleh dan menukar poin."
@@ -956,6 +964,10 @@ msgstr "Bahasa Indonesia"
 msgid "Bahasa tampilan aplikasi."
 msgstr "Bahasa tampilan aplikasi."
 
+#: src/components/settings/settings-modal.tsx
+msgid "bahasa tanggal waktu tampilan kepadatan animasi kursor keamanan notifikasi email pesanan"
+msgstr "bahasa tanggal waktu tampilan kepadatan animasi kursor keamanan notifikasi email pesanan"
+
 #: src/routes/_pos/settings/general.tsx
 #~ msgid "Bahasa, kepadatan tampilan, dan format tanggal & waktu berlaku langsung. Pengaturan struk & pembayaran kini ada di halaman Struk & Printer dan Pajak & Pembayaran."
 #~ msgstr "Bahasa, kepadatan tampilan, dan format tanggal & waktu berlaku langsung. Pengaturan struk & pembayaran kini ada di halaman Struk & Printer dan Pajak & Pembayaran."
@@ -1030,6 +1042,10 @@ msgstr "Baris"
 #: src/components/import/csv-import-dialog.tsx
 msgid "Baris {0} · {1}: {2}"
 msgstr "Baris {0} · {1}: {2}"
+
+#: src/routes/_pos/settings/general.tsx
+msgid "Baris per halaman"
+msgstr "Baris per halaman"
 
 #: src/routes/_pos/menu/items.$itemId.tsx
 msgid "Baru"
@@ -1807,10 +1823,15 @@ msgstr "Cari nama atau telepon…"
 msgid "Cari nama staf…"
 msgstr "Cari nama staf…"
 
+#: src/components/settings/settings-modal.tsx
+msgid "Cari pengaturan"
+msgstr "Cari pengaturan"
+
 #: src/components/command-palette.tsx
 msgid "Cari..."
 msgstr "Cari..."
 
+#: src/components/settings/settings-modal.tsx
 #: src/components/ui/search-select.tsx
 msgid "Cari…"
 msgstr "Cari…"
@@ -2190,6 +2211,10 @@ msgstr "Digit {0}"
 #: src/routes/_pos/kitchen.tsx
 msgid "Dimasak"
 msgstr "Dimasak"
+
+#: src/routes/_pos/settings/general.tsx
+msgid "Dipakai di pemilih tanggal."
+msgstr "Dipakai di pemilih tanggal."
 
 #: src/components/marketing/testimonials.tsx
 msgid "Dipakai pemilik kafe seperti Anda"
@@ -3156,6 +3181,10 @@ msgstr "Harga varian menggantikan harga dasar item saat dipilih di kasir."
 msgid "Hari ini"
 msgstr "Hari ini"
 
+#: src/routes/_pos/settings/general.tsx
+msgid "Hari pertama dalam minggu"
+msgstr "Hari pertama dalam minggu"
+
 #: src/routes/_pos/help.tsx
 msgid "Hasil pencarian"
 msgstr "Hasil pencarian"
@@ -3276,6 +3305,7 @@ msgid "Instagram"
 msgstr "Instagram"
 
 #: src/components/app-shared.tsx
+#: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Integrasi"
 msgstr "Integrasi"
@@ -3532,6 +3562,10 @@ msgstr "Jumlah (Rp)"
 msgid "Jumlah {0}"
 msgstr "Jumlah {0}"
 
+#: src/routes/_pos/settings/general.tsx
+msgid "Jumlah baris awal di setiap tabel."
+msgstr "Jumlah baris awal di setiap tabel."
+
 #: src/components/inventory/waste-dialog.tsx
 msgid "Jumlah dibuang"
 msgstr "Jumlah dibuang"
@@ -3701,6 +3735,10 @@ msgstr "Kasir harus memasukkan PIN pemilik untuk membatalkan transaksi."
 #: src/components/onboarding/steps/cashier-step.tsx
 msgid "Kasir lain (opsional)"
 msgstr "Kasir lain (opsional)"
+
+#: src/components/settings/settings-modal.tsx
+msgid "kasir pin peran"
+msgstr "kasir pin peran"
 
 #: src/routes/_pos/reports/reconciliation.tsx
 msgid "Kasir sudah diarsipkan"
@@ -4200,9 +4238,17 @@ msgstr "Kunjungan"
 msgid "Kurangi"
 msgstr "Kurangi"
 
+#: src/routes/_pos/settings/general.tsx
+msgid "Kurangi animasi"
+msgstr "Kurangi animasi"
+
 #: src/components/sale/cart-line-row.tsx
 msgid "Kurangi jumlah"
 msgstr "Kurangi jumlah"
+
+#: src/routes/_pos/settings/general.tsx
+msgid "Kursor penunjuk"
+msgstr "Kursor penunjuk"
 
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "Laba bersih"
@@ -4610,6 +4656,10 @@ msgstr "Mata Uang"
 msgid "Mati"
 msgstr "Mati"
 
+#: src/routes/_pos/settings/general.tsx
+msgid "Matikan gerakan dan transisi."
+msgstr "Matikan gerakan dan transisi."
+
 #: src/components/menu/modifier-group-form.tsx
 msgid "Max"
 msgstr "Max"
@@ -4851,6 +4901,7 @@ msgstr "Mililiter (ml)"
 msgid "Min"
 msgstr "Min"
 
+#: src/routes/_pos/settings/general.tsx
 #: src/routes/_pos/settings/profile.tsx
 msgid "Minggu"
 msgstr "Minggu"
@@ -5031,6 +5082,10 @@ msgstr "Nama / Email"
 #: src/components/sale/hold-order-dialog.tsx
 msgid "Nama / meja"
 msgstr "Nama / meja"
+
+#: src/components/settings/settings-modal.tsx
+msgid "nama alamat kontak zona waktu jam operasional logo"
+msgstr "nama alamat kontak zona waktu jam operasional logo"
 
 #: src/components/onboarding/steps/profile-step.tsx
 msgid "Nama Anda"
@@ -5298,6 +5353,7 @@ msgstr "Order"
 
 #: src/components/all-outlets/outlets-table.tsx
 #: src/components/outlet-switcher.tsx
+#: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/members.tsx
 msgid "Outlet"
 msgstr "Outlet"
@@ -5325,9 +5381,14 @@ msgid "Pajak"
 msgstr "Pajak"
 
 #: src/components/app-shared.tsx
+#: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/tax.tsx
 msgid "Pajak & Pembayaran"
 msgstr "Pajak & Pembayaran"
+
+#: src/components/settings/settings-modal.tsx
+msgid "pajak biaya layanan qris tunai metode"
+msgstr "pajak biaya layanan qris tunai metode"
 
 #: src/components/sale/promo-picker-dialog.tsx
 msgid "Pakai"
@@ -5500,6 +5561,10 @@ msgstr "Pembayaran e-wallet OVO."
 msgid "Pembayaran QRIS"
 msgstr "Pembayaran QRIS"
 
+#: src/components/settings/settings-modal.tsx
+msgid "pembayaran token ai sambungan"
+msgstr "pembayaran token ai sambungan"
+
 #: src/components/sale/cash-payment-dialog.tsx
 msgid "Pembayaran Tunai"
 msgstr "Pembayaran Tunai"
@@ -5618,6 +5683,7 @@ msgstr "Pengali poin minimal 1."
 
 #: src/components/app-shared.tsx
 #: src/components/nav-user.tsx
+#: src/components/settings/settings-modal.tsx
 msgid "Pengaturan"
 msgstr "Pengaturan"
 
@@ -6288,9 +6354,9 @@ msgstr "Prediksi"
 msgid "Prediksi Permintaan"
 msgstr "Prediksi Permintaan"
 
-#: src/routes/_pos/settings/route.tsx
-#~ msgid "Preferensi"
-#~ msgstr "Preferensi"
+#: src/components/settings/settings-modal.tsx
+msgid "Preferensi"
+msgstr "Preferensi"
 
 #: src/routes/_pos/settings/general.tsx
 #~ msgid "Preferensi tampilan dan regional aplikasi."
@@ -6320,6 +6386,7 @@ msgid "Produk"
 msgstr "Produk"
 
 #: src/components/app-shared.tsx
+#: src/components/settings/settings-modal.tsx
 msgid "Profil"
 msgstr "Profil"
 
@@ -6993,6 +7060,7 @@ msgstr "Semua yang dibutuhkan kafe Anda"
 msgid "Semua yang dibutuhkan kafe Anda, dalam satu tempat"
 msgstr "Semua yang dibutuhkan kafe Anda, dalam satu tempat"
 
+#: src/routes/_pos/settings/general.tsx
 #: src/routes/_pos/settings/profile.tsx
 msgid "Senin"
 msgstr "Senin"
@@ -7166,6 +7234,7 @@ msgstr "Sistem"
 
 #: src/components/app-shared.tsx
 #: src/components/schedule/shift-form-dialog.tsx
+#: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/staff.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Staf"
@@ -7322,6 +7391,7 @@ msgstr "Struk {code} tidak ditemukan pada rentang ini."
 #~ msgstr "Struk & Cetak"
 
 #: src/components/app-shared.tsx
+#: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/receipt.tsx
 msgid "Struk & Printer"
 msgstr "Struk & Printer"
@@ -7337,6 +7407,10 @@ msgstr "Struk dikirim ke email."
 #: src/components/sale/receipt-preview.tsx
 msgid "Struk dikirim via WhatsApp."
 msgstr "Struk dikirim via WhatsApp."
+
+#: src/components/settings/settings-modal.tsx
+msgid "struk printer cetak kertas laci"
+msgstr "struk printer cetak kertas laci"
 
 #: src/routes/_pos/settings/general.tsx
 msgid "Suara saat transaksi berhasil"
@@ -7648,6 +7722,10 @@ msgstr "Tampilkan rincian pajak"
 #: src/routes/_pos/help.tsx
 msgid "Tampilkan semua"
 msgstr "Tampilkan semua"
+
+#: src/routes/_pos/settings/general.tsx
+msgid "Tampilkan tangan di atas tombol dan tautan."
+msgstr "Tampilkan tangan di atas tombol dan tautan."
 
 #: src/routes/_pos/settings/general.tsx
 #~ msgid "Tampilkan tombol nominal saat pembayaran tunai."
@@ -8143,6 +8221,7 @@ msgstr "Tidak ada undangan tertunda."
 msgid "Tidak ada yang cocok dengan filter ini."
 msgstr "Tidak ada yang cocok dengan filter ini."
 
+#: src/components/settings/settings-modal.tsx
 #: src/components/ui/search-select.tsx
 msgid "Tidak ada yang cocok."
 msgstr "Tidak ada yang cocok."
@@ -8239,6 +8318,7 @@ msgid "Tier"
 msgstr "Tier"
 
 #: src/components/app-shared.tsx
+#: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/members.tsx
 msgid "Tim"
 msgstr "Tim"
@@ -8570,6 +8650,7 @@ msgstr "Ukuran label"
 #~ msgstr "Ukuran teks"
 
 #: src/components/app-shared.tsx
+#: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/general.tsx
 msgid "Umum"
 msgstr "Umum"
@@ -8581,6 +8662,10 @@ msgstr "Undang manajer"
 #: src/routes/_pos/settings/members.tsx
 msgid "Undang manajer untuk memberi akses ke outlet tertentu."
 msgstr "Undang manajer untuk memberi akses ke outlet tertentu."
+
+#: src/components/settings/settings-modal.tsx
+msgid "undangan anggota email akses"
+msgstr "undangan anggota email akses"
 
 #: src/routes/_pos/settings/members.tsx
 msgid "Undangan terkirim."
@@ -8823,7 +8908,6 @@ msgstr "WhatsApp Business"
 #~ msgid "WIB — Jakarta"
 #~ msgstr "WIB — Jakarta"
 
-#: src/routes/_pos/settings/general.tsx
 #: src/routes/_pos/settings/profile.tsx
 msgid "WIB (Jakarta)"
 msgstr "WIB (Jakarta)"
@@ -8836,7 +8920,6 @@ msgstr "Wilayah"
 #~ msgid "WIT — Jayapura"
 #~ msgstr "WIT — Jayapura"
 
-#: src/routes/_pos/settings/general.tsx
 #: src/routes/_pos/settings/profile.tsx
 msgid "WIT (Jayapura)"
 msgstr "WIT (Jayapura)"
@@ -8845,7 +8928,6 @@ msgstr "WIT (Jayapura)"
 #~ msgid "WITA — Makassar"
 #~ msgstr "WITA — Makassar"
 
-#: src/routes/_pos/settings/general.tsx
 #: src/routes/_pos/settings/profile.tsx
 msgid "WITA (Makassar)"
 msgstr "WITA (Makassar)"
@@ -8876,9 +8958,9 @@ msgid "Zona waktu"
 msgstr "Zona waktu"
 
 #: src/routes/_pos/settings/general.tsx
-msgid "Zona Waktu"
-msgstr "Zona Waktu"
+#~ msgid "Zona Waktu"
+#~ msgstr "Zona Waktu"
 
 #: src/routes/_pos/settings/general.tsx
-msgid "Zona waktu untuk jam dan laporan."
-msgstr "Zona waktu untuk jam dan laporan."
+#~ msgid "Zona waktu untuk jam dan laporan."
+#~ msgstr "Zona waktu untuk jam dan laporan."

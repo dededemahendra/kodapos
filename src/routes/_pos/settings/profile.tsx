@@ -12,7 +12,6 @@ import {
 import { SaveBar } from '~/components/settings/save-bar';
 import { useEditableState } from '~/components/settings/use-editable-state';
 import { Button } from '~/components/ui/button';
-import { FieldGroup } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton } from '~/components/ui/loading-skeletons';
 import {
@@ -237,7 +236,7 @@ function SettingsProfile() {
       {/* 1. Identitas                                                         */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Identitas</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Nama kafe</Trans>}
             control={
@@ -355,14 +354,14 @@ function SettingsProfile() {
               </div>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 2. Kontak                                                            */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Kontak</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Nomor HP</Trans>}
             control={
@@ -416,14 +415,14 @@ function SettingsProfile() {
               />
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 3. Alamat                                                            */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Alamat</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Alamat</Trans>}
             control={
@@ -461,14 +460,14 @@ function SettingsProfile() {
               />
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 4. Wilayah                                                           */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Wilayah</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Zona waktu</Trans>}
             control={
@@ -514,14 +513,14 @@ function SettingsProfile() {
               </Button>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 5. Jam operasional                                                   */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Jam operasional</Trans>}>
-        <FieldGroup>
+        <div>
           {draft.operatingHours.map((h, i) => (
             <div key={h.day}>
               {i > 0 && <RowSep />}
@@ -554,7 +553,7 @@ function SettingsProfile() {
               />
             </div>
           ))}
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}

@@ -2,6 +2,7 @@ import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react
 import * as React from 'react';
 import { type DayButton, DayPicker, getDefaultClassNames } from 'react-day-picker';
 import { Button, buttonVariants } from '~/components/ui/button';
+import { getWeekStart } from '~/lib/interface-preferences';
 import { cn } from '~/lib/utils';
 
 function Calendar({
@@ -20,6 +21,7 @@ function Calendar({
 
   return (
     <DayPicker
+      weekStartsOn={getWeekStart()}
       showOutsideDays={showOutsideDays}
       className={cn(
         'bg-background group/calendar p-3 [--cell-size:2rem] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent',

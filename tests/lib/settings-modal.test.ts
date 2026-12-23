@@ -1,0 +1,58 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { matchesSearch } from '../../src/components/settings/settings-search';
+import { asRowsPerPage, asWeekStart } from '../../src/lib/interface-preferences';
+
+const read = (path: string) => readFileSync(`src/${path}`, 'utf8');
+
+describe('settings pop-up', () => {
+  it('finds a page by its name or by what is on it', () => {
+    expect(matchesSearch('', 'Umum', 'bahasa')).toBe(true);
+    expect(matchesSearch('umu', 'Umum', 'bahasa')).toBe(true);
+    expect(matchesSearch('BAHASA', 'Umum', 'bahasa tampilan')).toBe(true);
+    expect(matchesSearch('pajak', 'Umum', 'bahasa')).toBe(false);
+  });
+
+  it('opens as a pop-up, except while the outlet is still being set up', () => {
+    const route = read('routes/_pos/settings/route.tsx');
+    expect(route).toContain('<SettingsModal>');
+    expect(route).toContain('setupCompletedAt');
+  });
+
+  it('keeps rows evenly spaced, with nothing outlined as it opens', () => {
+    for (const page of ['profile', 'tax', 'receipt']) {
+      expect(read(`routes/_pos/settings/${page}.tsx`), page).not.toContain('FieldGroup');
+    }
+    const modal = read('components/settings/settings-modal.tsx');
+    expect(modal).toContain('onOpenAutoFocus');
+    expect(modal).toContain('compact:pl-8');
+  });
+
+  it('switches pages without adding history, so closing goes back where you were', () => {
+    const modal = read('components/settings/settings-modal.tsx');
+    expect(modal).toContain('replace');
+    expect(modal).toContain('history.back()');
+    expect(modal).toContain('onInteractOutside');
+  });
+});
+
+describe('new personal settings', () => {
+  it('fall back safely on junk', () => {
+    expect(asRowsPerPage('50')).toBe(50);
+    expect(asRowsPerPage('7')).toBe(10);
+    expect(asWeekStart('monday')).toBe(1);
+    expect(asWeekStart(null)).toBe(0);
+  });
+
+  it('each changes something', () => {
+    expect(read('components/ui/data-table.tsx')).toContain('getRowsPerPage()');
+    expect(read('components/ui/calendar.tsx')).toContain('weekStartsOn={getWeekStart()}');
+    expect(read('routes/__root.tsx')).toContain('applyInterfacePreferences()');
+    expect(read('styles/globals.css')).toContain("html[data-motion='reduced']");
+    expect(read('styles/globals.css')).toContain("html[data-pointer='true']");
+  });
+
+  it('no longer offers a time zone here that nothing reads', () => {
+    expect(read('routes/_pos/settings/general.tsx')).not.toContain("'timezone'");
+  });
+});

@@ -13,7 +13,6 @@ import {
 import { SaveBar } from '~/components/settings/save-bar';
 import { useEditableState } from '~/components/settings/use-editable-state';
 import { Button } from '~/components/ui/button';
-import { FieldGroup } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton } from '~/components/ui/loading-skeletons';
 import {
@@ -259,7 +258,7 @@ function SettingsTax() {
       {/* 1. Pajak                                                             */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Pajak</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Aktifkan pajak</Trans>}
             control={
@@ -330,14 +329,14 @@ function SettingsTax() {
               />
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 2. Biaya layanan                                                     */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Biaya layanan</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Aktifkan biaya layanan</Trans>}
             control={
@@ -379,14 +378,14 @@ function SettingsTax() {
               </div>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 3. Metode pembayaran                                                 */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Metode pembayaran</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Tunai</Trans>}
             control={
@@ -480,7 +479,7 @@ function SettingsTax() {
               </Select>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
@@ -488,7 +487,7 @@ function SettingsTax() {
       {/* ------------------------------------------------------------------ */}
       {draft.payment.methods.qrisStatic ? (
         <SettingsSection title={<Trans>QRIS Statis</Trans>}>
-          <FieldGroup>
+          <div>
             <SettingRow
               label={<Trans>Gambar QRIS</Trans>}
               description={<Trans>Unggah QR statis dari penyedia Anda.</Trans>}
@@ -560,7 +559,7 @@ function SettingsTax() {
                 />
               }
             />
-          </FieldGroup>
+          </div>
         </SettingsSection>
       ) : null}
 
@@ -568,7 +567,7 @@ function SettingsTax() {
       {/* 4. Tunai                                                             */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Tunai</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Pembulatan</Trans>}
             control={
@@ -642,7 +641,7 @@ function SettingsTax() {
               </div>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}

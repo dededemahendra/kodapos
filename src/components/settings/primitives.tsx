@@ -1,7 +1,4 @@
 import type { ReactNode } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card';
-import { Field, FieldDescription, FieldTitle } from '~/components/ui/field';
-import { Separator } from '~/components/ui/separator';
 
 /** Page-level title + description shown at the top of each settings page. */
 export function SettingsPageHeader({
@@ -13,13 +10,13 @@ export function SettingsPageHeader({
 }) {
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-1 in-data-app-panel:sr-only">{title}</h1>
-      {description && <p className="text-muted-foreground text-sm">{description}</p>}
+      <h1 className="text-xl font-semibold in-data-app-panel:sr-only">{title}</h1>
+      {description && <p className="mt-1 text-[13px] text-muted-foreground">{description}</p>}
     </div>
   );
 }
 
-/** A titled Card wrapping a group of setting rows. */
+/** A titled group of setting rows, in one bordered box. */
 export function SettingsSection({
   title,
   description,
@@ -30,13 +27,13 @@ export function SettingsSection({
   children: ReactNode;
 }) {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold">{title}</CardTitle>
-        {description && <CardDescription>{description}</CardDescription>}
-      </CardHeader>
-      <CardContent className="space-y-1">{children}</CardContent>
-    </Card>
+    <section className="flex flex-col gap-2">
+      <div>
+        <h2 className="text-sm font-medium">{title}</h2>
+        {description && <p className="text-xs text-muted-foreground">{description}</p>}
+      </div>
+      <div className="rounded-[10px] border bg-card px-4 py-1 text-[13px]">{children}</div>
+    </section>
   );
 }
 
@@ -51,17 +48,17 @@ export function SettingRow({
   control: ReactNode;
 }) {
   return (
-    <Field orientation="horizontal" className="items-start gap-4">
-      <div className="flex-1 min-w-0">
-        <FieldTitle>{label}</FieldTitle>
-        {description && <FieldDescription className="mt-0.5">{description}</FieldDescription>}
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+      <div className="min-w-0 flex-1 basis-56">
+        <p className="text-[13px] font-medium">{label}</p>
+        {description && <p className="text-xs text-muted-foreground">{description}</p>}
       </div>
       <div className="shrink-0">{control}</div>
-    </Field>
+    </div>
   );
 }
 
-/** Thin separator between rows inside a SettingsSection. */
+/** Thin line between rows inside a SettingsSection. */
 export function RowSep() {
-  return <Separator className="my-1" />;
+  return <div className="border-t" />;
 }

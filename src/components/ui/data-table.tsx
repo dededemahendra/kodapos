@@ -41,6 +41,7 @@ import {
   TableRow,
 } from '~/components/ui/table';
 import { ActiveFilters, TableTools } from '~/components/ui/table-tools';
+import { getRowsPerPage } from '~/lib/interface-preferences';
 import { cn } from '~/lib/utils';
 import { type Filters, filterRows, rowId, tableViewState } from './data-table-state';
 
@@ -105,7 +106,7 @@ export function DataTable<T>({
   onRowClick,
   initialSort = [],
   skeletonRows = 6,
-  pageSize = 10,
+  pageSize = getRowsPerPage(),
 }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>(initialSort);
   const view = tableViewState(data);

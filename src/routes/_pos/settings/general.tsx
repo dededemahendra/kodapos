@@ -4,11 +4,14 @@ import { api } from 'convex/_generated/api';
 import { useMutation, useQuery } from 'convex/react';
 import { useMemo, useState } from 'react';
 import { useLocale } from '~/components/locale-provider';
-import { SettingsPageHeader } from '~/components/settings/primitives';
+import {
+  RowSep,
+  SettingRow,
+  SettingsPageHeader,
+  SettingsSection,
+} from '~/components/settings/primitives';
 import { SaveBar } from '~/components/settings/save-bar';
 import { useEditableState } from '~/components/settings/use-editable-state';
-import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card';
-import { Field, FieldDescription, FieldGroup, FieldTitle } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton } from '~/components/ui/loading-skeletons';
 import {
@@ -18,9 +21,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '~/components/ui/select';
-import { Separator } from '~/components/ui/separator';
 import { Switch } from '~/components/ui/switch';
 import { useErrorToast } from '~/lib/form-errors';
+import { applyInterfacePreferences } from '~/lib/interface-preferences';
 import { LOCALES, type Locale } from '~/lib/locale';
 import {
   applyDensity,
@@ -43,30 +46,45 @@ export const Route = createFileRoute('/_pos/settings/general')({
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** A horizontal Field row: label+description on the left, control on the right. */
-function SettingRow({
-  label,
-  description,
-  control,
+/** A saved choice of this browser, applied as soon as it is picked. */
+function PreferenceSelect({
+  name,
+  fallback,
+  options,
 }: {
-  label: React.ReactNode;
-  description?: React.ReactNode;
-  control: React.ReactNode;
+  name: string;
+  fallback: string;
+  options: { value: string; label: React.ReactNode }[];
 }) {
+  const [value, setValue] = usePreference<string>(name, fallback);
   return (
-    <Field orientation="horizontal" className="items-start gap-4">
-      <div className="flex-1 min-w-0">
-        <FieldTitle>{label}</FieldTitle>
-        {description && <FieldDescription className="mt-0.5">{description}</FieldDescription>}
-      </div>
-      <div className="shrink-0">{control}</div>
-    </Field>
+    <Select value={value} onValueChange={setValue}>
+      <SelectTrigger className="w-44">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((o) => (
+          <SelectItem key={o.value} value={o.value}>
+            {o.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
-/** Thin separator between rows inside a CardContent. */
-function RowSep() {
-  return <Separator className="my-1" />;
+function PreferenceSwitch({ name, label }: { name: string; label: string }) {
+  const [checked, setChecked] = useBoolPreference(name, false);
+  return (
+    <Switch
+      aria-label={label}
+      checked={checked}
+      onCheckedChange={(next) => {
+        setChecked(next);
+        applyInterfacePreferences();
+      }}
+    />
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -76,8 +94,6 @@ function RowSep() {
 function RegionSection({
   locale,
   setLocale,
-  timezone,
-  setTimezone,
   dateFormat,
   setDateFormat,
   timeFormat,
@@ -85,117 +101,98 @@ function RegionSection({
 }: {
   locale: string;
   setLocale: (v: Locale) => void;
-  timezone: string;
-  setTimezone: (v: string) => void;
   dateFormat: string;
   setDateFormat: (v: string) => void;
   timeFormat: string;
   setTimeFormat: (v: string) => void;
 }) {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold">
-          <Trans>Bahasa &amp; Wilayah</Trans>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup>
-          <SettingRow
-            label={<Trans>Bahasa</Trans>}
-            description={<Trans>Bahasa tampilan aplikasi.</Trans>}
-            control={
-              <Select value={locale} onValueChange={(v) => setLocale(v as Locale)}>
-                <SelectTrigger className="w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {LOCALES.map((l) => (
-                    <SelectItem key={l.value} value={l.value}>
-                      {l.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            }
+    <SettingsSection title={<Trans>Bahasa &amp; Wilayah</Trans>}>
+      <SettingRow
+        label={<Trans>Bahasa</Trans>}
+        description={<Trans>Bahasa tampilan aplikasi.</Trans>}
+        control={
+          <Select value={locale} onValueChange={(v) => setLocale(v as Locale)}>
+            <SelectTrigger className="w-44">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {LOCALES.map((l) => (
+                <SelectItem key={l.value} value={l.value}>
+                  {l.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        }
+      />
+
+      <RowSep />
+
+      <SettingRow
+        label={<Trans>Format Tanggal</Trans>}
+        description={<Trans>Cara tanggal ditampilkan di struk dan laporan.</Trans>}
+        control={
+          <Select value={dateFormat} onValueChange={setDateFormat}>
+            <SelectTrigger className="w-44">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="dmy-short">13 Mei 2026</SelectItem>
+              <SelectItem value="dmy-numeric">13/05/2026</SelectItem>
+              <SelectItem value="iso">2026-05-13</SelectItem>
+            </SelectContent>
+          </Select>
+        }
+      />
+
+      <RowSep />
+
+      <SettingRow
+        label={<Trans>Format Waktu</Trans>}
+        description={<Trans>Format jam 24-jam atau 12-jam (AM/PM).</Trans>}
+        control={
+          <Select value={timeFormat} onValueChange={setTimeFormat}>
+            <SelectTrigger className="w-44">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="24">
+                <Trans>24 jam</Trans>
+              </SelectItem>
+              <SelectItem value="12">
+                <Trans>12 jam (AM/PM)</Trans>
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        }
+      />
+
+      <RowSep />
+
+      <SettingRow
+        label={<Trans>Hari pertama dalam minggu</Trans>}
+        description={<Trans>Dipakai di pemilih tanggal.</Trans>}
+        control={
+          <PreferenceSelect
+            name="weekStart"
+            fallback="sunday"
+            options={[
+              { value: 'sunday', label: <Trans>Minggu</Trans> },
+              { value: 'monday', label: <Trans>Senin</Trans> },
+            ]}
           />
+        }
+      />
 
-          <RowSep />
+      <RowSep />
 
-          <SettingRow
-            label={<Trans>Zona Waktu</Trans>}
-            description={<Trans>Zona waktu untuk jam dan laporan.</Trans>}
-            control={
-              <Select value={timezone} onValueChange={setTimezone}>
-                <SelectTrigger className="w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Asia/Jakarta">
-                    <Trans>WIB (Jakarta)</Trans>
-                  </SelectItem>
-                  <SelectItem value="Asia/Makassar">
-                    <Trans>WITA (Makassar)</Trans>
-                  </SelectItem>
-                  <SelectItem value="Asia/Jayapura">
-                    <Trans>WIT (Jayapura)</Trans>
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            }
-          />
-
-          <RowSep />
-
-          <SettingRow
-            label={<Trans>Format Tanggal</Trans>}
-            description={<Trans>Cara tanggal ditampilkan di struk dan laporan.</Trans>}
-            control={
-              <Select value={dateFormat} onValueChange={setDateFormat}>
-                <SelectTrigger className="w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="dmy-short">13 Mei 2026</SelectItem>
-                  <SelectItem value="dmy-numeric">13/05/2026</SelectItem>
-                  <SelectItem value="iso">2026-05-13</SelectItem>
-                </SelectContent>
-              </Select>
-            }
-          />
-
-          <RowSep />
-
-          <SettingRow
-            label={<Trans>Format Waktu</Trans>}
-            description={<Trans>Format jam 24-jam atau 12-jam (AM/PM).</Trans>}
-            control={
-              <Select value={timeFormat} onValueChange={setTimeFormat}>
-                <SelectTrigger className="w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="24">
-                    <Trans>24 jam</Trans>
-                  </SelectItem>
-                  <SelectItem value="12">
-                    <Trans>12 jam (AM/PM)</Trans>
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            }
-          />
-
-          <RowSep />
-
-          <SettingRow
-            label={<Trans>Mata Uang</Trans>}
-            description={<Trans>Semua transaksi dalam Rupiah.</Trans>}
-            control={<span className="text-sm font-mono text-muted-foreground">Rupiah (Rp)</span>}
-          />
-        </FieldGroup>
-      </CardContent>
-    </Card>
+      <SettingRow
+        label={<Trans>Mata Uang</Trans>}
+        description={<Trans>Semua transaksi dalam Rupiah.</Trans>}
+        control={<span className="text-sm font-mono text-muted-foreground">Rupiah (Rp)</span>}
+      />
+    </SettingsSection>
   );
 }
 
@@ -206,37 +203,63 @@ function AppearanceSection({
   density: Density;
   handleDensity: (v: string) => void;
 }) {
+  const { t } = useLingui();
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold">
-          <Trans>Tampilan</Trans>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup>
-          <SettingRow
-            label={<Trans>Kepadatan tampilan</Trans>}
-            description={<Trans>Atur kerapatan elemen antarmuka.</Trans>}
-            control={
-              <Select value={density} onValueChange={handleDensity}>
-                <SelectTrigger className="w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="compact">
-                    <Trans>Ringkas</Trans>
-                  </SelectItem>
-                  <SelectItem value="comfortable">
-                    <Trans>Nyaman</Trans>
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            }
+    <SettingsSection title={<Trans>Tampilan</Trans>}>
+      <SettingRow
+        label={<Trans>Kepadatan tampilan</Trans>}
+        description={<Trans>Atur kerapatan elemen antarmuka.</Trans>}
+        control={
+          <Select value={density} onValueChange={handleDensity}>
+            <SelectTrigger className="w-44">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="compact">
+                <Trans>Ringkas</Trans>
+              </SelectItem>
+              <SelectItem value="comfortable">
+                <Trans>Nyaman</Trans>
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        }
+      />
+
+      <RowSep />
+
+      <SettingRow
+        label={<Trans>Baris per halaman</Trans>}
+        description={<Trans>Jumlah baris awal di setiap tabel.</Trans>}
+        control={
+          <PreferenceSelect
+            name="rowsPerPage"
+            fallback="10"
+            options={[
+              { value: '10', label: '10' },
+              { value: '20', label: '20' },
+              { value: '50', label: '50' },
+            ]}
           />
-        </FieldGroup>
-      </CardContent>
-    </Card>
+        }
+      />
+
+      <RowSep />
+
+      <SettingRow
+        label={<Trans>Kurangi animasi</Trans>}
+        description={<Trans>Matikan gerakan dan transisi.</Trans>}
+        control={<PreferenceSwitch name="reduceMotion" label={t`Kurangi animasi`} />}
+      />
+
+      <RowSep />
+
+      <SettingRow
+        label={<Trans>Kursor penunjuk</Trans>}
+        description={<Trans>Tampilkan tangan di atas tombol dan tautan.</Trans>}
+        control={<PreferenceSwitch name="pointerCursor" label={t`Kursor penunjuk`} />}
+      />
+    </SettingsSection>
   );
 }
 
@@ -254,45 +277,35 @@ function OrdersSection({
   setOrderPrefix: (v: string) => void;
 }) {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold">
-          <Trans>Pesanan</Trans>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup>
-          <SettingRow
-            label={<Trans>Konfirmasi sebelum kosongkan keranjang</Trans>}
-            description={<Trans>Tampilkan dialog konfirmasi sebelum keranjang dikosongkan.</Trans>}
-            control={
-              <Switch
-                checked={confirmClearCart}
-                onCheckedChange={setConfirmClearCart}
-                aria-label={t`Konfirmasi sebelum kosongkan keranjang`}
-              />
-            }
+    <SettingsSection title={<Trans>Pesanan</Trans>}>
+      <SettingRow
+        label={<Trans>Konfirmasi sebelum kosongkan keranjang</Trans>}
+        description={<Trans>Tampilkan dialog konfirmasi sebelum keranjang dikosongkan.</Trans>}
+        control={
+          <Switch
+            checked={confirmClearCart}
+            onCheckedChange={setConfirmClearCart}
+            aria-label={t`Konfirmasi sebelum kosongkan keranjang`}
           />
+        }
+      />
 
-          <RowSep />
+      <RowSep />
 
-          <Field orientation="vertical">
-            <FieldTitle>
-              <Trans>Awalan nomor pesanan</Trans>
-            </FieldTitle>
-            <FieldDescription>
-              <Trans>Prefiks yang ditambahkan di depan nomor pesanan.</Trans>
-            </FieldDescription>
-            <Input
-              value={orderPrefix}
-              onChange={(e) => setOrderPrefix(e.target.value)}
-              placeholder={t`mis. INV-`}
-              className="mt-1.5 max-w-xs"
-            />
-          </Field>
-        </FieldGroup>
-      </CardContent>
-    </Card>
+      <SettingRow
+        label={<Trans>Awalan nomor pesanan</Trans>}
+        description={<Trans>Prefiks yang ditambahkan di depan nomor pesanan.</Trans>}
+        control={
+          <Input
+            value={orderPrefix}
+            onChange={(e) => setOrderPrefix(e.target.value)}
+            placeholder={t`mis. INV-`}
+            aria-label={t`Awalan nomor pesanan`}
+            className="h-8 w-44"
+          />
+        }
+      />
+    </SettingsSection>
   );
 }
 
@@ -310,44 +323,33 @@ function NotificationsSection({
   setSaleSound: (v: boolean) => void;
 }) {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold">
-          <Trans>Notifikasi</Trans>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup>
-          <SettingRow
-            label={<Trans>Peringatan stok rendah</Trans>}
-            description={
-              <Trans>Tampilkan peringatan saat stok bahan mendekati ambang batas.</Trans>
-            }
-            control={
-              <Switch
-                checked={lowStockAlerts}
-                onCheckedChange={setLowStockAlerts}
-                aria-label={t`Peringatan stok rendah`}
-              />
-            }
+    <SettingsSection title={<Trans>Notifikasi</Trans>}>
+      <SettingRow
+        label={<Trans>Peringatan stok rendah</Trans>}
+        description={<Trans>Tampilkan peringatan saat stok bahan mendekati ambang batas.</Trans>}
+        control={
+          <Switch
+            checked={lowStockAlerts}
+            onCheckedChange={setLowStockAlerts}
+            aria-label={t`Peringatan stok rendah`}
           />
+        }
+      />
 
-          <RowSep />
+      <RowSep />
 
-          <SettingRow
-            label={<Trans>Suara saat transaksi berhasil</Trans>}
-            description={<Trans>Putar suara konfirmasi setelah pembayaran selesai.</Trans>}
-            control={
-              <Switch
-                checked={saleSound}
-                onCheckedChange={setSaleSound}
-                aria-label={t`Suara saat transaksi berhasil`}
-              />
-            }
+      <SettingRow
+        label={<Trans>Suara saat transaksi berhasil</Trans>}
+        description={<Trans>Putar suara konfirmasi setelah pembayaran selesai.</Trans>}
+        control={
+          <Switch
+            checked={saleSound}
+            onCheckedChange={setSaleSound}
+            aria-label={t`Suara saat transaksi berhasil`}
           />
-        </FieldGroup>
-      </CardContent>
-    </Card>
+        }
+      />
+    </SettingsSection>
   );
 }
 
@@ -365,58 +367,47 @@ function SecuritySection({
   setAutoLock: (v: string) => void;
 }) {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold">
-          <Trans>Keamanan</Trans>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup>
-          <SettingRow
-            label={<Trans>Wajib PIN untuk void/refund</Trans>}
-            description={
-              <Trans>Kasir harus memasukkan PIN pemilik untuk membatalkan transaksi.</Trans>
-            }
-            control={
-              <Switch
-                checked={pinForVoid}
-                onCheckedChange={setPinForVoid}
-                aria-label={t`Wajib PIN untuk void/refund`}
-              />
-            }
+    <SettingsSection title={<Trans>Keamanan</Trans>}>
+      <SettingRow
+        label={<Trans>Wajib PIN untuk void/refund</Trans>}
+        description={<Trans>Kasir harus memasukkan PIN pemilik untuk membatalkan transaksi.</Trans>}
+        control={
+          <Switch
+            checked={pinForVoid}
+            onCheckedChange={setPinForVoid}
+            aria-label={t`Wajib PIN untuk void/refund`}
           />
+        }
+      />
 
-          <RowSep />
+      <RowSep />
 
-          <SettingRow
-            label={<Trans>Kunci otomatis saat tidak aktif</Trans>}
-            description={<Trans>Kembali ke layar PIN setelah periode tidak aktif.</Trans>}
-            control={
-              <Select value={autoLock} onValueChange={setAutoLock}>
-                <SelectTrigger className="w-36">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="off">
-                    <Trans>Mati</Trans>
-                  </SelectItem>
-                  <SelectItem value="5">
-                    <Trans>5 menit</Trans>
-                  </SelectItem>
-                  <SelectItem value="15">
-                    <Trans>15 menit</Trans>
-                  </SelectItem>
-                  <SelectItem value="30">
-                    <Trans>30 menit</Trans>
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            }
-          />
-        </FieldGroup>
-      </CardContent>
-    </Card>
+      <SettingRow
+        label={<Trans>Kunci otomatis saat tidak aktif</Trans>}
+        description={<Trans>Kembali ke layar PIN setelah periode tidak aktif.</Trans>}
+        control={
+          <Select value={autoLock} onValueChange={setAutoLock}>
+            <SelectTrigger className="w-36">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="off">
+                <Trans>Mati</Trans>
+              </SelectItem>
+              <SelectItem value="5">
+                <Trans>5 menit</Trans>
+              </SelectItem>
+              <SelectItem value="15">
+                <Trans>15 menit</Trans>
+              </SelectItem>
+              <SelectItem value="30">
+                <Trans>30 menit</Trans>
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        }
+      />
+    </SettingsSection>
   );
 }
 
@@ -450,16 +441,9 @@ function EmailSummarySection() {
 
   if (s === undefined) {
     return (
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base font-semibold">
-            <Trans>Ringkasan email</Trans>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <FormSkeleton rows={3} />
-        </CardContent>
-      </Card>
+      <SettingsSection title={<Trans>Ringkasan email</Trans>}>
+        <FormSkeleton rows={3} />
+      </SettingsSection>
     );
   }
   if (!draft) return null;
@@ -484,59 +468,51 @@ function EmailSummarySection() {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold">
-          <Trans>Ringkasan email</Trans>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup>
-          <SettingRow
-            label={<Trans>Kirim ringkasan saat tutup shift</Trans>}
-            description={<Trans>Kirim rekap penjualan dan kas ke email saat shift ditutup.</Trans>}
-            control={
-              <Switch
-                checked={draft.emailSummaryOnClose}
-                onCheckedChange={(checked) => setDraft({ ...draft, emailSummaryOnClose: checked })}
-                aria-label={t`Kirim ringkasan saat tutup shift`}
-              />
-            }
+    <SettingsSection title={<Trans>Ringkasan email</Trans>}>
+      <SettingRow
+        label={<Trans>Kirim ringkasan saat tutup shift</Trans>}
+        description={<Trans>Kirim rekap penjualan dan kas ke email saat shift ditutup.</Trans>}
+        control={
+          <Switch
+            checked={draft.emailSummaryOnClose}
+            onCheckedChange={(checked) => setDraft({ ...draft, emailSummaryOnClose: checked })}
+            aria-label={t`Kirim ringkasan saat tutup shift`}
           />
+        }
+      />
 
-          <RowSep />
+      <RowSep />
 
-          <Field orientation="vertical">
-            <FieldTitle>
-              <Trans>Email penerima ringkasan</Trans>
-            </FieldTitle>
-            <Input
-              type="email"
-              value={draft.summaryEmail}
-              onChange={(e) => setDraft({ ...draft, summaryEmail: e.target.value })}
-              placeholder="email@contoh.com"
-              className="mt-1.5 max-w-xs"
-            />
-          </Field>
-
-          <RowSep />
-
-          <SettingRow
-            label={<Trans>Email peringatan stok menipis harian</Trans>}
-            description={<Trans>Memakai email penerima yang sama.</Trans>}
-            control={
-              <Switch
-                checked={draft.emailLowStockDaily}
-                onCheckedChange={(checked) => setDraft({ ...draft, emailLowStockDaily: checked })}
-                aria-label={t`Email peringatan stok menipis harian`}
-              />
-            }
+      <SettingRow
+        label={<Trans>Email penerima ringkasan</Trans>}
+        control={
+          <Input
+            type="email"
+            value={draft.summaryEmail}
+            onChange={(e) => setDraft({ ...draft, summaryEmail: e.target.value })}
+            placeholder="email@contoh.com"
+            aria-label={t`Email penerima ringkasan`}
+            className="h-8 w-56"
           />
-        </FieldGroup>
+        }
+      />
 
-        <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
-      </CardContent>
-    </Card>
+      <RowSep />
+
+      <SettingRow
+        label={<Trans>Email peringatan stok menipis harian</Trans>}
+        description={<Trans>Memakai email penerima yang sama.</Trans>}
+        control={
+          <Switch
+            checked={draft.emailLowStockDaily}
+            onCheckedChange={(checked) => setDraft({ ...draft, emailLowStockDaily: checked })}
+            aria-label={t`Email peringatan stok menipis harian`}
+          />
+        }
+      />
+
+      <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
+    </SettingsSection>
   );
 }
 
@@ -559,7 +535,6 @@ function GeneralSettings() {
 
   // Tampilan — tema (live)
   // Bahasa & Wilayah
-  const [timezone, setTimezone] = usePreference<string>('timezone', 'Asia/Jakarta');
   const [dateFormat, setDateFormat] = usePreference<string>('dateFormat', 'dmy-short');
   const [timeFormat, setTimeFormat] = usePreference<string>('timeFormat', '24');
 
@@ -576,7 +551,7 @@ function GeneralSettings() {
   const [autoLock, setAutoLock] = usePreference<string>('autoLock', 'off');
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6">
       <SettingsPageHeader
         title={<Trans>Umum</Trans>}
         description={<Trans>Perubahan berlaku langsung.</Trans>}
@@ -585,8 +560,6 @@ function GeneralSettings() {
       <RegionSection
         locale={locale}
         setLocale={setLocale}
-        timezone={timezone}
-        setTimezone={setTimezone}
         dateFormat={dateFormat}
         setDateFormat={setDateFormat}
         timeFormat={timeFormat}
