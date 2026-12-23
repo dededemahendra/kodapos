@@ -344,6 +344,10 @@ describe('source uses theme tokens', () => {
     expect(table).toContain('in-data-app-panel:has-[>td[colspan]]:hover:[&>td]:bg-transparent');
   });
 
+  it('leaves a gap between the column header bar and the first row', () => {
+    expect(read('components/ui/table.tsx')).toContain('in-data-app-panel:before:h-[4px]');
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);
