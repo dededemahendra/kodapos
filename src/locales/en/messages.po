@@ -475,7 +475,7 @@ msgstr "The AI gave no answer. Please try again."
 #~ msgid "AI-native POS untuk kafe & QSR Indonesia."
 #~ msgstr "AI-native POS for Indonesian cafes & QSRs."
 
-#: src/components/app-header.tsx
+#: src/components/app-status-bar.tsx
 msgid "Akses awal"
 msgstr "Early access"
 
@@ -1676,6 +1676,7 @@ msgid "Cara tanggal ditampilkan di struk dan laporan."
 msgstr "How dates are displayed on receipts and reports."
 
 #: src/components/app-header.tsx
+#: src/components/app-sidebar.tsx
 msgid "Cari"
 msgstr "Search"
 
@@ -5195,8 +5196,8 @@ msgid "Pembaruan"
 msgstr "What's new"
 
 #: src/components/latest-change.tsx
-msgid "PEMBARUAN"
-msgstr "UPDATE"
+#~ msgid "PEMBARUAN"
+#~ msgstr "UPDATE"
 
 #: src/components/app-shared.tsx
 #: src/routes/_pos/onboarding/route.tsx
@@ -5392,6 +5393,10 @@ msgstr "Incoming delivery"
 #: src/routes/_pos/reports/route.tsx
 msgid "Penjualan"
 msgstr "Sales"
+
+#: src/components/app-sidebar.tsx
+msgid "Penjualan baru"
+msgstr "New sale"
 
 #: src/components/sale/cash-payment-dialog.tsx
 msgid "Penjualan disimpan di perangkat ini dan dikirim otomatis saat koneksi kembali. Poin dan pelanggan tidak bisa dipakai selama offline."
@@ -6490,8 +6495,8 @@ msgid "Selasa"
 msgstr "Tuesday"
 
 #: src/components/latest-change.tsx
-msgid "Selengkapnya"
-msgstr "Learn more"
+#~ msgid "Selengkapnya"
+#~ msgstr "Learn more"
 
 #: src/components/import/csv-import-dialog.tsx
 #: src/components/onboarding/steps/cashier-step.tsx

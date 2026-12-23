@@ -25,8 +25,7 @@ export function AppBreadcrumbs({ page }: { page?: AppBreadcrumbPage | null }) {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbPage className="flex items-center gap-2 [&>svg]:size-3.5">
-            {page.icon}
+          <BreadcrumbPage className="text-[13px] font-[500] tracking-normal text-heading">
             {i18n._(page.title)}
           </BreadcrumbPage>
         </BreadcrumbItem>

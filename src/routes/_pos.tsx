@@ -2,9 +2,10 @@ import { Trans } from '@lingui/react/macro';
 import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
 import { Authenticated, AuthLoading, Unauthenticated, useMutation, useQuery } from 'convex/react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
 import { AppHeader } from '~/components/app-header';
 import { AppSidebar } from '~/components/app-sidebar';
+import { AppStatusBar } from '~/components/app-status-bar';
 import { CommandPalette } from '~/components/command-palette';
 import { RegisterTopBar } from '~/components/sale/register-top-bar';
 import { Button } from '~/components/ui/button';
@@ -62,12 +63,25 @@ function PosLayout() {
         <CommandPalette />
         <OnboardingGate>
           {showNav ? (
-            <SidebarProvider>
+            <SidebarProvider
+              className="bg-sidebar"
+              style={{ '--sidebar-width': '244px' } as CSSProperties}
+            >
               <AppSidebar />
-              <SidebarInset>
+              <SidebarInset
+                data-app-panel
+                className="min-w-0 md:peer-data-[state=collapsed]:ml-[8px] md:mt-[8px] md:mr-[8px] md:mb-[40px] md:h-[calc(100svh-48px)] md:overflow-hidden md:rounded-[12px] md:border"
+              >
                 <AppHeader />
-                <Outlet />
+                <div
+                  data-app-scroll
+                  data-scroll-restoration-id="app-panel"
+                  className="flex min-h-0 flex-1 flex-col md:overflow-y-auto"
+                >
+                  <Outlet />
+                </div>
               </SidebarInset>
+              <AppStatusBar />
             </SidebarProvider>
           ) : isOperational ? (
             <div className="flex h-screen flex-col">

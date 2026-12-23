@@ -5,7 +5,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
 import type { Id } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
-import { Check, ChevronsUpDown, LayoutGrid, Plus, Store } from 'lucide-react';
+import { Check, ChevronDown, LayoutGrid, Plus, Store } from 'lucide-react';
 import { useState } from 'react';
 import { AddOutletDialog } from '~/components/add-outlet-dialog';
 import {
@@ -38,12 +38,14 @@ export function OutletSwitcher() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <SidebarMenuButton size="lg" className="data-[state=open]:bg-sidebar-accent">
-            <div className="flex aspect-square size-7 items-center justify-center rounded-md bg-secondary font-semibold text-foreground text-xs">
+          <SidebarMenuButton className="h-[28px] w-auto max-w-full gap-[6px] rounded-[8px] bg-[#18181a] py-0 pr-[8px] pl-[4px] data-[state=open]:bg-sidebar-accent">
+            <div className="flex size-[20px] shrink-0 items-center justify-center rounded-full bg-selected text-[11px] font-semibold text-selected-foreground">
               {initial}
             </div>
-            <span className="truncate font-medium text-foreground!">{activeName}</span>
-            <ChevronsUpDown className="ml-auto size-4 text-muted-foreground" />
+            <span className="truncate text-[13px] font-[500] tracking-normal text-heading!">
+              {activeName}
+            </span>
+            <ChevronDown className="size-[12px]! shrink-0 text-muted-foreground" />
           </SidebarMenuButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent

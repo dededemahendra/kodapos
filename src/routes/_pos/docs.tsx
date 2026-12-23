@@ -80,7 +80,7 @@ function DocsPage() {
     <div className="mx-auto flex w-full max-w-screen-2xl gap-8 px-4 py-6 lg:px-6">
       {/* Left: grouped nav */}
       <aside className="hidden w-56 shrink-0 lg:block">
-        <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto pb-8">
+        <div className="sticky top-0 max-h-[calc(100svh-7rem)] overflow-y-auto pb-8">
           <DocsNav activeSlug={active.slug} locale={locale} />
         </div>
       </aside>
@@ -167,7 +167,7 @@ function DocsPage() {
 
       {/* Right: on this page */}
       <aside className="hidden w-56 shrink-0 xl:block">
-        <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto pb-8">
+        <div className="sticky top-0 max-h-[calc(100svh-7rem)] overflow-y-auto pb-8">
           <OnThisPage
             sections={active.sections.map((s, i) => ({
               id: ids[i]!,

@@ -34,14 +34,14 @@ function contrast(tokens: Record<string, string>, a: string, b: string): number 
 describe('theme tokens', () => {
   it('uses the values from the design', () => {
     expect(screen).toMatchObject({
-      background: '#08090a',
-      sidebar: '#08090a',
-      card: '#0f1011',
-      popover: '#161718',
-      muted: '#161718',
-      secondary: '#23252a',
-      accent: '#23252a',
-      border: '#23252a',
+      background: '#090909',
+      sidebar: '#090909',
+      card: '#0d0d0d',
+      popover: '#161616',
+      muted: '#161616',
+      secondary: '#232325',
+      accent: '#232325',
+      border: '#1e1e1e',
       input: '#383b3f',
       foreground: '#d0d6e0',
       heading: '#ffffff',
@@ -226,6 +226,18 @@ describe('source uses theme tokens', () => {
     expect(read('components/app-sidebar.tsx')).toMatch(
       /data-\[active=true\]:\[&>span\]:text-heading/
     );
+  });
+
+  it('lets printed pages escape the scrolling app panel', () => {
+    const printCss = css.slice(css.indexOf('@media print'));
+    expect(printCss).toMatch(
+      /\[data-app-panel\],\s*\[data-app-scroll\][^}]*overflow: visible !important/
+    );
+    expect(read('routes/_pos.tsx')).toContain('data-app-scroll');
+  });
+
+  it('returns the panel to the top when the page changes', () => {
+    expect(read('router.tsx')).toContain("scrollToTopSelectors: ['[data-app-scroll]']");
   });
 
   it('underlines the current tab', () => {

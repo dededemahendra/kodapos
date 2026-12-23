@@ -38,13 +38,13 @@
   color: var(--foreground);
 
   /* Surfaces step up in lightness; borders, not shadows, separate them. */
-  --background: #08090a;
-  --card: #0f1011;
-  --popover: #161718;
-  --muted: #161718;
-  --secondary: #23252a;
-  --accent: #23252a;
-  --border: #23252a;
+  --background: #090909;
+  --card: #0d0d0d;
+  --popover: #161616;
+  --muted: #161616;
+  --secondary: #232325;
+  --accent: #232325;
+  --border: #1e1e1e;
   --input: #383b3f;
 
   --foreground: #d0d6e0;
@@ -80,13 +80,13 @@
   --chart-4: #8b5cf6; /* lavender */
   --chart-5: #27a644; /* green */
 
-  --sidebar: #08090a;
-  --sidebar-foreground: #d0d6e0;
+  --sidebar: #090909;
+  --sidebar-foreground: #ababab;
   --sidebar-primary: #e5e5e6;
   --sidebar-primary-foreground: #08090a;
-  --sidebar-accent: #23252a;
+  --sidebar-accent: #232325;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #23252a;
+  --sidebar-border: #1e1e1e;
   --sidebar-ring: #d0d6e0;
 
   --radius: 12px;
@@ -215,6 +215,13 @@
 
 html, body { margin: 0; padding: 0; min-height: 100vh; }
 
+/* The app panel fades from #121212 under its header to #0a0a0a at the foot. */
+@media (min-width: 768px) {
+  [data-app-panel] {
+    background: linear-gradient(to bottom, #121212 44px, #0a0a0a);
+  }
+}
+
 /* Smooth in-page anchor scrolling (e.g. the docs "On this page" links),
    disabled when the user prefers reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -270,6 +277,17 @@ html[data-density="comfortable"] {
     --destructive: #a61b1b;
     --success: #146c2e;
     --warning: #8a4b00;
+  }
+  /* The panel scrolls on screen; on paper it must not clip or offset. */
+  [data-app-panel],
+  [data-app-scroll] {
+    position: static !important;
+    display: block !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    background: none !important;
   }
   body * {
     visibility: hidden;
