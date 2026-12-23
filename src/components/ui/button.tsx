@@ -22,7 +22,7 @@ const buttonVariants = cva(
         selected: 'bg-selected text-selected-foreground hover:bg-selected/90',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-input',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
-        link: 'text-foreground underline-offset-4 hover:underline',
+        link: 'text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground',
       },
       size: {
         default: 'h-10 px-4 py-2',

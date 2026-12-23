@@ -155,7 +155,7 @@ export function QrisStaticPaymentDialog({
               <img
                 src={qrisImageUrl}
                 alt={t`Kode QRIS`}
-                className="size-60 rounded-md bg-white object-contain p-2"
+                className="size-60 rounded-md bg-white object-contain p-5"
               />
             ) : (
               <p className="text-sm text-muted-foreground py-8">

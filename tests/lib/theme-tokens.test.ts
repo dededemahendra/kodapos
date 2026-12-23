@@ -193,4 +193,47 @@ describe('source uses theme tokens', () => {
       ])
     ).toEqual([]);
   });
+
+  const read = (file: string) => readFileSync(resolve(src, file), 'utf8');
+
+  it('underlines link buttons before anyone hovers them', () => {
+    expect(read('components/ui/button.tsx')).toMatch(/link:\s*'(?:[^']*\s)?underline\s/);
+  });
+
+  it('never uses the popover colour for hovers or lines inside a popover', () => {
+    // --muted equals --popover, so bg-muted is invisible there.
+    expect(screen.muted).toBe(screen.popover);
+    for (const file of [
+      'components/inventory/ingredient-picker.tsx',
+      'components/notifications-menu.tsx',
+      'components/ui/dropdown-menu.tsx',
+      'components/ui/select.tsx',
+    ]) {
+      expect(read(file), file).not.toMatch(/\bbg-muted\b/);
+    }
+  });
+
+  it('makes hovered and selected table rows visible', () => {
+    const table = read('components/ui/table.tsx');
+    expect(table).toContain('hover:bg-accent/40');
+    expect(table).toContain('data-[state=selected]:bg-accent');
+  });
+
+  it('marks the current page in the sidebar', () => {
+    expect(contrast(screen, 'sidebar-accent', 'sidebar')).toBeGreaterThan(1.25);
+    expect(read('components/app-sidebar.tsx')).toMatch(
+      /data-\[active=true\]:\[&>span\]:text-heading/
+    );
+  });
+
+  it('underlines the current tab', () => {
+    // border-transparent on the same element beats border-ring in the built CSS.
+    expect(find(/border-b-2 border-transparent/)).toEqual([]);
+  });
+
+  it('keeps white space around an uploaded QRIS image', () => {
+    expect(read('components/sale/qris-static-payment-dialog.tsx')).toMatch(
+      /size-60 rounded-md bg-white object-contain p-5/
+    );
+  });
 });

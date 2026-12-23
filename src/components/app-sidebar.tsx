@@ -46,7 +46,8 @@ export function AppSidebar() {
     <Sidebar
       className={cn(
         '*:data-[slot=sidebar-inner]:bg-background',
-        '**:data-[slot=sidebar-menu-button]:[&>span]:text-foreground/75'
+        '**:data-[slot=sidebar-menu-button]:[&>span]:text-foreground/75',
+        '**:data-[slot=sidebar-menu-button]:data-[active=true]:[&>span]:text-heading'
       )}
       collapsible="icon"
       variant="sidebar"

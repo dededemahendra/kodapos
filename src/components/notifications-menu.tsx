@@ -115,7 +115,7 @@ export function NotificationsMenu() {
 
         {total === 0 ? (
           <div className="flex flex-col items-center gap-2 px-3 py-10 text-center">
-            <span className="flex size-10 items-center justify-center rounded-full bg-muted">
+            <span className="flex size-10 items-center justify-center rounded-full bg-accent">
               <BellOff className="size-5 text-muted-foreground" />
             </span>
             <p className="text-sm font-medium">
@@ -194,7 +194,7 @@ function NotificationRow({
       <Link
         to={to}
         onClick={onNavigate}
-        className="flex min-w-0 flex-1 items-start gap-3 rounded-md px-1 py-2 hover:bg-muted/50"
+        className="flex min-w-0 flex-1 items-start gap-3 rounded-md px-1 py-2 hover:bg-accent/60"
       >
         <span
           className={cn(
@@ -217,7 +217,7 @@ function NotificationRow({
           e.stopPropagation();
           onDismiss();
         }}
-        className="mt-2 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-muted hover:text-foreground focus:opacity-100 group-hover/n:opacity-100"
+        className="mt-2 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground focus:opacity-100 group-hover/n:opacity-100"
       >
         <X className="size-3.5" />
       </button>

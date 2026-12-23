@@ -13,37 +13,42 @@ function MenuLayout() {
         <nav className="flex gap-4 border-b border-border mb-4 text-sm">
           <Link
             to="/menu"
-            className="py-2 px-1 -mb-px border-b-2 border-transparent hover:border-ring"
+            className="py-2 px-1 -mb-px border-b-2 hover:border-ring"
             activeProps={{ className: 'border-ring font-semibold' }}
+            inactiveProps={{ className: 'border-transparent' }}
             activeOptions={{ exact: true }}
           >
             <Trans>Items</Trans>
           </Link>
           <Link
             to="/menu/categories"
-            className="py-2 px-1 -mb-px border-b-2 border-transparent hover:border-ring"
+            className="py-2 px-1 -mb-px border-b-2 hover:border-ring"
             activeProps={{ className: 'border-ring font-semibold' }}
+            inactiveProps={{ className: 'border-transparent' }}
           >
             <Trans>Kategori</Trans>
           </Link>
           <Link
             to="/menu/modifiers"
-            className="py-2 px-1 -mb-px border-b-2 border-transparent hover:border-ring"
+            className="py-2 px-1 -mb-px border-b-2 hover:border-ring"
             activeProps={{ className: 'border-ring font-semibold' }}
+            inactiveProps={{ className: 'border-transparent' }}
           >
             <Trans>Grup Modifier</Trans>
           </Link>
           <Link
             to="/menu/price-categories"
-            className="py-2 px-1 -mb-px border-b-2 border-transparent hover:border-ring"
+            className="py-2 px-1 -mb-px border-b-2 hover:border-ring"
             activeProps={{ className: 'border-ring font-semibold' }}
+            inactiveProps={{ className: 'border-transparent' }}
           >
             <Trans>Kategori Harga</Trans>
           </Link>
           <Link
             to="/menu/labels"
-            className="py-2 px-1 -mb-px border-b-2 border-transparent hover:border-ring"
+            className="py-2 px-1 -mb-px border-b-2 hover:border-ring"
             activeProps={{ className: 'border-ring font-semibold' }}
+            inactiveProps={{ className: 'border-transparent' }}
           >
             <Trans>Label Barcode</Trans>
           </Link>
