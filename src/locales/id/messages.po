@@ -165,9 +165,7 @@ msgid "{0} dibuat, {1} dilewati, {2} gagal"
 msgstr "{0} dibuat, {1} dilewati, {2} gagal"
 
 #. placeholder {0}: o.lineCount
-#. placeholder {0}: o.lines.length
 #. placeholder {0}: table.itemCount
-#: src/components/shift/shift-order-list.tsx
 #: src/routes/_pos/reports/orders.tsx
 #: src/routes/_pos/tables.tsx
 msgid "{0} item"
@@ -210,10 +208,9 @@ msgstr "{0} pembelian · 30 hari"
 msgid "{0} penyesuaian · 30 hari"
 msgstr "{0} penyesuaian · 30 hari"
 
-#. placeholder {0}: s.ordersCount
 #: src/routes/_pos/shifts.tsx
-msgid "{0} pesanan"
-msgstr "{0} pesanan"
+#~ msgid "{0} pesanan"
+#~ msgstr "{0} pesanan"
 
 #. placeholder {0}: rows.length
 #: src/routes/_pos/inventory/purchase-orders.tsx
@@ -291,8 +288,8 @@ msgid "← Kembali"
 msgstr "← Kembali"
 
 #: src/routes/_pos/shifts.tsx
-msgid "← Kembali ke daftar shift"
-msgstr "← Kembali ke daftar shift"
+#~ msgid "← Kembali ke daftar shift"
+#~ msgstr "← Kembali ke daftar shift"
 
 #: src/routes/_pos/inventory/waste.tsx
 #~ msgid "+ Catat Limbah"
@@ -2070,6 +2067,10 @@ msgstr "Daftar isi"
 msgid "Daftar meja diperbarui."
 msgstr "Daftar meja diperbarui."
 
+#: src/routes/_pos/shifts.tsx
+msgid "Daftar shift"
+msgstr "Daftar shift"
+
 #: src/components/net-revenue-chart.tsx
 #~ msgid "Daily net sales, last 7 days."
 #~ msgstr "Daily net sales, last 7 days."
@@ -3310,6 +3311,7 @@ msgstr "Isi saldo"
 
 #: src/components/all-outlets/outlets-table.tsx
 #: src/components/menu/category-table.tsx
+#: src/components/shift/shift-order-list.tsx
 #: src/routes/_pos/inventory/purchases.tsx
 #: src/routes/_pos/recipes.tsx
 #: src/routes/_pos/reports/margin.tsx
@@ -3603,6 +3605,7 @@ msgstr "Kartu debit/kredit"
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/refund-dialog.tsx
 #: src/components/sale/split-payment-dialog.tsx
+#: src/components/shift/shift-order-list.tsx
 msgid "Kartu hadiah"
 msgstr "Kartu hadiah"
 
@@ -3666,10 +3669,12 @@ msgstr "Kas masuk / keluar"
 #: src/components/app-shared.tsx
 #: src/components/dashboard-invoices.tsx
 #: src/components/staff/staff-picker-card.tsx
+#: src/routes/_pos/history.tsx
 #: src/routes/_pos/onboarding/route.tsx
 #: src/routes/_pos/reports/cashiers.tsx
 #: src/routes/_pos/reports/route.tsx
 #: src/routes/_pos/settings/staff.tsx
+#: src/routes/_pos/shifts.tsx
 msgid "Kasir"
 msgstr "Kasir"
 
@@ -3888,8 +3893,8 @@ msgid "Kembali"
 msgstr "Kembali"
 
 #: src/routes/_pos/history.tsx
-msgid "Kembali ke /sale"
-msgstr "Kembali ke /sale"
+#~ msgid "Kembali ke /sale"
+#~ msgstr "Kembali ke /sale"
 
 #: src/components/legal/legal-page.tsx
 #: src/routes/__root.tsx
@@ -5466,6 +5471,7 @@ msgstr "Pembaruan"
 #~ msgstr "PEMBARUAN"
 
 #: src/components/app-shared.tsx
+#: src/components/shift/shift-order-list.tsx
 #: src/routes/_pos/onboarding/route.tsx
 #: src/routes/_pos/reports/route.tsx
 #: src/routes/_pos/settings/integrations.tsx
@@ -5657,6 +5663,7 @@ msgstr "Pengiriman masuk"
 #: src/lib/document-title.test.ts
 #: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/reports/route.tsx
+#: src/routes/_pos/shifts.tsx
 msgid "Penjualan"
 msgstr "Penjualan"
 
@@ -5861,6 +5868,7 @@ msgstr "Pesan-antar"
 #: src/lib/document-title.ts
 #: src/routes/_pos/reports/route.tsx
 #: src/routes/_pos/settings/general.tsx
+#: src/routes/_pos/shifts.tsx
 msgid "Pesanan"
 msgstr "Pesanan"
 
@@ -7860,6 +7868,10 @@ msgstr "Terapkan"
 msgid "Teratas"
 msgstr "Teratas"
 
+#: src/components/shift/shift-order-list.tsx
+msgid "Terbagi"
+msgstr "Terbagi"
+
 #: src/components/giftcard/gift-card-form-dialog.tsx
 msgid "Terbitkan"
 msgstr "Terbitkan"
@@ -8298,6 +8310,7 @@ msgstr "Tombol uang cepat"
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/offline-receipt-dialog.tsx
 #: src/components/sale/receipt-preview.tsx
+#: src/components/shift/shift-order-list.tsx
 #: src/routes/_pos/customers.tsx
 #: src/routes/_pos/inventory/purchases.tsx
 #: src/routes/_pos/reports/expenses.tsx
@@ -8767,7 +8780,9 @@ msgstr "Wajib?"
 
 #: src/components/dashboard-invoices.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
+#: src/components/shift/shift-order-list.tsx
 #: src/routes/_pos/reservations.tsx
+#: src/routes/_pos/shifts.tsx
 msgid "Waktu"
 msgstr "Waktu"
 

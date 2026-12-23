@@ -86,6 +86,8 @@ export interface DataTableProps<T> {
   emptyState: ReactNode;
   /** Per-row className, e.g. tint low-stock rows. */
   getRowClassName?: (row: T) => string;
+  /** Makes each row open something, by click or Enter. */
+  onRowClick?: (row: T) => void;
   /** Initial sort, e.g. [{ id: 'name', desc: false }]. */
   initialSort?: SortingState;
   /** Skeleton row count while loading. */
@@ -100,6 +102,7 @@ export function DataTable<T>({
   data,
   emptyState,
   getRowClassName,
+  onRowClick,
   initialSort = [],
   skeletonRows = 6,
   pageSize = 10,
@@ -251,7 +254,16 @@ export function DataTable<T>({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={ROW_TRANSITION}
-                  className={cn(getRowClassName?.(row.original))}
+                  className={cn(onRowClick && 'cursor-pointer', getRowClassName?.(row.original))}
+                  {...(onRowClick && {
+                    tabIndex: 0,
+                    onClick: () => onRowClick(row.original),
+                    onKeyDown: (e: React.KeyboardEvent) => {
+                      if (e.key === 'Enter' && e.target === e.currentTarget) {
+                        onRowClick(row.original);
+                      }
+                    },
+                  })}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
