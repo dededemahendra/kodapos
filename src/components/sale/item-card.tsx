@@ -27,26 +27,27 @@ export function ItemCard({
     <button
       type="button"
       onClick={onTap}
-      title={isLow ? t`Stok rendah: ${lowStockIngredientNames.join(', ')}` : undefined}
-      className={`flex flex-col text-left rounded-[8px] border border-border bg-background p-2 transition-colors hover:bg-muted/50 ${
+      className={`flex flex-col text-left rounded-[8px] border border-border bg-background p-2 transition-colors hover:bg-accent ${
         soldOut ? 'opacity-60' : ''
       }`}
     >
       {imageUrl ? (
         <img src={imageUrl} alt="" className="w-full h-16 rounded-[6px] object-cover mb-2" />
       ) : (
-        <div className="w-full h-16 rounded-[6px] bg-muted grid place-items-center text-muted-foreground text-xs mb-2">
+        <div className="w-full h-16 rounded-[6px] bg-foreground/[0.06] grid place-items-center text-muted-foreground text-xs mb-2">
           {item.name.charAt(0)}
         </div>
       )}
       <div className="flex w-full items-start justify-between gap-1">
         <div className="text-[13px] font-medium leading-tight">{item.name}</div>
         {isLow ? (
-          <AlertTriangle
-            role="img"
-            aria-label={t`Stok rendah`}
-            className="size-3.5 shrink-0 text-warning"
-          />
+          <span className="shrink-0" title={t`Stok rendah: ${lowStockIngredientNames.join(', ')}`}>
+            <AlertTriangle
+              role="img"
+              aria-label={t`Stok rendah`}
+              className="size-3.5 text-warning"
+            />
+          </span>
         ) : null}
       </div>
       <div className="text-[12px] text-muted-foreground mt-1">

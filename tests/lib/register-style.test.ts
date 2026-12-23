@@ -24,4 +24,18 @@ describe('cashier screen', () => {
     expect(read('register-top-bar')).toContain('[&_a]:rounded-full');
     expect(read('cart-pane')).toContain('[&_button]:rounded-full');
   });
+
+  it('keeps the picture box visible while a card is hovered', () => {
+    const card = read('item-card');
+    // Same as an outline button: the fill changes, the border stays.
+    expect(card).toContain('hover:bg-accent');
+    expect(card).not.toContain('hover:border');
+    expect(card).toContain('bg-foreground/[0.06]');
+  });
+
+  it('shows the low stock tooltip on the icon, not the whole card', () => {
+    const button = read('item-card').match(/<button[\s\S]*?\n {4}>/)?.[0];
+    expect(button).toBeDefined();
+    expect(button).not.toContain('title=');
+  });
 });
