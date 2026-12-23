@@ -356,6 +356,15 @@ describe('source uses theme tokens', () => {
     }
   });
 
+  it('keeps desktop menu items as short as fields', () => {
+    expect(css).toContain("body:has([data-app-panel]) [role='menu'] *");
+    expect(css).toContain("body:has([data-app-panel]) [role='listbox'] *");
+    for (const name of ['dropdown-menu', 'select']) {
+      expect(read(`components/ui/${name}.tsx`), name).toContain('compact:h-[28px]');
+    }
+    expect(read('components/ui/dropdown-menu.tsx')).toContain('compact:[&_svg]:size-[14px]');
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);
