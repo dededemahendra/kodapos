@@ -51,6 +51,8 @@
   --primary-foreground: #ffffff;
   --selected: #e5e5e6;
   --selected-foreground: #08090a;
+  /* A switch that is on. Its own token, so indigo fills stay deliberate. */
+  --toggle: var(--primary);
   --ring: #6e79d6;
 
   /* Status colours carry meaning (void, refund, low stock). Warning is orange
@@ -115,6 +117,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-selected: var(--selected);
   --color-selected-foreground: var(--selected-foreground);
+  --color-toggle: var(--toggle);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

@@ -6,13 +6,11 @@ import type { Doc } from 'convex/_generated/dataModel';
 import type { LoyaltyTier } from 'convex/lib/loyalty';
 import { useMutation, useQuery } from 'convex/react';
 import { Archive, Award, Copy, Gift, Pencil, Plus, X } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { RewardFormDialog } from '~/components/loyalty/reward-form-dialog';
-import { RowSep, SettingRow, SettingsSection } from '~/components/settings/primitives';
 import { SaveBar } from '~/components/settings/save-bar';
 import { useEditableState } from '~/components/settings/use-editable-state';
 import { Button } from '~/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import { DataTable } from '~/components/ui/data-table';
 import {
@@ -22,7 +20,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { FieldGroup } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton, ListSkeleton } from '~/components/ui/loading-skeletons';
 import { PageHeader } from '~/components/ui/page-header';
@@ -63,6 +60,109 @@ function toFloat(value: string): number {
 }
 
 type Reward = Doc<'loyaltyRewards'>;
+
+/** A group's title, with its controls at the right. */
+function SectionHeading({
+  title,
+  description,
+  children,
+}: {
+  title: ReactNode;
+  description?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="flex min-h-8 items-end justify-between gap-3 px-1">
+      <div className="min-w-0">
+        <h2 className="text-[13px] font-semibold">{title}</h2>
+        {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+      </div>
+      {children ? <div className="flex shrink-0 items-center gap-2">{children}</div> : null}
+    </div>
+  );
+}
+
+/** One setting: what it is on the left, its control on the right. */
+function Row({
+  label,
+  description,
+  children,
+}: {
+  label: ReactNode;
+  description: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5">
+      <div className="min-w-0">
+        <p className="text-[13px] font-medium">{label}</p>
+        <p className="text-xs text-muted-foreground">{description}</p>
+      </div>
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">{children}</div>
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: ReactNode; value: number | undefined }) {
+  return (
+    <div className="rounded-[10px] border bg-card px-3 py-2.5">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="text-lg font-semibold tabular-nums">
+        {value === undefined ? '—' : formatCount(value)}
+      </p>
+    </div>
+  );
+}
+
+type TopCustomer = { _id: string; name: string; pointsBalance: number };
+
+function TopCustomers({ customers }: { customers: TopCustomer[] | undefined }) {
+  return (
+    <section className="flex flex-col gap-2">
+      <SectionHeading title={<Trans>Pelanggan teratas</Trans>} />
+      {customers === undefined ? (
+        <ListSkeleton rows={4} />
+      ) : customers.length === 0 ? (
+        <Empty>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <Award />
+            </EmptyMedia>
+            <EmptyTitle>
+              <Trans>Belum ada anggota.</Trans>
+            </EmptyTitle>
+            <EmptyDescription>
+              <Trans>Pelanggan dengan poin akan muncul di sini.</Trans>
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      ) : (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>
+                <Trans>Nama</Trans>
+              </TableHead>
+              <TableHead className="text-right">
+                <Trans>Poin</Trans>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {customers.map((c) => (
+              <TableRow key={c._id}>
+                <TableCell className="font-medium">{c.name}</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {formatCount(c.pointsBalance)}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </section>
+  );
+}
 
 /** Admin section: a catalog of redeemable rewards (points cost → a fixed
  *  discount). Owner-gated by the backend mutations. */
@@ -171,24 +271,21 @@ function RewardsSection() {
   );
 
   return (
-    <Card>
-      <CardHeader className="flex-row items-center justify-between pb-3">
-        <CardTitle className="text-base font-semibold">
-          <Trans>Reward</Trans>
-        </CardTitle>
-        <Button type="button" size="sm" onClick={openCreate}>
+    <section className="flex flex-col gap-2">
+      <SectionHeading title={<Trans>Reward</Trans>}>
+        {/* The table puts its filter and display buttons here. */}
+        <div id="table-tools" />
+        <Button type="button" variant="outline" size="sm" className="h-7" onClick={openCreate}>
           <Plus />
           <Trans>Tambah reward</Trans>
         </Button>
-      </CardHeader>
-      <CardContent>
-        <DataTable
-          columns={columns}
-          data={rewards}
-          emptyState={emptyState}
-          initialSort={[{ id: 'pointsCost', desc: false }]}
-        />
-      </CardContent>
+      </SectionHeading>
+      <DataTable
+        columns={columns}
+        data={rewards}
+        emptyState={emptyState}
+        initialSort={[{ id: 'pointsCost', desc: false }]}
+      />
 
       <RewardFormDialog
         open={formOpen}
@@ -223,7 +320,7 @@ function RewardsSection() {
           }
         }}
       />
-    </Card>
+    </section>
   );
 }
 
@@ -296,61 +393,50 @@ function LoyaltyPage() {
   }
 
   return (
-    <main className="p-6">
-      <PageHeader
-        title={<Trans>Loyalitas</Trans>}
-        description={<Trans>Atur program poin dan lihat ringkasannya.</Trans>}
-      />
+    <main className="p-4">
+      <PageHeader title={<Trans>Loyalitas</Trans>} />
 
-      <div className="max-w-2xl space-y-6">
-        {/* ---------------------------------------------------------------- */}
-        {/* Program config                                                    */}
-        {/* ---------------------------------------------------------------- */}
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+        <div className="grid grid-cols-2 gap-3">
+          <Stat label={<Trans>Anggota</Trans>} value={stats?.memberCount} />
+          <Stat label={<Trans>Poin beredar</Trans>} value={stats?.pointsOutstanding} />
+        </div>
+
         {config === undefined || !draft ? (
           <FormSkeleton rows={4} />
         ) : (
           <>
-            <SettingsSection
-              title={<Trans>Program poin</Trans>}
-              description={<Trans>Atur cara pelanggan memperoleh dan menukar poin.</Trans>}
-            >
-              <FieldGroup>
-                <SettingRow
+            <section className="flex flex-col gap-2">
+              <SectionHeading title={<Trans>Program poin</Trans>} />
+              <div className="divide-y rounded-[10px] border bg-card">
+                <Row
                   label={<Trans>Program aktif</Trans>}
                   description={<Trans>Jika nonaktif, pelanggan tidak memperoleh poin.</Trans>}
-                  control={
-                    <Switch
-                      checked={draft.enabled}
-                      onCheckedChange={(checked) => patch({ enabled: checked })}
-                    />
-                  }
-                />
+                >
+                  <Switch
+                    aria-label={t`Program aktif`}
+                    checked={draft.enabled}
+                    onCheckedChange={(checked) => patch({ enabled: checked })}
+                  />
+                </Row>
 
-                <RowSep />
-
-                <SettingRow
+                <Row
                   label={<Trans>Perolehan poin</Trans>}
                   description={<Trans>1 poin per {formatIDR(draft.earnRatePerIDR)} belanja.</Trans>}
-                  control={
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-sm text-muted-foreground">
-                        <Trans>1 poin / Rp</Trans>
-                      </span>
-                      <Input
-                        type="number"
-                        min={1}
-                        step={1}
-                        value={draft.earnRatePerIDR}
-                        onChange={(e) => patch({ earnRatePerIDR: toInt(e.target.value) })}
-                        className="w-28"
-                      />
-                    </div>
-                  }
-                />
+                >
+                  <Trans>1 poin / Rp</Trans>
+                  <Input
+                    type="number"
+                    min={1}
+                    step={1}
+                    value={draft.earnRatePerIDR}
+                    onChange={(e) => patch({ earnRatePerIDR: toInt(e.target.value) })}
+                    className="h-8 w-24"
+                    aria-label={t`Perolehan poin`}
+                  />
+                </Row>
 
-                <RowSep />
-
-                <SettingRow
+                <Row
                   label={<Trans>Penukaran poin</Trans>}
                   description={
                     <Trans>
@@ -358,189 +444,110 @@ function LoyaltyPage() {
                       {formatIDR(draft.redeemBlockIDR)}.
                     </Trans>
                   }
-                  control={
-                    <div className="flex items-center gap-1.5">
-                      <Input
-                        type="number"
-                        min={1}
-                        step={1}
-                        value={draft.redeemBlockPoints}
-                        onChange={(e) => patch({ redeemBlockPoints: toInt(e.target.value) })}
-                        className="w-24"
-                        aria-label={t`Jumlah poin`}
-                      />
-                      <span className="text-sm text-muted-foreground">
-                        <Trans>poin = Rp</Trans>
-                      </span>
-                      <Input
-                        type="number"
-                        min={1}
-                        step={1}
-                        value={draft.redeemBlockIDR}
-                        onChange={(e) => patch({ redeemBlockIDR: toInt(e.target.value) })}
-                        className="w-28"
-                        aria-label={t`Nilai rupiah`}
-                      />
-                    </div>
-                  }
-                />
-              </FieldGroup>
-
-              {/* ------------------------------------------------------------ */}
-              {/* Tiers                                                         */}
-              {/* ------------------------------------------------------------ */}
-              <div className="mt-6 border-t pt-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-sm font-medium">
-                      <Trans>Tier</Trans>
-                    </h3>
-                    <p className="text-sm text-muted-foreground">
-                      <Trans>Pelanggan dengan belanja lebih tinggi memperoleh pengali poin.</Trans>
-                    </p>
-                  </div>
-                  <Button type="button" variant="outline" size="sm" onClick={addTier}>
-                    <Trans>+ Tambah tier</Trans>
-                  </Button>
-                </div>
-
-                {draft.tiers.length > 0 && (
-                  <div className="mt-3 space-y-2">
-                    {draft.tiers.map((tier, index) => (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: tier rows are positional draft state with no stable id
-                      <div key={index} className="flex items-center gap-2">
-                        <Input
-                          value={tier.name}
-                          onChange={(e) => patchTier(index, { name: e.target.value })}
-                          placeholder={t`Nama tier`}
-                          aria-label={t`Nama tier`}
-                          className="flex-1"
-                        />
-                        <Input
-                          type="number"
-                          min={0}
-                          step={1}
-                          value={tier.minSpendIDR}
-                          onChange={(e) => patchTier(index, { minSpendIDR: toInt(e.target.value) })}
-                          aria-label={t`Belanja minimum`}
-                          className="w-32"
-                        />
-                        <Input
-                          type="number"
-                          min={1}
-                          step="0.1"
-                          value={tier.earnMultiplier}
-                          onChange={(e) =>
-                            patchTier(index, { earnMultiplier: toFloat(e.target.value) })
-                          }
-                          aria-label={t`Pengali poin`}
-                          className="w-20"
-                        />
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => removeTier(index)}
-                          aria-label={t`Hapus tier`}
-                        >
-                          <X />
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                >
+                  <Input
+                    type="number"
+                    min={1}
+                    step={1}
+                    value={draft.redeemBlockPoints}
+                    onChange={(e) => patch({ redeemBlockPoints: toInt(e.target.value) })}
+                    className="h-8 w-20"
+                    aria-label={t`Jumlah poin`}
+                  />
+                  <Trans>poin = Rp</Trans>
+                  <Input
+                    type="number"
+                    min={1}
+                    step={1}
+                    value={draft.redeemBlockIDR}
+                    onChange={(e) => patch({ redeemBlockIDR: toInt(e.target.value) })}
+                    className="h-8 w-24"
+                    aria-label={t`Nilai rupiah`}
+                  />
+                </Row>
               </div>
-            </SettingsSection>
+            </section>
 
-            <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
+            <section className="flex flex-col gap-2">
+              <SectionHeading
+                title={<Trans>Tier</Trans>}
+                description={
+                  <Trans>Pelanggan dengan belanja lebih tinggi memperoleh pengali poin.</Trans>
+                }
+              >
+                <Button type="button" variant="outline" size="sm" className="h-7" onClick={addTier}>
+                  <Plus />
+                  <Trans>Tambah tier</Trans>
+                </Button>
+              </SectionHeading>
+
+              {draft.tiers.length > 0 ? (
+                <div className="flex flex-col gap-2 rounded-[10px] border bg-card p-2">
+                  <div aria-hidden className="flex gap-2 px-1 text-xs text-muted-foreground">
+                    <span className="flex-1">
+                      <Trans>Nama tier</Trans>
+                    </span>
+                    <span className="w-28">
+                      <Trans>Belanja minimum</Trans>
+                    </span>
+                    <span className="w-20">
+                      <Trans>Pengali poin</Trans>
+                    </span>
+                    <span className="w-7" />
+                  </div>
+                  {draft.tiers.map((tier, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: tier rows are positional draft state with no stable id
+                    <div key={index} className="flex items-center gap-2">
+                      <Input
+                        value={tier.name}
+                        onChange={(e) => patchTier(index, { name: e.target.value })}
+                        placeholder={t`Nama tier`}
+                        aria-label={t`Nama tier`}
+                        className="h-8 flex-1"
+                      />
+                      <Input
+                        type="number"
+                        min={0}
+                        step={1}
+                        value={tier.minSpendIDR}
+                        onChange={(e) => patchTier(index, { minSpendIDR: toInt(e.target.value) })}
+                        aria-label={t`Belanja minimum`}
+                        className="h-8 w-28"
+                      />
+                      <Input
+                        type="number"
+                        min={1}
+                        step="0.1"
+                        value={tier.earnMultiplier}
+                        onChange={(e) =>
+                          patchTier(index, { earnMultiplier: toFloat(e.target.value) })
+                        }
+                        aria-label={t`Pengali poin`}
+                        className="h-8 w-20"
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="size-7 text-muted-foreground"
+                        onClick={() => removeTier(index)}
+                        aria-label={t`Hapus tier`}
+                      >
+                        <X />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </section>
           </>
         )}
 
-        {/* ---------------------------------------------------------------- */}
-        {/* Rewards                                                           */}
-        {/* ---------------------------------------------------------------- */}
         <RewardsSection />
 
-        {/* ---------------------------------------------------------------- */}
-        {/* Stats                                                             */}
-        {/* ---------------------------------------------------------------- */}
-        <div className="grid grid-cols-2 gap-4">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                <Trans>Anggota</Trans>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold tabular-nums">
-                {stats ? formatCount(stats.memberCount) : '—'}
-              </p>
-            </CardContent>
-          </Card>
+        <TopCustomers customers={stats?.topCustomers} />
 
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                <Trans>Poin beredar</Trans>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold tabular-nums">
-                {stats ? formatCount(stats.pointsOutstanding) : '—'}
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold">
-              <Trans>Pelanggan teratas</Trans>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {stats === undefined ? (
-              <ListSkeleton rows={4} />
-            ) : stats.topCustomers.length === 0 ? (
-              <Empty>
-                <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <Award />
-                  </EmptyMedia>
-                  <EmptyTitle>
-                    <Trans>Belum ada anggota.</Trans>
-                  </EmptyTitle>
-                  <EmptyDescription>
-                    <Trans>Pelanggan dengan poin akan muncul di sini.</Trans>
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
-            ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>
-                      <Trans>Nama</Trans>
-                    </TableHead>
-                    <TableHead className="text-right">
-                      <Trans>Poin</Trans>
-                    </TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {stats.topCustomers.map((c) => (
-                    <TableRow key={c._id}>
-                      <TableCell className="font-medium">{c.name}</TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {formatCount(c.pointsBalance)}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            )}
-          </CardContent>
-        </Card>
+        {draft ? <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} /> : null}
       </div>
     </main>
   );

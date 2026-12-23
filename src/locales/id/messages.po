@@ -332,8 +332,8 @@ msgid "+ Tambah baris"
 msgstr "+ Tambah baris"
 
 #: src/routes/_pos/loyalty.tsx
-msgid "+ Tambah tier"
-msgstr "+ Tambah tier"
+#~ msgid "+ Tambah tier"
+#~ msgstr "+ Tambah tier"
 
 #. placeholder {0}: data.count - data.items.length
 #: src/components/billing-health.tsx
@@ -800,8 +800,8 @@ msgid "atau pilih promo"
 msgstr "atau pilih promo"
 
 #: src/routes/_pos/loyalty.tsx
-msgid "Atur cara pelanggan memperoleh dan menukar poin."
-msgstr "Atur cara pelanggan memperoleh dan menukar poin."
+#~ msgid "Atur cara pelanggan memperoleh dan menukar poin."
+#~ msgstr "Atur cara pelanggan memperoleh dan menukar poin."
 
 #: src/routes/_pos/settings/receipt.tsx
 msgid "Atur isi struk, ukuran kertas, dan printer."
@@ -836,8 +836,8 @@ msgid "Atur PIN Pemilik"
 msgstr "Atur PIN Pemilik"
 
 #: src/routes/_pos/loyalty.tsx
-msgid "Atur program poin dan lihat ringkasannya."
-msgstr "Atur program poin dan lihat ringkasannya."
+#~ msgid "Atur program poin dan lihat ringkasannya."
+#~ msgstr "Atur program poin dan lihat ringkasannya."
 
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Atur promo, diskon manual, dan biaya layanan."
@@ -7537,6 +7537,10 @@ msgstr "Tambah saldo kartu."
 #: src/components/sale/split-payment-dialog.tsx
 msgid "Tambah tender"
 msgstr "Tambah tender"
+
+#: src/routes/_pos/loyalty.tsx
+msgid "Tambah tier"
+msgstr "Tambah tier"
 
 #: src/components/menu/item-edit-form.tsx
 msgid "Tambah varian"
