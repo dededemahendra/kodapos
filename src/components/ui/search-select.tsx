@@ -1,6 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Check, ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Command,
   CommandEmpty,
@@ -30,6 +30,7 @@ export function SearchSelect({
 }) {
   const { t } = useLingui();
   const [open, setOpen] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
   const selected = options.find((o) => o.value === value);
 
   return (
@@ -53,8 +54,13 @@ export function SearchSelect({
         <Command
           filter={(_, search, words) => (matchesSearch(words?.join(' ') ?? '', search) ? 1 : 0)}
         >
-          <CommandInput placeholder={t`Cari…`} className="h-8 py-1 text-[13px]" />
-          <CommandList className="max-h-56 p-1">
+          <CommandInput
+            placeholder={t`Cari…`}
+            className="h-8 py-1 text-[13px]"
+            // A new search starts from the top, or the best match can be scrolled past.
+            onValueChange={() => requestAnimationFrame(() => list.current?.scrollTo({ top: 0 }))}
+          />
+          <CommandList ref={list} className="max-h-56 p-1">
             <CommandEmpty>
               <Trans>Tidak ada yang cocok.</Trans>
             </CommandEmpty>
