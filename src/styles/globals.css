@@ -13,7 +13,7 @@
    register, sign-in and public pages have no panel and keep their own sizes. */
 @custom-variant compact {
   @media (min-width: 768px) {
-    &:where([data-app-panel] *, body:has([data-app-panel]) [role='dialog'] *, body:has([data-app-panel]) [role='menu'] *, body:has([data-app-panel]) [role='listbox'] *) {
+    &:where([data-app-panel] *, body:has([data-app-panel]) [role='dialog'] *, body:has([data-app-panel]) [role='alertdialog'] *, body:has([data-app-panel]) [role='menu'] *, body:has([data-app-panel]) [role='listbox'] *) {
       @slot;
     }
   }

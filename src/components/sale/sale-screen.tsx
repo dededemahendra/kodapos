@@ -747,6 +747,7 @@ export function SaleScreen({
               <Trans>Batal</Trans>
             </AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 dispatch({ type: 'clearCart' });
                 setPriceCategoryId(null);

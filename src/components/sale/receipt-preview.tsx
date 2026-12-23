@@ -476,6 +476,7 @@ export function ReceiptPreview({
               <Trans>Batal</Trans>
             </AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               disabled={voiding}
               onClick={async (e) => {
                 e.preventDefault();
