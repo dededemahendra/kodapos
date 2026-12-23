@@ -164,7 +164,7 @@ export function DataTable<T>({
       {slot ? (
         createPortal(tools, slot)
       ) : tools ? (
-        <div className="flex justify-end p-2 pb-0 in-data-app-panel:px-0">{tools}</div>
+        <div className="flex justify-end px-2 pt-2 pb-3 in-data-app-panel:px-0">{tools}</div>
       ) : null}
       <ActiveFilters table={table} filters={filters} onFilters={setFilters} />
       <Table>

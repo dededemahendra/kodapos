@@ -44,3 +44,10 @@ describe('data table filtering', () => {
     expect(filterRows(rows, getters, { kind: [] })).toHaveLength(3);
   });
 });
+
+describe('data table tools row', () => {
+  it('leaves space above the table when there is no toolbar', () => {
+    const table = readFileSync('src/components/ui/data-table.tsx', 'utf8');
+    expect(table).toContain('flex justify-end px-2 pt-2 pb-3');
+  });
+});
