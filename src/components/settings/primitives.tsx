@@ -20,17 +20,23 @@ export function SettingsPageHeader({
 export function SettingsSection({
   title,
   description,
+  action,
   children,
 }: {
   title: ReactNode;
   description?: ReactNode;
+  /** A control that belongs to the whole group, on the heading's line. */
+  action?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section className="flex flex-col gap-2">
-      <div>
-        <h2 className="text-sm font-medium">{title}</h2>
-        {description && <p className="text-xs text-muted-foreground">{description}</p>}
+      <div className="flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-sm font-medium">{title}</h2>
+          {description && <p className="text-xs text-muted-foreground">{description}</p>}
+        </div>
+        {action}
       </div>
       <div className="rounded-[10px] border bg-card px-4 py-1 text-[13px]">{children}</div>
     </section>

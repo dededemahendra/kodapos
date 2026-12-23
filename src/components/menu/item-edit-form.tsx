@@ -2,13 +2,22 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { api } from 'convex/_generated/api';
 import type { Doc, Id } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
+import { ChevronDown, ChevronUp, ImageIcon, Plus, X } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { ConfirmArchive } from '~/components/menu/confirm-archive';
+import { RowSep, SettingRow, SettingsSection } from '~/components/settings/primitives';
 import { Button } from '~/components/ui/button';
-import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { SearchSelect } from '~/components/ui/search-select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { Switch } from '~/components/ui/switch';
 import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 import { uploadToStorage } from '~/lib/upload';
@@ -149,264 +158,271 @@ export function ItemEditForm(props: ItemEditFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-8 max-w-4xl">
-      <div>
-        <h2 className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
-          <Trans>Dasar</Trans>
-        </h2>
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="name">
-              <Trans>Nama</Trans>
-            </FieldLabel>
-            <Input
-              id="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              maxLength={80}
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="categoryId">
-              <Trans>Kategori</Trans>
-            </FieldLabel>
-            <SearchSelect
-              id="categoryId"
-              value={categoryId}
-              onValueChange={(v) => setCategoryId(v as Id<'categories'>)}
-              placeholder={t`Pilih kategori`}
-              options={(categories ?? []).map((c) => ({ value: c._id, label: c.name }))}
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="priceIDR">
-              <Trans>Harga (Rp)</Trans>
-            </FieldLabel>
-            <Input
-              id="priceIDR"
-              type="number"
-              min="0"
-              step="500"
-              value={priceIDR}
-              onChange={(e) => setPriceIDR(Number(e.target.value))}
-              required
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="barcode">
-              <Trans>Barcode</Trans>
-            </FieldLabel>
-            <Input
-              id="barcode"
-              value={barcode}
-              onChange={(e) => setBarcode(e.target.value)}
-              inputMode="numeric"
-              maxLength={64}
-            />
-            <p className="text-xs text-muted-foreground">
-              <Trans>Pindai atau ketik barcode produk.</Trans>
-            </p>
-          </Field>
-          <Field>
-            <FieldLabel>
-              <Trans>Gambar item</Trans>
-            </FieldLabel>
-            <div className="flex items-center gap-3">
-              {imageUrl ? (
-                <img
-                  src={imageUrl}
-                  alt=""
-                  className="size-16 rounded object-cover border border-border"
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+        <div className="flex min-w-0 flex-col gap-6">
+          <SettingsSection title={<Trans>Dasar</Trans>}>
+            <SettingRow
+              label={<Trans>Nama</Trans>}
+              control={
+                <Input
+                  id="name"
+                  aria-label={t`Nama`}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  maxLength={80}
+                  className="w-64"
                 />
-              ) : (
-                <div className="size-16 rounded bg-muted grid place-items-center text-muted-foreground text-xs">
-                  —
+              }
+            />
+            <RowSep />
+            <SettingRow
+              label={<Trans>Kategori</Trans>}
+              control={
+                <div className="w-64">
+                  <SearchSelect
+                    id="categoryId"
+                    value={categoryId}
+                    onValueChange={(v) => setCategoryId(v as Id<'categories'>)}
+                    placeholder={t`Pilih kategori`}
+                    options={(categories ?? []).map((c) => ({ value: c._id, label: c.name }))}
+                  />
                 </div>
-              )}
-              <input
-                ref={imgRef}
-                type="file"
-                accept="image/*"
-                onChange={onImageChange}
-                className="hidden"
-              />
-              <div className="flex flex-col gap-1">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={uploading}
-                  onClick={() => imgRef.current?.click()}
-                >
-                  {uploading ? <Spinner data-icon="inline-start" /> : null}
-                  {imageStorageId ? <Trans>Ganti gambar</Trans> : <Trans>Unggah gambar</Trans>}
-                </Button>
-                {imageStorageId ? (
-                  <Button type="button" variant="ghost" size="sm" onClick={removeImage}>
-                    <Trans>Hapus gambar</Trans>
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-          </Field>
-          {props.itemId !== 'new' && (
-            <Field>
-              <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={isActive}
-                  onChange={(e) => setIsActive(e.target.checked)}
-                  className="h-4 w-4"
+              }
+            />
+            <RowSep />
+            <SettingRow
+              label={<Trans>Harga (Rp)</Trans>}
+              control={
+                <Input
+                  id="priceIDR"
+                  aria-label={t`Harga (Rp)`}
+                  type="number"
+                  min="0"
+                  step="500"
+                  value={priceIDR}
+                  onChange={(e) => setPriceIDR(Number(e.target.value))}
+                  required
+                  className="w-64"
                 />
-                <Trans>Aktif (tampil ke kasir)</Trans>
-              </label>
-            </Field>
-          )}
-        </FieldGroup>
-      </div>
+              }
+            />
+            <RowSep />
+            <SettingRow
+              label={<Trans>Barcode</Trans>}
+              description={<Trans>Pindai atau ketik barcode produk.</Trans>}
+              control={
+                <Input
+                  id="barcode"
+                  aria-label={t`Barcode`}
+                  value={barcode}
+                  onChange={(e) => setBarcode(e.target.value)}
+                  inputMode="numeric"
+                  maxLength={64}
+                  className="w-64"
+                />
+              }
+            />
+            <RowSep />
+            <SettingRow
+              label={<Trans>Gambar item</Trans>}
+              control={
+                <div className="flex items-center gap-2">
+                  {imageUrl ? (
+                    <img
+                      src={imageUrl}
+                      alt=""
+                      className="size-12 rounded-[8px] border object-cover"
+                    />
+                  ) : (
+                    <div className="grid size-12 place-items-center rounded-[8px] bg-muted text-muted-foreground">
+                      <ImageIcon className="size-4" />
+                    </div>
+                  )}
+                  <input
+                    ref={imgRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={onImageChange}
+                    className="hidden"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={uploading}
+                    onClick={() => imgRef.current?.click()}
+                  >
+                    {uploading ? <Spinner data-icon="inline-start" /> : null}
+                    {imageStorageId ? <Trans>Ganti gambar</Trans> : <Trans>Unggah gambar</Trans>}
+                  </Button>
+                  {imageStorageId ? (
+                    <Button type="button" variant="ghost" size="sm" onClick={removeImage}>
+                      <Trans>Hapus gambar</Trans>
+                    </Button>
+                  ) : null}
+                </div>
+              }
+            />
+            {props.itemId !== 'new' && (
+              <>
+                <RowSep />
+                <SettingRow
+                  label={<Trans>Aktif (tampil ke kasir)</Trans>}
+                  control={
+                    <Switch
+                      aria-label={t`Aktif (tampil ke kasir)`}
+                      checked={isActive}
+                      onCheckedChange={setIsActive}
+                    />
+                  }
+                />
+              </>
+            )}
+          </SettingsSection>
 
-      <div>
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-xs uppercase tracking-wide text-muted-foreground">
-            <Trans>Grup modifier ({props.attached.length})</Trans>
-          </h2>
-          {props.itemId !== 'new' && availableGroups.length > 0 && (
-            <select
-              defaultValue=""
-              onChange={async (e) => {
-                if (e.target.value && props.itemId !== 'new') {
-                  await attachGroup({
-                    menuItemId: props.itemId,
-                    modifierGroupId: e.target.value as Id<'modifierGroups'>,
-                  });
-                  e.target.value = '';
-                }
-              }}
-              className="text-xs px-2 py-1 border border-border rounded-md bg-background"
+          {props.itemId !== 'new' && (
+            <SettingsSection
+              title={<Trans>Varian ({props.variants.length})</Trans>}
+              description={
+                <Trans>Harga varian menggantikan harga dasar item saat dipilih di kasir.</Trans>
+              }
+              action={
+                <Button type="button" variant="outline" size="sm" onClick={() => void addVariant()}>
+                  <Plus data-icon="inline-start" />
+                  <Trans>Tambah varian</Trans>
+                </Button>
+              }
             >
-              <option value="">{t`+ Pasang grup…`}</option>
-              {availableGroups.map((g) => (
-                <option key={g._id} value={g._id}>
-                  {g.name}
-                </option>
-              ))}
-            </select>
+              {props.variants.length === 0 ? (
+                <p className="py-3 text-xs text-muted-foreground">
+                  <Trans>Belum ada varian. Tambahkan untuk menawarkan pilihan ukuran/harga.</Trans>
+                </p>
+              ) : (
+                <ul className="divide-y">
+                  {props.variants.map((variant) => (
+                    <VariantEditRow
+                      key={variant._id}
+                      variant={variant}
+                      onSave={async (name, priceIDR, barcode) => {
+                        await updateVariant({ id: variant._id, name, priceIDR, barcode });
+                      }}
+                      onAssignBarcode={async () => {
+                        await assignVariantBarcode({ id: variant._id });
+                      }}
+                      onRemove={async () => {
+                        await archiveVariant({ id: variant._id });
+                      }}
+                    />
+                  ))}
+                </ul>
+              )}
+            </SettingsSection>
           )}
         </div>
-        {props.itemId === 'new' ? (
-          <p className="text-sm text-muted-foreground">
-            <Trans>Simpan item dulu untuk memasang grup modifier.</Trans>
-          </p>
-        ) : props.attached.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            <Trans>Belum ada grup terpasang.</Trans>
-          </p>
-        ) : (
-          <ul className="space-y-2">
-            {props.attached.map((a, i) => (
-              <li
-                key={a.group._id}
-                className="border border-border rounded-md p-2 flex items-center gap-2"
-              >
-                <span className="flex-1">
-                  <strong>{a.group.name}</strong>
-                  <span className="text-xs text-muted-foreground ml-2">
-                    {a.group.required ? t`wajib` : t`opsional`} · {a.group.minSelect}/
-                    {a.group.maxSelect}
-                  </span>
-                </span>
-                <button
-                  type="button"
-                  disabled={i === 0}
-                  onClick={() =>
-                    props.itemId !== 'new' &&
-                    reorderGroup({
-                      menuItemId: props.itemId,
-                      modifierGroupId: a.group._id,
-                      direction: 'up',
-                    })
-                  }
-                  aria-label={t`Naikkan urutan`}
-                  className="px-1 disabled:opacity-30"
-                >
-                  ▲
-                </button>
-                <button
-                  type="button"
-                  disabled={i === props.attached.length - 1}
-                  onClick={() =>
-                    props.itemId !== 'new' &&
-                    reorderGroup({
-                      menuItemId: props.itemId,
-                      modifierGroupId: a.group._id,
-                      direction: 'down',
-                    })
-                  }
-                  aria-label={t`Turunkan urutan`}
-                  className="px-1 disabled:opacity-30"
-                >
-                  ▼
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    props.itemId !== 'new' &&
-                    detachGroup({
-                      menuItemId: props.itemId,
-                      modifierGroupId: a.group._id,
-                    })
-                  }
-                  className="text-xs text-destructive hover:underline"
-                >
-                  <Trans>Lepas</Trans>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
 
-      {props.itemId !== 'new' && (
-        <div className="col-span-2 mt-4 pt-4 border-t border-border">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-xs uppercase tracking-wide text-muted-foreground">
-              <Trans>Varian ({props.variants.length})</Trans>
-            </h2>
-            <Button type="button" variant="outline" size="sm" onClick={() => void addVariant()}>
-              + <Trans>Tambah varian</Trans>
-            </Button>
-          </div>
-          <p className="text-xs text-muted-foreground mb-3">
-            <Trans>Harga varian menggantikan harga dasar item saat dipilih di kasir.</Trans>
-          </p>
-          {props.variants.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              <Trans>Belum ada varian. Tambahkan untuk menawarkan pilihan ukuran/harga.</Trans>
+        <SettingsSection title={<Trans>Grup modifier ({props.attached.length})</Trans>}>
+          {props.itemId === 'new' ? (
+            <p className="py-3 text-xs text-muted-foreground">
+              <Trans>Simpan item dulu untuk memasang grup modifier.</Trans>
+            </p>
+          ) : props.attached.length === 0 ? (
+            <p className="py-3 text-xs text-muted-foreground">
+              <Trans>Belum ada grup terpasang.</Trans>
             </p>
           ) : (
-            <ul className="space-y-2 max-w-xl">
-              {props.variants.map((variant) => (
-                <VariantEditRow
-                  key={variant._id}
-                  variant={variant}
-                  onSave={async (name, priceIDR, barcode) => {
-                    await updateVariant({ id: variant._id, name, priceIDR, barcode });
-                  }}
-                  onAssignBarcode={async () => {
-                    await assignVariantBarcode({ id: variant._id });
-                  }}
-                  onRemove={async () => {
-                    await archiveVariant({ id: variant._id });
-                  }}
-                />
+            <ul className="divide-y">
+              {props.attached.map((a, i) => (
+                <li key={a.group._id} className="flex items-center gap-1 py-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[13px] font-medium">{a.group.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {a.group.required ? t`wajib` : t`opsional`} · {a.group.minSelect}/
+                      {a.group.maxSelect}
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    disabled={i === 0}
+                    onClick={() =>
+                      props.itemId !== 'new' &&
+                      reorderGroup({
+                        menuItemId: props.itemId,
+                        modifierGroupId: a.group._id,
+                        direction: 'up',
+                      })
+                    }
+                    aria-label={t`Naikkan urutan`}
+                  >
+                    <ChevronUp />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    disabled={i === props.attached.length - 1}
+                    onClick={() =>
+                      props.itemId !== 'new' &&
+                      reorderGroup({
+                        menuItemId: props.itemId,
+                        modifierGroupId: a.group._id,
+                        direction: 'down',
+                      })
+                    }
+                    aria-label={t`Turunkan urutan`}
+                  >
+                    <ChevronDown />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="text-destructive"
+                    onClick={() =>
+                      props.itemId !== 'new' &&
+                      detachGroup({ menuItemId: props.itemId, modifierGroupId: a.group._id })
+                    }
+                  >
+                    <Trans>Lepas</Trans>
+                  </Button>
+                </li>
               ))}
             </ul>
           )}
-        </div>
-      )}
+          {props.itemId !== 'new' && availableGroups.length > 0 && (
+            <div className="border-t py-3">
+              <Select
+                // Always empty: picking a group attaches it, it is not a value.
+                value=""
+                onValueChange={async (id) => {
+                  if (id && props.itemId !== 'new') {
+                    await attachGroup({
+                      menuItemId: props.itemId,
+                      modifierGroupId: id as Id<'modifierGroups'>,
+                    });
+                  }
+                }}
+              >
+                <SelectTrigger className="h-8 w-full text-[13px]" aria-label={t`+ Pasang grup…`}>
+                  <SelectValue placeholder={t`+ Pasang grup…`} />
+                </SelectTrigger>
+                <SelectContent>
+                  {availableGroups.map((g) => (
+                    <SelectItem key={g._id} value={g._id}>
+                      {g.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+        </SettingsSection>
+      </div>
 
-      <div className="col-span-2 flex justify-between items-center mt-4 pt-4 border-t border-border">
+      <div className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t bg-background/95 py-3 backdrop-blur">
         <div>
           {props.itemId !== 'new' && (
             <ConfirmArchive
@@ -418,19 +434,17 @@ export function ItemEditForm(props: ItemEditFormProps) {
                 props.onSaved(props.itemId);
               }}
               trigger={
-                <button type="button" className="text-sm text-destructive hover:underline">
+                <Button type="button" variant="ghost" className="text-destructive">
                   <Trans>Arsipkan item</Trans>
-                </button>
+                </Button>
               }
             />
           )}
         </div>
-        <div className="flex gap-2">
-          <Button type="submit" disabled={submitting}>
-            {submitting && <Spinner data-icon="inline-start" />}
-            {submitting ? <Trans>Menyimpan…</Trans> : <Trans>Simpan</Trans>}
-          </Button>
-        </div>
+        <Button type="submit" disabled={submitting}>
+          {submitting && <Spinner data-icon="inline-start" />}
+          {submitting ? <Trans>Menyimpan…</Trans> : <Trans>Simpan</Trans>}
+        </Button>
       </div>
     </form>
   );
@@ -498,14 +512,14 @@ function VariantEditRow(props: {
   }
 
   return (
-    <li className="flex items-center gap-2">
+    <li className="flex flex-wrap items-center gap-2 py-2">
       <Input
         value={name}
         onChange={(e) => setName(e.target.value)}
         onBlur={() => void commit()}
         maxLength={24}
         aria-label={t`Nama varian`}
-        className="flex-1"
+        className="min-w-40 flex-1"
       />
       <Input
         type="number"
@@ -541,13 +555,15 @@ function VariantEditRow(props: {
         name={props.variant.name}
         onConfirm={() => void remove()}
         trigger={
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon-sm"
             aria-label={t`Hapus varian`}
-            className="px-2 text-destructive hover:underline"
+            className="text-destructive"
           >
-            ✕
-          </button>
+            <X />
+          </Button>
         }
       />
     </li>

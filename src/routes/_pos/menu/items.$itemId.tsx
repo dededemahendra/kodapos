@@ -48,7 +48,7 @@ function ItemEditPage() {
         </Link>{' '}
         › {isNew ? <Trans>Baru</Trans> : detail?.item.name}
       </div>
-      <h1 className="text-xl font-bold mb-4">
+      <h1 className="mb-4 text-xl font-semibold">
         {isNew ? <Trans>Item baru</Trans> : detail?.item.name}
       </h1>
       <ItemEditForm
@@ -69,7 +69,11 @@ function ItemEditPage() {
         variants={detail?.variants ?? []}
         onSaved={() => navigate({ to: '/menu' })}
       />
-      {!isNew ? <RecipeEditor menuItemId={itemId as Id<'menuItems'>} /> : null}
+      {!isNew ? (
+        <div className="mt-6">
+          <RecipeEditor menuItemId={itemId as Id<'menuItems'>} />
+        </div>
+      ) : null}
     </div>
   );
 }

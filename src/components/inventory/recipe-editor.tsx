@@ -4,6 +4,7 @@ import type { Doc, Id } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useMemo, useState } from 'react';
 import { IngredientPicker } from '~/components/inventory/ingredient-picker';
+import { SettingsSection } from '~/components/settings/primitives';
 import { Button } from '~/components/ui/button';
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
@@ -107,108 +108,108 @@ export function RecipeEditor({ menuItemId }: { menuItemId: Id<'menuItems'> }) {
   }
 
   return (
-    <section className="mt-10 pt-6 border-t border-border">
-      <div className="flex items-baseline justify-between mb-3">
-        <h2 className="text-lg font-bold">
-          <Trans>Resep</Trans>
-        </h2>
-        <span className="text-sm text-muted-foreground">
-          ≈ <span className="font-semibold tabular-nums">{formatIDR(Math.round(costPreview))}</span>{' '}
-          / <Trans>porsi</Trans>
+    <SettingsSection
+      title={<Trans>Resep</Trans>}
+      action={
+        <span className="text-xs text-muted-foreground">
+          ≈ <span className="font-medium tabular-nums">{formatIDR(Math.round(costPreview))}</span> /{' '}
+          <Trans>porsi</Trans>
         </span>
-      </div>
+      }
+    >
+      <div className="py-3">
+        {recipe === undefined || ingredients === undefined ? (
+          <p className="text-muted-foreground">
+            <Trans>Memuat…</Trans>
+          </p>
+        ) : (
+          <>
+            {lines.length === 0 ? (
+              <p className="mb-3 text-xs text-muted-foreground">
+                <Trans>
+                  Belum ada resep. Item tetap bisa dijual, tapi stok bahan tidak berkurang otomatis.
+                </Trans>
+              </p>
+            ) : (
+              <FieldGroup>
+                {lines.map((line) => (
+                  <div key={line.key} className="flex items-end gap-2">
+                    <div className="flex-1">
+                      <Field>
+                        <FieldLabel>
+                          <Trans>Bahan</Trans>
+                        </FieldLabel>
+                        <IngredientPicker
+                          value={line.ingredientId}
+                          onChange={(id) => patchLine(line.key, { ingredientId: id })}
+                        />
+                      </Field>
+                    </div>
+                    <div className="w-28">
+                      <Field>
+                        <FieldLabel htmlFor={`recipe-qty-${line.key}`}>
+                          <Trans>Jumlah</Trans>
+                        </FieldLabel>
+                        <Input
+                          id={`recipe-qty-${line.key}`}
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={line.qty}
+                          onChange={(e) => patchLine(line.key, { qty: e.target.value })}
+                        />
+                      </Field>
+                    </div>
+                    <div className="w-24">
+                      <Field>
+                        <FieldLabel htmlFor={`recipe-wastage-${line.key}`}>
+                          <Trans>Susut</Trans>
+                        </FieldLabel>
+                        <Input
+                          id={`recipe-wastage-${line.key}`}
+                          type="number"
+                          min="1"
+                          max="5"
+                          step="0.1"
+                          value={line.wastageFactor}
+                          onChange={(e) => patchLine(line.key, { wastageFactor: e.target.value })}
+                        />
+                      </Field>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeLine(line.key)}
+                      className="mb-1"
+                      aria-label={t`Hapus baris`}
+                    >
+                      ×
+                    </Button>
+                  </div>
+                ))}
+              </FieldGroup>
+            )}
 
-      {recipe === undefined || ingredients === undefined ? (
-        <p className="text-muted-foreground">
-          <Trans>Memuat…</Trans>
-        </p>
-      ) : (
-        <>
-          {lines.length === 0 ? (
-            <p className="text-muted-foreground text-sm mb-3">
-              <Trans>
-                Belum ada resep. Item tetap bisa dijual, tapi stok bahan tidak berkurang otomatis.
-              </Trans>
-            </p>
-          ) : (
-            <FieldGroup>
-              {lines.map((line) => (
-                <div key={line.key} className="flex items-end gap-2">
-                  <div className="flex-1">
-                    <Field>
-                      <FieldLabel>
-                        <Trans>Bahan</Trans>
-                      </FieldLabel>
-                      <IngredientPicker
-                        value={line.ingredientId}
-                        onChange={(id) => patchLine(line.key, { ingredientId: id })}
-                      />
-                    </Field>
-                  </div>
-                  <div className="w-28">
-                    <Field>
-                      <FieldLabel htmlFor={`recipe-qty-${line.key}`}>
-                        <Trans>Jumlah</Trans>
-                      </FieldLabel>
-                      <Input
-                        id={`recipe-qty-${line.key}`}
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={line.qty}
-                        onChange={(e) => patchLine(line.key, { qty: e.target.value })}
-                      />
-                    </Field>
-                  </div>
-                  <div className="w-24">
-                    <Field>
-                      <FieldLabel htmlFor={`recipe-wastage-${line.key}`}>
-                        <Trans>Susut</Trans>
-                      </FieldLabel>
-                      <Input
-                        id={`recipe-wastage-${line.key}`}
-                        type="number"
-                        min="1"
-                        max="5"
-                        step="0.1"
-                        value={line.wastageFactor}
-                        onChange={(e) => patchLine(line.key, { wastageFactor: e.target.value })}
-                      />
-                    </Field>
-                  </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeLine(line.key)}
-                    className="mb-1"
-                    aria-label={t`Hapus baris`}
-                  >
-                    ×
-                  </Button>
-                </div>
-              ))}
-            </FieldGroup>
-          )}
-
-          <div className="flex items-center gap-2 mt-4">
-            <Button type="button" variant="outline" onClick={addLine}>
-              + <Trans>Tambah bahan</Trans>
-            </Button>
-            <div className="ml-auto flex items-center gap-3">
-              {savedAt ? (
-                <span className="text-xs text-success">
-                  <Trans>Tersimpan.</Trans>
-                </span>
-              ) : null}
-              <Button type="button" onClick={save} disabled={submitting}>
-                {submitting && <Spinner data-icon="inline-start" />}
-                {submitting ? <Trans>Menyimpan…</Trans> : <Trans>Simpan resep</Trans>}
+            <div className="flex items-center gap-2 mt-4">
+              <Button type="button" variant="outline" onClick={addLine}>
+                + <Trans>Tambah bahan</Trans>
               </Button>
+              <div className="ml-auto flex items-center gap-3">
+                {savedAt ? (
+                  <span className="text-xs text-success">
+                    <Trans>Tersimpan.</Trans>
+                  </span>
+                ) : null}
+                <Button type="button" onClick={save} disabled={submitting}>
+                  {submitting && <Spinner data-icon="inline-start" />}
+                  {submitting ? <Trans>Menyimpan…</Trans> : <Trans>Simpan resep</Trans>}
+                </Button>
+              </div>
             </div>
-          </div>
-        </>
-      )}
-    </section>
+          </>
+        )}
+      </div>
+    </SettingsSection>
   );
 }
