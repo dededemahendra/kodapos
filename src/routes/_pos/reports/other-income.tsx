@@ -55,6 +55,7 @@ function OtherIncomeReport() {
       },
       {
         accessorKey: 'source',
+        meta: { filter: (r) => r.source },
         header: () => <Trans>Sumber</Trans>,
         cell: ({ row }) => <span className="text-sm">{row.original.source}</span>,
       },

@@ -115,6 +115,7 @@ function PromosInner() {
       },
       {
         id: 'type',
+        meta: { filter: (r) => (r.type === 'percent' ? t`Persen` : t`Nominal`) },
         enableSorting: false,
         header: () => <Trans>Tipe</Trans>,
         cell: ({ row }) =>
@@ -139,6 +140,14 @@ function PromosInner() {
       },
       {
         id: 'code',
+        meta: {
+          filter: (r) =>
+            r.scope === 'item'
+              ? t({ message: 'Item', context: 'promo scope badge' })
+              : r.scope === 'category'
+                ? t`Kategori`
+                : t`Order`,
+        },
         enableSorting: false,
         header: () => <Trans>Kode & cakupan</Trans>,
         cell: ({ row }) => {
@@ -169,6 +178,7 @@ function PromosInner() {
       },
       {
         id: 'status',
+        meta: { filter: (r) => (r.archived ? t`Arsip` : t`Aktif`) },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) =>

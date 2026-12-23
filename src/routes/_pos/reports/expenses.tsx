@@ -74,6 +74,16 @@ function ExpensesReport() {
       },
       {
         accessorKey: 'category',
+        meta: {
+          filter: (r) =>
+            ({
+              rent: t`Sewa`,
+              utilities: t`Utilitas`,
+              supplies: t`Perlengkapan`,
+              salary: t`Gaji`,
+              other: t`Lainnya`,
+            })[r.category],
+        },
         header: () => <Trans>Kategori</Trans>,
         cell: ({ row }) => <Badge variant="secondary">{catLabel(row.original.category)}</Badge>,
       },
@@ -110,7 +120,7 @@ function ExpensesReport() {
         ),
       },
     ],
-    []
+    [t]
   );
 
   function exportCSV() {

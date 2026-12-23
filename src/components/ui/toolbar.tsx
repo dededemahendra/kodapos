@@ -54,11 +54,11 @@ export function Toolbar({
           </button>
         ))}
       </div>
-      {children ? (
-        <div className="ml-auto in-data-app-panel:[&_button[role=combobox]]:h-[28px] in-data-app-panel:[&_button[role=combobox]]:rounded-full in-data-app-panel:[&_button[role=combobox]]:text-[12px]">
-          {children}
-        </div>
-      ) : null}
+      <div className="ml-auto flex items-center gap-[8px] in-data-app-panel:[&_button[role=combobox]]:h-[28px] in-data-app-panel:[&_button[role=combobox]]:rounded-full in-data-app-panel:[&_button[role=combobox]]:text-[12px]">
+        {children}
+        {/* The table below puts its filter and display buttons here. */}
+        <div id="table-tools" />
+      </div>
     </div>
   );
 }

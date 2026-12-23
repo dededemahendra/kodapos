@@ -150,6 +150,7 @@ function InventoryIndex() {
       },
       {
         id: 'status',
+        meta: { filter: (r) => (r.archived ? t`Arsip` : isLow(r) ? t`Rendah` : t`Aktif`) },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) => {

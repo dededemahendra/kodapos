@@ -84,6 +84,7 @@ function AdjustmentsPage() {
       },
       {
         accessorKey: 'ingredientName',
+        meta: { filter: (r) => r.ingredientName },
         enableSorting: false,
         header: () => <Trans>Bahan</Trans>,
         cell: ({ row }) => row.original.ingredientName,

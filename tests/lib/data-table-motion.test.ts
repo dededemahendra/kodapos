@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { rowId } from '../../src/components/ui/data-table-state';
+import { filterOptions, filterRows, rowId } from '../../src/components/ui/data-table-state';
 
 const table = readFileSync(resolve(__dirname, '../../src/components/ui/data-table.tsx'), 'utf8');
 
@@ -16,5 +16,31 @@ describe('data table row motion', () => {
     expect(table).toContain('<MotionConfig reducedMotion="user">');
     expect(table).toContain('layout="position"');
     expect(table).toContain('initial={{ opacity: 0 }}');
+  });
+});
+
+describe('data table filtering', () => {
+  const rows = [
+    { kind: 'Kopi', state: 'Aktif' },
+    { kind: 'Teh', state: 'Aktif' },
+    { kind: 'Kopi', state: 'Habis' },
+  ];
+  const getters = {
+    kind: (r: (typeof rows)[number]) => r.kind,
+    state: (r: (typeof rows)[number]) => r.state,
+  };
+
+  it('offers each value once, in order, with how many rows have it', () => {
+    expect(filterOptions(rows, getters.kind)).toEqual([
+      { value: 'Kopi', count: 2 },
+      { value: 'Teh', count: 1 },
+    ]);
+  });
+
+  it('keeps rows matching any value of a column, and every filtered column', () => {
+    expect(filterRows(rows, getters, {})).toHaveLength(3);
+    expect(filterRows(rows, getters, { kind: ['Kopi', 'Teh'] })).toHaveLength(3);
+    expect(filterRows(rows, getters, { kind: ['Kopi'], state: ['Aktif'] })).toEqual([rows[0]]);
+    expect(filterRows(rows, getters, { kind: [] })).toHaveLength(3);
   });
 });

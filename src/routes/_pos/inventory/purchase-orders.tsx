@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
 import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
@@ -70,6 +70,7 @@ function PurchaseOrdersPage() {
   const [selectedId, setSelectedId] = useState<Id<'purchaseOrders'> | null>(null);
   const rows = useQuery(api.purchaseOrders.list, {}) as PoRow[] | undefined;
 
+  const { t } = useLingui();
   const columns = useMemo<ColumnDef<PoRow, unknown>[]>(
     () => [
       {
@@ -88,6 +89,16 @@ function PurchaseOrdersPage() {
       },
       {
         accessorKey: 'status',
+        meta: {
+          filter: (r) =>
+            r.status === 'open'
+              ? t`Terbuka`
+              : r.status === 'partial'
+                ? t`Sebagian`
+                : r.status === 'received'
+                  ? t`Diterima`
+                  : t`Dibatalkan`,
+        },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) => <StatusCell status={row.original.status} />,
@@ -116,7 +127,7 @@ function PurchaseOrdersPage() {
         ),
       },
     ],
-    []
+    [t]
   );
 
   const emptyState = (

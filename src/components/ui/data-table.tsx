@@ -6,8 +6,10 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   type Row,
+  type RowData,
   type SortingState,
   useReactTable,
+  type VisibilityState,
 } from '@tanstack/react-table';
 import {
   ChevronDown,
@@ -19,7 +21,8 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '~/components/ui/button';
 import {
   Select,
@@ -37,8 +40,36 @@ import {
   TableHeader,
   TableRow,
 } from '~/components/ui/table';
+import { ActiveFilters, TableTools } from '~/components/ui/table-tools';
 import { cn } from '~/lib/utils';
-import { rowId, tableViewState } from './data-table-state';
+import { type Filters, filterRows, rowId, tableViewState } from './data-table-state';
+
+declare module '@tanstack/react-table' {
+  interface ColumnMeta<TData extends RowData, TValue> {
+    /** Set to offer this column as a filter: the text a row is filtered by. */
+    filter?: (row: TData) => string;
+  }
+}
+
+/** Which columns are hidden, remembered per page on this device. */
+function useHiddenColumns(key: string) {
+  const [visibility, setVisibility] = useState<VisibilityState>({});
+  useEffect(() => {
+    try {
+      setVisibility(JSON.parse(localStorage.getItem(key) ?? '{}'));
+    } catch {
+      // Storage can be blocked; the default is every column.
+    }
+  }, [key]);
+  useEffect(() => {
+    try {
+      if (Object.keys(visibility).length) localStorage.setItem(key, JSON.stringify(visibility));
+    } catch {
+      // Same: remembering is a convenience.
+    }
+  }, [key, visibility]);
+  return [visibility, setVisibility] as const;
+}
 
 const MotionRow = motion.create(TableRow);
 // Sorting is frequent, so rows move quickly; new rows only fade.
@@ -75,12 +106,27 @@ export function DataTable<T>({
 }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>(initialSort);
   const view = tableViewState(data);
+  const [filters, setFilters] = useState<Filters>({});
+  const ids = columns.map((c) => c.id ?? ('accessorKey' in c ? String(c.accessorKey) : ''));
+  const [columnVisibility, setColumnVisibility] = useHiddenColumns(`columns:${ids.join()}`);
+
+  const getters = Object.fromEntries(
+    columns.flatMap((c, i) => (c.meta?.filter ? [[ids[i] as string, c.meta.filter]] : []))
+  );
+  // Recomputed only when the data or the picks change, so paging stays put.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: getters follow columns
+  const shown = useMemo(() => filterRows(data ?? [], getters, filters), [data, filters, columns]);
+
+  // Toolbars leave a slot for the tools; tables without one get their own row.
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => setSlot(document.getElementById('table-tools')), []);
 
   const table = useReactTable({
-    data: data ?? [],
+    data: shown,
     columns,
     getRowId: rowId,
-    state: { sorting },
+    state: { sorting, columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -101,8 +147,26 @@ export function DataTable<T>({
     .rows.map((row) => row.id)
     .join();
 
+  const tools =
+    view === 'data' ? (
+      <TableTools
+        table={table}
+        rows={data ?? []}
+        filters={filters}
+        onFilters={setFilters}
+        sorting={sorting}
+        onSorting={setSorting}
+      />
+    ) : null;
+
   return (
     <div className="rounded-lg border bg-card in-data-app-panel:rounded-none in-data-app-panel:border-0 in-data-app-panel:bg-transparent">
+      {slot ? (
+        createPortal(tools, slot)
+      ) : tools ? (
+        <div className="flex justify-end p-2 pb-0 in-data-app-panel:px-0">{tools}</div>
+      ) : null}
+      <ActiveFilters table={table} filters={filters} onFilters={setFilters} />
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((hg) => (
@@ -160,6 +224,17 @@ export function DataTable<T>({
                 ))}
               </TableRow>
             ))
+          ) : view === 'data' && shown.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={columns.length} className="py-8 text-center">
+                <p className="mb-2 text-muted-foreground text-sm">
+                  <Trans>Tidak ada yang cocok dengan filter ini.</Trans>
+                </p>
+                <Button type="button" variant="outline" size="sm" onClick={() => setFilters({})}>
+                  <Trans>Hapus semua</Trans>
+                </Button>
+              </TableCell>
+            </TableRow>
           ) : view === 'empty' ? (
             <TableRow>
               <TableCell colSpan={columns.length} className="p-0">

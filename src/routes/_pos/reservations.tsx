@@ -146,12 +146,23 @@ function ReservationsPage() {
       },
       {
         id: 'table',
+        meta: { filter: (r) => r.tableName ?? '—' },
         enableSorting: false,
         header: () => <Trans>Meja</Trans>,
         cell: ({ row }) => row.original.tableName ?? '—',
       },
       {
         id: 'status',
+        meta: {
+          filter: (r) =>
+            ({
+              booked: t({ message: 'Dipesan', context: 'reservation status' }),
+              seated: t`Duduk`,
+              completed: t`Selesai`,
+              cancelled: t`Dibatalkan`,
+              no_show: t`Tidak datang`,
+            })[r.status],
+        },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) => {

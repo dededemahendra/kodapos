@@ -84,6 +84,7 @@ function GiftCardsInner() {
       },
       {
         id: 'status',
+        meta: { filter: (r) => (r.status === 'archived' ? t`Arsip` : t`Aktif`) },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) =>

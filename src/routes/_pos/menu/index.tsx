@@ -151,6 +151,7 @@ function ItemsListPage() {
       },
       {
         id: 'category',
+        meta: { filter: (r) => categoryName.get(r.categoryId) ?? '—' },
         enableSorting: false,
         header: () => <Trans>Kategori</Trans>,
         cell: ({ row }) => (
@@ -166,6 +167,7 @@ function ItemsListPage() {
       },
       {
         id: 'recipe',
+        meta: { filter: (r) => (r.hasRecipe ? t`Ada` : t`Belum`) },
         enableSorting: false,
         header: () => <Trans>Resep</Trans>,
         cell: ({ row }) =>
@@ -181,6 +183,7 @@ function ItemsListPage() {
       },
       {
         id: 'status',
+        meta: { filter: (r) => (r.archived ? t`Arsip` : r.isActive ? t`Aktif` : t`Nonaktif`) },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) => {
@@ -206,6 +209,10 @@ function ItemsListPage() {
       },
       {
         id: 'availability',
+        meta: {
+          filter: (r) =>
+            r.archived ? t`Arsip` : r.soldOut ? t`Habis` : r.isActive ? t`Tersedia` : t`Nonaktif`,
+        },
         enableSorting: false,
         header: () => <Trans>Ketersediaan</Trans>,
         cell: ({ row }) => {

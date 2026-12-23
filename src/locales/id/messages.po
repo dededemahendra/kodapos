@@ -938,6 +938,10 @@ msgstr "Bakery"
 #~ msgid "Balances and payouts look fine. nothing overdue in this snapshot."
 #~ msgstr "Balances and payouts look fine. nothing overdue in this snapshot."
 
+#: src/components/ui/table-tools.tsx
+msgid "Balik urutan"
+msgstr "Balik urutan"
+
 #: src/components/nav-user.tsx
 msgid "Bantuan"
 msgstr "Bantuan"
@@ -999,6 +1003,7 @@ msgstr "Baru"
 
 #: src/components/inventory/waste-dialog.tsx
 #: src/components/inventory/waste-reason.tsx
+#: src/routes/_pos/inventory/waste.tsx
 msgid "Basi/Kedaluwarsa"
 msgstr "Basi/Kedaluwarsa"
 
@@ -2252,6 +2257,10 @@ msgstr "Email wajib diisi."
 msgid "File kosong atau hanya berisi baris header. Periksa lalu coba lagi."
 msgstr "File kosong atau hanya berisi baris header. Periksa lalu coba lagi."
 
+#: src/components/ui/table-tools.tsx
+msgid "Filter"
+msgstr "Filter"
+
 #: src/components/marketing/marketing-footer.tsx
 #: src/components/marketing/marketing-header.tsx
 #~ msgid "Fitur"
@@ -2898,6 +2907,10 @@ msgstr "Hapus baris"
 msgid "Hapus diskon"
 msgstr "Hapus diskon"
 
+#: src/components/ui/table-tools.tsx
+msgid "Hapus filter"
+msgstr "Hapus filter"
+
 #: src/components/menu/item-edit-form.tsx
 #: src/routes/_pos/settings/tax.tsx
 msgid "Hapus gambar"
@@ -2926,6 +2939,11 @@ msgstr "Hapus promo"
 #: src/routes/_pos/reservations.tsx
 msgid "Hapus reservasi?"
 msgstr "Hapus reservasi?"
+
+#: src/components/ui/data-table.tsx
+#: src/components/ui/table-tools.tsx
+msgid "Hapus semua"
+msgstr "Hapus semua"
 
 #: src/components/sale/split-payment-dialog.tsx
 msgid "Hapus tender"
@@ -3910,6 +3928,10 @@ msgstr "Kode tidak valid."
 msgid "Kolom wajib tidak ditemukan: {0}"
 msgstr "Kolom wajib tidak ditemukan: {0}"
 
+#: src/components/ui/table-tools.tsx
+msgid "Kolom yang tampil"
+msgstr "Kolom yang tampil"
+
 #: src/components/settings/mcp-access-card.tsx
 msgid "Konfigurasi disalin."
 msgstr "Konfigurasi disalin."
@@ -4032,6 +4054,7 @@ msgstr "Label Barcode"
 #: src/components/inventory/waste-dialog.tsx
 #: src/components/inventory/waste-reason.tsx
 #: src/components/sale/cart-pane.tsx
+#: src/routes/_pos/inventory/waste.tsx
 #: src/routes/_pos/reports/expenses.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
 #: src/routes/_pos/settings/profile.tsx
@@ -6362,6 +6385,7 @@ msgstr "Rupiah"
 
 #: src/components/inventory/waste-dialog.tsx
 #: src/components/inventory/waste-reason.tsx
+#: src/routes/_pos/inventory/waste.tsx
 msgid "Rusak"
 msgstr "Rusak"
 
@@ -6371,6 +6395,7 @@ msgstr "Sabtu"
 
 #: src/components/inventory/waste-dialog.tsx
 #: src/components/inventory/waste-reason.tsx
+#: src/routes/_pos/inventory/waste.tsx
 msgid "Salah masak"
 msgstr "Salah masak"
 
@@ -7077,6 +7102,10 @@ msgstr "Tambah Bahan"
 msgid "Tambah bahan pertama untuk mulai melacak stok."
 msgstr "Tambah bahan pertama untuk mulai melacak stok."
 
+#: src/components/ui/table-tools.tsx
+msgid "Tambah filter…"
+msgstr "Tambah filter…"
+
 #: src/routes/_pos/menu/index.tsx
 msgid "Tambah Item"
 msgstr "Tambah Item"
@@ -7223,6 +7252,7 @@ msgstr "Tambahkan minimal satu bahan dengan jumlah dan biaya."
 msgid "Tampil di struk dan halaman kafe."
 msgstr "Tampil di struk dan halaman kafe."
 
+#: src/components/ui/table-tools.tsx
 #: src/routes/_pos/settings/general.tsx
 #: src/routes/_pos/settings/receipt.tsx
 msgid "Tampilan"
@@ -7628,6 +7658,7 @@ msgstr "Tes cetak terkirim."
 #~ msgid "This morning"
 #~ msgstr "This morning"
 
+#: src/components/ui/table-tools.tsx
 #: src/routes/_pos/promos.tsx
 msgid "Tidak ada"
 msgstr "Tidak ada"
@@ -7751,6 +7782,10 @@ msgstr "Tidak ada staf yang ditemukan."
 #: src/routes/_pos/settings/members.tsx
 msgid "Tidak ada undangan tertunda."
 msgstr "Tidak ada undangan tertunda."
+
+#: src/components/ui/data-table.tsx
+msgid "Tidak ada yang cocok dengan filter ini."
+msgstr "Tidak ada yang cocok dengan filter ini."
 
 #: src/components/ui/row-actions.tsx
 msgid "Tidak bisa menyalin."
@@ -7940,6 +7975,7 @@ msgstr "Tukar reward"
 
 #: src/components/inventory/waste-dialog.tsx
 #: src/components/inventory/waste-reason.tsx
+#: src/routes/_pos/inventory/waste.tsx
 msgid "Tumpah"
 msgstr "Tumpah"
 
@@ -8226,6 +8262,10 @@ msgstr "URL yang kamu buka tidak ada di kodapos."
 #: src/components/menu/category-table.tsx
 #~ msgid "Urutan"
 #~ msgstr "Urutan"
+
+#: src/components/ui/table-tools.tsx
+msgid "Urutkan"
+msgstr "Urutkan"
 
 #: src/routes/_pos/settings/receipt.tsx
 #~ msgid "USB"
