@@ -8,9 +8,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
+import { pillActiveClass, pillClass, pillIdleClass } from '~/components/ui/pill';
 import { formatIDR } from '~/lib/money';
 import { usePermissions } from '~/lib/permissions';
 import { formatPromoValue } from '~/lib/promo';
+import { cn } from '~/lib/utils';
 import { CartLineRow } from './cart-line-row';
 import type { CartAction, CartPromo, CartState, ManualDiscount } from './cart-reducer';
 import { ORDER_TYPE_OPTIONS } from './order-types';
@@ -80,7 +82,7 @@ export function CartPane({
   const empty = cart.lines.length === 0;
 
   return (
-    <aside className="border-l border-border flex flex-col h-full min-h-0 min-w-0">
+    <aside className="border-l border-border flex flex-col h-full min-h-0 min-w-0 [&_a]:rounded-full [&_button]:rounded-full">
       <div className="px-3 py-2 border-b border-border space-y-2">
         <div className="flex flex-wrap items-center gap-1">
           <h2 className="mr-auto text-sm font-semibold">
@@ -143,15 +145,19 @@ export function CartPane({
         </div>
         <div className="flex flex-wrap gap-1">
           {ORDER_TYPE_OPTIONS.map((o) => (
-            <Button
+            <button
               key={o.value}
               type="button"
-              size="sm"
-              variant={cart.orderType === o.value ? 'selected' : 'outline'}
+              aria-pressed={cart.orderType === o.value}
               onClick={() => dispatch({ type: 'setOrderType', orderType: o.value })}
+              className={cn(
+                pillClass,
+                'h-[32px] px-3',
+                cart.orderType === o.value ? pillActiveClass : pillIdleClass
+              )}
             >
               {o.label}
-            </Button>
+            </button>
           ))}
         </div>
       </div>

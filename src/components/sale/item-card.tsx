@@ -1,5 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Doc, Id } from 'convex/_generated/dataModel';
+import { AlertTriangle } from 'lucide-react';
 import { StatusBadge } from '~/components/ui/status-badge';
 import { formatIDR } from '~/lib/money';
 
@@ -27,22 +28,28 @@ export function ItemCard({
       type="button"
       onClick={onTap}
       title={isLow ? t`Stok rendah: ${lowStockIngredientNames.join(', ')}` : undefined}
-      className={`text-left rounded-md border p-3 hover:border-ring focus:outline-none focus:ring-1 focus:ring-ring ${
-        soldOut ? 'opacity-60 ' : ''
-      }${isLow ? 'border-destructive bg-destructive/10' : 'border-border bg-background'}`}
+      className={`flex flex-col text-left rounded-[8px] border border-border bg-background p-2 transition-colors hover:bg-muted/50 ${
+        soldOut ? 'opacity-60' : ''
+      }`}
     >
       {imageUrl ? (
-        <img src={imageUrl} alt="" className="w-full h-16 rounded object-cover mb-1" />
+        <img src={imageUrl} alt="" className="w-full h-16 rounded-[6px] object-cover mb-2" />
       ) : (
-        <div className="w-full h-16 rounded bg-muted grid place-items-center text-muted-foreground text-xs mb-1">
+        <div className="w-full h-16 rounded-[6px] bg-muted grid place-items-center text-muted-foreground text-xs mb-2">
           {item.name.charAt(0)}
         </div>
       )}
-      <div className="flex items-start justify-between gap-1">
-        <div className="font-medium leading-tight">{item.name}</div>
-        {isLow ? <span aria-label={t`Stok rendah`}>⚠</span> : null}
+      <div className="flex w-full items-start justify-between gap-1">
+        <div className="text-[13px] font-medium leading-tight">{item.name}</div>
+        {isLow ? (
+          <AlertTriangle
+            role="img"
+            aria-label={t`Stok rendah`}
+            className="size-3.5 shrink-0 text-warning"
+          />
+        ) : null}
       </div>
-      <div className="text-sm text-muted-foreground mt-1">
+      <div className="text-[12px] text-muted-foreground mt-1">
         {variants.length > 0 ? (
           <Trans>dari {formatIDR(Math.min(...variants.map((v) => v.priceIDR)))}</Trans>
         ) : (
@@ -51,7 +58,7 @@ export function ItemCard({
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {hasModifiers ? (
-          <span className="inline-block text-[10px] uppercase tracking-wide text-accent-foreground bg-accent rounded px-1.5 py-0.5">
+          <span className="inline-block rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">
             <Trans>Pilihan</Trans>
           </span>
         ) : null}

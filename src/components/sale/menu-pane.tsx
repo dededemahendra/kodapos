@@ -10,6 +10,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
+import { pillActiveClass, pillClass, pillIdleClass } from '~/components/ui/pill';
+import { cn } from '~/lib/utils';
 import { ItemCard } from './item-card';
 
 export type ItemForSale = {
@@ -51,7 +53,7 @@ export function MenuPane({
         flash={scanFlash}
         className="px-3 py-2 border-b border-border"
       />
-      <div className="flex gap-1 overflow-x-auto px-3 py-2 border-b border-border">
+      <div className="flex shrink-0 gap-2 overflow-x-auto px-3 py-2 border-b border-border">
         <CategoryTab
           label={t`Semua (${items.length})`}
           active={activeCategoryId === 'all'}
@@ -118,11 +120,9 @@ function CategoryTab({
     <button
       type="button"
       onClick={onClick}
-      className={`shrink-0 text-sm px-3 py-1.5 rounded-md ${
-        active
-          ? 'bg-selected text-selected-foreground'
-          : 'bg-muted text-muted-foreground hover:bg-background hover:text-foreground'
-      }`}
+      aria-pressed={active}
+      // Taller than the admin pill: this one is tapped, often in a hurry.
+      className={cn(pillClass, 'h-[32px] shrink-0 px-3', active ? pillActiveClass : pillIdleClass)}
     >
       {label}
     </button>

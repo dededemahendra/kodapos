@@ -16,7 +16,7 @@ export function SaleScreenSkeleton() {
         <div className="flex gap-2 overflow-hidden border-b border-border px-3 py-2">
           {Array.from({ length: 6 }).map((_, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: positional skeletons
-            <Skeleton key={`chip-${i}`} className="h-7 w-20 shrink-0 rounded-full" />
+            <Skeleton key={`chip-${i}`} className="h-8 w-20 shrink-0 rounded-full" />
           ))}
         </div>
         <div className="flex-1 overflow-hidden p-3">

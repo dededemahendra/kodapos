@@ -38,7 +38,7 @@ export function RegisterTopBar() {
       {/* Sits under the bar rather than inside it: every operational screen
           (register, tables, kitchen, incoming orders) shares this chrome, and
           the outage affects all of them. Renders nothing while online. */}
-      <header className="sticky top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-2 border-b bg-background px-4">
+      <header className="[&_a]:rounded-full [&_button]:rounded-full sticky top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-2 border-b bg-background px-4">
         <div className="flex items-center gap-2">
           {cafe?.name && <span className="text-sm font-semibold">{cafe.name}</span>}
           <Button asChild size="sm" variant={isActive('/tables') ? 'secondary' : 'ghost'}>
