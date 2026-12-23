@@ -7,6 +7,15 @@
 /* The app is dark only: __root.tsx renders <html class="dark">, so `dark:`
    variants always apply. Kept as a class so a light theme can return later. */
 @custom-variant dark (&:is(.dark *));
+/* Desktop app controls: inside the panel, and in pop-ups opened from it. The
+   register, sign-in and public pages have no panel and keep their own sizes. */
+@custom-variant compact {
+  @media (min-width: 768px) {
+    &:where([data-app-panel] *, body:has([data-app-panel]) [role='dialog'] *) {
+      @slot;
+    }
+  }
+}
 
 /* Self-hosted from the official package because the Google Fonts build strips
    the cv01/ss03/zero alternates used below. */
@@ -227,7 +236,8 @@ html, body { margin: 0; padding: 0; min-height: 100vh; }
 /* List pages sit 8px inside the panel, as the reference's lists do. */
 @media (min-width: 768px) {
   [data-app-scroll] > main:has(table),
-  [data-app-scroll] > div:has(table) {
+  [data-app-scroll] > div:has(table),
+  [data-app-scroll] > div:has([data-app-list]) {
     padding: 8px;
   }
 }

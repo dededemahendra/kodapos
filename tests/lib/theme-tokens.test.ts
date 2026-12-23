@@ -275,6 +275,17 @@ describe('source uses theme tokens', () => {
     expect(read('components/app-header.tsx')).toContain('b.path.length - a.path.length');
   });
 
+  it('keeps every field and button the same compact height in the app, pop-ups included', () => {
+    expect(css).toContain('@custom-variant compact');
+    for (const file of [
+      'components/ui/input.tsx',
+      'components/ui/select.tsx',
+      'components/ui/button.tsx',
+    ]) {
+      expect(read(file)).toContain('compact:h-[28px]');
+    }
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);
