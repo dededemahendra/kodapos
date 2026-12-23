@@ -56,7 +56,7 @@ export function DashboardActivity() {
           <Trans>Aktivitas terbaru di kafe Anda.</Trans>
         </CardDescription>
       </CardHeader>
-      <CardContent className="px-0">
+      <CardContent className="px-0 in-data-app-panel:px-0">
         {data === undefined ? (
           <ul className="flex flex-col divide-y divide-border">
             {Array.from({ length: 3 }).map((_, i) => (

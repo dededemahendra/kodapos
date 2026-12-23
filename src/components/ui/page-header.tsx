@@ -14,7 +14,7 @@ export function PageHeader({
   return (
     <header className="flex items-start justify-between gap-4 mb-4">
       <div className="min-w-0">
-        <h1 className="text-2xl font-bold">{title}</h1>
+        <h1 className="text-2xl font-bold in-data-app-panel:sr-only">{title}</h1>
         {description ? <p className="text-sm text-muted-foreground mt-0.5">{description}</p> : null}
         {meta ? <p className="text-xs text-muted-foreground mt-1">{meta}</p> : null}
       </div>

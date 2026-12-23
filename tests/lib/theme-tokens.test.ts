@@ -240,6 +240,19 @@ describe('source uses theme tokens', () => {
     expect(read('router.tsx')).toContain("scrollToTopSelectors: ['[data-app-scroll]']");
   });
 
+  it('names a page once inside the app panel, in its title bar', () => {
+    for (const file of ['components/ui/page-header.tsx', 'components/settings/primitives.tsx']) {
+      expect(read(file)).toContain('in-data-app-panel:sr-only');
+    }
+  });
+
+  it('sizes cards inside the app panel to the reference', () => {
+    const card = read('components/ui/card.tsx');
+    for (const part of ['rounded-[8px]', 'p-[16px]', 'text-[13px]', 'text-[12px]']) {
+      expect(card).toContain(`in-data-app-panel:${part}`);
+    }
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);

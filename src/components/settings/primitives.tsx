@@ -13,7 +13,7 @@ export function SettingsPageHeader({
 }) {
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-1">{title}</h1>
+      <h1 className="text-2xl font-bold mb-1 in-data-app-panel:sr-only">{title}</h1>
       {description && <p className="text-muted-foreground text-sm">{description}</p>}
     </div>
   );

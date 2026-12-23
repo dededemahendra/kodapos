@@ -65,7 +65,7 @@ export function DashboardInvoices() {
           <Trans>Pesanan terakhir dan statusnya.</Trans>
         </CardDescription>
       </CardHeader>
-      <CardContent className="mask-b-from-50% mask-b-to-100% px-0">
+      <CardContent className="mask-b-from-50% mask-b-to-100% px-0 in-data-app-panel:px-0">
         <Table>
           <TableCaption className="sr-only">
             <Trans>Transaksi terbaru dengan kasir, waktu, dan total.</Trans>

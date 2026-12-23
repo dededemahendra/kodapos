@@ -27,7 +27,7 @@ function HistoryList() {
   if (shift === undefined) {
     return (
       <main className="p-6 space-y-3">
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-2xl font-bold in-data-app-panel:sr-only">
           <Trans>Riwayat shift ini</Trans>
         </h1>
         <ListSkeleton rows={5} />
@@ -38,7 +38,7 @@ function HistoryList() {
   return (
     <main className="p-6 space-y-3">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-2xl font-bold in-data-app-panel:sr-only">
           <Trans>Riwayat shift ini</Trans>
         </h1>
         <Link to="/sale" className="text-sm underline text-foreground">

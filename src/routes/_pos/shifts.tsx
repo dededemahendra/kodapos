@@ -169,7 +169,7 @@ function ShiftHistoryPage() {
 
   return (
     <main className="p-6 space-y-3">
-      <h1 className="text-2xl font-bold">
+      <h1 className="text-2xl font-bold in-data-app-panel:sr-only">
         <Trans>Riwayat Shift</Trans>
       </h1>
 

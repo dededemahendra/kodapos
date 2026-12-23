@@ -35,7 +35,7 @@ export function BillingHealth() {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="flex flex-1 flex-col px-0">
+      <CardContent className="flex flex-1 flex-col px-0 in-data-app-panel:px-0">
         {data === undefined ? (
           <div className="flex w-full flex-col gap-3 px-6 py-4">
             <div className="flex items-center justify-between">

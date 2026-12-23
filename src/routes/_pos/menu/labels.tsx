@@ -141,7 +141,7 @@ function LabelsContent() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-2xl font-bold in-data-app-panel:sr-only">
           <Trans>Label Barcode</Trans>
         </h1>
         <div className="flex flex-wrap items-center gap-2">
