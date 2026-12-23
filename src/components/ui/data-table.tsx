@@ -18,6 +18,7 @@ import {
   ChevronsUpDown,
   ChevronUp,
 } from 'lucide-react';
+import { MotionConfig, motion } from 'motion/react';
 import { type ReactNode, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import {
@@ -37,7 +38,14 @@ import {
   TableRow,
 } from '~/components/ui/table';
 import { cn } from '~/lib/utils';
-import { tableViewState } from './data-table-state';
+import { rowId, tableViewState } from './data-table-state';
+
+const MotionRow = motion.create(TableRow);
+// Sorting is frequent, so rows move quickly; new rows only fade.
+const ROW_TRANSITION = {
+  layout: { duration: 0.2, ease: [0.77, 0, 0.175, 1] },
+  opacity: { duration: 0.15, ease: [0.23, 1, 0.32, 1] },
+} as const;
 
 export interface DataTableProps<T> {
   columns: ColumnDef<T, unknown>[];
@@ -71,6 +79,7 @@ export function DataTable<T>({
   const table = useReactTable({
     data: data ?? [],
     columns,
+    getRowId: rowId,
     state: { sorting },
     onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
@@ -86,6 +95,11 @@ export function DataTable<T>({
   const fromRow = totalRows === 0 ? 0 : pageIndex * currentPageSize + 1;
   const toRow = Math.min((pageIndex + 1) * currentPageSize, totalRows);
   const PAGE_SIZES = [10, 20, 50, 100];
+  // Rows are only re-measured when their order changes.
+  const order = table
+    .getRowModel()
+    .rows.map((row) => row.id)
+    .join();
 
   return (
     <div className="rounded-lg border bg-card in-data-app-panel:rounded-none in-data-app-panel:border-0 in-data-app-panel:bg-transparent">
@@ -153,15 +167,25 @@ export function DataTable<T>({
               </TableCell>
             </TableRow>
           ) : (
-            table.getRowModel().rows.map((row: Row<T>) => (
-              <TableRow key={row.id} className={cn(getRowClassName?.(row.original))}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
+            <MotionConfig reducedMotion="user">
+              {table.getRowModel().rows.map((row: Row<T>) => (
+                <MotionRow
+                  key={row.id}
+                  layout="position"
+                  layoutDependency={order}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={ROW_TRANSITION}
+                  className={cn(getRowClassName?.(row.original))}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </MotionRow>
+              ))}
+            </MotionConfig>
           )}
         </TableBody>
       </Table>
