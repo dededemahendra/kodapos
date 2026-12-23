@@ -330,6 +330,14 @@ describe('source uses theme tokens', () => {
     expect(button.match(/focus-visible:ring-offset-1/g)).toHaveLength(1);
   });
 
+  it('keeps desktop forms and pop-ups tight', () => {
+    const field = read('components/ui/field.tsx');
+    for (const gap of ['compact:gap-[16px]', 'compact:gap-[14px]', 'compact:gap-[6px]']) {
+      expect(field).toContain(gap);
+    }
+    expect(read('components/ui/dialog.tsx')).toContain('compact:gap-[12px] compact:p-[20px]');
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);
