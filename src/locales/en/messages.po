@@ -7877,9 +7877,9 @@ msgid "Terima"
 msgstr "Accept"
 
 #: src/routes/_pos/self-orders.tsx
-msgctxt "self-order action"
-msgid "Terima (sudah dibayar)"
-msgstr "Accept (paid)"
+#~ msgctxt "self-order action"
+#~ msgid "Terima (sudah dibayar)"
+#~ msgstr "Accept (paid)"
 
 #. placeholder {0}: line.ingredientName
 #: src/components/inventory/purchase-order-detail.tsx
