@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Input } from '~/components/ui/input';
+import { pillActiveClass, pillClass, pillIdleClass } from '~/components/ui/pill';
 import { cn } from '~/lib/utils';
 
 export interface ToolbarFilter {
@@ -34,22 +35,17 @@ export function Toolbar({
           placeholder={searchPlaceholder}
           value={search ?? ''}
           onChange={(e) => onSearch(e.target.value)}
-          className="max-w-xs"
+          className="max-w-xs in-data-app-panel:h-[28px] in-data-app-panel:rounded-[8px] in-data-app-panel:px-[10px] in-data-app-panel:py-0 in-data-app-panel:text-[12px]"
         />
       ) : null}
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-[8px]">
         {filters.map((f) => (
           <button
             key={f.value}
             type="button"
             aria-pressed={active === f.value}
             onClick={() => onFilter(f.value)}
-            className={cn(
-              'text-sm px-3 py-1.5 rounded-md',
-              active === f.value
-                ? 'bg-accent text-accent-foreground font-medium'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-            )}
+            className={cn(pillClass, active === f.value ? pillActiveClass : pillIdleClass)}
           >
             {f.label}
             {f.count !== undefined ? (
@@ -58,7 +54,11 @@ export function Toolbar({
           </button>
         ))}
       </div>
-      {children ? <div className="ml-auto">{children}</div> : null}
+      {children ? (
+        <div className="ml-auto in-data-app-panel:[&_button[role=combobox]]:h-[28px] in-data-app-panel:[&_button[role=combobox]]:rounded-full in-data-app-panel:[&_button[role=combobox]]:text-[12px]">
+          {children}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -18,9 +18,12 @@ export function AppHeader() {
   const { t } = useLingui();
   const { state } = useSidebar();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const activeItem = navLinks.find(
-    (item) => item.path && (path === item.path || path.startsWith(`${item.path}/`))
-  );
+  // Longest match, so /reports/sales is not titled after /reports.
+  const activeItem = navLinks
+    .filter((item): item is typeof item & { path: string } =>
+      Boolean(item.path && (path === item.path || path.startsWith(`${item.path}/`)))
+    )
+    .sort((a, b) => b.path.length - a.path.length)[0];
 
   return (
     <header className="sticky top-0 z-50 flex h-[44px] shrink-0 items-center justify-between gap-2 border-b bg-background px-3 md:static md:bg-transparent md:pr-[12px] md:pl-[18px]">
@@ -28,6 +31,7 @@ export function AppHeader() {
         <SidebarTrigger className={cn(state === 'expanded' && 'md:hidden')} />
         <AppBreadcrumbs page={activeItem ?? null} />
       </div>
+      <div id="app-header-actions" className="hidden items-center gap-2 md:flex" />
       <div className="flex items-center gap-2 md:hidden">
         <Button aria-label={t`Cari`} size="icon-sm" variant="ghost" onClick={openCommandPalette}>
           <Search />

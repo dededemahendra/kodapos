@@ -45,11 +45,25 @@ export interface ButtonProps
   asChild?: boolean;
 }
 
+// Inside the app panel controls take the reference's compact pill shape.
+const panelText =
+  'in-data-app-panel:h-[28px] in-data-app-panel:gap-[6px] in-data-app-panel:rounded-full in-data-app-panel:px-[10px] in-data-app-panel:text-[12px] in-data-app-panel:[&_svg]:size-[14px]';
+const panelIcon =
+  'in-data-app-panel:size-[28px] in-data-app-panel:rounded-full in-data-app-panel:[&_svg]:size-[14px]';
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : 'button';
     return (
-      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+      <Comp
+        className={cn(
+          buttonVariants({ variant, size }),
+          variant !== 'link' && (size?.startsWith('icon') ? panelIcon : panelText),
+          className
+        )}
+        ref={ref}
+        {...props}
+      />
     );
   }
 );

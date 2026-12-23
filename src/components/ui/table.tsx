@@ -5,7 +5,14 @@ import { cn } from '~/lib/utils';
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
     <div className="relative w-full overflow-auto">
-      <table ref={ref} className={cn('w-full caption-bottom text-sm', className)} {...props} />
+      <table
+        ref={ref}
+        className={cn(
+          'w-full caption-bottom text-sm in-data-app-panel:border-separate in-data-app-panel:border-spacing-0 in-data-app-panel:text-[13px]',
+          className
+        )}
+        {...props}
+      />
     </div>
   )
 );
@@ -15,7 +22,11 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn('[&_tr]:border-b', className)} {...props} />
+  <thead
+    ref={ref}
+    className={cn('[&_tr]:border-b in-data-app-panel:[&_tr]:border-b-0', className)}
+    {...props}
+  />
 ));
 TableHeader.displayName = 'TableHeader';
 
@@ -45,6 +56,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
       ref={ref}
       className={cn(
         'border-b transition-colors hover:bg-accent/40 data-[state=selected]:bg-accent',
+        'in-data-app-panel:border-b-0 in-data-app-panel:hover:bg-transparent in-data-app-panel:[&>td:first-child]:rounded-l-[8px] in-data-app-panel:[&>td:last-child]:rounded-r-[8px] in-data-app-panel:hover:[&>td]:bg-row',
         className
       )}
       {...props}
@@ -61,6 +73,7 @@ const TableHead = React.forwardRef<
     ref={ref}
     className={cn(
       'h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
+      'in-data-app-panel:h-[36px] in-data-app-panel:bg-row in-data-app-panel:px-[12px] in-data-app-panel:text-[12px] in-data-app-panel:[font-weight:500] in-data-app-panel:first:rounded-l-[8px] in-data-app-panel:first:pl-[16px] in-data-app-panel:last:rounded-r-[8px]',
       className
     )}
     {...props}
@@ -74,7 +87,11 @@ const TableCell = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <td
     ref={ref}
-    className={cn('p-4 align-middle [&:has([role=checkbox])]:pr-0', className)}
+    className={cn(
+      'p-4 align-middle [&:has([role=checkbox])]:pr-0',
+      'in-data-app-panel:h-[44px] in-data-app-panel:px-[12px] in-data-app-panel:py-0 in-data-app-panel:first:pl-[16px]',
+      className
+    )}
     {...props}
   />
 ));

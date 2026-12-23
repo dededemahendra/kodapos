@@ -253,6 +253,28 @@ describe('source uses theme tokens', () => {
     }
   });
 
+  it('draws lists inside the app panel like the reference', () => {
+    const table = read('components/ui/table.tsx');
+    for (const part of ['h-[36px]', 'h-[44px]', 'border-b-0', 'text-[13px]']) {
+      expect(table).toContain(`in-data-app-panel:${part}`);
+    }
+    for (const file of ['routes/_pos/menu/route.tsx', 'routes/_pos/reports/route.tsx']) {
+      expect(read(file)).toContain('pillClass');
+      expect(read(file)).toContain('inactiveProps={{ className: pillIdleClass }}');
+      expect(read(file)).not.toContain('inactiveProps={{ className: pillActiveClass }}');
+    }
+    expect(screen).toMatchObject({ row: '#1a1a1a', pill: '#1c1c1c', 'pill-active': '#29292b' });
+  });
+
+  it('puts page actions in the title bar', () => {
+    expect(read('components/app-header.tsx')).toContain('id="app-header-actions"');
+    expect(read('components/ui/page-header.tsx')).toContain('createPortal');
+  });
+
+  it('titles the panel after the most specific matching page', () => {
+    expect(read('components/app-header.tsx')).toContain('b.path.length - a.path.length');
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);

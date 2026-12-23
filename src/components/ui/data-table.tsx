@@ -88,7 +88,7 @@ export function DataTable<T>({
   const PAGE_SIZES = [10, 20, 50, 100];
 
   return (
-    <div className="rounded-lg border bg-card">
+    <div className="rounded-lg border bg-card in-data-app-panel:rounded-none in-data-app-panel:border-0 in-data-app-panel:bg-transparent">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((hg) => (

@@ -8,6 +8,7 @@ import {
   useReportRange,
 } from '~/components/reports/use-report-range';
 import { PageHeader } from '~/components/ui/page-header';
+import { pillActiveClass, pillClass, pillIdleClass } from '~/components/ui/pill';
 
 export const Route = createFileRoute('/_pos/reports')({
   validateSearch: parseReportSearch,
@@ -38,7 +39,7 @@ function ReportsLayout() {
         <div className="mt-2">
           <RangePicker search={search} setPreset={setPreset} setCustom={setCustom} />
         </div>
-        <nav className="mt-4 flex gap-4 border-b border-border text-sm">
+        <nav className="mt-[8px] mb-[8px] flex flex-wrap gap-[8px]">
           {TABS.map((t) => (
             <Link
               key={t.to}
@@ -47,9 +48,9 @@ function ReportsLayout() {
               // validateSearch guarantees prev is already a valid ReportSearch.
               search={(prev) => prev as ReportSearch}
               activeOptions={{ exact: t.to === '/reports' }}
-              className="py-2 px-1 -mb-px border-b-2 hover:border-ring"
-              activeProps={{ className: 'border-ring font-semibold' }}
-              inactiveProps={{ className: 'border-transparent' }}
+              className={pillClass}
+              activeProps={{ className: pillActiveClass }}
+              inactiveProps={{ className: pillIdleClass }}
             >
               {t.label}
             </Link>

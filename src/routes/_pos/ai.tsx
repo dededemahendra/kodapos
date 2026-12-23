@@ -97,7 +97,7 @@ function AiChatPage() {
   // --- Not connected: prompt to add a key -----------------------------------
   if (!connected) {
     return (
-      <main className="flex h-[calc(100svh-3.5rem)] items-center justify-center p-6">
+      <main className="flex h-[calc(100svh-44px)] md:h-full md:min-h-0 items-center justify-center p-6">
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -128,7 +128,7 @@ function AiChatPage() {
   // --- Empty: centered greeting + composer ----------------------------------
   if (messages.length === 0) {
     return (
-      <main className="flex h-[calc(100svh-3.5rem)] flex-col overflow-y-auto p-4">
+      <main className="flex h-[calc(100svh-44px)] md:h-full md:min-h-0 flex-col overflow-y-auto p-4">
         <div className="m-auto w-full max-w-2xl">
           <div className="mb-8 text-center">
             <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-secondary text-foreground">
@@ -176,7 +176,7 @@ function AiChatPage() {
 
   // --- Chat mode: history + pinned composer ---------------------------------
   return (
-    <main className="flex h-[calc(100svh-3.5rem)] flex-col">
+    <main className="flex h-[calc(100svh-44px)] md:h-full md:min-h-0 flex-col">
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-2xl flex-col gap-4 p-6">
           {messages.map((m, i) => (
