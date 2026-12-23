@@ -56,3 +56,16 @@ describe('new personal settings', () => {
     expect(read('routes/_pos/settings/general.tsx')).not.toContain("'timezone'");
   });
 });
+
+describe('settings in the sidebar', () => {
+  it('is one link into the pop-up, with no submenu of its own', () => {
+    expect(read('components/app-shared.tsx')).toContain("opensAt: '/settings/general'");
+    expect(read('components/nav-group.tsx')).toContain('item.subItems?.length && !item.opensAt');
+  });
+
+  it('keeps the settings pages in search and page titles', () => {
+    for (const page of ['general', 'profile', 'staff', 'members', 'tax', 'receipt']) {
+      expect(read('components/app-shared.tsx')).toContain(`path: '/settings/${page}'`);
+    }
+  });
+});

@@ -53,6 +53,8 @@ export type SidebarNavItem = {
   icon?: ReactNode;
   isActive?: boolean;
   subItems?: SidebarNavItem[];
+  /** The sidebar shows one link to here; `subItems` still feed search and titles. */
+  opensAt?: string;
   requires?: Permission | 'owner' | 'platformAdmin';
 };
 
@@ -156,6 +158,7 @@ export const navGroups: SidebarNavGroup[] = [
       {
         title: msg`Pengaturan`,
         icon: <Settings />,
+        opensAt: '/settings/general',
         // (no `requires` here — managers reach per-outlet settings; owner-only
         // sub-items are gated individually below)
         subItems: [

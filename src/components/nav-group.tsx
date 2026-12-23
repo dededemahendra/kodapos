@@ -68,7 +68,7 @@ export function NavGroup({ label, items }: SidebarNavGroup) {
       <Reveal open={!label || expanded}>
         <SidebarMenu className="gap-px">
           {items.map((item) =>
-            item.subItems?.length ? (
+            item.subItems?.length && !item.opensAt ? (
               <CollapsibleNavItem
                 closeMobile={closeMobile}
                 exact={exact}
@@ -78,8 +78,16 @@ export function NavGroup({ label, items }: SidebarNavGroup) {
               />
             ) : (
               <SidebarMenuItem key={item.path ?? item.title.id}>
-                <SidebarMenuButton asChild className={rowClass} isActive={matches(item.path)}>
-                  <Link onClick={closeMobile} to={item.path as string}>
+                <SidebarMenuButton
+                  asChild
+                  className={rowClass}
+                  isActive={
+                    item.opensAt
+                      ? !!item.subItems?.some((sub) => matches(sub.path))
+                      : matches(item.path)
+                  }
+                >
+                  <Link onClick={closeMobile} to={(item.opensAt ?? item.path) as string}>
                     {item.icon}
                     <span>{i18n._(item.title)}</span>
                   </Link>
