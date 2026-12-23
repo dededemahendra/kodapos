@@ -329,3 +329,18 @@ describe('source uses theme tokens', () => {
     expect(find(/\bpy-20\b/).filter((at) => at.startsWith('components/marketing/'))).toEqual([]);
   });
 });
+
+describe('type family', () => {
+  const root = readFileSync(resolve(__dirname, '../../src/routes/__root.tsx'), 'utf8');
+
+  it('uses Geist for everything, figures included', () => {
+    expect(css).toContain('@import "@fontsource-variable/geist";');
+    expect(css).toContain('--font-sans: "Geist Variable"');
+    expect(css).toContain('--font-mono: "Geist Variable"');
+  });
+
+  it('loads no other typeface', () => {
+    expect(css).not.toMatch(/Inter Variable|inter-ui|JetBrains/);
+    expect(root).not.toContain('fonts.googleapis.com');
+  });
+});

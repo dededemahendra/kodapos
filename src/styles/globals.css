@@ -1,3 +1,5 @@
+/* The only typeface, self-hosted. */
+@import "@fontsource-variable/geist";
 @import "tailwindcss";
 /* Registers the enter/exit animation utilities (animate-in, fade-in, zoom-in,
    slide-in-from-*) that the shadcn dropdown/select/popover/dialog components
@@ -17,32 +19,11 @@
   }
 }
 
-/* Self-hosted from the official package because the Google Fonts build strips
-   the cv01/ss03/zero alternates used below. */
-@font-face {
-  font-family: "Inter Variable";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("inter-ui/variable/InterVariable.woff2") format("woff2");
-}
-/* Latin subset (97 KB instead of 352 KB). Declared last so it wins for these
-   characters; the full file above only downloads when a page needs others. */
-@font-face {
-  font-family: "Inter Variable";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("inter-ui/variable-latin/InterVariable-subset.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+2010-2027, U+20AC, U+2212;
-}
-
 /* Linear-inspired theme. See docs/superpowers/specs/2026-12-24-linear-restyle-design.md.
    Contrast and values are pinned by tests/lib/theme-tokens.test.ts. */
 :root {
   color-scheme: dark;
   font-family: var(--font-sans);
-  font-feature-settings: "cv01", "ss03", "zero";
   background: var(--background);
   color: var(--foreground);
 
@@ -105,10 +86,10 @@
 
   --radius: 12px;
   --spacing: 0.25rem;
-  /* JetBrains Mono keeps receipts, cash amounts and barcodes in fixed-width
-     digits so columns line up. */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* One family everywhere. `font-mono` marks figures, which get equal-width
+     digits below instead of a second typeface. */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Resting surfaces have no shadow; only floating layers do. */
   --shadow-2xs: 0 0 #0000;
@@ -204,9 +185,6 @@
   --text-5xl--letter-spacing: -0.022em;
   --text-6xl--letter-spacing: -0.022em;
   --text-7xl--letter-spacing: -0.022em;
-
-  /* Inter's alternates mean something else in the mono face. */
-  --font-mono--font-feature-settings: normal;
 }
 
 @layer base {
@@ -223,6 +201,9 @@
   }
   body {
     letter-spacing: -0.01em;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
   h1,
   h2,
