@@ -2,8 +2,8 @@
 
 import { useLingui } from '@lingui/react';
 import { Link, useRouterState } from '@tanstack/react-router';
-import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { type ReactNode, useEffect, useState } from 'react';
 import type { SidebarNavGroup, SidebarNavItem } from '~/components/app-shared';
 import {
   SidebarGroup,
@@ -20,6 +20,30 @@ import { cn } from '~/lib/utils';
 
 const rowClass =
   'h-[28px] gap-[6px] rounded-[8px] px-[8px] py-0 text-[13px] font-[500] tracking-normal data-[active=true]:font-[500] [&>svg]:size-[14px]';
+
+// Opening eases out over 200ms; closing is quicker so it never feels in the way.
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+/** Slides its content open and shut by height, fading with it. */
+function Reveal({ open, children }: { open: boolean; children: ReactNode }) {
+  return (
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            className="overflow-hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0, transition: { duration: 0.15, ease: EASE_OUT } }}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
+          >
+            {children}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
+  );
+}
 
 function Caret({ open }: { open: boolean }) {
   return (
@@ -64,28 +88,30 @@ export function NavGroup({ label, items }: SidebarNavGroup) {
           </button>
         </SidebarGroupLabel>
       )}
-      <SidebarMenu className={cn('gap-px', label && !expanded && 'hidden')}>
-        {items.map((item) =>
-          item.subItems?.length ? (
-            <CollapsibleNavItem
-              closeMobile={closeMobile}
-              exact={exact}
-              item={item}
-              key={item.path ?? item.title.id}
-              matches={matches}
-            />
-          ) : (
-            <SidebarMenuItem key={item.path ?? item.title.id}>
-              <SidebarMenuButton asChild className={rowClass} isActive={matches(item.path)}>
-                <Link onClick={closeMobile} to={item.path as string}>
-                  {item.icon}
-                  <span>{i18n._(item.title)}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          )
-        )}
-      </SidebarMenu>
+      <Reveal open={!label || expanded}>
+        <SidebarMenu className="gap-px">
+          {items.map((item) =>
+            item.subItems?.length ? (
+              <CollapsibleNavItem
+                closeMobile={closeMobile}
+                exact={exact}
+                item={item}
+                key={item.path ?? item.title.id}
+                matches={matches}
+              />
+            ) : (
+              <SidebarMenuItem key={item.path ?? item.title.id}>
+                <SidebarMenuButton asChild className={rowClass} isActive={matches(item.path)}>
+                  <Link onClick={closeMobile} to={item.path as string}>
+                    {item.icon}
+                    <span>{i18n._(item.title)}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )
+          )}
+        </SidebarMenu>
+      </Reveal>
     </SidebarGroup>
   );
 }
@@ -123,35 +149,24 @@ function CollapsibleNavItem({
         <span className="truncate">{i18n._(item.title)}</span>
         <Caret open={open} />
       </SidebarMenuButton>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            animate={{ height: 'auto', opacity: 1 }}
-            className="overflow-hidden"
-            exit={{ height: 0, opacity: 0 }}
-            initial={{ height: 0, opacity: 0 }}
-            key="content"
-            transition={{ duration: 0.22, ease: 'easeInOut' }}
-          >
-            <SidebarMenuSub className="mx-0 translate-x-0 gap-px border-0 py-0 pt-px pr-0 pl-[18px]">
-              {subItems.map((sub) => (
-                <SidebarMenuSubItem key={sub.path ?? sub.title.id}>
-                  <SidebarMenuSubButton
-                    asChild
-                    className="h-[28px] translate-x-0 gap-[6px] rounded-[8px] px-[8px] text-[13px] font-[500] tracking-normal text-sidebar-foreground [&>svg]:size-[14px] [&>svg]:text-current"
-                    isActive={exact(sub.path)}
-                  >
-                    <Link onClick={closeMobile} to={sub.path as string}>
-                      {sub.icon}
-                      <span>{i18n._(sub.title)}</span>
-                    </Link>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-              ))}
-            </SidebarMenuSub>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Reveal open={open}>
+        <SidebarMenuSub className="mx-0 translate-x-0 gap-px border-0 py-0 pt-px pr-0 pl-[18px]">
+          {subItems.map((sub) => (
+            <SidebarMenuSubItem key={sub.path ?? sub.title.id}>
+              <SidebarMenuSubButton
+                asChild
+                className="h-[28px] translate-x-0 gap-[6px] rounded-[8px] px-[8px] text-[13px] font-[500] tracking-normal text-sidebar-foreground [&>svg]:size-[14px] [&>svg]:text-current"
+                isActive={exact(sub.path)}
+              >
+                <Link onClick={closeMobile} to={sub.path as string}>
+                  {sub.icon}
+                  <span>{i18n._(sub.title)}</span>
+                </Link>
+              </SidebarMenuSubButton>
+            </SidebarMenuSubItem>
+          ))}
+        </SidebarMenuSub>
+      </Reveal>
     </SidebarMenuItem>
   );
 }

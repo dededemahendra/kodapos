@@ -295,6 +295,14 @@ describe('source uses theme tokens', () => {
     expect(read('components/nav-group.tsx')).toContain('{sub.icon}');
   });
 
+  it('animates sidebar sections and sub-menus open and shut, unless motion is reduced', () => {
+    const nav = read('components/nav-group.tsx');
+    expect(nav.match(/<Reveal open=/g)).toHaveLength(2);
+    expect(nav).toContain('<MotionConfig reducedMotion="user">');
+    expect(nav).not.toContain("!expanded && 'hidden'");
+    expect(read('routes/_pos.tsx')).toContain('md:transition-[margin]');
+  });
+
   it('underlines the current tab', () => {
     // border-transparent on the same element beats border-ring in the built CSS.
     expect(find(/border-b-2 border-transparent/)).toEqual([]);

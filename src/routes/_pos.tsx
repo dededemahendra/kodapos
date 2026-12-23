@@ -70,7 +70,7 @@ function PosLayout() {
               <AppSidebar />
               <SidebarInset
                 data-app-panel
-                className="min-w-0 md:peer-data-[state=collapsed]:ml-[8px] md:mt-[8px] md:mr-[8px] md:mb-[40px] md:h-[calc(100svh-48px)] md:overflow-hidden md:rounded-[12px] md:border"
+                className="min-w-0 md:peer-data-[state=collapsed]:ml-[8px] md:transition-[margin] md:duration-200 md:ease-linear motion-reduce:transition-none md:mt-[8px] md:mr-[8px] md:mb-[40px] md:h-[calc(100svh-48px)] md:overflow-hidden md:rounded-[12px] md:border"
               >
                 <AppHeader />
                 <div
