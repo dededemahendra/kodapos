@@ -51,7 +51,7 @@
   --primary-foreground: #08090a;
   --selected: #e5e5e6;
   --selected-foreground: #08090a;
-  --ring: #d0d6e0;
+  --ring: #6e79d6;
 
   /* Status colours carry meaning (void, refund, low stock). Warning is orange
      rather than yellow so it cannot be mistaken for the lime action. */
@@ -77,7 +77,7 @@
   --sidebar-accent: #232325;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #1e1e1e;
-  --sidebar-ring: #d0d6e0;
+  --sidebar-ring: var(--ring);
   /* List rows and pill tabs, sampled from the reference. */
   --row: #1a1a1a;
   --pill: #1c1c1c;
@@ -190,6 +190,11 @@
 }
 
 @layer base {
+  :focus-visible {
+    outline: 1px solid var(--ring);
+    outline-offset: -1px;
+  }
+
   /* Tailwind v4 defaults bare `border-*` utilities to currentColor. Default
      them to the border token so hairlines stay hairlines. */
   *,

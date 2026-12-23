@@ -27,7 +27,7 @@ export function ItemCard({
       type="button"
       onClick={onTap}
       title={isLow ? t`Stok rendah: ${lowStockIngredientNames.join(', ')}` : undefined}
-      className={`text-left rounded-md border p-3 hover:border-ring focus:outline-none focus:ring-2 focus:ring-ring ${
+      className={`text-left rounded-md border p-3 hover:border-ring focus:outline-none focus:ring-1 focus:ring-ring ${
         soldOut ? 'opacity-60 ' : ''
       }${isLow ? 'border-destructive bg-destructive/10' : 'border-border bg-background'}`}
     >

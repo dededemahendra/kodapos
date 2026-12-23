@@ -50,7 +50,7 @@ describe('theme tokens', () => {
       'primary-foreground': '#08090a',
       selected: '#e5e5e6',
       'selected-foreground': '#08090a',
-      ring: '#d0d6e0',
+      ring: '#6e79d6',
       destructive: '#eb5757',
       'destructive-foreground': '#08090a',
       success: '#27a644',
@@ -301,6 +301,21 @@ describe('source uses theme tokens', () => {
     expect(nav).toContain('<MotionConfig reducedMotion="user">');
     expect(nav).not.toContain("!expanded && 'hidden'");
     expect(read('routes/_pos.tsx')).toContain('md:transition-[margin]');
+  });
+
+  it('draws a thin indigo focus ring, inside sidebar rows so it is never clipped', () => {
+    expect(screen.ring).toBe('#6e79d6');
+    expect(screen['sidebar-ring']).toBe('var(--ring)');
+    const ui = ['badge', 'button', 'calendar', 'checkbox', 'dialog', 'sheet', 'sidebar', 'switch'];
+    for (const name of ui) {
+      expect(read(`components/ui/${name}.tsx`), name).not.toMatch(
+        /focus(-visible)?[\w\]-]*:ring-(offset-)?(2|\[3px\])/
+      );
+    }
+    const sidebar = read('components/ui/sidebar.tsx');
+    // Links and buttons without their own ring must not fall back to the browser's.
+    expect(css).toContain(':focus-visible {\n    outline: 1px solid var(--ring);');
+    expect(sidebar.match(/focus-visible:ring-1 focus-visible:ring-inset/g)).toHaveLength(6);
   });
 
   it('underlines the current tab', () => {
