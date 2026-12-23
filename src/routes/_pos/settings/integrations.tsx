@@ -500,7 +500,7 @@ function SettingsIntegrations() {
                       key={p}
                       type="button"
                       size="sm"
-                      variant={aiProvider === p ? 'default' : 'outline'}
+                      variant={aiProvider === p ? 'selected' : 'outline'}
                       onClick={() => {
                         setAiProvider(p);
                         setAiModel(AI_PROVIDER_META[p].defaultModel);

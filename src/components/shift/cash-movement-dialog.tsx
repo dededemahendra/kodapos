@@ -58,14 +58,14 @@ export function CashMovementDialog({
           <div className="grid grid-cols-2 gap-2">
             <Button
               type="button"
-              variant={direction === 'in' ? 'default' : 'outline'}
+              variant={direction === 'in' ? 'selected' : 'outline'}
               onClick={() => setDirection('in')}
             >
               <Trans>Kas masuk</Trans>
             </Button>
             <Button
               type="button"
-              variant={direction === 'out' ? 'default' : 'outline'}
+              variant={direction === 'out' ? 'selected' : 'outline'}
               onClick={() => setDirection('out')}
             >
               <Trans>Kas keluar</Trans>

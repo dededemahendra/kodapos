@@ -147,7 +147,7 @@ export function CartPane({
               key={o.value}
               type="button"
               size="sm"
-              variant={cart.orderType === o.value ? 'default' : 'outline'}
+              variant={cart.orderType === o.value ? 'selected' : 'outline'}
               onClick={() => dispatch({ type: 'setOrderType', orderType: o.value })}
             >
               {o.label}

@@ -20,7 +20,7 @@ export function RegisterPreview() {
         <div className="space-y-3">
           <div className="h-8 rounded-md border border-border bg-background" />
           <div className="flex gap-2">
-            <span className="h-6 w-16 rounded-md bg-primary" />
+            <span className="h-6 w-16 rounded-md bg-selected" />
             <span className="h-6 w-14 rounded-md bg-muted" />
             <span className="h-6 w-14 rounded-md bg-muted" />
             <span className="hidden h-6 w-14 rounded-md bg-muted sm:block" />

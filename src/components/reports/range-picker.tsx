@@ -52,7 +52,7 @@ export function RangePicker({
           key={p.value}
           type="button"
           size="sm"
-          variant={activePreset === p.value ? 'default' : 'outline'}
+          variant={activePreset === p.value ? 'selected' : 'outline'}
           onClick={() => setPreset(p.value)}
         >
           {p.label}
@@ -60,7 +60,7 @@ export function RangePicker({
       ))}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button type="button" size="sm" variant={activePreset === null ? 'default' : 'outline'}>
+          <Button type="button" size="sm" variant={activePreset === null ? 'selected' : 'outline'}>
             <CalendarDays />
             {customLabel ?? <Trans>Pilih tanggal</Trans>}
           </Button>

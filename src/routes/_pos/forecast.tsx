@@ -257,7 +257,7 @@ function ForecastInner() {
             <Button
               type="button"
               size="sm"
-              variant={horizon === 'tomorrow' ? 'default' : 'outline'}
+              variant={horizon === 'tomorrow' ? 'selected' : 'outline'}
               onClick={() => setHorizon('tomorrow')}
             >
               <Trans>Besok</Trans>
@@ -265,7 +265,7 @@ function ForecastInner() {
             <Button
               type="button"
               size="sm"
-              variant={horizon === 'week' ? 'default' : 'outline'}
+              variant={horizon === 'week' ? 'selected' : 'outline'}
               onClick={() => setHorizon('week')}
             >
               <Trans>7 hari</Trans>

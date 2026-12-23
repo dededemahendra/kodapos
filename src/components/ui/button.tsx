@@ -11,11 +11,15 @@ const buttonVariants = cva(
       variant: {
         // Flat fills, no lift. `default` is the one lime element per view;
         // everything else stays neutral so it never competes with it.
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80',
+        // Disabled goes grey: half-opacity lime on near-black turns olive.
+        default:
+          'bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80 disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100',
         destructive:
           'bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/80',
         outline:
-          'border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground',
+          'inset-ring inset-ring-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground',
+        // The chosen option in a row of toggles, paired with `outline`.
+        selected: 'bg-selected text-selected-foreground hover:bg-selected/90',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-input',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-foreground underline-offset-4 hover:underline',
