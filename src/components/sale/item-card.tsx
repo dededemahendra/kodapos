@@ -51,7 +51,7 @@ export function ItemCard({
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {hasModifiers ? (
-          <span className="inline-block text-[10px] uppercase tracking-wide text-primary bg-accent rounded px-1.5 py-0.5">
+          <span className="inline-block text-[10px] uppercase tracking-wide text-accent-foreground bg-accent rounded px-1.5 py-0.5">
             <Trans>Pilihan</Trans>
           </span>
         ) : null}

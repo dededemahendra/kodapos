@@ -83,7 +83,10 @@ export function BillingHealth() {
 
       {data !== undefined && data.count > 0 && (
         <CardFooter className="border-t pt-4">
-          <Link to="/inventory" className="text-sm text-primary underline-offset-4 hover:underline">
+          <Link
+            to="/inventory"
+            className="text-sm text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
+          >
             <Trans>Tinjau inventaris</Trans>
           </Link>
         </CardFooter>

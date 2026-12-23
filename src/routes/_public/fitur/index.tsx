@@ -84,10 +84,7 @@ function FiturIndex() {
             return (
               <Reveal key={i} delay={i * 0.05}>
                 {area.to ? (
-                  <Link
-                    to={area.to}
-                    className="block h-full transition-colors hover:border-primary"
-                  >
+                  <Link to={area.to} className="block h-full transition-colors hover:border-input">
                     <Card className="h-full">{body}</Card>
                   </Link>
                 ) : (

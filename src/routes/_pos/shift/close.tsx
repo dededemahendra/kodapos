@@ -182,7 +182,7 @@ function ShiftClosePage() {
         {queuedSales.length > 0 ? (
           <p
             role="status"
-            className="mb-3 rounded-md border border-amber-300 bg-amber-100 px-3 py-2 text-sm text-amber-900"
+            className="mb-3 rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning"
           >
             <span className="font-medium">
               <Trans>Menunggu sinkron</Trans>
@@ -199,7 +199,7 @@ function ShiftClosePage() {
           </p>
         ) : null}
         {outbox.error ? (
-          <p role="status" className="mb-3 text-sm text-red-600">
+          <p role="status" className="mb-3 text-sm text-destructive">
             <Trans>
               Antrean offline di perangkat ini tidak bisa dibaca, jadi penjualan yang belum terkirim
               belum tentu terhitung. Tutup tab kodapos lain lalu muat ulang.
@@ -231,7 +231,7 @@ function ShiftClosePage() {
                   const variance = Number.parseInt(countedStr, 10) - expectedCashIDR;
                   return Number.isFinite(variance) ? (
                     <p
-                      className={`text-sm ${variance === 0 ? 'text-muted-foreground' : variance > 0 ? 'text-emerald-600' : 'text-red-600'}`}
+                      className={`text-sm ${variance === 0 ? 'text-muted-foreground' : variance > 0 ? 'text-success' : 'text-destructive'}`}
                     >
                       <Trans>Selisih</Trans>:{' '}
                       {variance > 0 ? `+${formatIDR(variance)}` : formatIDR(variance)}{' '}

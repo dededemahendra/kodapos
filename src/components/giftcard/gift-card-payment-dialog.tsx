@@ -140,7 +140,7 @@ export function GiftCardPaymentDialog({
 
           <div className="rounded-md bg-muted px-3 py-2 space-y-1">
             {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-emerald-700">
+              <div className="flex justify-between text-xs text-success">
                 <span>
                   <Trans>Poin ditukar</Trans>
                 </span>
@@ -151,7 +151,7 @@ export function GiftCardPaymentDialog({
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
               </div>
-              <div className="text-2xl font-semibold text-primary tabular-nums">
+              <div className="text-2xl font-semibold text-heading tabular-nums">
                 {formatIDR(totalIDR)}
               </div>
             </div>
@@ -170,11 +170,11 @@ export function GiftCardPaymentDialog({
                 <Trans>Memeriksa kartu…</Trans>
               </p>
             ) : trimmed && card === null ? (
-              <p className="text-xs text-red-600">
+              <p className="text-xs text-destructive">
                 <Trans>Kartu hadiah tidak ditemukan.</Trans>
               </p>
             ) : card && !isActive ? (
-              <p className="text-xs text-red-600">
+              <p className="text-xs text-destructive">
                 <Trans>Kartu hadiah tidak aktif.</Trans>
               </p>
             ) : card ? (
@@ -186,13 +186,13 @@ export function GiftCardPaymentDialog({
               </div>
             ) : null}
             {insufficient ? (
-              <p className="text-xs text-amber-700">
+              <p className="text-xs text-warning">
                 <Trans>Saldo kurang — gunakan Bagi pembayaran.</Trans>
               </p>
             ) : null}
           </div>
 
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
           <Button type="button" onClick={confirm} disabled={!canPay} className="w-full" size="lg">
             {submitting ? <Spinner data-icon="inline-start" /> : null}

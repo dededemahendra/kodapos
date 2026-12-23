@@ -497,7 +497,7 @@ function SettingsTax() {
                     <img
                       src={qrisImageUrl}
                       alt={t`QRIS statis`}
-                      className="size-24 rounded border border-border object-contain"
+                      className="size-24 rounded border border-border bg-white object-contain"
                     />
                   ) : null}
                   <input

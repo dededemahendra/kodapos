@@ -58,8 +58,6 @@ export const SHOTS = [
 
 export type ShotId = (typeof SHOTS)[number]['id'];
 
-export type ShotTheme = 'light' | 'dark';
-
-export function shotSrc(id: ShotId, theme: ShotTheme): string {
-  return `/shots/${id}-${theme}.webp`;
+export function shotSrc(id: ShotId): string {
+  return `/shots/${id}.webp`;
 }

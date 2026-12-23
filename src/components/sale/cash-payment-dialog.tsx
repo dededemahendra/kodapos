@@ -277,7 +277,7 @@ export function CashPaymentDialog({
         </DialogHeader>
         <div className="space-y-3">
           {offline ? (
-            <p className="rounded-md border border-amber-300 bg-amber-100 px-3 py-2 text-xs text-amber-900">
+            <p className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning">
               <Trans>
                 Penjualan disimpan di perangkat ini dan dikirim otomatis saat koneksi kembali. Poin
                 dan pelanggan tidak bisa dipakai selama offline.
@@ -294,7 +294,7 @@ export function CashPaymentDialog({
 
           <div className="rounded-md bg-muted px-3 py-2 space-y-1">
             {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-emerald-700">
+              <div className="flex justify-between text-xs text-success">
                 <span>
                   <Trans>Poin ditukar</Trans>
                 </span>
@@ -305,7 +305,7 @@ export function CashPaymentDialog({
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
               </div>
-              <div className="text-2xl font-semibold text-primary tabular-nums">
+              <div className="text-2xl font-semibold text-heading tabular-nums">
                 {formatIDR(totalIDR)}
               </div>
             </div>
@@ -314,7 +314,7 @@ export function CashPaymentDialog({
           <div
             className={`rounded-md border-2 px-3 py-2 text-right font-mono text-2xl tabular-nums ${
               tenderedNum >= totalIDR && tenderedNum > 0
-                ? 'border-ring bg-accent text-primary'
+                ? 'border-ring bg-accent text-accent-foreground'
                 : 'border-border text-foreground'
             }`}
           >
@@ -362,7 +362,7 @@ export function CashPaymentDialog({
             ))}
           </div>
 
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
           <Button
             type="button"

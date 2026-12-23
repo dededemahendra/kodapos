@@ -38,7 +38,7 @@ function ChangelogPage() {
       <MarketingHeader />
       <main className="mx-auto max-w-2xl px-6 py-16 md:py-24">
         <header className="mb-14 text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+          <p className="text-sm font-semibold uppercase tracking-wide text-foreground">
             <Trans>Pembaruan</Trans>
           </p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight">
@@ -56,7 +56,7 @@ function ChangelogPage() {
             <li key={entry.version} className="ml-6 pb-12 last:pb-0">
               <span
                 aria-hidden="true"
-                className="absolute -left-[6.5px] mt-1.5 size-3 rounded-full border-2 border-background bg-primary"
+                className="absolute -left-[6.5px] mt-1.5 size-3 rounded-full border-2 border-background bg-selected"
               />
               <div className="flex items-center gap-2">
                 <Badge variant="secondary">v{entry.version}</Badge>

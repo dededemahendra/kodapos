@@ -84,10 +84,8 @@ export function QrPrintDialog({
               className="flex flex-col items-center gap-3 rounded-lg border bg-white p-6 text-center text-black"
             >
               <div className="text-lg font-semibold">{tableName}</div>
-              <QRCodeSVG value={orderUrl} size={220} />
-              <div className="break-all text-xs text-muted-foreground print:text-black">
-                {orderUrl}
-              </div>
+              <QRCodeSVG value={orderUrl} size={220} marginSize={4} />
+              <div className="break-all text-xs text-black/70 print:text-black">{orderUrl}</div>
             </div>
 
             <Button type="button" onClick={() => window.print()}>

@@ -85,7 +85,7 @@ export function CashMovementDialog({
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="text-sm text-destructive">{error}</p> : null}
           <Button type="button" onClick={submit} disabled={submitting} className="w-full">
             {submitting ? <Spinner data-icon="inline-start" /> : null}
             <Trans>Catat</Trans>
@@ -99,7 +99,7 @@ export function CashMovementDialog({
                     {m.note ? ` · ${m.note}` : ''}
                   </span>
                   <span
-                    className={`tabular-nums ${m.direction === 'in' ? 'text-emerald-600' : 'text-red-600'}`}
+                    className={`tabular-nums ${m.direction === 'in' ? 'text-success' : 'text-destructive'}`}
                   >
                     {m.direction === 'in' ? '+' : '−'}
                     {formatIDR(m.amountIDR)}

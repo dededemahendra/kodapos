@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -123,5 +123,64 @@ describe('print tokens', () => {
     'warning',
   ])('%s stays readable on paper', (text) => {
     expect(contrast(print, text, 'background')).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('source uses theme tokens', () => {
+  const src = resolve(__dirname, '../../src');
+  const lines = readdirSync(src, { recursive: true, encoding: 'utf8' })
+    .filter((file) => /\.tsx?$/.test(file) && !file.includes('.test.'))
+    .flatMap((file) =>
+      readFileSync(resolve(src, file), 'utf8')
+        .split('\n')
+        .map((text, i) => ({ file, text, at: `${file}:${i + 1}` }))
+    );
+  const find = (pattern: RegExp, allowed: string[] = []) =>
+    lines.filter((l) => pattern.test(l.text) && !allowed.includes(l.file)).map((l) => l.at);
+
+  it('never uses the lime accent as text', () => {
+    expect(find(/\btext-primary(?!-)/)).toEqual([]);
+  });
+
+  it('fills with lime only on the main action button', () => {
+    expect(
+      find(/\b(bg|border|ring|fill|stroke|from|to|via)-primary(?!-foreground)/, [
+        'components/ui/button.tsx',
+        // Miniature drawing of the register, including its pay button.
+        'components/marketing/register-preview.tsx',
+      ])
+    ).toEqual([]);
+  });
+
+  it('has no numbered palette colours', () => {
+    expect(
+      find(
+        /\b(bg|text|border|ring|fill|stroke|from|to|via)-(red|rose|green|emerald|blue|sky|amber|yellow|orange|slate|zinc|gray|neutral|violet|purple|indigo)-\d/
+      )
+    ).toEqual([]);
+  });
+
+  it('gives every QR code a white plate and the full four-module quiet zone', () => {
+    const files = [...new Set(find(/<QRCodeSVG\b/).map((at) => at.split(':')[0] ?? ''))];
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const source = readFileSync(resolve(src, file), 'utf8');
+      expect(source, file).toContain('bg-white');
+      expect(source.match(/<QRCodeSVG\b[^>]*>/g), file).toEqual(
+        source.match(/<QRCodeSVG\b[^>]*marginSize=\{4\}[^>]*>/g)
+      );
+    }
+  });
+
+  it('has no decorative gradients outside the hero fade', () => {
+    expect(
+      find(/bg-gradient-to|(radial|linear)-gradient\(/, [
+        'components/marketing/hero.tsx',
+        // Screenshot frame on feature pages, the same fade as the hero.
+        'components/marketing/shot.tsx',
+        // Mask that softens the dot pattern's edge, not a colour gradient.
+        'components/marketing/cta-band.tsx',
+      ])
+    ).toEqual([]);
   });
 });

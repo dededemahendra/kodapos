@@ -88,7 +88,7 @@ export function NotificationsMenu() {
         <Button aria-label={t`Notifikasi`} size="icon-sm" variant="ghost" className="relative">
           <BellIcon />
           {total > 0 ? (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium leading-none text-white">
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium leading-none text-destructive-foreground">
               {total > 9 ? '9+' : total}
             </span>
           ) : null}
@@ -131,7 +131,7 @@ export function NotificationsMenu() {
               <NotificationRow
                 key={o.id}
                 to="/self-orders"
-                tone="bg-primary/10 text-primary"
+                tone="bg-secondary text-foreground"
                 icon={<ConciergeBell className="size-4" />}
                 title={o.tableName ?? t`Pesanan masuk`}
                 subtitle={`${o.lineCount} item · ${formatIDR(o.totalIDR ?? o.subtotalIDR)}`}
@@ -144,7 +144,7 @@ export function NotificationsMenu() {
               <NotificationRow
                 key={i.id}
                 to="/inventory"
-                tone="bg-amber-500/15 text-amber-600 dark:text-amber-500"
+                tone="bg-warning/15 text-warning"
                 icon={<AlertTriangle className="size-4" />}
                 title={i.name}
                 subtitle={t`Sisa ${i.currentStockQty} ${i.unit}, ambang ${i.reorderThreshold}`}

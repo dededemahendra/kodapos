@@ -81,12 +81,7 @@ export function RegisterTopBar() {
         </div>
         <div className="flex items-center gap-2">
           {lowStockAlerts && lowStockCount > 0 ? (
-            <Button
-              asChild
-              size="sm"
-              variant="ghost"
-              className="text-amber-600 hover:text-amber-600 dark:text-amber-500 dark:hover:text-amber-500"
-            >
+            <Button asChild size="sm" variant="ghost" className="text-warning hover:text-warning">
               <Link to="/inventory">
                 <AlertTriangle className="shrink-0" />
                 <span className="hidden md:inline">

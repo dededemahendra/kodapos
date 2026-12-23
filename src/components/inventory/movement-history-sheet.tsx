@@ -119,7 +119,7 @@ export function MovementHistorySheet({
                       <td
                         className={cn(
                           'py-2 text-right tabular-nums',
-                          r.delta < 0 ? 'text-destructive' : 'text-primary'
+                          r.delta < 0 ? 'text-destructive' : 'text-success'
                         )}
                       >
                         {r.delta > 0 ? '+' : ''}

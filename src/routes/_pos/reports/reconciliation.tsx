@@ -108,7 +108,7 @@ function ReconciliationReport() {
         </div>
 
         {outbox.error ? (
-          <p role="status" className="text-sm text-red-600">
+          <p role="status" className="text-sm text-destructive">
             <Trans>
               Antrean offline di perangkat ini tidak bisa dibaca. Tutup tab kodapos lain lalu muat
               ulang halaman.
@@ -124,7 +124,7 @@ function ReconciliationReport() {
           </p>
         ) : (
           <>
-            <p className="text-sm font-medium text-red-600">
+            <p className="text-sm font-medium text-destructive">
               <Plural
                 value={deadLettered.length}
                 one="# penjualan belum tercatat di server."
@@ -132,7 +132,7 @@ function ReconciliationReport() {
               />{' '}
               <Trans>Total {deadLetteredTotal}.</Trans>
             </p>
-            <ul className="divide-y divide-border rounded-md border border-red-300">
+            <ul className="divide-y divide-border rounded-md border border-destructive/40">
               {deadLettered.map((sale) => (
                 <li key={sale.clientId} className="p-3">
                   <div className="flex items-center justify-between gap-2">
@@ -212,7 +212,7 @@ function ReconciliationReport() {
                       <Trans>Harga sekarang</Trans> {formatIDR(row.currentIDR)} ·{' '}
                       <span
                         className={
-                          row.currentIDR > row.rungIDR ? 'text-red-600' : 'text-emerald-600'
+                          row.currentIDR > row.rungIDR ? 'text-destructive' : 'text-success'
                         }
                       >
                         <Trans>Selisih</Trans> {formatIDR(row.currentIDR - row.rungIDR)}

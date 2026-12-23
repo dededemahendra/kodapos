@@ -67,7 +67,7 @@ export function CartLineRow({
             variant="ghost"
             onClick={onRemove}
             aria-label={t`Hapus baris`}
-            className="text-muted-foreground hover:text-red-600"
+            className="text-muted-foreground hover:text-destructive"
           >
             ×
           </Button>

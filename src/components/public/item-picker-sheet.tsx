@@ -128,7 +128,7 @@ export function ItemPickerSheet({
                       onClick={() => setVariantId(v.id)}
                       className={`rounded-full border px-3 py-1.5 text-sm ${
                         checked
-                          ? 'border-ring bg-primary text-primary-foreground'
+                          ? 'border-ring bg-selected text-selected-foreground'
                           : 'border-border bg-background text-foreground hover:border-ring'
                       }`}
                     >
@@ -164,7 +164,7 @@ export function ItemPickerSheet({
                         onClick={() => toggle(group.id, opt.id, group.maxSelect)}
                         className={`rounded-full border px-3 py-1.5 text-sm ${
                           checked
-                            ? 'border-ring bg-primary text-primary-foreground'
+                            ? 'border-ring bg-selected text-selected-foreground'
                             : 'border-border bg-background text-foreground hover:border-ring'
                         }`}
                       >

@@ -32,7 +32,7 @@ export function MarketingHeader() {
             </a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="ghost" size="sm">
               <Link
                 to="/signin"
                 onClick={() =>
@@ -42,7 +42,11 @@ export function MarketingHeader() {
                 <Trans>Masuk</Trans>
               </Link>
             </Button>
-            <Button asChild size="sm">
+            <Button
+              asChild
+              size="sm"
+              className="rounded-full bg-heading text-selected-foreground hover:bg-selected active:bg-selected"
+            >
               <Link
                 to="/signin"
                 onClick={() =>

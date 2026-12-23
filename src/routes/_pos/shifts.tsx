@@ -236,8 +236,8 @@ function ShiftHistoryPage() {
                         s.varianceIDR === 0
                           ? 'text-muted-foreground'
                           : s.varianceIDR > 0
-                            ? 'text-emerald-600'
-                            : 'text-red-600'
+                            ? 'text-success'
+                            : 'text-destructive'
                       }
                     >
                       <Trans>Selisih</Trans>:{' '}
@@ -256,12 +256,12 @@ function ShiftHistoryPage() {
                     so the recomputed "uang seharusnya" above is explainable
                     rather than looking like a number that quietly moved. */}
                 {s.lateCashIDR > 0 ? (
-                  <div className="text-xs mt-1 text-amber-700 dark:text-amber-500">
+                  <div className="text-xs mt-1 text-warning">
                     <Trans>Penjualan offline masuk setelah tutup</Trans>: {formatIDR(s.lateCashIDR)}
                   </div>
                 ) : null}
                 {s.queuedCashIDR > 0 && s.lateCashIDR < s.queuedCashIDR ? (
-                  <div className="text-xs mt-1 text-amber-700 dark:text-amber-500">
+                  <div className="text-xs mt-1 text-warning">
                     <Trans>Belum terkirim saat tutup</Trans>:{' '}
                     {formatIDR(s.queuedCashIDR - s.lateCashIDR)}
                   </div>

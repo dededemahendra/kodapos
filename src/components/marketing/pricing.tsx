@@ -51,7 +51,7 @@ export function Pricing() {
                   {FREE_FEATURES.map((item, i) => (
                     // biome-ignore lint/suspicious/noArrayIndexKey: static list
                     <li key={i} className="flex items-start gap-2.5 text-sm">
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                       <span>{item}</span>
                     </li>
                   ))}

@@ -39,7 +39,7 @@ export function OutletSwitcher() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <SidebarMenuButton size="lg" className="data-[state=open]:bg-sidebar-accent">
-            <div className="flex aspect-square size-7 items-center justify-center rounded-md bg-primary/10 font-semibold text-primary text-xs">
+            <div className="flex aspect-square size-7 items-center justify-center rounded-md bg-secondary font-semibold text-foreground text-xs">
               {initial}
             </div>
             <span className="truncate font-medium text-foreground!">{activeName}</span>

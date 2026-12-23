@@ -46,7 +46,7 @@ export function ScanBar({
         autoFocus={autoFocus}
         className={`h-9 transition-colors ${
           flash === 'hit'
-            ? 'border-emerald-500 ring-1 ring-emerald-500'
+            ? 'border-success ring-1 ring-success'
             : flash === 'miss'
               ? 'border-destructive ring-1 ring-destructive'
               : ''

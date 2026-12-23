@@ -41,7 +41,7 @@ function HistoryList() {
         <h1 className="text-2xl font-bold">
           <Trans>Riwayat shift ini</Trans>
         </h1>
-        <Link to="/sale" className="text-sm underline text-primary">
+        <Link to="/sale" className="text-sm underline text-foreground">
           <Trans>Kembali ke /sale</Trans>
         </Link>
       </div>

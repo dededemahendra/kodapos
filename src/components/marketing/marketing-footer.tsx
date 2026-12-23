@@ -46,7 +46,11 @@ export function MarketingFooter() {
               <ul className="mt-5 flex items-center gap-4 text-muted-foreground">
                 {SOCIALS.map(({ Icon, label }) => (
                   <li key={label}>
-                    <a href="#" aria-label={label} className="transition-colors hover:text-primary">
+                    <a
+                      href="#"
+                      aria-label={label}
+                      className="transition-colors hover:text-foreground"
+                    >
                       <Icon className="size-5" />
                     </a>
                   </li>
@@ -134,7 +138,7 @@ export function MarketingFooter() {
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
                 Made with
-                <Heart className="size-3.5 fill-red-500 text-red-500" aria-hidden="true" />
+                <Heart className="size-3.5 fill-destructive text-destructive" aria-hidden="true" />
                 by Dede Mahendra
               </span>
               <LanguageToggle />

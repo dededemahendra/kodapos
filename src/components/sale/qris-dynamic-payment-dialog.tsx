@@ -155,7 +155,7 @@ export function QrisDynamicPaymentDialog({
 
               <div className="rounded-md bg-muted px-3 py-2 space-y-1">
                 {redeemIDR > 0 ? (
-                  <div className="flex justify-between text-xs text-emerald-700">
+                  <div className="flex justify-between text-xs text-success">
                     <span>
                       <Trans>Poin ditukar</Trans>
                     </span>
@@ -166,13 +166,13 @@ export function QrisDynamicPaymentDialog({
                   <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                     <Trans>Total tagihan</Trans>
                   </div>
-                  <div className="text-2xl font-semibold text-primary tabular-nums">
+                  <div className="text-2xl font-semibold text-heading tabular-nums">
                     {formatIDR(totalIDR)}
                   </div>
                 </div>
               </div>
 
-              {error ? <p className="text-sm text-red-600">{error}</p> : null}
+              {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
               <Button
                 type="button"
@@ -188,12 +188,16 @@ export function QrisDynamicPaymentDialog({
           ) : (
             <>
               <div className="rounded-md bg-muted px-3 py-2 text-center">
-                <div className="text-2xl font-semibold text-primary tabular-nums">
+                <div className="text-2xl font-semibold text-heading tabular-nums">
                   {formatIDR(totalIDR)}
                 </div>
               </div>
               <div className="flex flex-col items-center gap-2 rounded-md border border-border px-3 py-4">
-                {qrString ? <QRCodeSVG value={qrString} size={224} marginSize={2} /> : null}
+                {qrString ? (
+                  <div className="rounded-md bg-white p-2">
+                    <QRCodeSVG value={qrString} size={240} marginSize={4} />
+                  </div>
+                ) : null}
                 <p className="text-sm text-muted-foreground">
                   <Trans>Menunggu pembayaran…</Trans>
                 </p>

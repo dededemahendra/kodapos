@@ -31,7 +31,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
       <MarketingHeader />
       <main className="mx-auto max-w-3xl px-6 py-12 md:py-16">
         {/* Honesty notice: this is an unreviewed template */}
-        <div className="mb-8 flex items-start gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-300">
+        <div className="mb-8 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 p-4 text-sm text-warning">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <p>
             <Trans>
@@ -55,7 +55,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           <ol className="space-y-1 text-sm">
             {doc.sections.map((s, i) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="text-primary hover:underline">
+                <a href={`#${s.id}`} className="text-muted-foreground hover:text-foreground">
                   {i + 1}. {s.heading}
                 </a>
               </li>
@@ -79,7 +79,10 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
         </div>
 
         <div className="mt-12 border-t border-border pt-6">
-          <Link to="/" className="text-sm text-primary hover:underline">
+          <Link
+            to="/"
+            className="text-sm text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
+          >
             <Trans>Kembali ke beranda</Trans>
           </Link>
         </div>

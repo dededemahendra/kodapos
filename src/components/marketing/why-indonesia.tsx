@@ -68,7 +68,7 @@ export function WhyIndonesia() {
                     visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
                   }}
                 >
-                  <Check className="mt-1 size-4 shrink-0 text-primary" />
+                  <Check className="mt-1 size-4 shrink-0 text-foreground" />
                   <div>
                     <p className="font-medium">{item.title}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">{item.desc}</p>

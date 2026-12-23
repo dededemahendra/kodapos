@@ -44,7 +44,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
               return (
                 <section key={i} className="mx-auto max-w-6xl px-6 pt-20 md:pt-28">
                   <Reveal className="mx-auto max-w-2xl text-center">
-                    <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-foreground">
                       {L(section.eyebrow)}
                     </p>
                     <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
@@ -96,7 +96,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                       <ul className="mt-6 space-y-2.5">
                         {section.bullets.map((b, bi) => (
                           <li key={bi} className="flex items-start gap-2.5 text-sm">
-                            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                            <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                             <span>{L(b)}</span>
                           </li>
                         ))}
@@ -124,7 +124,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                         <Reveal key={si} delay={si * 0.08}>
                           <Card className="h-full">
                             <CardContent className="p-6">
-                              <span className="text-sm font-semibold text-primary">
+                              <span className="text-sm font-semibold text-foreground">
                                 {String(si + 1).padStart(2, '0')}
                               </span>
                               <h3 className="mt-2 font-semibold">{L(step.title)}</h3>
@@ -157,7 +157,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                         <ul className="mt-4 space-y-2.5">
                           {section.does.map((d, di) => (
                             <li key={di} className="flex items-start gap-2.5 text-sm">
-                              <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                              <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                               <span>{L(d)}</span>
                             </li>
                           ))}

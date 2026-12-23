@@ -222,7 +222,7 @@ export function SplitPaymentDialog({
 
           <div className="rounded-md bg-muted px-3 py-2 space-y-1">
             {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-emerald-700">
+              <div className="flex justify-between text-xs text-success">
                 <span>
                   <Trans>Poin ditukar</Trans>
                 </span>
@@ -233,7 +233,7 @@ export function SplitPaymentDialog({
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
               </div>
-              <div className="text-2xl font-semibold text-primary tabular-nums">
+              <div className="text-2xl font-semibold text-heading tabular-nums">
                 {formatIDR(totalIDR)}
               </div>
             </div>
@@ -329,7 +329,7 @@ export function SplitPaymentDialog({
             <button
               type="button"
               onClick={addRow}
-              className="text-left text-sm text-primary hover:underline"
+              className="text-left text-sm text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
             >
               + <Trans>Tambah tender</Trans>
             </button>
@@ -339,14 +339,12 @@ export function SplitPaymentDialog({
             <span className="text-muted-foreground">
               <Trans>Sisa</Trans>
             </span>
-            <span
-              className={`font-semibold tabular-nums ${remaining === 0 ? 'text-emerald-700' : ''}`}
-            >
+            <span className={`font-semibold tabular-nums ${remaining === 0 ? 'text-success' : ''}`}>
               {formatIDR(remaining)}
             </span>
           </div>
 
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
           <Button
             type="button"
@@ -407,11 +405,11 @@ function GiftCardTenderRow({
           <Trans>Memeriksa kartu…</Trans>
         </p>
       ) : trimmed && card === null ? (
-        <p className="text-xs text-red-600">
+        <p className="text-xs text-destructive">
           <Trans>Kartu hadiah tidak ditemukan.</Trans>
         </p>
       ) : card && card.status !== 'active' ? (
-        <p className="text-xs text-red-600">
+        <p className="text-xs text-destructive">
           <Trans>Kartu hadiah tidak aktif.</Trans>
         </p>
       ) : balanceIDR !== null ? (
@@ -423,7 +421,7 @@ function GiftCardTenderRow({
         </div>
       ) : null}
       {insufficient ? (
-        <p className="text-xs text-amber-700">
+        <p className="text-xs text-warning">
           <Trans>Saldo kurang.</Trans>
         </p>
       ) : null}

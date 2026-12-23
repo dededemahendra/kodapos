@@ -48,7 +48,7 @@ export function MenuBoard({
                 // biome-ignore lint/suspicious/noArrayIndexKey: pages are positional, order never changes within a render
                 key={`${p.categoryName}-${i}`}
                 className={`size-2.5 rounded-full ${
-                  i === index ? 'bg-primary' : 'bg-muted-foreground/30'
+                  i === index ? 'bg-selected' : 'bg-muted-foreground/30'
                 }`}
               />
             ))}

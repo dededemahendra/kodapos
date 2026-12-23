@@ -570,7 +570,7 @@ export function SaleScreen({
           onClick={() => setMobileView('menu')}
           className={`flex-1 rounded-md py-2 text-sm font-medium ${
             mobileView === 'menu'
-              ? 'bg-primary text-primary-foreground'
+              ? 'bg-selected text-selected-foreground'
               : 'bg-muted text-muted-foreground'
           }`}
         >
@@ -581,7 +581,7 @@ export function SaleScreen({
           onClick={() => setMobileView('order')}
           className={`flex-1 rounded-md py-2 text-sm font-medium ${
             mobileView === 'order'
-              ? 'bg-primary text-primary-foreground'
+              ? 'bg-selected text-selected-foreground'
               : 'bg-muted text-muted-foreground'
           }`}
         >
@@ -592,7 +592,7 @@ export function SaleScreen({
         <div
           className={`flex flex-wrap items-center gap-2 border-b px-3 py-2 md:col-span-2 ${
             activePriceCategory
-              ? 'border-amber-300 bg-amber-100 text-amber-900'
+              ? 'border-warning/30 bg-warning/10 text-warning'
               : 'border-border bg-background'
           }`}
         >

@@ -133,7 +133,7 @@ export function QrisStaticPaymentDialog({
 
           <div className="rounded-md bg-muted px-3 py-2 space-y-1">
             {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-emerald-700">
+              <div className="flex justify-between text-xs text-success">
                 <span>
                   <Trans>Poin ditukar</Trans>
                 </span>
@@ -144,7 +144,7 @@ export function QrisStaticPaymentDialog({
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
               </div>
-              <div className="text-2xl font-semibold text-primary tabular-nums">
+              <div className="text-2xl font-semibold text-heading tabular-nums">
                 {formatIDR(totalIDR)}
               </div>
             </div>
@@ -152,7 +152,11 @@ export function QrisStaticPaymentDialog({
 
           <div className="flex flex-col items-center gap-1 rounded-md border border-border px-3 py-3">
             {qrisImageUrl ? (
-              <img src={qrisImageUrl} alt={t`Kode QRIS`} className="size-56 object-contain" />
+              <img
+                src={qrisImageUrl}
+                alt={t`Kode QRIS`}
+                className="size-60 rounded-md bg-white object-contain p-2"
+              />
             ) : (
               <p className="text-sm text-muted-foreground py-8">
                 <Trans>Gambar QRIS belum diunggah.</Trans>
@@ -166,7 +170,7 @@ export function QrisStaticPaymentDialog({
             ) : null}
           </div>
 
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
           <Button
             type="button"

@@ -61,7 +61,7 @@ function KitchenPage() {
                 key={t._id}
                 className={cn(
                   'flex flex-col gap-3 p-4',
-                  t.kitchenStatus === 'ready' && 'border-primary bg-primary/5'
+                  t.kitchenStatus === 'ready' && 'border-success bg-success/5'
                 )}
               >
                 <div className="flex items-center justify-between gap-2">

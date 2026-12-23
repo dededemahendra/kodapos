@@ -32,7 +32,7 @@ export function CtaBand({ heading, body }: { heading?: string; body?: string }) 
     <MotionConfig reducedMotion="user">
       <section className="px-6 py-20">
         <motion.div
-          className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-primary px-6 py-14 text-center text-primary-foreground"
+          className="relative mx-auto max-w-5xl overflow-hidden rounded-lg border bg-card px-6 py-14 text-center"
           initial="hidden"
           whileInView="visible"
           viewport={VP}
@@ -40,32 +40,25 @@ export function CtaBand({ heading, body }: { heading?: string; body?: string }) 
         >
           <DotPattern
             cr={1.1}
-            className="fill-primary-foreground/15 [mask-image:radial-gradient(420px_circle_at_center,white,transparent)]"
+            className="fill-foreground/10 [mask-image:radial-gradient(420px_circle_at_center,white,transparent)]"
           />
           <motion.div className="relative z-10" variants={content}>
             <motion.h2
-              className="text-3xl font-extrabold tracking-tight sm:text-4xl"
+              className="text-3xl text-heading font-extrabold tracking-tight sm:text-4xl"
               variants={item}
             >
               {heading ?? <Trans>Siap mempercepat kafe Anda?</Trans>}
             </motion.h2>
-            <motion.p
-              className="mx-auto mt-3.5 max-w-md text-primary-foreground/75"
-              variants={item}
-            >
+            <motion.p className="mx-auto mt-3.5 max-w-md text-muted-foreground" variants={item}>
               {body ?? <Trans>Coba kodapos gratis hari ini. Tanpa kartu kredit.</Trans>}
             </motion.p>
             <motion.div className="mt-6 flex flex-wrap justify-center gap-3" variants={item}>
-              <Button asChild size="lg" variant="secondary">
+              <Button asChild size="lg" variant="outline">
                 <a href="#features">
                   <Trans>Lihat fitur</Trans>
                 </a>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                className="bg-background text-foreground hover:bg-background/90"
-              >
+              <Button asChild size="lg">
                 <Link
                   to="/signin"
                   onClick={() =>

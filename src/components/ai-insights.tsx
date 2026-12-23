@@ -45,7 +45,7 @@ export function AiInsights() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <MessageCircle className="size-4 text-primary" />
+          <MessageCircle className="size-4 text-muted-foreground" />
           <Trans>Wawasan AI</Trans>
         </CardTitle>
         {connected ? (

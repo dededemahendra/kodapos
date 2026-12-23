@@ -166,7 +166,7 @@ export function ReceiptPreview({
             <Trans>Memuat struk…</Trans>
           </p>
         ) : !order ? (
-          <p className="text-red-600">
+          <p className="text-destructive">
             <Trans>Pesanan tidak ditemukan.</Trans>
           </p>
         ) : (

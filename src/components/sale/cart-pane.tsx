@@ -177,7 +177,7 @@ export function CartPane({
       <div className="border-t border-border px-3 py-3 space-y-1 text-sm">
         <Row label={t`Subtotal`} value={formatIDR(subtotalIDR)} />
         {promo && !empty ? (
-          <div className="flex items-center justify-between text-emerald-700">
+          <div className="flex items-center justify-between text-success">
             <span className="flex items-center gap-1">
               <Trans>Diskon</Trans> {promo.name} ({formatPromoValue(promo.type, promo.value)})
               <button
@@ -195,13 +195,13 @@ export function CartPane({
           <button
             type="button"
             onClick={onAddPromo}
-            className="text-left text-primary hover:underline"
+            className="text-left text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
           >
             + <Trans>Tambah promo</Trans>
           </button>
         ) : null}
         {manualDiscount && !empty ? (
-          <div className="flex items-center justify-between text-emerald-700">
+          <div className="flex items-center justify-between text-success">
             <span className="flex items-center gap-1">
               <Trans>Diskon manual</Trans> (
               {formatPromoValue(manualDiscount.type, manualDiscount.value)})
@@ -219,7 +219,7 @@ export function CartPane({
           <button
             type="button"
             onClick={onAddManualDiscount}
-            className="block text-left text-primary hover:underline"
+            className="block text-left text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
           >
             + <Trans>Diskon manual</Trans>
           </button>

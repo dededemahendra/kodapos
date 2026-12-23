@@ -93,7 +93,7 @@ function AdjustmentsPage() {
         header: () => <Trans>Perubahan</Trans>,
         cell: ({ row }) => (
           <span
-            className={`tabular-nums ${row.original.delta < 0 ? 'text-destructive' : 'text-primary'}`}
+            className={`tabular-nums ${row.original.delta < 0 ? 'text-destructive' : 'text-success'}`}
           >
             {row.original.delta > 0 ? '+' : ''}
             {row.original.delta} {row.original.unit}

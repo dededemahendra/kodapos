@@ -60,7 +60,7 @@ export function OfflineBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-amber-300 bg-amber-100 px-4 py-2 text-sm text-amber-900"
+      className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-warning/30 bg-warning/10 px-4 py-2 text-sm text-warning"
     >
       <WifiOff className="size-4 shrink-0" aria-hidden="true" />
       <span className="font-medium">
@@ -79,7 +79,7 @@ export function OfflineBanner() {
         )}
       </span>
       {pending > 0 ? (
-        <span className="ml-auto rounded-full bg-amber-200 px-2 py-0.5 text-xs font-semibold tabular-nums">
+        <span className="ml-auto rounded-full bg-warning/20 px-2 py-0.5 text-xs font-semibold tabular-nums">
           {/* Indonesian has one form, so `one` and `other` read the same here;
               the split exists so translations with a plural (English: "1 sale",
               "2 sales") have somewhere to put it. */}

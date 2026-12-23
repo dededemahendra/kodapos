@@ -196,7 +196,7 @@ export function RecipeEditor({ menuItemId }: { menuItemId: Id<'menuItems'> }) {
             </Button>
             <div className="ml-auto flex items-center gap-3">
               {savedAt ? (
-                <span className="text-xs text-primary">
+                <span className="text-xs text-success">
                   <Trans>Tersimpan.</Trans>
                 </span>
               ) : null}

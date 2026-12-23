@@ -491,7 +491,7 @@ function StaffDetail({
             <Trans>Simpan</Trans>
           </Button>
           {detailsSaveState === 'saved' && (
-            <span className="text-xs text-green-600 dark:text-green-400">
+            <span className="text-xs text-success">
               <Trans>Tersimpan</Trans>
             </span>
           )}
@@ -533,7 +533,7 @@ function StaffDetail({
             <Trans>Simpan</Trans>
           </Button>
           {rateSaveState === 'saved' && (
-            <span className="text-xs text-green-600 dark:text-green-400">
+            <span className="text-xs text-success">
               <Trans>Tersimpan</Trans>
             </span>
           )}

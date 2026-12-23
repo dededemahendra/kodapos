@@ -95,11 +95,11 @@ export function ProfileStep() {
         <label htmlFor="agreedCheckbox" className="text-sm text-muted-foreground select-none">
           <Trans>
             Saya menyetujui{' '}
-            <Link to="/terms" className="text-primary underline">
+            <Link to="/terms" className="text-foreground underline">
               Syarat Layanan
             </Link>{' '}
             dan{' '}
-            <Link to="/privacy" className="text-primary underline">
+            <Link to="/privacy" className="text-foreground underline">
               Kebijakan Privasi
             </Link>
             .
