@@ -27,7 +27,7 @@ const FREE_FEATURES = [
 export function Pricing() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="pricing" className="scroll-mt-16 border-y border-border bg-muted/30 py-20">
+      <section id="pricing" className="scroll-mt-16 border-y border-border bg-muted/30 py-12">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -40,7 +40,7 @@ export function Pricing() {
                 <Badge variant="outline" className="mb-4">
                   <Trans>Gratis</Trans>
                 </Badge>
-                <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                <h2 className="text-3xl font-medium tracking-tighter sm:text-4xl">
                   <Trans>Gratis sepenuhnya</Trans>
                 </h2>
                 <p className="mt-3 text-lg text-muted-foreground">

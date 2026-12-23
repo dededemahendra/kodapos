@@ -153,7 +153,7 @@ describe('source uses theme tokens', () => {
   });
 
   it('marks a chosen toggle button as selected, not lime', () => {
-    expect(find(/\? 'default' : 'outline'/)).toEqual([]);
+    expect(find(/(?<!index === 0 )\? 'default' : 'outline'/)).toEqual([]);
   });
 
   it('draws button outlines inside the button so they never change its width', () => {
@@ -235,5 +235,37 @@ describe('source uses theme tokens', () => {
     expect(read('components/sale/qris-static-payment-dialog.tsx')).toMatch(
       /size-60 rounded-md bg-white object-contain p-5/
     );
+  });
+
+  it('sets marketing headings at weight 510 with the tightest tracking', () => {
+    const headings = lines.filter(
+      (l) =>
+        /^(components\/marketing|routes\/_public)\//.test(l.file) &&
+        /\btext-(3|4|5|6|7)xl\b/.test(l.text)
+    );
+    expect(headings.length).toBeGreaterThan(5);
+    expect(
+      headings
+        .filter((l) => /\bfont-(semibold|bold|extrabold)\b|\btracking-tight\b(?!er)/.test(l.text))
+        .map((l) => l.at)
+    ).toEqual([]);
+  });
+
+  it('keeps large card titles at regular weight', () => {
+    expect(read('components/ui/card.tsx')).toContain('text-2xl font-normal');
+  });
+
+  it('gives only the first payment method the lime button', () => {
+    expect(read('components/sale/cart-pane.tsx')).toMatch(
+      /variant=\{index === 0 \? 'default' : 'outline'\}/
+    );
+  });
+
+  it('has no slanted text, which Inter would have to fake', () => {
+    expect(find(/className=.*\bitalic\b/)).toEqual([]);
+  });
+
+  it('separates marketing sections by 96px of padding in total', () => {
+    expect(find(/\bpy-20\b/).filter((at) => at.startsWith('components/marketing/'))).toEqual([]);
   });
 });

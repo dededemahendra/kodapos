@@ -46,7 +46,7 @@ export function Hero() {
             </span>
           </a>
 
-          <h1 className="mx-auto mt-8 max-w-3xl text-balance text-5xl font-extrabold tracking-tight md:text-6xl xl:text-7xl">
+          <h1 className="mx-auto mt-8 max-w-3xl text-balance text-5xl font-medium tracking-tighter md:text-6xl xl:text-7xl">
             <Trans>Jalankan kafe Anda, bukan kasirnya.</Trans>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">

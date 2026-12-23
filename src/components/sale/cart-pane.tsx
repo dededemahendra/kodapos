@@ -241,10 +241,11 @@ export function CartPane({
           </Button>
         ) : (
           <div className="grid grid-cols-2 gap-2 mt-2">
-            {payMethods.map((m) => (
+            {payMethods.map((m, index) => (
               <Button
                 key={m}
                 type="button"
+                variant={index === 0 ? 'default' : 'outline'}
                 onClick={() => onPay(m)}
                 disabled={empty}
                 className={payMethods.length === 1 ? 'col-span-2' : ''}

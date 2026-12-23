@@ -164,7 +164,7 @@ function RewardsSection() {
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between pb-3">
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Reward</Trans>
         </CardTitle>
         <Button type="button" size="sm" onClick={openCreate}>
@@ -486,7 +486,7 @@ function LoyaltyPage() {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">
+            <CardTitle className="text-base font-semibold">
               <Trans>Pelanggan teratas</Trans>
             </CardTitle>
           </CardHeader>

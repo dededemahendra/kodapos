@@ -58,7 +58,7 @@ export function DashboardInvoices() {
   return (
     <DashboardCard className="relative gap-0 overflow-hidden md:col-span-2">
       <CardHeader className="border-b">
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Transaksi terbaru</Trans>
         </CardTitle>
         <CardDescription>

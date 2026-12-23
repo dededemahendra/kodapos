@@ -55,7 +55,7 @@ export function Testimonials() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="py-20">
+      <section className="py-12">
         <motion.div
           className="mx-auto max-w-4xl px-6"
           initial="hidden"
@@ -74,7 +74,7 @@ export function Testimonials() {
           <figure className="flex flex-col items-center gap-6 text-center">
             <blockquote
               key={active}
-              className="max-w-2xl text-xl font-medium italic leading-relaxed text-foreground animate-in fade-in duration-300"
+              className="max-w-2xl text-xl font-medium leading-relaxed text-foreground animate-in fade-in duration-300"
             >
               {person.quote}
             </blockquote>

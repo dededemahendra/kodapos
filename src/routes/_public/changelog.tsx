@@ -41,7 +41,7 @@ function ChangelogPage() {
           <p className="text-sm font-semibold uppercase tracking-wide text-foreground">
             <Trans>Pembaruan</Trans>
           </p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight">
+          <h1 className="mt-3 text-4xl font-medium tracking-tighter">
             <Trans>Apa yang baru di kodapos</Trans>
           </h1>
           <p className="mx-auto mt-4 max-w-md text-muted-foreground">

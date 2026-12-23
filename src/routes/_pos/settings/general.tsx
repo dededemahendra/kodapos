@@ -94,7 +94,7 @@ function RegionSection({
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Bahasa &amp; Wilayah</Trans>
         </CardTitle>
       </CardHeader>
@@ -208,7 +208,7 @@ function AppearanceSection({
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Tampilan</Trans>
         </CardTitle>
       </CardHeader>
@@ -255,7 +255,7 @@ function OrdersSection({
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Pesanan</Trans>
         </CardTitle>
       </CardHeader>
@@ -311,7 +311,7 @@ function NotificationsSection({
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Notifikasi</Trans>
         </CardTitle>
       </CardHeader>
@@ -366,7 +366,7 @@ function SecuritySection({
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Keamanan</Trans>
         </CardTitle>
       </CardHeader>
@@ -451,7 +451,7 @@ function EmailSummarySection() {
     return (
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">
+          <CardTitle className="text-base font-semibold">
             <Trans>Ringkasan email</Trans>
           </CardTitle>
         </CardHeader>
@@ -485,7 +485,7 @@ function EmailSummarySection() {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Ringkasan email</Trans>
         </CardTitle>
       </CardHeader>

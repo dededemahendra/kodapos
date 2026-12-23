@@ -252,7 +252,7 @@ export function McpAccessCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Hubungkan asisten AI (MCP)</Trans>
         </CardTitle>
         <CardDescription>

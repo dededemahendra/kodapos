@@ -27,7 +27,7 @@ export function BillingHealth() {
   return (
     <DashboardCard className="gap-0">
       <CardHeader className="border-b">
-        <CardTitle className="text-balance text-base">
+        <CardTitle className="text-balance text-base font-semibold">
           <Trans>Kesehatan stok</Trans>
         </CardTitle>
         <CardDescription className="text-pretty">

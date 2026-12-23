@@ -11,7 +11,7 @@ const VP = { once: true, margin: '-80px' } as const;
 export function FeatureSection() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="features" className="scroll-mt-16 border-y border-border bg-muted/30 py-20">
+      <section id="features" className="scroll-mt-16 border-y border-border bg-muted/30 py-12">
         <div className="mx-auto max-w-5xl px-6">
           <SectionHeading sub={<Trans>Dari pesanan pertama sampai laporan akhir bulan.</Trans>}>
             <Trans>Semua yang dibutuhkan kafe Anda, dalam satu tempat</Trans>
@@ -26,7 +26,7 @@ export function FeatureSection() {
                 <div className="mb-4 flex flex-col items-start gap-2">
                   {/* "100%" fades + rises slightly */}
                   <motion.span
-                    className="text-4xl font-bold text-foreground leading-none"
+                    className="text-4xl font-medium text-foreground leading-none"
                     initial="hidden"
                     whileInView="visible"
                     viewport={VP}

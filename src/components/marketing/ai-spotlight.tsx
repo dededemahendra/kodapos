@@ -141,7 +141,7 @@ function ChatBubble({
 export function AiSpotlight() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden py-20">
+      <section className="relative overflow-hidden py-12">
         {/* Centered copy */}
         <div className="mx-auto max-w-2xl px-6 text-center">
           <motion.span
@@ -156,7 +156,7 @@ export function AiSpotlight() {
           </motion.span>
 
           <motion.h2
-            className="mt-5 text-balance text-4xl font-extrabold tracking-tight md:text-5xl"
+            className="mt-5 text-balance text-4xl font-medium tracking-tighter md:text-5xl"
             initial="hidden"
             whileInView="visible"
             viewport={VP}

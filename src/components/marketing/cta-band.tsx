@@ -30,7 +30,7 @@ const item: Variants = {
 export function CtaBand({ heading, body }: { heading?: string; body?: string }) {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="px-6 py-20">
+      <section className="px-6 py-12">
         <motion.div
           className="relative mx-auto max-w-5xl overflow-hidden rounded-lg border bg-card px-6 py-14 text-center"
           initial="hidden"
@@ -44,7 +44,7 @@ export function CtaBand({ heading, body }: { heading?: string; body?: string }) 
           />
           <motion.div className="relative z-10" variants={content}>
             <motion.h2
-              className="text-3xl text-heading font-extrabold tracking-tight sm:text-4xl"
+              className="text-3xl text-heading font-medium tracking-tighter sm:text-4xl"
               variants={item}
             >
               {heading ?? <Trans>Siap mempercepat kafe Anda?</Trans>}

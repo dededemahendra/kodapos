@@ -349,7 +349,7 @@ function SettingsIntegrations() {
                   <Card key={entry.key}>
                     <CardHeader className="pb-2">
                       <div className="flex items-center justify-between gap-3">
-                        <CardTitle className="min-w-0 text-base">
+                        <CardTitle className="min-w-0 text-base font-semibold">
                           <IntegrationLogo entryKey={entry.key} name={resolvedName} />
                         </CardTitle>
                         {isConnected ? (
