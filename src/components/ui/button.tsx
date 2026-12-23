@@ -5,19 +5,19 @@ import * as React from 'react';
 import { cn } from '~/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        // Flat fills, no lift. `default` is the one lime element per view;
+        // Flat fills, no lift. `default` is the one indigo element per view;
         // everything else stays neutral so it never competes with it.
-        // Disabled goes grey: half-opacity lime on near-black turns olive.
+        // Disabled goes grey so it never reads as the live action.
         default:
-          'bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80 disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100',
+          'bg-primary text-primary-foreground focus-visible:ring-offset-1 hover:bg-primary/90 active:bg-primary/80 disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100',
         destructive:
           'bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/80',
         outline:
-          'inset-ring inset-ring-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground',
+          'inset-ring inset-ring-input focus-visible:ring-0 focus-visible:inset-ring-ring bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground',
         // The chosen option in a row of toggles, paired with `outline`.
         selected: 'bg-selected text-selected-foreground hover:bg-selected/90',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-input',

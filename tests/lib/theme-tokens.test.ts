@@ -46,8 +46,8 @@ describe('theme tokens', () => {
       foreground: '#d0d6e0',
       heading: '#ffffff',
       'muted-foreground': '#8a8f98',
-      primary: '#e4f222',
-      'primary-foreground': '#08090a',
+      primary: '#5e6ad2',
+      'primary-foreground': '#ffffff',
       selected: '#e5e5e6',
       'selected-foreground': '#08090a',
       ring: '#6e79d6',
@@ -316,6 +316,18 @@ describe('source uses theme tokens', () => {
     // Links and buttons without their own ring must not fall back to the browser's.
     expect(css).toContain(':focus-visible {\n    outline: 1px solid var(--ring);');
     expect(sidebar.match(/focus-visible:ring-1 focus-visible:ring-inset/g)).toHaveLength(6);
+  });
+
+  it('gives buttons and fields a single focus line, and no neon anywhere', () => {
+    expect(css).not.toMatch(/#e4f222/i);
+    for (const name of ['input', 'textarea', 'select']) {
+      const field = read(`components/ui/${name}.tsx`);
+      expect(field, name).toMatch(/focus(-visible)?:border-ring/);
+      expect(field, name).not.toMatch(/focus(-visible)?:ring-1/);
+    }
+    const button = read('components/ui/button.tsx');
+    expect(button).toContain('focus-visible:ring-0 focus-visible:inset-ring-ring');
+    expect(button.match(/focus-visible:ring-offset-1/g)).toHaveLength(1);
   });
 
   it('underlines the current tab', () => {

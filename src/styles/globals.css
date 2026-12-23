@@ -45,16 +45,16 @@
   --accent-foreground: #ffffff;
   --muted-foreground: #8a8f98;
 
-  /* Lime is for the main action button only. Chosen items (tabs, options,
+  /* Indigo is for the main action button only. Chosen items (tabs, options,
      switches) use --selected so they never compete with it. */
-  --primary: #e4f222;
-  --primary-foreground: #08090a;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
   --selected: #e5e5e6;
   --selected-foreground: #08090a;
   --ring: #6e79d6;
 
   /* Status colours carry meaning (void, refund, low stock). Warning is orange
-     rather than yellow so it cannot be mistaken for the lime action. */
+     rather than yellow so it cannot be mistaken for the main action. */
   --destructive: #eb5757;
   --destructive-foreground: #08090a;
   --success: #27a644;
