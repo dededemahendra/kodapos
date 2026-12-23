@@ -3353,6 +3353,7 @@ msgstr "Runs on a tablet, phone, or laptop."
 msgid "Jalankan kafe Anda, bukan kasirnya."
 msgstr "Run your cafe, not the register."
 
+#: src/components/ui/time-picker.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Jam"
 msgstr "Hours"
@@ -4641,6 +4642,10 @@ msgstr "Renames the Standard option on the register, for example to Local."
 #: src/routes/_pos/settings/general.tsx
 #~ msgid "Mengikuti sistem."
 #~ msgstr "Follows system."
+
+#: src/components/ui/time-picker.tsx
+msgid "Menit"
+msgstr "Minute"
 
 #: src/components/app-shared.tsx
 #: src/components/sale/sale-screen.tsx
@@ -5943,6 +5948,7 @@ msgstr "Select a staff member first."
 
 #: src/components/reports/range-picker.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
+#: src/components/ui/date-field.tsx
 msgid "Pilih tanggal"
 msgstr "Pick dates"
 
@@ -5958,6 +5964,10 @@ msgstr "Reselect"
 #: src/components/sale/modifier-picker-dialog.tsx
 msgid "Pilih varian"
 msgstr "Choose a variant"
+
+#: src/components/ui/time-picker.tsx
+msgid "Pilih waktu"
+msgstr "Pick a time"
 
 #: src/components/sale/item-card.tsx
 msgid "Pilihan"

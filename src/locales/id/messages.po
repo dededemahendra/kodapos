@@ -3353,6 +3353,7 @@ msgstr "Jalan di tablet, HP, atau laptop."
 msgid "Jalankan kafe Anda, bukan kasirnya."
 msgstr "Jalankan kafe Anda, bukan kasirnya."
 
+#: src/components/ui/time-picker.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Jam"
 msgstr "Jam"
@@ -4641,6 +4642,10 @@ msgstr "Mengganti nama pilihan Standar di kasir, misalnya jadi Lokal."
 #: src/routes/_pos/settings/general.tsx
 #~ msgid "Mengikuti sistem."
 #~ msgstr "Mengikuti sistem."
+
+#: src/components/ui/time-picker.tsx
+msgid "Menit"
+msgstr "Menit"
 
 #: src/components/app-shared.tsx
 #: src/components/sale/sale-screen.tsx
@@ -5943,6 +5948,7 @@ msgstr "Pilih staf terlebih dahulu."
 
 #: src/components/reports/range-picker.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
+#: src/components/ui/date-field.tsx
 msgid "Pilih tanggal"
 msgstr "Pilih tanggal"
 
@@ -5958,6 +5964,10 @@ msgstr "Pilih ulang"
 #: src/components/sale/modifier-picker-dialog.tsx
 msgid "Pilih varian"
 msgstr "Pilih varian"
+
+#: src/components/ui/time-picker.tsx
+msgid "Pilih waktu"
+msgstr "Pilih waktu"
 
 #: src/components/sale/item-card.tsx
 msgid "Pilihan"

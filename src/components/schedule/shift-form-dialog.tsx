@@ -5,6 +5,7 @@ import { useMutation, useQuery } from 'convex/react';
 import type { FunctionReturnType } from 'convex/server';
 import { type FormEvent, useEffect, useState } from 'react';
 import { Button } from '~/components/ui/button';
+import { DateField } from '~/components/ui/date-field';
 import {
   Dialog,
   DialogContent,
@@ -17,6 +18,7 @@ import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
+import { TimePicker } from '~/components/ui/time-picker';
 import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
@@ -150,34 +152,23 @@ export function ShiftFormDialog({
               <FieldLabel htmlFor="shift-date">
                 <Trans>Tanggal</Trans>
               </FieldLabel>
-              <Input
-                id="shift-date"
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-              />
+              <DateField id="shift-date" value={date} onChange={(value) => setDate(value)} />
             </Field>
             <Field>
               <FieldLabel htmlFor="shift-start">
                 <Trans>Mulai</Trans>
               </FieldLabel>
-              <Input
+              <TimePicker
                 id="shift-start"
-                type="time"
                 value={startTime}
-                onChange={(e) => setStartTime(e.target.value)}
+                onChange={(value) => setStartTime(value)}
               />
             </Field>
             <Field>
               <FieldLabel htmlFor="shift-end">
                 <Trans context="shift end time">Selesai</Trans>
               </FieldLabel>
-              <Input
-                id="shift-end"
-                type="time"
-                value={endTime}
-                onChange={(e) => setEndTime(e.target.value)}
-              />
+              <TimePicker id="shift-end" value={endTime} onChange={(value) => setEndTime(value)} />
             </Field>
             <Field>
               <FieldLabel htmlFor="shift-note">

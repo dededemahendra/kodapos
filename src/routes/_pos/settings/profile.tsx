@@ -24,6 +24,7 @@ import {
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
 import { Switch } from '~/components/ui/switch';
+import { TimePicker } from '~/components/ui/time-picker';
 import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 import { uploadToStorage } from '~/lib/upload';
@@ -531,19 +532,19 @@ function SettingsProfile() {
                       onCheckedChange={(checked) => updateHour(i, { open: checked })}
                       aria-label={dayLabels[i]}
                     />
-                    <Input
-                      type="time"
+                    <TimePicker
                       value={h.openTime}
-                      onChange={(e) => updateHour(i, { openTime: e.target.value })}
+                      onChange={(value) => updateHour(i, { openTime: value })}
                       disabled={!h.open}
+                      aria-label={dayLabels[i]}
                       className="w-28"
                     />
                     <span className="text-muted-foreground text-sm">–</span>
-                    <Input
-                      type="time"
+                    <TimePicker
                       value={h.closeTime}
-                      onChange={(e) => updateHour(i, { closeTime: e.target.value })}
+                      onChange={(value) => updateHour(i, { closeTime: value })}
                       disabled={!h.open}
+                      aria-label={dayLabels[i]}
                       className="w-28"
                     />
                   </div>

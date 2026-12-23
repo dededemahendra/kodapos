@@ -16,10 +16,12 @@ import {
   DialogTitle,
 } from '~/components/ui/dialog';
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { fieldButtonClass } from '~/components/ui/field-button';
 import { Input } from '~/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover';
 import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
+import { TimePicker } from '~/components/ui/time-picker';
 import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
@@ -243,7 +245,7 @@ export function ReservationFormDialog({
                     id="reservation-date"
                     type="button"
                     variant="outline"
-                    className="justify-start font-normal"
+                    className={fieldButtonClass}
                   >
                     <CalendarDays />
                     {date ? formatDateLabel(date) : <Trans>Pilih tanggal</Trans>}
@@ -268,12 +270,7 @@ export function ReservationFormDialog({
               <FieldLabel htmlFor="reservation-time">
                 <Trans>Waktu</Trans>
               </FieldLabel>
-              <Input
-                id="reservation-time"
-                type="time"
-                value={time}
-                onChange={(e) => setTime(e.target.value)}
-              />
+              <TimePicker id="reservation-time" value={time} onChange={(value) => setTime(value)} />
             </Field>
             <Field>
               <FieldLabel htmlFor="reservation-party">
