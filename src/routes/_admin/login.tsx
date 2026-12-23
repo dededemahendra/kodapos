@@ -1,14 +1,15 @@
 import { useAuthActions } from '@convex-dev/auth/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { AuthCard, authButtonClass, authFieldClass } from '~/components/auth/auth-card';
 import { OtpInput } from '~/components/auth/otp-input';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
 import { validateEmail } from '~/lib/auth-validation';
+import { useErrorToast } from '~/lib/form-errors';
 import { privatePage } from '~/lib/seo';
 
 export const Route = createFileRoute('/_admin/login')({
@@ -24,6 +25,10 @@ function OperatorLogin() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const showError = useErrorToast();
+  useEffect(() => {
+    showError(error);
+  }, [error, showError]);
 
   async function onSend(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -75,7 +80,6 @@ function OperatorLogin() {
                 className={authFieldClass}
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
             <Button
               type="submit"
               className={authButtonClass}

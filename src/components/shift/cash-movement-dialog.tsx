@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 
 export function CashMovementDialog({
@@ -24,7 +25,7 @@ export function CashMovementDialog({
   const [direction, setDirection] = useState<'in' | 'out'>('out');
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [submitting, setSubmitting] = useState(false);
 
   async function submit() {
@@ -85,7 +86,6 @@ export function CashMovementDialog({
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
           <Button type="button" onClick={submit} disabled={submitting} className="w-full">
             {submitting ? <Spinner data-icon="inline-start" /> : null}
             <Trans>Catat</Trans>

@@ -1,9 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { Button } from '~/components/ui/button';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 
 export interface CafeProfileFormValues {
   name: string;
@@ -33,7 +34,7 @@ export function CafeProfileForm({
   disableSubmit,
 }: CafeProfileFormProps) {
   const { t } = useLingui();
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -136,7 +137,6 @@ export function CafeProfileForm({
             <Trans>Aktifkan PPN di kasir</Trans>
           </label>
         </Field>
-        {error && <FieldError>{error}</FieldError>}
         <div className="flex gap-2 items-center">
           <Button type="submit" disabled={submitting || disableSubmit}>
             {submitting && <Spinner data-icon="inline-start" />}

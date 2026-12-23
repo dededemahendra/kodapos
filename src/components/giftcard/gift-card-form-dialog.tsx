@@ -11,9 +11,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { toast } from '~/lib/toast';
 
@@ -29,7 +30,7 @@ export function GiftCardIssueDialog({
   const [code, setCode] = useState('');
   const [balance, setBalance] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -55,7 +56,6 @@ export function GiftCardIssueDialog({
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menerbitkan kartu hadiah.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -99,7 +99,6 @@ export function GiftCardIssueDialog({
                 required
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
@@ -129,7 +128,7 @@ export function GiftCardTopupDialog({
   const topup = useMutation(api.giftCards.topup);
   const [amount, setAmount] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -154,7 +153,6 @@ export function GiftCardTopupDialog({
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mengisi saldo kartu.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -195,7 +193,6 @@ export function GiftCardTopupDialog({
                 autoFocus
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

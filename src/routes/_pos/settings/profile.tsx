@@ -3,7 +3,6 @@ import { createFileRoute } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
 import { useAction, useMutation, useQuery } from 'convex/react';
 import { useMemo, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import {
   RowSep,
   SettingRow,
@@ -25,6 +24,8 @@ import {
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
 import { Switch } from '~/components/ui/switch';
+import { useErrorToast } from '~/lib/form-errors';
+import { toast } from '~/lib/toast';
 import { uploadToStorage } from '~/lib/upload';
 
 export const Route = createFileRoute('/_pos/settings/profile')({
@@ -89,7 +90,7 @@ function SettingsProfile() {
   const [geocoding, setGeocoding] = useState(false);
 
   const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Build a stable draft from the cafe object
@@ -556,7 +557,6 @@ function SettingsProfile() {
       {/* ------------------------------------------------------------------ */}
       {/* Error + SaveBar                                                       */}
       {/* ------------------------------------------------------------------ */}
-      {error && <p className="text-sm text-destructive">{error}</p>}
 
       <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
     </div>

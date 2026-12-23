@@ -12,9 +12,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 export function PriceCategoryFormDialog({
@@ -33,7 +34,7 @@ export function PriceCategoryFormDialog({
   const update = useMutation(api.menu.priceCategories.update);
   const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -95,7 +96,6 @@ export function PriceCategoryFormDialog({
                 placeholder={t`Turis`}
                 autoFocus
               />
-              {error ? <FieldError>{error}</FieldError> : null}
             </Field>
           </FieldGroup>
           <DialogFooter>

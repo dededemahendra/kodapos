@@ -13,11 +13,12 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { SummaryRowsSkeleton } from '~/components/ui/loading-skeletons';
 import { Spinner } from '~/components/ui/spinner';
 import { useActiveCashier } from '~/lib/active-cashier';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import {
   queuedCashTotalIDR,
@@ -37,7 +38,7 @@ function ShiftClosePage() {
   const closeShift = useMutation(api.shifts.close);
   const record = useMutation(api.cashierSessions.record);
   const { cashierId, clearCashier } = useActiveCashier();
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [submitting, setSubmitting] = useState(false);
   const [closedShift, setClosedShift] = useState<ShiftSummary | null>(null);
   const [countedStr, setCountedStr] = useState('');
@@ -244,7 +245,6 @@ function ShiftClosePage() {
                   ) : null;
                 })()
               : null}
-            {error && <FieldError>{error}</FieldError>}
             {/* Gated on outbox.loaded, not just on expectedCashIDR: before the
                 first outbox read lands, queuedSales below is `[]` regardless
                 of what is actually queued on this device. Submitting then

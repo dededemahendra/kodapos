@@ -12,7 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover';
 import {
@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 type PromoType = 'percent' | 'fixed';
@@ -93,7 +94,7 @@ export function PromoFormDialog({
   const [targetItemIds, setTargetItemIds] = useState<Id<'menuItems'>[]>([]);
   const [targetCategoryIds, setTargetCategoryIds] = useState<Id<'categories'>[]>([]);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -155,7 +156,6 @@ export function PromoFormDialog({
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan promo.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -278,7 +278,6 @@ export function PromoFormDialog({
                 />
               </Field>
             )}
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

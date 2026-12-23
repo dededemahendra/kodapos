@@ -20,6 +20,7 @@ import {
 } from '~/components/ui/select';
 import { Separator } from '~/components/ui/separator';
 import { Switch } from '~/components/ui/switch';
+import { useErrorToast } from '~/lib/form-errors';
 import { LOCALES, type Locale } from '~/lib/locale';
 import {
   applyDensity,
@@ -433,7 +434,7 @@ function EmailSummarySection() {
   const { t } = useLingui();
   const s = useQuery(api.settings.get);
   const updateNotifications = useMutation(api.settings.updateNotifications);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   const initialDraft = useMemo<NotificationsDraft | undefined>(() => {
     if (!s) return undefined;
@@ -532,8 +533,6 @@ function EmailSummarySection() {
             }
           />
         </FieldGroup>
-
-        {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
 
         <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
       </CardContent>

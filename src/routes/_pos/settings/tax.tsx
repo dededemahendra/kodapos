@@ -25,6 +25,7 @@ import {
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
 import { Switch } from '~/components/ui/switch';
+import { useErrorToast } from '~/lib/form-errors';
 import { uploadToStorage } from '~/lib/upload';
 
 export const Route = createFileRoute('/_pos/settings/tax')({
@@ -94,7 +95,7 @@ function SettingsTax() {
   const [uploadingQr, setUploadingQr] = useState(false);
   const qrFileRef = useRef<HTMLInputElement>(null);
 
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [newQuickCash, setNewQuickCash] = useState('');
 
   const initialDraft = useMemo<TaxPaymentDraft | undefined>(() => {
@@ -647,7 +648,6 @@ function SettingsTax() {
       {/* ------------------------------------------------------------------ */}
       {/* Error + SaveBar                                                       */}
       {/* ------------------------------------------------------------------ */}
-      {error && <p className="text-sm text-destructive">{error}</p>}
 
       <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
     </div>

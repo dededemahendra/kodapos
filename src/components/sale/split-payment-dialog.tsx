@@ -16,8 +16,8 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
-import { toast } from '~/lib/toast';
 import { genUUID } from '~/lib/uuid';
 import type { CartState } from './cart-reducer';
 import { CustomerSection, type CustomerSelection } from './customer-section';
@@ -76,7 +76,7 @@ export function SplitPaymentDialog({
   const createSplitSale = useMutation(api.orders.createSplitSale);
   const loyaltyCfg = useQuery(api.loyalty.getConfig) ?? DEFAULT_LOYALTY;
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [customer, setCustomer] = useState<CustomerSelection>({ redeemPoints: 0 });
   const clientIdRef = useRef<string>('');
 
@@ -198,7 +198,6 @@ export function SplitPaymentDialog({
     } catch (err) {
       const msg = err instanceof Error ? err.message : t`Gagal memproses pembayaran.`;
       setError(msg);
-      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -343,8 +342,6 @@ export function SplitPaymentDialog({
               {formatIDR(remaining)}
             </span>
           </div>
-
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
           <Button
             type="button"

@@ -21,7 +21,7 @@ import {
 import { OtpInput } from '~/components/auth/otp-input';
 import { RedirectWhenAuthenticated } from '~/components/auth/redirect-when-authenticated';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
 import { rememberAuthMethod } from '~/lib/analytics/auth-method';
@@ -33,6 +33,7 @@ import {
   validatePasswordSignup,
   validateWhileEditing,
 } from '~/lib/auth-validation';
+import { useErrorToast } from '~/lib/form-errors';
 import { seo } from '~/lib/seo';
 import { headTitle, usePageTitle } from '~/lib/use-page-title';
 import { cn } from '~/lib/utils';
@@ -187,6 +188,12 @@ function SigninCard({
     return () => clearTimeout(id);
   }, [cooldown]);
 
+  const showError = useErrorToast();
+  // Cleared before every attempt, so the same failure is reported again.
+  useEffect(() => {
+    showError(authError);
+  }, [authError, showError]);
+
   function switchMode(next: Mode): void {
     setMode(next);
     setAuthError(null);
@@ -246,11 +253,7 @@ function SigninCard({
   }
 
   // password sign-in
-  const passwordInvalid =
-    email.error !== null ||
-    password.error !== null ||
-    email.value.length === 0 ||
-    password.value.length === 0;
+  const passwordInvalid = email.value.length === 0 || password.value.length === 0;
 
   async function onPasswordSubmit(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
@@ -258,7 +261,11 @@ function SigninCard({
     const passwordErr = validatePasswordRequired(password.value);
     setEmail((prev) => ({ ...prev, touched: true, error: emailErr }));
     setPassword((prev) => ({ ...prev, touched: true, error: passwordErr }));
-    if (emailErr !== null || passwordErr !== null) return;
+    const fieldErr = emailErr ?? passwordErr;
+    if (fieldErr !== null) {
+      showError(i18n._(fieldErr));
+      return;
+    }
     rememberAuthMethod('password');
     track('auth_started', { method: 'password' });
     setSubmitting(true);
@@ -284,7 +291,10 @@ function SigninCard({
     e.preventDefault();
     const emailErr = validateEmail(email.value);
     setEmail((prev) => ({ ...prev, touched: true, error: emailErr }));
-    if (emailErr !== null) return;
+    if (emailErr !== null) {
+      showError(i18n._(emailErr));
+      return;
+    }
     const addr = email.value.trim();
     rememberAuthMethod('otp');
     // This handler also serves the password-reset flow (mode === 'reset'),
@@ -378,7 +388,10 @@ function SigninCard({
     e.preventDefault();
     const newPwErr = validatePasswordSignup(newPassword.value);
     setNewPassword((prev) => ({ ...prev, touched: true, error: newPwErr }));
-    if (newPwErr !== null) return;
+    if (newPwErr !== null) {
+      showError(i18n._(newPwErr));
+      return;
+    }
     if (resetCode.length !== 8) {
       setAuthError(t`Masukkan kode 8 digit.`);
       return;
@@ -419,10 +432,8 @@ function SigninCard({
           onBlur={handleEmailBlur}
           onChange={handleEmailChange}
           aria-invalid={email.error !== null}
-          aria-describedby={email.error ? 'email-error' : undefined}
         />
       </div>
-      {email.error && <FieldError id="email-error">{i18n._(email.error)}</FieldError>}
     </Field>
   );
 
@@ -465,7 +476,6 @@ function SigninCard({
                     onBlur={handlePasswordBlur}
                     onChange={handlePasswordChange}
                     aria-invalid={password.error !== null}
-                    aria-describedby={password.error ? 'password-error' : undefined}
                   />
                   <button
                     type="button"
@@ -476,12 +486,7 @@ function SigninCard({
                     {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
                 </div>
-                {password.error && (
-                  <FieldError id="password-error">{i18n._(password.error)}</FieldError>
-                )}
               </Field>
-
-              {authError && <FieldError>{authError}</FieldError>}
 
               <Button
                 type="submit"
@@ -522,7 +527,6 @@ function SigninCard({
             <form onSubmit={onSendCode}>
               <FieldGroup className="gap-4">
                 {emailField(true)}
-                {authError && <FieldError>{authError}</FieldError>}
                 <Button
                   type="submit"
                   className={authButtonClass}
@@ -579,7 +583,6 @@ function SigninCard({
             <form onSubmit={onSendCode}>
               <FieldGroup className="gap-4">
                 {emailField(true)}
-                {authError && <FieldError>{authError}</FieldError>}
                 <Button
                   type="submit"
                   className={authButtonClass}
@@ -619,7 +622,6 @@ function SigninCard({
                       onBlur={handleNewPasswordBlur}
                       onChange={handleNewPasswordChange}
                       aria-invalid={newPassword.error !== null}
-                      aria-describedby={newPassword.error ? 'new-password-error' : undefined}
                     />
                     <button
                       type="button"
@@ -630,11 +632,7 @@ function SigninCard({
                       {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </button>
                   </div>
-                  {newPassword.error && (
-                    <FieldError id="new-password-error">{i18n._(newPassword.error)}</FieldError>
-                  )}
                 </Field>
-                {authError && <FieldError>{authError}</FieldError>}
                 <Button type="submit" className={authButtonClass} disabled={submitting}>
                   {submitting && <Spinner data-icon="inline-start" />}
                   <Trans>Atur ulang sandi</Trans>

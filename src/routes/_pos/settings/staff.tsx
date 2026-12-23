@@ -21,6 +21,7 @@ import {
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
 import { Switch } from '~/components/ui/switch';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 import { cn } from '~/lib/utils';
 
@@ -83,7 +84,7 @@ function StaffSettingsPage() {
   const [resetting, setResetting] = useState<{ id: Id<'cafeStaff'>; name: string } | null>(null);
   const [resetError, setResetError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
-  const [createError, setCreateError] = useState<string | null>(null);
+  const setCreateError = useErrorToast();
 
   const staff = useQuery(api.staff.list, { includeArchived });
   const create = useMutation(api.staff.create);
@@ -164,7 +165,6 @@ function StaffSettingsPage() {
           {creating ? t`…` : t`+ Tambah`}
         </Button>
       </form>
-      {createError && <p className="text-sm text-destructive">{createError}</p>}
 
       {/* ── Controls row ─────────────────────────────────────────────────── */}
       <div className="flex items-center gap-4 flex-wrap">
@@ -379,7 +379,7 @@ function StaffDetail({
   const [phone, setPhone] = useState(row.phone ?? '');
   const [email, setEmail] = useState(row.email ?? '');
   const [detailsSaveState, setDetailsSaveState] = useState<SaveState>('idle');
-  const [detailsError, setDetailsError] = useState<string | null>(null);
+  const setDetailsError = useErrorToast();
 
   // Permissions state (optimistic local copy)
   const [perms, setPerms] = useState<StaffPermissions>(() => effectivePermissions(row));
@@ -396,6 +396,7 @@ function StaffDetail({
     const value = Number(rate);
     if (!Number.isInteger(value) || value < 0) {
       setRateSaveState('error');
+      setDetailsError(t`Masukkan angka yang valid.`);
       return;
     }
     setRateSaveState('saving');
@@ -495,9 +496,6 @@ function StaffDetail({
               <Trans>Tersimpan</Trans>
             </span>
           )}
-          {detailsSaveState === 'error' && detailsError && (
-            <span className="text-xs text-destructive">{detailsError}</span>
-          )}
         </div>
       </form>
 
@@ -535,11 +533,6 @@ function StaffDetail({
           {rateSaveState === 'saved' && (
             <span className="text-xs text-success">
               <Trans>Tersimpan</Trans>
-            </span>
-          )}
-          {rateSaveState === 'error' && (
-            <span className="text-xs text-destructive">
-              <Trans>Masukkan angka yang valid.</Trans>
             </span>
           )}
         </div>

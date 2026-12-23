@@ -26,6 +26,7 @@ import { Input } from '~/components/ui/input';
 import { Skeleton } from '~/components/ui/skeleton';
 import { Spinner } from '~/components/ui/spinner';
 import { Textarea } from '~/components/ui/textarea';
+import { useErrorToast } from '~/lib/form-errors';
 
 export const Route = createFileRoute('/_pos/settings/integrations')({
   component: SettingsIntegrationsPage,
@@ -178,7 +179,7 @@ function SettingsIntegrations() {
   const [aiKey, setAiKey] = useState('');
   const [aiModel, setAiModel] = useState('gpt-4o-mini');
   const [busyKey, setBusyKey] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   if (s === undefined) {
     return (
@@ -330,8 +331,6 @@ function SettingsIntegrations() {
           </Trans>
         }
       />
-
-      {error && <p className="text-sm text-destructive">{error}</p>}
 
       {CATEGORIES.map((category) => {
         const entries = CATALOG.filter((c) => c.category === category);

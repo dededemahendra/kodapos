@@ -5,7 +5,6 @@ import { api } from 'convex/_generated/api';
 import { useMutation, useQuery } from 'convex/react';
 import { Store, User } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { CafeProfileForm, type CafeProfileFormValues } from '~/components/menu/cafe-profile-form';
 import { OnboardingStepHeader } from '~/components/onboarding/step-header';
 import { Button } from '~/components/ui/button';
@@ -13,6 +12,7 @@ import { Checkbox } from '~/components/ui/checkbox';
 import { Field, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton } from '~/components/ui/loading-skeletons';
+import { toast } from '~/lib/toast';
 
 export function ProfileStep() {
   const { t } = useLingui();

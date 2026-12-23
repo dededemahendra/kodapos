@@ -4,9 +4,10 @@ import type { Id } from 'convex/_generated/dataModel';
 import { useMutation } from 'convex/react';
 import { type FormEvent, useState } from 'react';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 
 export interface OptionRow {
   id?: Id<'modifierOptions'>;
@@ -33,7 +34,7 @@ export function ModifierGroupForm(props: ModifierGroupFormProps) {
   const [minSelect, setMinSelect] = useState(props.initialMinSelect);
   const [maxSelect, setMaxSelect] = useState(props.initialMaxSelect);
   const [options, setOptions] = useState<OptionRow[]>(props.initialOptions);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [submitting, setSubmitting] = useState(false);
 
   function addRow() {
@@ -175,7 +176,6 @@ export function ModifierGroupForm(props: ModifierGroupFormProps) {
           </div>
         </div>
 
-        {error && <FieldError>{error}</FieldError>}
         <div className="flex gap-2">
           <Button type="submit" disabled={submitting}>
             {submitting && <Spinner data-icon="inline-start" />}

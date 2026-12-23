@@ -8,6 +8,7 @@ import { type ReactNode, useEffect } from 'react';
 import faviconUrl from '~/assets/kodapos-logo.svg?url';
 import { AnalyticsProvider } from '~/components/analytics-provider';
 import { LocaleProvider } from '~/components/locale-provider';
+import { Toaster } from '~/components/ui/sonner';
 import { captureError } from '~/lib/analytics/client';
 import { isCustomerSurface } from '~/lib/analytics/policy';
 import { authStorage } from '~/lib/auth-storage';
@@ -150,6 +151,7 @@ function RootComponent() {
           <ConvexAuthProvider client={convex} storage={authStorage}>
             <AnalyticsProvider />
             <Outlet />
+            <Toaster />
           </ConvexAuthProvider>
         </LocaleProvider>
       </I18nProvider>

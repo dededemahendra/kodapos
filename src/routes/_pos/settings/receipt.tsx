@@ -23,6 +23,7 @@ import {
 } from '~/components/ui/select';
 import { Switch } from '~/components/ui/switch';
 import { EscPos } from '~/lib/escpos';
+import { useErrorToast } from '~/lib/form-errors';
 import { useBoolPreference, usePreference } from '~/lib/preferences';
 import {
   clearSavedPrinter,
@@ -244,7 +245,7 @@ function SettingsReceipt() {
   const cafe = useQuery(api.cafes.myCafe);
   const updateReceipt = useMutation(api.settings.updateReceipt);
 
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   const initialDraft = useMemo<ReceiptDraft | undefined>(() => {
     if (!s) return undefined;
@@ -530,7 +531,6 @@ function SettingsReceipt() {
           </SettingsSection>
 
           {/* Error + SaveBar */}
-          {error && <p className="text-sm text-destructive">{error}</p>}
           <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
 
           {/* Device-local thermal printer (saved on this device, not the server) */}

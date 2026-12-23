@@ -1,4 +1,6 @@
-'use client';
+import { useErrorToast } from '~/lib/form-errors';
+
+('use client');
 
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
@@ -29,7 +31,7 @@ export function AddOutletDialog({
   const createOutlet = useMutation(api.outlets.createOutlet);
   const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   // Reset the form each time the dialog opens. It stays mounted in the
   // sidebar across navigation, so resetting on open (rather than on close)
@@ -87,7 +89,6 @@ export function AddOutletDialog({
               onChange={(e) => setName(e.target.value)}
               placeholder={t`Misalnya: Kopi Senja Cabang 2`}
             />
-            {error ? <p className="text-destructive text-sm">{error}</p> : null}
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { genUUID } from '~/lib/uuid';
 import type { CartState } from './cart-reducer';
@@ -55,7 +56,7 @@ export function QrisDynamicPaymentDialog({
   const [customer, setCustomer] = useState<CustomerSelection>({ redeemPoints: 0 });
   const [orderId, setOrderId] = useState<Id<'orders'> | null>(null);
   const [qrString, setQrString] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [creating, setCreating] = useState(false);
   const clientIdRef = useRef<string>('');
 
@@ -171,8 +172,6 @@ export function QrisDynamicPaymentDialog({
                   </div>
                 </div>
               </div>
-
-              {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
               <Button
                 type="button"

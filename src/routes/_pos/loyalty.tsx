@@ -22,7 +22,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { FieldError, FieldGroup } from '~/components/ui/field';
+import { FieldGroup } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton, ListSkeleton } from '~/components/ui/loading-skeletons';
 import { PageHeader } from '~/components/ui/page-header';
@@ -36,6 +36,7 @@ import {
   TableHeader,
   TableRow,
 } from '~/components/ui/table';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatCount, formatIDR } from '~/lib/formater';
 import { toast } from '~/lib/toast';
 
@@ -227,7 +228,7 @@ function LoyaltyPage() {
   // Seed the draft with `tiers` always an array so the editor binds cleanly.
   const seed: ConfigDraft | undefined = config && { ...config, tiers: config.tiers ?? [] };
   const { draft, setDraft, dirty, reset } = useEditableState<ConfigDraft>(seed);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   function patch(p: Partial<ConfigDraft>) {
     if (!draft) return;
@@ -266,7 +267,6 @@ function LoyaltyPage() {
     if (tiers.some((tier) => tier.earnMultiplier < 1)) {
       const msg = t`Pengali poin minimal 1.`;
       setError(msg);
-      toast.error(msg);
       return;
     }
 
@@ -440,8 +440,6 @@ function LoyaltyPage() {
                   </div>
                 )}
               </div>
-
-              {error && <FieldError className="mt-4">{error}</FieldError>}
             </SettingsSection>
 
             <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />

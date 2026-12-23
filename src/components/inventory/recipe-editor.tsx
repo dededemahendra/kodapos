@@ -5,9 +5,10 @@ import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useMemo, useState } from 'react';
 import { IngredientPicker } from '~/components/inventory/ingredient-picker';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { costPerCupIDR } from '~/lib/inventory';
 import { formatIDR } from '~/lib/money';
 
@@ -32,7 +33,7 @@ export function RecipeEditor({ menuItemId }: { menuItemId: Id<'menuItems'> }) {
 
   const [lines, setLines] = useState<DraftLine[]>([]);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [savedAt, setSavedAt] = useState<number | null>(null);
 
   useEffect(() => {
@@ -206,7 +207,6 @@ export function RecipeEditor({ menuItemId }: { menuItemId: Id<'menuItems'> }) {
               </Button>
             </div>
           </div>
-          {error && <FieldError>{error}</FieldError>}
         </>
       )}
     </section>

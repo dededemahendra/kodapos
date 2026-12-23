@@ -11,9 +11,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 type Reward = Doc<'loyaltyRewards'>;
@@ -35,7 +36,7 @@ export function RewardFormDialog({
   const [pointsCost, setPointsCost] = useState('');
   const [discountIDR, setDiscountIDR] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   // Seed from the editing reward (or reset) whenever the dialog opens.
   useEffect(() => {
@@ -89,7 +90,6 @@ export function RewardFormDialog({
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan reward.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -146,7 +146,6 @@ export function RewardFormDialog({
                 required
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

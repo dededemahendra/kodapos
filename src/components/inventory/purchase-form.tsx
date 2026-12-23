@@ -13,9 +13,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { purchaseTotalIDR } from '~/lib/purchase';
 import { toast } from '~/lib/toast';
@@ -50,7 +51,7 @@ export function PurchaseForm({
   const [supplier, setSupplier] = useState('');
   const [lines, setLines] = useState<DraftLine[]>([emptyLine()]);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   const unitById = useMemo(() => {
     const m = new Map<Id<'ingredients'>, 'g' | 'ml' | 'piece'>();
@@ -105,7 +106,6 @@ export function PurchaseForm({
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mencatat pembelian.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -200,7 +200,6 @@ export function PurchaseForm({
               </span>
               <span className="font-semibold tabular-nums">{formatIDR(total)}</span>
             </div>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button

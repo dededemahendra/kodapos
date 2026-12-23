@@ -11,6 +11,7 @@ import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { genUUID } from '~/lib/uuid';
 
@@ -53,7 +54,7 @@ export function GiftCardPaymentDialog({
   const loyaltyCfg = useQuery(api.loyalty.getConfig) ?? DEFAULT_LOYALTY;
   const [code, setCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [customer, setCustomer] = useState<CustomerSelection>({ redeemPoints: 0 });
   const clientIdRef = useRef<string>('');
 
@@ -191,8 +192,6 @@ export function GiftCardPaymentDialog({
               </p>
             ) : null}
           </div>
-
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
           <Button type="button" onClick={confirm} disabled={!canPay} className="w-full" size="lg">
             {submitting ? <Spinner data-icon="inline-start" /> : null}

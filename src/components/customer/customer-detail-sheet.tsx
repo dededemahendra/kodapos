@@ -15,7 +15,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { Field, FieldError, FieldLabel } from '~/components/ui/field';
+import { Field, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import {
   Sheet,
@@ -28,6 +28,7 @@ import { Skeleton } from '~/components/ui/skeleton';
 import { Spinner } from '~/components/ui/spinner';
 import { StatusBadge } from '~/components/ui/status-badge';
 import type { StatusBadgeVariant } from '~/components/ui/status-badge-variant';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatCount, formatDate, formatIDR } from '~/lib/formater';
 import { toast } from '~/lib/toast';
 
@@ -58,7 +59,7 @@ export function CustomerDetailSheet({
   const [points, setPoints] = useState('');
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (!open) {
@@ -88,7 +89,6 @@ export function CustomerDetailSheet({
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyesuaikan poin.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -188,7 +188,6 @@ export function CustomerDetailSheet({
                   </FieldLabel>
                   <Input id="adjust-note" value={note} onChange={(e) => setNote(e.target.value)} />
                 </Field>
-                {error ? <FieldError>{error}</FieldError> : null}
                 <div className="flex justify-end gap-2">
                   <Button
                     type="button"

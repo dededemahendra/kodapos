@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import {
   Select,
@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { toast } from '~/lib/toast';
 
@@ -52,7 +53,7 @@ export function WasteDialog({
   const [reason, setReason] = useState<WasteReason>(REASONS[0]);
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -85,7 +86,6 @@ export function WasteDialog({
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mencatat limbah.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -175,7 +175,6 @@ export function WasteDialog({
                 <span className="font-semibold tabular-nums">{formatIDR(estLoss)}</span>
               </div>
             )}
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

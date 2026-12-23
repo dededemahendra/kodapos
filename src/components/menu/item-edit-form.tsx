@@ -5,7 +5,7 @@ import { useMutation, useQuery } from 'convex/react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { ConfirmArchive } from '~/components/menu/confirm-archive';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import {
   Select,
@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 import { uploadToStorage } from '~/lib/upload';
 
@@ -75,7 +76,7 @@ export function ItemEditForm(props: ItemEditFormProps) {
   const [imageUrl, setImageUrl] = useState<string | null>(props.initial.imageUrl ?? null);
   const [uploading, setUploading] = useState(false);
   const imgRef = useRef<HTMLInputElement>(null);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [submitting, setSubmitting] = useState(false);
 
   async function onImageChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -439,7 +440,6 @@ export function ItemEditForm(props: ItemEditFormProps) {
           )}
         </div>
         <div className="flex gap-2">
-          {error && <FieldError>{error}</FieldError>}
           <Button type="submit" disabled={submitting}>
             {submitting && <Spinner data-icon="inline-start" />}
             {submitting ? <Trans>Menyimpan…</Trans> : <Trans>Simpan</Trans>}

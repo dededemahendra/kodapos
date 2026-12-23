@@ -11,7 +11,6 @@ import { RegisterTopBar } from '~/components/sale/register-top-bar';
 import { Button } from '~/components/ui/button';
 import { LoadingCounter } from '~/components/ui/loading-counter';
 import { SidebarInset, SidebarProvider } from '~/components/ui/sidebar';
-import { Toaster } from '~/components/ui/sonner';
 import { currentHostApp } from '~/lib/host';
 import { useReplayOnReconnect } from '~/lib/offline/replay';
 import { useAutoLock } from '~/lib/use-auto-lock';
@@ -94,7 +93,6 @@ function PosLayout() {
             <Outlet />
           )}
         </OnboardingGate>
-        <Toaster />
       </Authenticated>
     </div>
   );
