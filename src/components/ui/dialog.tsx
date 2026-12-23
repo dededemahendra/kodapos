@@ -2,6 +2,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import * as React from 'react';
 
+import { focusPopup } from '~/components/ui/open-focus';
 import { popupMotion } from '~/components/ui/popup-motion';
 import { cn } from '~/lib/utils';
 
@@ -37,10 +38,11 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-card p-6 compact:gap-[12px] compact:p-[20px] shadow-lg sm:rounded-lg',
+        'focus:outline-none fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-card p-6 compact:gap-[12px] compact:p-[20px] shadow-lg sm:rounded-lg',
         popupMotion,
         className
       )}
+      onOpenAutoFocus={focusPopup}
       {...props}
     >
       {children}

@@ -1,6 +1,7 @@
 import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
 import * as React from 'react';
 import { Button, type ButtonProps } from '~/components/ui/button';
+import { focusPopup } from '~/components/ui/open-focus';
 import { popupMotion } from '~/components/ui/popup-motion';
 import { cn } from '~/lib/utils';
 
@@ -34,10 +35,11 @@ const AlertDialogContent = React.forwardRef<
     <AlertDialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-card p-6 compact:gap-[12px] compact:p-[20px] shadow-lg sm:rounded-lg',
+        'focus:outline-none fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-card p-6 compact:gap-[12px] compact:p-[20px] shadow-lg sm:rounded-lg',
         popupMotion,
         className
       )}
+      onOpenAutoFocus={focusPopup}
       {...props}
     />
   </AlertDialogPortal>
