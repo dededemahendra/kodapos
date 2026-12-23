@@ -10,7 +10,13 @@ import { SettingsPageHeader } from '~/components/settings/primitives';
 import { PinEntry } from '~/components/staff/pin-entry';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import {
   Empty,
   EmptyDescription,
@@ -268,6 +274,9 @@ function ResetPinDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{resetting ? t`Ganti PIN untuk ${staffName}` : null}</DialogTitle>
+          <DialogDescription>
+            <Trans>PIN lama langsung tidak berlaku.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <PinEntry
           onComplete={(pin) => {

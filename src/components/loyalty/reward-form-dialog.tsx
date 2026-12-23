@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -102,6 +103,9 @@ export function RewardFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah reward</Trans> : <Trans>Tambah reward</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Hadiah untuk tukar poin.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

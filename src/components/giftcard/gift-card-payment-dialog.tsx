@@ -8,7 +8,13 @@ import type { CartState } from '~/components/sale/cart-reducer';
 import { CustomerSection, type CustomerSelection } from '~/components/sale/customer-section';
 import { usePaymentTotals } from '~/components/sale/use-payment-totals';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import { Reveal } from '~/components/ui/reveal';
 import { Spinner } from '~/components/ui/spinner';
@@ -131,6 +137,9 @@ export function GiftCardPaymentDialog({
           <DialogTitle>
             <Trans>Kartu hadiah</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Bayar dengan saldo kartu.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <CustomerSection

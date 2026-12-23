@@ -6,7 +6,13 @@ import { useConvex, useMutation, useQuery } from 'convex/react';
 import { useState } from 'react';
 import { PinEntry } from '~/components/staff/pin-entry';
 import { StaffPickerCard } from '~/components/staff/staff-picker-card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import { useActiveCashier } from '~/lib/active-cashier';
 
 export const Route = createFileRoute('/_pos/pin')({
@@ -93,6 +99,9 @@ function PinPickerPage() {
             <DialogTitle>
               <Trans>PIN untuk {picking?.name}</Trans>
             </DialogTitle>
+            <DialogDescription>
+              <Trans>Masukkan PIN Anda.</Trans>
+            </DialogDescription>
           </DialogHeader>
           <PinEntry
             onComplete={(pin) => {

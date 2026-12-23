@@ -6,6 +6,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -72,6 +73,9 @@ export function IncomeDialog({
           <DialogTitle>
             <Trans>Catat pendapatan</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Uang masuk di luar penjualan.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -68,6 +69,9 @@ export function GiftCardIssueDialog({
           <DialogTitle>
             <Trans>Terbitkan kartu</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Kartu saldo untuk pelanggan.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -165,6 +169,9 @@ export function GiftCardTopupDialog({
           <DialogTitle>
             <Trans>Isi saldo</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Tambah saldo kartu.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

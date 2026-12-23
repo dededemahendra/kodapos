@@ -7,7 +7,13 @@ import { type FormEvent, useState } from 'react';
 import { OnboardingStepHeader } from '~/components/onboarding/step-header';
 import { PinEntry } from '~/components/staff/pin-entry';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import { Field, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton } from '~/components/ui/loading-skeletons';
@@ -172,6 +178,9 @@ export function CashierStep() {
             <DialogTitle>
               <Trans>Atur PIN Pemilik</Trans>
             </DialogTitle>
+            <DialogDescription>
+              <Trans>Untuk tindakan khusus pemilik.</Trans>
+            </DialogDescription>
           </DialogHeader>
           <PinEntry
             onComplete={(pin) => {

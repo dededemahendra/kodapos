@@ -10,6 +10,7 @@ import { Calendar } from '~/components/ui/calendar';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -17,13 +18,7 @@ import {
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '~/components/ui/select';
+import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
 import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
@@ -196,6 +191,9 @@ export function ReservationFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah reservasi</Trans> : <Trans>Buat reservasi</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Catat tamu dan mejanya.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -203,19 +201,15 @@ export function ReservationFormDialog({
               <FieldLabel htmlFor="reservation-customer">
                 <Trans>Pelanggan</Trans>
               </FieldLabel>
-              <Select value={customerValue} onValueChange={onCustomerChange}>
-                <SelectTrigger id="reservation-customer">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_CUSTOMER}>{t`Tanpa pelanggan`}</SelectItem>
-                  {(customers ?? []).map((c) => (
-                    <SelectItem key={c._id} value={c._id}>
-                      {c.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="reservation-customer"
+                value={customerValue}
+                onValueChange={onCustomerChange}
+                options={[
+                  { value: NO_CUSTOMER, label: t`Tanpa pelanggan` },
+                  ...(customers ?? []).map((c) => ({ value: c._id, label: c.name })),
+                ]}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="reservation-name">
@@ -297,19 +291,15 @@ export function ReservationFormDialog({
               <FieldLabel htmlFor="reservation-table">
                 <Trans>Meja</Trans>
               </FieldLabel>
-              <Select value={tableValue} onValueChange={setTableValue}>
-                <SelectTrigger id="reservation-table">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_TABLE}>{t`Tanpa meja`}</SelectItem>
-                  {(tables ?? []).map((tbl) => (
-                    <SelectItem key={tbl._id} value={tbl._id}>
-                      {tbl.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="reservation-table"
+                value={tableValue}
+                onValueChange={setTableValue}
+                options={[
+                  { value: NO_TABLE, label: t`Tanpa meja` },
+                  ...(tables ?? []).map((tbl) => ({ value: tbl._id, label: tbl.name })),
+                ]}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="reservation-duration">

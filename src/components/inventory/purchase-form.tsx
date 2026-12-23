@@ -9,6 +9,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -125,6 +126,9 @@ export function PurchaseForm({
           <DialogTitle>
             <Trans>Catat Pembelian</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Stok bertambah otomatis.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

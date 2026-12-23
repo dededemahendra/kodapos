@@ -4,7 +4,13 @@ import { useConvex, useQuery } from 'convex/react';
 import { BadgePercent } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import {
   Empty,
   EmptyDescription,
@@ -82,6 +88,9 @@ export function PromoPickerDialog({
           <DialogTitle>
             <Trans>Pilih promo</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Untuk pesanan ini.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-2">
           <div className="flex items-center gap-2">

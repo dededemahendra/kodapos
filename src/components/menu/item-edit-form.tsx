@@ -7,13 +7,7 @@ import { ConfirmArchive } from '~/components/menu/confirm-archive';
 import { Button } from '~/components/ui/button';
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '~/components/ui/select';
+import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
 import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
@@ -177,21 +171,13 @@ export function ItemEditForm(props: ItemEditFormProps) {
             <FieldLabel htmlFor="categoryId">
               <Trans>Kategori</Trans>
             </FieldLabel>
-            {/* Radix Select can't represent the empty "unselected" state with an
-                item, so the placeholder covers it (it renders for value '') and
-                handleSubmit guards required. */}
-            <Select value={categoryId} onValueChange={(v) => setCategoryId(v as Id<'categories'>)}>
-              <SelectTrigger id="categoryId">
-                <SelectValue placeholder={t`Pilih kategori`} />
-              </SelectTrigger>
-              <SelectContent>
-                {(categories ?? []).map((c) => (
-                  <SelectItem key={c._id} value={c._id}>
-                    {c.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SearchSelect
+              id="categoryId"
+              value={categoryId}
+              onValueChange={(v) => setCategoryId(v as Id<'categories'>)}
+              placeholder={t`Pilih kategori`}
+              options={(categories ?? []).map((c) => ({ value: c._id, label: c.name }))}
+            />
           </Field>
           <Field>
             <FieldLabel htmlFor="priceIDR">

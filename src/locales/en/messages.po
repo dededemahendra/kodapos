@@ -484,6 +484,10 @@ msgstr "The AI gave no answer. Please try again."
 msgid "Akses awal"
 msgstr "Early access"
 
+#: src/components/settings/mcp-access-card.tsx
+msgid "Akses baca untuk asisten AI."
+msgstr "Read access for AI assistants."
+
 #: src/components/permission/require-permission.tsx
 msgid "Akses ditolak"
 msgstr "Access denied"
@@ -785,6 +789,10 @@ msgstr "Set how customers earn and redeem points."
 msgid "Atur isi struk, ukuran kertas, dan printer."
 msgstr "Configure receipt content, paper size, and printer."
 
+#: src/components/schedule/shift-form-dialog.tsx
+msgid "Atur jam kerja staf."
+msgstr "Set staff working hours."
+
 #: src/routes/_pos/settings/general.tsx
 msgid "Atur kerapatan elemen antarmuka."
 msgstr "Adjust the density of interface elements."
@@ -885,6 +893,10 @@ msgid "Bahan apa yang perlu segera diisi ulang?"
 msgstr "Which ingredients need restocking soon?"
 
 #: src/components/inventory/ingredient-form.tsx
+msgid "Bahan baku untuk resep."
+msgstr "A raw material for recipes."
+
+#: src/components/inventory/ingredient-form.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Bahan diarsipkan."
 msgstr "Ingredient archived."
@@ -904,6 +916,10 @@ msgstr "Archived ingredients will appear here."
 #: src/components/billing-health.tsx
 msgid "Bahan yang perlu diisi ulang."
 msgstr "Ingredients to restock."
+
+#: src/components/inventory/waste-dialog.tsx
+msgid "Bahan yang terbuang."
+msgstr "Ingredients that were thrown away."
 
 #: src/components/nav-user.tsx
 #: src/routes/_pos/settings/general.tsx
@@ -1095,6 +1111,10 @@ msgstr "Takeaway"
 #: src/routes/_pos/time-clock.tsx
 msgid "Bayar"
 msgstr "Pay"
+
+#: src/components/giftcard/gift-card-payment-dialog.tsx
+msgid "Bayar dengan saldo kartu."
+msgstr "Pay with card balance."
 
 #: src/components/public/cart-review-sheet.tsx
 #: src/components/public/qr-payment-view.tsx
@@ -1735,6 +1755,10 @@ msgstr "Search staff name…"
 msgid "Cari..."
 msgstr "Search..."
 
+#: src/components/ui/search-select.tsx
+msgid "Cari…"
+msgstr "Search…"
+
 #: src/components/menu/modifier-group-form.tsx
 msgid "Cashier harus memilih"
 msgstr "Cashier must select"
@@ -1797,6 +1821,14 @@ msgstr "Record stock in"
 #: src/components/inventory/stock-adjust-dialog.tsx
 msgid "Catat stok:"
 msgstr "Record stock:"
+
+#: src/components/reservations/reservation-form-dialog.tsx
+msgid "Catat tamu dan mejanya."
+msgstr "Note the guest and table."
+
+#: src/components/shift/cash-movement-dialog.tsx
+msgid "Catat uang laci."
+msgstr "Record drawer cash."
 
 #: src/components/customer/customer-detail-sheet.tsx
 #: src/components/customer/customer-form-dialog.tsx
@@ -2036,6 +2068,10 @@ msgstr "The saved menu data is too old to use. Reconnect to the internet first, 
 msgid "Data tersimpan aman di cloud dan hanya bisa diakses oleh akun kafe Anda."
 msgstr "Your data is stored securely in the cloud and only your cafe account can access it."
 
+#: src/components/customer/customer-form-dialog.tsx
+msgid "Data untuk nota dan poin."
+msgstr "Details for receipts and points."
+
 #: src/routes/_pos/settings/staff.tsx
 msgid "Detail kontak"
 msgstr "Contact details"
@@ -2141,6 +2177,10 @@ msgstr "Reward discount"
 #: src/components/sale/manual-discount-dialog.tsx
 msgid "Diskon tidak valid."
 msgstr "Invalid discount."
+
+#: src/components/promo/promo-form-dialog.tsx
+msgid "Diskon untuk kasir."
+msgstr "A discount for the register."
 
 #: src/routes/_pos/reports/reconciliation.tsx
 msgid "Ditagih"
@@ -2293,6 +2333,10 @@ msgstr "Date format"
 #: src/routes/_pos/settings/general.tsx
 msgid "Format Waktu"
 msgstr "Time format"
+
+#: src/components/sale/split-payment-dialog.tsx
+msgid "Gabungkan beberapa cara bayar."
+msgstr "Combine payment methods."
 
 #: src/routes/_pos/reports/reconciliation.tsx
 msgid "Gagal"
@@ -2841,6 +2885,10 @@ msgstr "Use thermal printer"
 msgid "Habis"
 msgstr "Sold out"
 
+#: src/components/loyalty/reward-form-dialog.tsx
+msgid "Hadiah untuk tukar poin."
+msgstr "A reward for points."
+
 #: src/components/command-palette.tsx
 msgid "Halaman"
 msgstr "Pages"
@@ -3049,6 +3097,10 @@ msgstr "Counted"
 msgid "Hitung fisik {0}"
 msgstr "Counted {0}"
 
+#: src/components/inventory/stock-take-dialog.tsx
+msgid "Hitung stok fisik."
+msgstr "Count physical stock."
+
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "HPP"
 msgstr "COGS"
@@ -3096,6 +3148,10 @@ msgstr "Connect your AI API key for restock advice that explains the quantities 
 #: src/components/ai-insights.tsx
 msgid "Hubungkan kunci API AI Anda untuk wawasan dan tanya-jawab data penjualan & stok."
 msgstr "Connect your AI API key for insights and Q&A over your sales & stock data."
+
+#: src/routes/_pos/settings/integrations.tsx
+msgid "Hubungkan layanan luar."
+msgstr "Connect an outside service."
 
 #: src/routes/_pos/settings/tax.tsx
 msgid "Hubungkan penyedia di halaman Integrasi."
@@ -3477,6 +3533,10 @@ msgstr "Gift card is inactive."
 msgid "Kartu hadiah tidak ditemukan."
 msgstr "Gift card not found."
 
+#: src/components/giftcard/gift-card-form-dialog.tsx
+msgid "Kartu saldo untuk pelanggan."
+msgstr "A balance card for customers."
+
 #: src/routes/_pos/gift-cards.tsx
 msgid "Kartu yang diarsipkan akan muncul di sini."
 msgstr "Archived cards will appear here."
@@ -3707,6 +3767,10 @@ msgstr "Manage customers"
 msgid "Kelola staf"
 msgstr "Manage staff"
 
+#: src/components/menu/category-form-dialog.tsx
+msgid "Kelompok item menu."
+msgstr "A group of menu items."
+
 #: src/components/nav-user.tsx
 #: src/components/no-access.tsx
 #: src/components/shift/cash-movement-dialog.tsx
@@ -3750,6 +3814,10 @@ msgstr "Back to menu"
 #: src/components/sale/split-payment-dialog.tsx
 msgid "Kembalian"
 msgstr "Change"
+
+#: src/components/sale/refund-dialog.tsx
+msgid "Kembalikan uang pelanggan."
+msgstr "Return money to the customer."
 
 #: src/routes/_pos/settings/general.tsx
 msgid "Kepadatan tampilan"
@@ -3805,6 +3873,10 @@ msgstr "Type the last 4 characters printed on the receipt."
 #: src/routes/_pos/shifts.tsx
 msgid "Kirim"
 msgstr "Send"
+
+#: src/routes/_pos/settings/members.tsx
+msgid "Kirim akses lewat email."
+msgstr "Send access by email."
 
 #: src/components/sale/receipt-preview.tsx
 msgid "Kirim email"
@@ -4084,6 +4156,10 @@ msgstr "Next: PIN & Cashier →"
 #: src/components/auth/social-buttons.tsx
 msgid "Lanjutkan dengan Google"
 msgstr "Continue with Google"
+
+#: src/components/sale/hold-order-dialog.tsx
+msgid "Lanjutkan kapan saja."
+msgstr "Resume any time."
 
 #: src/components/app-shared.tsx
 #: src/components/nav-user.tsx
@@ -4397,9 +4473,17 @@ msgstr "Enter the 8-digit code."
 msgid "Masukkan kunci API (opsional)"
 msgstr "Enter API key (optional)"
 
+#: src/routes/_pos/pin.tsx
+msgid "Masukkan PIN Anda."
+msgstr "Enter your PIN."
+
 #: src/components/sale/receipt-preview.tsx
 msgid "Masukkan PIN pemilik untuk melanjutkan."
 msgstr "Enter the owner PIN to continue."
+
+#: src/components/permission/switch-to-owner.tsx
+msgid "Masukkan PIN untuk lanjut."
+msgstr "Enter the PIN to continue."
 
 #: src/routes/_public/signin.tsx
 msgid "Masukkan sandi"
@@ -5728,6 +5812,10 @@ msgstr "This order will be removed from the incoming orders list."
 msgid "Pesanan ini tidak bisa disimpan offline. Periksa kembali item dan totalnya."
 msgstr "This order cannot be saved offline. Check its items and total again."
 
+#: src/components/inventory/purchase-order-form-dialog.tsx
+msgid "Pesanan ke pemasok."
+msgstr "An order to a supplier."
+
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Pesanan langsung tampil di dapur, rapi dan urut."
 #~ msgstr "Orders appear in the kitchen instantly, tidy and in order."
@@ -5833,6 +5921,10 @@ msgstr "Choose at least one target."
 msgid "Pilih nama Anda dan masukkan PIN 4 digit."
 msgstr "Select your name and enter your 4-digit PIN."
 
+#: src/routes/_pos/settings/members.tsx
+msgid "Pilih outlet yang boleh dibuka."
+msgstr "Choose which outlets they can open."
+
 #: src/routes/_pos/forecast.tsx
 msgid "Pilih pemasok"
 msgstr "Choose a supplier"
@@ -5879,6 +5971,10 @@ msgstr "PIN"
 #: src/routes/_pos/settings/staff.tsx
 msgid "PIN 4 digit"
 msgstr "4-digit PIN"
+
+#: src/routes/_pos/settings/staff.tsx
+msgid "PIN lama langsung tidak berlaku."
+msgstr "The old PIN stops working at once."
 
 #: src/components/permission/pin-confirm-dialog.tsx
 #: src/components/permission/switch-to-owner.tsx
@@ -5999,6 +6095,10 @@ msgstr "Smart POS for cafes and restaurants in Indonesia. One app for the regist
 #: src/components/marketing/hero.tsx
 #~ msgid "POS untuk kafe dan resto"
 #~ msgstr "POS for cafes and restaurants"
+
+#: src/components/sale/manual-discount-dialog.tsx
+msgid "Potongan untuk pesanan ini."
+msgstr "Money off this order."
 
 #. placeholder {0}: order.taxRatePct
 #. placeholder {0}: receipt.taxRatePct
@@ -6945,6 +7045,10 @@ msgstr "Ingredient stock is always tracked, so we rarely run out when it is busy
 msgid "Stok baru"
 msgstr "New stock"
 
+#: src/components/inventory/purchase-form.tsx
+msgid "Stok bertambah otomatis."
+msgstr "Stock is added automatically."
+
 #: src/routes/_pos/forecast.tsx
 msgid "Stok cukup untuk minggu ini."
 msgstr "Stock is sufficient for this week."
@@ -7089,6 +7193,10 @@ msgstr "Hold order"
 msgid "Tambah"
 msgstr "Add"
 
+#: src/components/inventory/stock-adjust-dialog.tsx
+msgid "Tambah atau koreksi stok."
+msgstr "Add or correct stock."
+
 #: src/components/inventory/ingredient-form.tsx
 #: src/components/inventory/recipe-editor.tsx
 msgid "Tambah bahan"
@@ -7206,6 +7314,10 @@ msgstr "Add Promo"
 #: src/routes/_pos/loyalty.tsx
 msgid "Tambah reward"
 msgstr "Add reward"
+
+#: src/components/giftcard/gift-card-form-dialog.tsx
+msgid "Tambah saldo kartu."
+msgstr "Add card balance."
 
 #: src/components/sale/split-payment-dialog.tsx
 msgid "Tambah tender"
@@ -7488,6 +7600,10 @@ msgstr "Browse the full documentation for step-by-step guides."
 #: src/routes/_pos/settings/general.tsx
 #~ msgid "Tema"
 #~ msgstr "Theme"
+
+#: src/components/supplier/supplier-form-dialog.tsx
+msgid "Tempat Anda membeli bahan."
+msgstr "Where you buy ingredients."
 
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Tempel kunci dari dasbor Xendit Anda. Kunci disimpan aman di server."
@@ -7787,6 +7903,10 @@ msgstr "No pending invitations."
 msgid "Tidak ada yang cocok dengan filter ini."
 msgstr "Nothing matches these filters."
 
+#: src/components/ui/search-select.tsx
+msgid "Tidak ada yang cocok."
+msgstr "No matches."
+
 #: src/components/ui/row-actions.tsx
 msgid "Tidak bisa menyalin."
 msgstr "Couldn't copy."
@@ -8031,6 +8151,10 @@ msgstr "Money out"
 msgid "Uang Masuk"
 msgstr "Money in"
 
+#: src/components/income/income-dialog.tsx
+msgid "Uang masuk di luar penjualan."
+msgstr "Money in, outside sales."
+
 #: src/components/shift/shift-summary-panel.tsx
 msgid "Uang seharusnya"
 msgstr "Expected cash"
@@ -8046,6 +8170,10 @@ msgstr "Counted cash (Rp)"
 #: src/components/sale/cash-payment-dialog.tsx
 msgid "Uang yang diterima kurang dari total."
 msgstr "The cash received is less than the total."
+
+#: src/components/expenses/expense-dialog.tsx
+msgid "Uang yang keluar dari usaha."
+msgstr "Money the business spends."
 
 #: src/routes/_pos/shift/close.tsx
 #~ msgid "Uangnya sudah ada di laci, jadi {0} sudah ditambahkan ke uang seharusnya di bawah."
@@ -8247,9 +8375,17 @@ msgstr "For Indonesia"
 #~ msgid "Untuk mulai berjualan."
 #~ msgstr "To start selling."
 
+#: src/components/sale/promo-picker-dialog.tsx
+msgid "Untuk pesanan ini."
+msgstr "For this order."
+
 #: src/components/marketing/pricing.tsx
 #~ msgid "untuk saat ini"
 #~ msgstr "for now"
+
+#: src/components/onboarding/steps/cashier-step.tsx
+msgid "Untuk tindakan khusus pemilik."
+msgstr "For owner-only actions."
 
 #: src/routes/_pos/settings/integrations.tsx
 msgid "URL endpoint"

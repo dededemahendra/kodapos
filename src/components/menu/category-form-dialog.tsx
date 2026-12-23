@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -71,6 +72,9 @@ export function CategoryFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah kategori</Trans> : <Trans>Tambah kategori</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Kelompok item menu.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

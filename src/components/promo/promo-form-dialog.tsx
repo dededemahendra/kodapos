@@ -8,6 +8,7 @@ import { Checkbox } from '~/components/ui/checkbox';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -169,6 +170,9 @@ export function PromoFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah promo</Trans> : <Trans>Tambah promo</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Diskon untuk kasir.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

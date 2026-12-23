@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -72,6 +73,9 @@ export function SupplierFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah pemasok</Trans> : <Trans>Tambah pemasok</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Tempat Anda membeli bahan.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

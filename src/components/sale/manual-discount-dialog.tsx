@@ -4,6 +4,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -66,6 +67,9 @@ export function ManualDiscountDialog({
           <DialogTitle>
             <Trans>Diskon manual</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Potongan untuk pesanan ini.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

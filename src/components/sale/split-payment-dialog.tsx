@@ -6,7 +6,13 @@ import { useMutation, useQuery } from 'convex/react';
 import { X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import { Reveal, RevealItem, RevealList } from '~/components/ui/reveal';
 import {
@@ -221,6 +227,9 @@ export function SplitPaymentDialog({
           <DialogTitle>
             <Trans>Bagi pembayaran</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Gabungkan beberapa cara bayar.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-3">
           <CustomerSection

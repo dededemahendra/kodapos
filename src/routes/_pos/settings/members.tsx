@@ -14,6 +14,7 @@ import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -163,6 +164,9 @@ function InviteDialog({
           <DialogTitle>
             <Trans>Undang manajer</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Kirim akses lewat email.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form
           onSubmit={(e) => {
@@ -275,6 +279,9 @@ function EditOutletsDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{member ? t`Edit outlet untuk ${memberName}` : null}</DialogTitle>
+          <DialogDescription>
+            <Trans>Pilih outlet yang boleh dibuka.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form
           onSubmit={(e) => {

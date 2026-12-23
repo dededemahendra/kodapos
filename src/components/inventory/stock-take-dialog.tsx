@@ -9,6 +9,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -146,6 +147,9 @@ export function StockTakeDialog({
           <DialogTitle>
             <Trans>Stok opname</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Hitung stok fisik.</Trans>
+          </DialogDescription>
         </DialogHeader>
 
         {empty ? (

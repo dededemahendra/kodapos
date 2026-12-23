@@ -8,19 +8,14 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '~/components/ui/select';
+import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
 import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
@@ -133,6 +128,9 @@ export function ShiftFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah jadwal</Trans> : <Trans>Tambah jadwal</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Atur jam kerja staf.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -140,18 +138,13 @@ export function ShiftFormDialog({
               <FieldLabel htmlFor="shift-staff">
                 <Trans>Staf</Trans>
               </FieldLabel>
-              <Select value={staffId} onValueChange={setStaffId}>
-                <SelectTrigger id="shift-staff">
-                  <SelectValue placeholder={t`Pilih staf`} />
-                </SelectTrigger>
-                <SelectContent>
-                  {activeStaff.map((s) => (
-                    <SelectItem key={s._id} value={s._id}>
-                      {s.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="shift-staff"
+                value={staffId}
+                onValueChange={setStaffId}
+                placeholder={t`Pilih staf`}
+                options={activeStaff.map((s) => ({ value: s._id, label: s.name }))}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="shift-date">

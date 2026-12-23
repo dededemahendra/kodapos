@@ -8,6 +8,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -15,13 +16,7 @@ import {
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { RevealItem, RevealList } from '~/components/ui/reveal';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '~/components/ui/select';
+import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
 import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
@@ -130,6 +125,9 @@ export function PurchaseOrderFormDialog({
           <DialogTitle>
             <Trans>Buat PO</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Pesanan ke pemasok.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -137,21 +135,15 @@ export function PurchaseOrderFormDialog({
               <FieldLabel htmlFor="po-supplier">
                 <Trans>Pemasok (opsional)</Trans>
               </FieldLabel>
-              <Select value={supplierId} onValueChange={setSupplierId}>
-                <SelectTrigger id="po-supplier">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_SUPPLIER}>
-                    <Trans>Tanpa pemasok</Trans>
-                  </SelectItem>
-                  {(suppliers ?? []).map((s) => (
-                    <SelectItem key={s._id} value={s._id}>
-                      {s.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="po-supplier"
+                value={supplierId}
+                onValueChange={setSupplierId}
+                options={[
+                  { value: NO_SUPPLIER, label: t`Tanpa pemasok` },
+                  ...(suppliers ?? []).map((s) => ({ value: s._id, label: s.name })),
+                ]}
+              />
             </Field>
             <div className="flex flex-col gap-3">
               <RevealList>
@@ -163,23 +155,18 @@ export function PurchaseOrderFormDialog({
                     <RevealItem key={line.key}>
                       <div className="flex items-end gap-2">
                         <div className="flex-1">
-                          <Select
+                          <SearchSelect
+                            aria-label={t`Bahan`}
                             value={line.ingredientId ?? ''}
                             onValueChange={(id) =>
                               updateLine(line.key, { ingredientId: id as Id<'ingredients'> })
                             }
-                          >
-                            <SelectTrigger aria-label={t`Bahan`}>
-                              <SelectValue placeholder={t`Pilih bahan…`} />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {(ingredients ?? []).map((ing) => (
-                                <SelectItem key={ing._id} value={ing._id}>
-                                  {ing.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
+                            placeholder={t`Pilih bahan…`}
+                            options={(ingredients ?? []).map((ing) => ({
+                              value: ing._id,
+                              label: ing.name,
+                            }))}
+                          />
                         </div>
                         <div className="w-20">
                           <Input

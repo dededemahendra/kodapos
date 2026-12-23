@@ -17,6 +17,7 @@ import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -119,6 +120,9 @@ function CreateTokenDialog({
           <DialogTitle>
             <Trans>Buat token MCP</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Akses baca untuk asisten AI.</Trans>
+          </DialogDescription>
         </DialogHeader>
 
         {issued ? (

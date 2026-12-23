@@ -8,6 +8,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -107,6 +108,9 @@ export function IngredientForm({
           <DialogTitle>
             {isEdit ? <Trans>Ubah bahan</Trans> : <Trans>Tambah bahan</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Bahan baku untuk resep.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

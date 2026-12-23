@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -14,6 +15,7 @@ import {
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Reveal } from '~/components/ui/reveal';
+import { SearchSelect } from '~/components/ui/search-select';
 import {
   Select,
   SelectContent,
@@ -99,6 +101,9 @@ export function WasteDialog({
           <DialogTitle>
             <Trans>Catat limbah</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Bahan yang terbuang.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -106,18 +111,13 @@ export function WasteDialog({
               <FieldLabel htmlFor="waste-ingredient">
                 <Trans>Bahan</Trans>
               </FieldLabel>
-              <Select value={ingredientId} onValueChange={setIngredientId}>
-                <SelectTrigger id="waste-ingredient">
-                  <SelectValue placeholder={t`Pilih bahan`} />
-                </SelectTrigger>
-                <SelectContent>
-                  {ingredients?.map((i) => (
-                    <SelectItem key={i._id} value={i._id}>
-                      {i.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="waste-ingredient"
+                value={ingredientId}
+                onValueChange={setIngredientId}
+                placeholder={t`Pilih bahan`}
+                options={(ingredients ?? []).map((i) => ({ value: i._id, label: i.name }))}
+              />
             </Field>
             <Reveal open={Boolean(selected)}>
               {selected && (

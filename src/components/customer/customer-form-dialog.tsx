@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -75,6 +76,9 @@ export function CustomerFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah pelanggan</Trans> : <Trans>Tambah pelanggan</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Data untuk nota dan poin.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>

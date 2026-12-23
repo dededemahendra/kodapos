@@ -18,6 +18,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '~/componen
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -400,6 +401,9 @@ function SettingsIntegrations() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{dialogTitle}</DialogTitle>
+            <DialogDescription>
+              <Trans>Hubungkan layanan luar.</Trans>
+            </DialogDescription>
           </DialogHeader>
 
           {dialogKey === 'qris' ? (

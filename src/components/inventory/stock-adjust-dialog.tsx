@@ -8,6 +8,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -101,6 +102,9 @@ export function StockAdjustDialog({
           <DialogTitle>
             <Trans>Catat stok:</Trans> {ingredient?.name}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Tambah atau koreksi stok.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
