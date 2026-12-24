@@ -15,3 +15,11 @@ describe('number input stepper', () => {
     expect(css).toContain("input[type='number']:focus::-webkit-inner-spin-button");
   });
 });
+
+describe('number input stepper look', () => {
+  it('has no box until the pointer is on the arrows', () => {
+    const rule = css.match(/input\[type='number'\]::-webkit-inner-spin-button \{[^}]*\}/)?.[0];
+    expect(rule).toContain('background: transparent');
+    expect(css).toContain("input[type='number']::-webkit-inner-spin-button:hover");
+  });
+});

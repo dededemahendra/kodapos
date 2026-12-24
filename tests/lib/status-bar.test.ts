@@ -34,3 +34,9 @@ describe('workspace menu size', () => {
     expect(menu).toContain('subClassName={sidebarSized}');
   });
 });
+
+describe('notification count', () => {
+  it('sits next to the submenu arrow', () => {
+    expect(read('components/outlet-switcher.tsx')).toContain('[&>svg:last-child]:ml-0');
+  });
+});

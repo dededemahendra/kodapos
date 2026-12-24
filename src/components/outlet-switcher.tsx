@@ -119,7 +119,7 @@ export function OutletSwitcher() {
           ) : null}
           <DropdownMenuSeparator />
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger className="[&>svg:last-child]:ml-0">
               <Bell />
               <Trans>Notifikasi</Trans>
               {unread > 0 ? (
