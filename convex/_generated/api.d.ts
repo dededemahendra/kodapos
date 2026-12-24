@@ -36,6 +36,7 @@ import type * as lib_auth from "../lib/auth.js";
 import type * as lib_cors from "../lib/cors.js";
 import type * as lib_demand from "../lib/demand.js";
 import type * as lib_discount from "../lib/discount.js";
+import type * as lib_emailLayout from "../lib/emailLayout.js";
 import type * as lib_expense from "../lib/expense.js";
 import type * as lib_forecast from "../lib/forecast.js";
 import type * as lib_giftcard from "../lib/giftcard.js";
@@ -150,6 +151,7 @@ declare const fullApi: ApiFromModules<{
   "lib/cors": typeof lib_cors;
   "lib/demand": typeof lib_demand;
   "lib/discount": typeof lib_discount;
+  "lib/emailLayout": typeof lib_emailLayout;
   "lib/expense": typeof lib_expense;
   "lib/forecast": typeof lib_forecast;
   "lib/giftcard": typeof lib_giftcard;
