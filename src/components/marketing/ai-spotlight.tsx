@@ -203,7 +203,7 @@ export function AiSpotlight() {
           >
             <Button asChild size="lg">
               <Link
-                to="/signin"
+                to="/signup"
                 onClick={() =>
                   track('marketing_cta_clicked', { location: 'ai_spotlight', label: 'start_free' })
                 }

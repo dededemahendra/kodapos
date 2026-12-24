@@ -59,7 +59,7 @@ export function Pricing() {
 
                 <Button asChild size="lg" className="mt-10">
                   <Link
-                    to="/signin"
+                    to="/signup"
                     onClick={() =>
                       track('marketing_cta_clicked', { location: 'pricing', label: 'start_free' })
                     }

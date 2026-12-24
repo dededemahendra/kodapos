@@ -48,7 +48,7 @@ export function MarketingHeader() {
               className="rounded-full bg-heading text-selected-foreground hover:bg-selected active:bg-selected"
             >
               <Link
-                to="/signin"
+                to="/signup"
                 onClick={() =>
                   track('marketing_cta_clicked', { location: 'header', label: 'start_free' })
                 }

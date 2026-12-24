@@ -53,7 +53,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                     <p className="mt-4 text-lg text-muted-foreground">{L(section.lede)}</p>
                     <Button asChild size="lg" className="mt-8">
                       <Link
-                        to="/signin"
+                        to="/signup"
                         onClick={() =>
                           track('marketing_cta_clicked', {
                             location: 'feature_page',

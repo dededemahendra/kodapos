@@ -63,7 +63,7 @@ export function Hero() {
         >
           <Button asChild size="lg">
             <Link
-              to="/signin"
+              to="/signup"
               onClick={() =>
                 track('marketing_cta_clicked', { location: 'hero', label: 'start_free' })
               }

@@ -60,7 +60,7 @@ export function CtaBand({ heading, body }: { heading?: string; body?: string }) 
               </Button>
               <Button asChild size="lg">
                 <Link
-                  to="/signin"
+                  to="/signup"
                   onClick={() =>
                     track('marketing_cta_clicked', { location: 'cta_band', label: 'start_free' })
                   }

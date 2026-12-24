@@ -101,7 +101,7 @@ export function MarketingFooter() {
                   </li>
                   <li>
                     <Link
-                      to="/signin"
+                      to="/signup"
                       className="hover:text-foreground"
                       onClick={() =>
                         track('marketing_cta_clicked', { location: 'footer', label: 'start_free' })

@@ -598,7 +598,7 @@ msgstr "Recent activity at your cafe."
 msgid "Akun"
 msgstr "Account"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Akun ini menggunakan kode masuk, bukan sandi. Kami mengirim kode ke email Anda."
 msgstr "This account signs in with a code, not a password. We've sent one to your email."
 
@@ -688,6 +688,10 @@ msgstr "This device's offline queue could not be read, so unsent sales may not b
 #: src/routes/_pos/reports/reconciliation.tsx
 msgid "Antrean offline di perangkat ini tidak bisa dibaca. Tutup tab kodapos lain lalu muat ulang halaman."
 msgstr "This device's offline queue could not be read. Close any other kodapos tab and reload the page."
+
+#: src/components/auth/auth-flow.tsx
+msgid "Apa alamat email Anda?"
+msgstr "What's your email address?"
 
 #: src/routes/_public/changelog.tsx
 msgid "Apa yang baru di kodapos"
@@ -876,7 +880,7 @@ msgstr "Set Owner PIN"
 msgid "Atur tarif per jam staf dan catat jam kerja."
 msgstr "Set staff hourly rates and track worked hours."
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Atur ulang sandi"
 msgstr "Reset password"
 
@@ -1421,6 +1425,10 @@ msgstr "Never used"
 #~ msgid "Belum punya akun?"
 #~ msgstr "Don't have an account?"
 
+#: src/components/auth/auth-flow.tsx
+msgid "Belum punya akun? <0>Daftar</0>"
+msgstr "Don't have an account? <0>Sign up</0>"
+
 #: src/components/ui/sonner.tsx
 msgid "belum sesuai"
 msgstr "is not valid"
@@ -1587,6 +1595,10 @@ msgstr "Create 2-3 categories (Coffee, Non-Coffee, Food)."
 #: src/routes/_public/signup.tsx
 #~ msgid "Buat akun"
 #~ msgstr "Create account"
+
+#: src/components/auth/auth-flow.tsx
+msgid "Buat akun kodapos"
+msgstr "Create your kodapos account"
 
 #: src/components/marketing/how-it-works.tsx
 msgid "Buat akun, lalu tambahkan menu, harga, dan stok dalam hitungan menit."
@@ -2098,6 +2110,7 @@ msgstr "Just the tablet, phone, or laptop you already own."
 
 #: src/components/marketing/marketing-footer.tsx
 #: src/components/marketing/marketing-header.tsx
+#: src/routes/_public/signup.tsx
 msgid "Daftar"
 msgstr "Sign up"
 
@@ -2197,6 +2210,10 @@ msgstr "Your data is stored securely in the cloud and only your cafe account can
 #: src/components/customer/customer-form-dialog.tsx
 msgid "Data untuk nota dan poin."
 msgstr "Details for receipts and points."
+
+#: src/components/auth/auth-flow.tsx
+msgid "Dengan mendaftar, Anda menyetujui <0>Ketentuan Layanan</0> dan <1>Kebijakan Privasi</1> kami."
+msgstr "By signing up, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 
 #: src/routes/_pos/settings/staff.tsx
 msgid "Detail kontak"
@@ -2406,7 +2423,7 @@ msgstr "Accounting export"
 msgid "Email"
 msgstr "Email"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Email atau password salah."
 msgstr "Incorrect email or password."
 
@@ -3973,7 +3990,7 @@ msgstr "Log out"
 msgid "Kemarin"
 msgstr "Yesterday"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Kembali"
 msgstr "Back"
 
@@ -3985,6 +4002,14 @@ msgstr "Back"
 #: src/routes/__root.tsx
 msgid "Kembali ke beranda"
 msgstr "Back to home"
+
+#: src/components/auth/auth-flow.tsx
+msgid "Kembali ke halaman daftar"
+msgstr "Back to sign up"
+
+#: src/components/auth/auth-flow.tsx
+msgid "Kembali ke halaman masuk"
+msgstr "Back to log in"
 
 #: src/components/permission/require-permission.tsx
 msgid "Kembali ke kasir"
@@ -4089,11 +4114,10 @@ msgid "Kirim ke WhatsApp"
 msgstr "Send to WhatsApp"
 
 #: src/routes/_admin/login.tsx
-#: src/routes/_public/signin.tsx
 msgid "Kirim kode"
 msgstr "Send code"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Kirim kode reset"
 msgstr "Send reset code"
 
@@ -4117,11 +4141,11 @@ msgstr "Send receipts & notifications via WhatsApp."
 msgid "Kirim struk lewat email atau WhatsApp ke pelanggan Anda."
 msgstr "Send receipts by email or WhatsApp to your customers."
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Kirim ulang kode"
 msgstr "Resend code"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Kirim ulang kode ({cooldown}s)"
 msgstr "Resend code ({cooldown}s)"
 
@@ -4141,11 +4165,11 @@ msgstr "Code"
 msgid "Kode & cakupan"
 msgstr "Code & scope"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Kode dikirim ke email Anda."
 msgstr "A code was sent to your email."
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Kode dikirim ulang."
 msgstr "Code resent."
 
@@ -4176,12 +4200,12 @@ msgstr "This payment QR code is no longer valid. Regenerate it to pay."
 msgid "Kode QRIS"
 msgstr "QRIS code"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Kode reset dikirim ke email Anda."
 msgstr "Reset code sent to your email."
 
+#: src/components/auth/auth-flow.tsx
 #: src/routes/_admin/login.tsx
-#: src/routes/_public/signin.tsx
 msgid "Kode salah atau sudah kedaluwarsa."
 msgstr "The code is incorrect or has expired."
 
@@ -4363,9 +4387,17 @@ msgstr "Continue to Close Shift"
 msgid "Lanjut: PIN & Kasir →"
 msgstr "Next: PIN & Cashier →"
 
+#: src/components/auth/auth-flow.tsx
+msgid "Lanjutkan dengan email"
+msgstr "Continue with email"
+
 #: src/components/auth/social-buttons.tsx
 msgid "Lanjutkan dengan Google"
 msgstr "Continue with Google"
+
+#: src/components/auth/auth-flow.tsx
+msgid "Lanjutkan dengan sandi"
+msgstr "Continue with password"
 
 #: src/components/sale/hold-order-dialog.tsx
 msgid "Lanjutkan kapan saja."
@@ -4568,7 +4600,7 @@ msgstr "Paid"
 msgid "Lunas (QRIS)"
 msgstr "Paid (QRIS)"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Lupa sandi?"
 msgstr "Forgot password?"
 
@@ -4623,6 +4655,7 @@ msgstr "Margin uses current ingredient cost."
 msgid "Margin muncul setelah ada item terjual pada rentang ini."
 msgstr "Margin appears once items are sold in this range."
 
+#: src/components/auth/auth-flow.tsx
 #: src/components/marketing/marketing-footer.tsx
 #: src/components/marketing/marketing-header.tsx
 #: src/components/shift/cash-movement-dialog.tsx
@@ -4636,18 +4669,22 @@ msgid "Masuk antrean"
 msgstr "Queued at"
 
 #: src/routes/_public/signin.tsx
-msgid "Masuk dengan kode"
-msgstr "Sign in with a code"
+#~ msgid "Masuk dengan kode"
+#~ msgstr "Sign in with a code"
 
 #: src/routes/_pos/self-orders.tsx
 msgid "Masuk dengan PIN dulu untuk menerima pesanan."
 msgstr "Sign in with a PIN first to accept orders."
 
+#: src/components/auth/auth-flow.tsx
+msgid "Masuk dengan sandi"
+msgstr "Log in with password"
+
 #: src/routes/_public/signin.tsx
 #~ msgid "Masuk ke akun"
 #~ msgstr "Sign in to your account"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Masuk ke kodapos"
 msgstr "Sign in to kodapos"
 
@@ -4680,14 +4717,14 @@ msgstr "Arrived after the shift closed"
 msgid "Masukkan angka yang valid."
 msgstr "Enter a valid number."
 
+#: src/components/auth/auth-flow.tsx
 #: src/routes/_admin/login.tsx
-#: src/routes/_public/signin.tsx
 msgid "Masukkan email Anda"
 msgstr "Enter your email"
 
+#: src/components/auth/auth-flow.tsx
 #: src/components/sale/promo-picker-dialog.tsx
 #: src/routes/_admin/login.tsx
-#: src/routes/_public/signin.tsx
 msgid "Masukkan kode"
 msgstr "Enter code"
 
@@ -4695,7 +4732,7 @@ msgstr "Enter code"
 #~ msgid "Masukkan kode 6 digit."
 #~ msgstr "Enter the 6-digit code."
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Masukkan kode 8 digit."
 msgstr "Enter the 8-digit code."
 
@@ -4715,7 +4752,7 @@ msgstr "Enter the owner PIN to continue."
 msgid "Masukkan PIN untuk lanjut."
 msgstr "Enter the PIN to continue."
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Masukkan sandi"
 msgstr "Enter your password"
 
@@ -4793,11 +4830,11 @@ msgstr "Needs at least {0} days of data (collected {1}). Forecasts go live aroun
 msgid "Memproses tautan masuk..."
 msgstr "Signing you in..."
 
+#: src/components/auth/auth-flow.tsx
 #: src/components/giftcard/gift-card-payment-dialog.tsx
 #: src/components/sale/cash-payment-dialog.tsx
 #: src/components/sale/qris-static-payment-dialog.tsx
 #: src/components/sale/split-payment-dialog.tsx
-#: src/routes/_public/signin.tsx
 msgid "Memproses…"
 msgstr "Processing…"
 
@@ -4989,7 +5026,7 @@ msgstr "This week"
 msgid "Minggu sebelumnya"
 msgstr "Previous week"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Minimal 8 karakter"
 msgstr "Minimum 8 characters"
 
@@ -5470,8 +5507,8 @@ msgid "Pakai kunci API Anda sendiri"
 msgstr "Use your own API key"
 
 #: src/routes/_public/signin.tsx
-msgid "Pakai sandi"
-msgstr "Use password"
+#~ msgid "Pakai sandi"
+#~ msgstr "Use password"
 
 #: src/routes/_pos/docs.tsx
 #~ msgid "Panduan lengkap setiap fitur kodapos."
@@ -6935,7 +6972,7 @@ msgstr "Copy this token now. It will not be shown again after this dialog is clo
 msgid "Salinannya tanpa kode."
 msgstr "The copy has no code."
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Sandi baru"
 msgstr "New password"
 
@@ -7096,7 +7133,7 @@ msgstr "Whole order"
 msgid "Seluruh sisa"
 msgstr "All remaining"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Sembunyikan password"
 msgstr "Hide password"
 
@@ -7567,6 +7604,10 @@ msgstr "Already refunded"
 #~ msgid "Sudah punya akun?"
 #~ msgstr "Already have an account?"
 
+#: src/components/auth/auth-flow.tsx
+msgid "Sudah punya akun? <0>Masuk</0>"
+msgstr "Already have an account? <0>Log in</0>"
+
 #: src/components/menu/category-form-dialog.tsx
 msgid "Sudah tersimpan di menu."
 msgstr "Saved to the menu."
@@ -7833,7 +7874,7 @@ msgstr "Show phone number"
 msgid "Tampilkan nomor order"
 msgstr "Show order number"
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Tampilkan password"
 msgstr "Show password"
 
@@ -8380,11 +8421,11 @@ msgstr "Could not skip setup. Please try again."
 msgid "Tidak dapat mengirim kode."
 msgstr "Could not send the code."
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Tidak dapat mengirim kode. Email mungkin belum dikonfigurasi. Coba masuk dengan sandi."
 msgstr "Could not send the code. Email may not be configured. Try signing in with a password."
 
-#: src/routes/_public/signin.tsx
+#: src/components/auth/auth-flow.tsx
 msgid "Tidak dapat mengirim ulang kode."
 msgstr "Could not resend the code."
 
