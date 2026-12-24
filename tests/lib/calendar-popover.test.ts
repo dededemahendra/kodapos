@@ -16,3 +16,11 @@ describe('calendar pop-ups', () => {
     );
   });
 });
+
+describe('date presets', () => {
+  it('are small pills with room between them', () => {
+    const picker = readFileSync('src/components/reports/range-picker.tsx', 'utf8');
+    expect(picker).toContain('flex flex-col gap-1.5 border-b p-2');
+    expect(picker).toContain('h-7 justify-start px-3 text-xs');
+  });
+});

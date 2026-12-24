@@ -56,14 +56,14 @@ export function RangePicker({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="flex w-auto flex-col p-0 sm:flex-row" align="start">
-        <div className="flex flex-col gap-0.5 border-b p-2 sm:border-r sm:border-b-0">
+        <div className="flex flex-col gap-1.5 border-b p-2 sm:border-r sm:border-b-0">
           {PRESET_LABELS.map((p) => (
             <Button
               key={p.value}
               type="button"
               size="sm"
               variant={activePreset === p.value ? 'selected' : 'ghost'}
-              className="justify-start"
+              className="h-7 justify-start px-3 text-xs"
               onClick={() => {
                 setPreset(p.value);
                 setOpen(false);
