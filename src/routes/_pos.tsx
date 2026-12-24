@@ -9,7 +9,7 @@ import { CommandPalette } from '~/components/command-palette';
 import { RegisterTopBar } from '~/components/sale/register-top-bar';
 import { Button } from '~/components/ui/button';
 import { DetailPanelSlot } from '~/components/ui/detail-panel';
-import { LoadingCounter } from '~/components/ui/loading-counter';
+import { LoadingScreen } from '~/components/ui/loading-screen';
 import { SidebarInset, SidebarProvider } from '~/components/ui/sidebar';
 import { currentHostApp } from '~/lib/host';
 import { useReplayOnReconnect } from '~/lib/offline/replay';
@@ -51,7 +51,7 @@ function PosLayout() {
   return (
     <div className="min-h-screen bg-muted">
       <AuthLoading>
-        <LoadingCounter />
+        <LoadingScreen />
       </AuthLoading>
       <Unauthenticated>
         <SignedOutRedirect />
@@ -192,7 +192,7 @@ function OnboardingGate({ children }: { children: ReactNode }) {
   // Still resolving cafe state or still accepting invites: don't flash content
   // (an invited manager's cafe becomes non-null once accept commits).
   if (cafe === undefined || accepting) {
-    return <LoadingCounter />;
+    return <LoadingScreen />;
   }
   if (shouldOnboard) {
     return null; // redirecting to /onboarding/profile

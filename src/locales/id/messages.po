@@ -4866,6 +4866,7 @@ msgstr "Memuat struk…"
 #: src/components/ai-restock-advice.tsx
 #: src/components/inventory/recipe-editor.tsx
 #: src/components/inventory/stock-adjust-dialog.tsx
+#: src/components/ui/loading-screen.tsx
 #: src/routes/_pos/pin.tsx
 #: src/routes/_pos/settings/members.tsx
 #: src/routes/_pos/settings/receipt.tsx
