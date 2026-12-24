@@ -47,7 +47,7 @@ describe('report page chrome', () => {
 
   it('titles each tab by its own name', () => {
     expect(src('components/app-header.tsx')).toContain('REPORT_TABS');
-    expect(read('route.tsx')).toContain('REPORT_TABS');
+    expect(read('route.tsx')).toContain('<ReportPicker');
   });
 
   it('sits at the same height on every tab', () => {
@@ -61,5 +61,28 @@ describe('report page chrome', () => {
 
   it('names payment methods in the ledger table', () => {
     expect(read('export.tsx')).toContain('methodLabel(row.original.method)');
+  });
+});
+
+describe('report pickers', () => {
+  const src = (path: string) => readFileSync(`src/components/reports/${path}`, 'utf8');
+
+  it('choose the report from one grouped menu, not a row of tabs', () => {
+    expect(read('route.tsx')).not.toContain('<nav');
+    expect(src('report-picker.tsx')).toContain('<DropdownMenuContent');
+    expect(src('report-picker.tsx')).toContain('REPORT_TABS');
+  });
+
+  it('keep the date choices inside one button', () => {
+    const picker = src('range-picker.tsx');
+    expect(picker.indexOf('<PopoverContent')).toBeLessThan(picker.indexOf('PRESET_LABELS.map'));
+  });
+});
+
+describe('report dates', () => {
+  it('stay on the open report when they change', () => {
+    const hook = readFileSync('src/components/reports/use-report-range.ts', 'utf8');
+    const reports = hook.slice(0, hook.indexOf('useAllOutletsRange'));
+    expect(reports.match(/to: path/g)).toHaveLength(2);
   });
 });

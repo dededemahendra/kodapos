@@ -4037,6 +4037,10 @@ msgstr "Availability"
 msgid "Ketik 4 karakter terakhir yang tercetak di struk."
 msgstr "Type the last 4 characters printed on the receipt."
 
+#: src/components/reports/report-picker.tsx
+msgid "Keuangan"
+msgstr "Finance"
+
 #: src/routes/_pos/forecast.tsx
 msgid "Keyakinan"
 msgstr "Confidence"
@@ -5767,6 +5771,7 @@ msgstr "Incoming delivery"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/reports/report-picker.tsx
 #: src/components/reports/report-tabs.ts
 #: src/lib/document-title.test.ts
 #: src/routes/_pos/reports/export.tsx

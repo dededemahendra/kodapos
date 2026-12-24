@@ -258,7 +258,7 @@ describe('source uses theme tokens', () => {
     for (const part of ['h-[36px]', 'h-[44px]', 'border-b-0', 'text-[13px]']) {
       expect(table).toContain(`in-data-app-panel:${part}`);
     }
-    for (const file of ['routes/_pos/menu/route.tsx', 'routes/_pos/reports/route.tsx']) {
+    for (const file of ['routes/_pos/menu/route.tsx']) {
       expect(read(file)).toContain('pillClass');
       expect(read(file)).toContain('inactiveProps={{ className: pillIdleClass }}');
       expect(read(file)).not.toContain('inactiveProps={{ className: pillActiveClass }}');

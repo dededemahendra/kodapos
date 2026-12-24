@@ -4037,6 +4037,10 @@ msgstr "Ketersediaan"
 msgid "Ketik 4 karakter terakhir yang tercetak di struk."
 msgstr "Ketik 4 karakter terakhir yang tercetak di struk."
 
+#: src/components/reports/report-picker.tsx
+msgid "Keuangan"
+msgstr "Keuangan"
+
 #: src/routes/_pos/forecast.tsx
 msgid "Keyakinan"
 msgstr "Keyakinan"
@@ -5767,6 +5771,7 @@ msgstr "Pengiriman masuk"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/reports/report-picker.tsx
 #: src/components/reports/report-tabs.ts
 #: src/lib/document-title.test.ts
 #: src/routes/_pos/reports/export.tsx
