@@ -3,7 +3,10 @@
  * heading, one indigo button. Styles are inline and colours are fixed because
  * email clients resolve neither stylesheets nor CSS variables.
  */
-const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+/** Geist, as in the app. Mail apps that refuse web fonts use their own. */
+const FONT =
+  "'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const FONT_URL = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap';
 
 export function escapeHtml(value: string): string {
   return value
@@ -27,7 +30,7 @@ export function emailParagraph(html: string): string {
 }
 
 export function emailCode(code: string): string {
-  return `<p style="margin:0;"><span style="display:inline-block;background:#dfe1e4;border-radius:4px;padding:6px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:21px;font-weight:700;letter-spacing:3px;color:#282a30;">${code}</span></p>`;
+  return `<p style="margin:0;"><span style="display:inline-block;background:#dfe1e4;border-radius:4px;padding:6px 10px;font-family:${FONT};font-variant-numeric:tabular-nums;font-size:21px;font-weight:700;letter-spacing:3px;color:#282a30;">${code}</span></p>`;
 }
 
 /** `title` and `body` are HTML: escape anything a person typed before passing it. */
@@ -45,6 +48,10 @@ export function emailLayout({
     : '';
   return `<!doctype html>
 <html>
+  <head>
+    <meta charset="utf-8">
+    <style>@import url('${FONT_URL}');</style>
+  </head>
   <body style="margin:0;padding:0;background:#f8f8f8;">
     <div style="padding:32px 16px;font-family:${FONT};">
       <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #f0f0f0;border-radius:6px;padding:40px 32px;">

@@ -40,6 +40,12 @@ describe('buildOtpEmail', () => {
     );
   });
 
+  it('asks for Geist everywhere, the code included', () => {
+    expect(html).toContain('fonts.googleapis.com/css2?family=Geist');
+    expect(html.match(/font-family:'Geist'/g)?.length).toBeGreaterThan(0);
+    expect(html).not.toContain('monospace');
+  });
+
   it('has no em-dash', () => {
     expect(text).not.toMatch(EM_DASH_RE);
     expect(html).not.toMatch(EM_DASH_RE);
