@@ -38,10 +38,13 @@ function useAccount() {
 export function AccountMenuItems({
   onNavigate,
   hideHelp,
+  subClassName,
 }: {
   onNavigate?: () => void;
   /** For menus that already list the help centre. */
   hideHelp?: boolean;
+  /** Sizes the language submenu to match the menu holding it. */
+  subClassName?: string;
 }) {
   const { signOut } = useAuthActions();
   const navigate = useNavigate();
@@ -101,7 +104,7 @@ export function AccountMenuItems({
           <Languages />
           <Trans>Bahasa</Trans>
         </DropdownMenuSubTrigger>
-        <DropdownMenuSubContent>
+        <DropdownMenuSubContent className={subClassName}>
           <DropdownMenuRadioGroup value={locale} onValueChange={(v) => setLocale(v as Locale)}>
             {LOCALES.map((l) => (
               <DropdownMenuRadioItem key={l.value} value={l.value}>

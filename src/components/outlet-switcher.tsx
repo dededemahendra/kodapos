@@ -25,6 +25,11 @@ import {
 } from '~/components/ui/dropdown-menu';
 import { SidebarMenuButton, useSidebar } from '~/components/ui/sidebar';
 import { usePermissions } from '~/lib/permissions';
+import { cn } from '~/lib/utils';
+
+// Menu rows the same size as the sidebar rows beside them.
+const sidebarSized =
+  '[&_[role^=menuitem]]:h-[28px] [&_[role^=menuitem]]:gap-[6px] [&_[role^=menuitem]]:rounded-[8px] [&_[role^=menuitem]]:text-[13px] [&_[role^=menuitem]]:font-[500] [&_[role^=menuitem]_svg]:size-[14px]';
 
 export function OutletSwitcher() {
   const outlets = useQuery(api.outlets.myOutlets, {});
@@ -68,7 +73,7 @@ export function OutletSwitcher() {
             <ChevronDown className="size-[12px]! shrink-0 text-muted-foreground" />
           </SidebarMenuButton>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-60">
+        <DropdownMenuContent align="start" className={cn('w-64', sidebarSized)}>
           <DropdownMenuLabel className="text-muted-foreground text-xs">
             <Trans>Outlet</Trans>
           </DropdownMenuLabel>
@@ -126,7 +131,7 @@ export function OutletSwitcher() {
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuSeparator />
-          <AccountMenuItems onNavigate={close} hideHelp />
+          <AccountMenuItems onNavigate={close} hideHelp subClassName={sidebarSized} />
           <DropdownMenuSeparator />
           {footerNavLinks.map((item) => (
             <DropdownMenuItem asChild key={item.path}>
@@ -137,7 +142,7 @@ export function OutletSwitcher() {
             </DropdownMenuItem>
           ))}
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="font-normal text-[10px] text-muted-foreground">
+          <DropdownMenuLabel className="font-normal text-[11px] text-muted-foreground">
             kodapos v{__APP_VERSION__} · <Trans>Akses awal</Trans>
           </DropdownMenuLabel>
         </DropdownMenuContent>

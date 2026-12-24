@@ -24,3 +24,13 @@ describe('workspace menu', () => {
     expect(read('components/notifications-menu.tsx')).not.toContain("total > 9 ? '9+'");
   });
 });
+
+describe('workspace menu size', () => {
+  it('matches the sidebar rows, submenus included', () => {
+    const menu = read('components/outlet-switcher.tsx');
+    expect(menu).toContain('[&_[role^=menuitem]]:h-[28px]');
+    expect(menu).toContain('[&_[role^=menuitem]]:text-[13px]');
+    expect(menu).toContain('[&_[role^=menuitem]_svg]:size-[14px]');
+    expect(menu).toContain('subClassName={sidebarSized}');
+  });
+});
