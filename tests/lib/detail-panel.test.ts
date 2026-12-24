@@ -70,3 +70,9 @@ describe('the panel toggle', () => {
     expect(read('components/ui/detail-panel.tsx')).toContain("animate={{ width: 'auto' }}");
   });
 });
+
+describe('the panel box', () => {
+  it('stands clear of the header line above it', () => {
+    expect(read('components/ui/detail-panel.tsx')).toContain('my-2 mr-2 flex w-[360px]');
+  });
+});

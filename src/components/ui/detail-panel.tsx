@@ -182,7 +182,7 @@ export function DetailPanel({
                 el.focus({ preventScroll: true });
               }
             }}
-            className="mr-2 mb-2 flex w-[360px] shrink-0 flex-col overflow-hidden rounded-[10px] border bg-card outline-none xl:w-[420px]"
+            className="my-2 mr-2 flex w-[360px] shrink-0 flex-col overflow-hidden rounded-[10px] border bg-card outline-none xl:w-[420px]"
           >
             {empty ? (
               <p className="px-4 pt-10 text-center text-[13px] text-muted-foreground">
