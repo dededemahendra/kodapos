@@ -5,6 +5,7 @@ import { AppBreadcrumbs } from '~/components/app-breadcrumbs';
 import { navLinks } from '~/components/app-shared';
 import { NavUser } from '~/components/nav-user';
 import { NotificationsMenu } from '~/components/notifications-menu';
+import { REPORT_TABS } from '~/components/reports/report-tabs';
 import { Button } from '~/components/ui/button';
 import { DetailPanelToggle } from '~/components/ui/detail-panel';
 import { SidebarTrigger, useSidebar } from '~/components/ui/sidebar';
@@ -20,7 +21,9 @@ export function AppHeader() {
   const { state } = useSidebar();
   const path = useRouterState({ select: (s) => s.location.pathname });
   // Longest match, so /reports/sales is not titled after /reports.
-  const activeItem = navLinks
+  // Reports the sidebar doesn't list would otherwise take the overview's name.
+  const pages = [...navLinks, ...REPORT_TABS.map((r) => ({ title: r.label, path: r.to }))];
+  const activeItem = pages
     .filter((item): item is typeof item & { path: string } =>
       Boolean(item.path && (path === item.path || path.startsWith(`${item.path}/`)))
     )

@@ -8,7 +8,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useReportRange } from '~/components/reports/use-report-range';
 import { ORDER_TYPE_OPTIONS } from '~/components/sale/order-types';
 import { ReceiptPreview } from '~/components/sale/receipt-preview';
-import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
 import {
   Empty,
@@ -26,6 +25,7 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { StatusBadge } from '~/components/ui/status-badge';
 import { formatIDR } from '~/lib/money';
 import {
   CODE_SEARCH_PAGE_SIZE,
@@ -113,7 +113,7 @@ function OrdersReport() {
             aria-hidden="true"
           />
           <Input
-            className="w-44 pl-8"
+            className="w-44 pl-8 compact:pl-8"
             value={codeInput}
             onChange={(e) => setCodeInput(e.target.value)}
             maxLength={RECEIPT_CODE_LENGTH}
@@ -206,54 +206,51 @@ function OrdersReport() {
           ) : null}
         </div>
       ) : shouldShowOrderList(codeInput, results.length) ? (
-        <ul className="divide-y divide-border border border-border rounded-md">
+        <ul className="divide-y overflow-hidden rounded-[10px] border bg-card text-[13px]">
           {results.map((o) => (
             <li key={o._id}>
               <button
                 type="button"
                 onClick={() => setOpenId(o._id)}
-                className="w-full text-left p-3 hover:bg-muted"
+                className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-muted"
               >
-                <div className="flex justify-between items-center">
-                  <span className="text-sm">
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium tabular-nums">
                     {new Date(o.createdAtClient).toLocaleString('id-ID')}
-                  </span>
-                  <span className="text-sm font-semibold tabular-nums">
-                    {formatIDR(o.totalIDR)}
-                  </span>
-                </div>
-                <div className="text-xs text-muted-foreground mt-0.5 flex items-center gap-2 flex-wrap">
-                  <span>{o.cashierName}</span>
-                  <span>
-                    ·{' '}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {o.cashierName} ·{' '}
                     {o.paymentMethod === 'cash'
                       ? t`Tunai`
                       : o.paymentMethod === 'split'
                         ? t`Bagi pembayaran`
-                        : 'QRIS'}
-                  </span>
-                  <span>· {t`${o.lineCount} item`}</span>
-                  {o.orderType ? (
-                    <span>· {ORDER_TYPE_OPTIONS.find((x) => x.value === o.orderType)?.label}</span>
-                  ) : null}
-                  <Badge
-                    variant={
-                      o.paymentStatus === 'paid'
-                        ? 'default'
-                        : o.paymentStatus === 'void'
-                          ? 'destructive'
-                          : 'secondary'
-                    }
-                  >
-                    {o.paymentStatus === 'paid' ? (
-                      <Trans>Lunas</Trans>
-                    ) : o.paymentStatus === 'void' ? (
-                      <Trans>Batal</Trans>
-                    ) : (
-                      <Trans>Tertunda</Trans>
-                    )}
-                  </Badge>
+                        : 'QRIS'}{' '}
+                    · {t`${o.lineCount} item`}
+                    {o.orderType ? (
+                      <> · {ORDER_TYPE_OPTIONS.find((x) => x.value === o.orderType)?.label}</>
+                    ) : null}
+                  </p>
                 </div>
+                <StatusBadge
+                  variant={
+                    o.paymentStatus === 'paid'
+                      ? 'success'
+                      : o.paymentStatus === 'void'
+                        ? 'danger'
+                        : 'warn'
+                  }
+                >
+                  {o.paymentStatus === 'paid' ? (
+                    <Trans>Lunas</Trans>
+                  ) : o.paymentStatus === 'void' ? (
+                    <Trans>Batal</Trans>
+                  ) : (
+                    <Trans>Tertunda</Trans>
+                  )}
+                </StatusBadge>
+                <span className="w-28 shrink-0 text-right font-semibold tabular-nums">
+                  {formatIDR(o.totalIDR)}
+                </span>
               </button>
             </li>
           ))}

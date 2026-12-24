@@ -5,10 +5,11 @@ import { api } from 'convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { FileSpreadsheet } from 'lucide-react';
 import { type ReactNode, useMemo } from 'react';
+import { ExportButtons, ReportActions, ReportStats } from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
+import { SettingsSection } from '~/components/settings/primitives';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
-import { Card } from '~/components/ui/card';
 import { DataTable } from '~/components/ui/data-table';
 import {
   Empty,
@@ -57,6 +58,21 @@ function typeLabel(type: EntryType): ReactNode {
   }
 }
 
+function methodLabel(method: string): ReactNode {
+  switch (method) {
+    case 'cash':
+      return <Trans>Tunai</Trans>;
+    case 'qris_static':
+      return <Trans>QRIS statis</Trans>;
+    case 'qris_dynamic':
+      return <Trans>QRIS dinamis</Trans>;
+    case 'split':
+      return <Trans>Bagi pembayaran</Trans>;
+    default:
+      return method;
+  }
+}
+
 function AccountingExport() {
   const { t } = useLingui();
   const { range } = useReportRange();
@@ -102,7 +118,9 @@ function AccountingExport() {
         accessorKey: 'method',
         header: () => <Trans>Metode</Trans>,
         cell: ({ row }) => (
-          <span className="text-muted-foreground text-sm">{row.original.method ?? '—'}</span>
+          <span className="text-muted-foreground text-sm">
+            {row.original.method ? methodLabel(row.original.method) : '-'}
+          </span>
         ),
       },
       {
@@ -114,7 +132,7 @@ function AccountingExport() {
         ),
         cell: ({ row }) => (
           <div className="text-right tabular-nums">
-            {row.original.inflowIDR ? formatIDR(row.original.inflowIDR) : '—'}
+            {row.original.inflowIDR ? formatIDR(row.original.inflowIDR) : '-'}
           </div>
         ),
       },
@@ -127,7 +145,7 @@ function AccountingExport() {
         ),
         cell: ({ row }) => (
           <div className="text-right tabular-nums">
-            {row.original.outflowIDR ? formatIDR(row.original.outflowIDR) : '—'}
+            {row.original.outflowIDR ? formatIDR(row.original.outflowIDR) : '-'}
           </div>
         ),
       },
@@ -221,87 +239,74 @@ function AccountingExport() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={exportCSV}
+      <ReportActions>
+        <ExportButtons
+          onCSV={exportCSV}
+          onPDF={exportPDF}
           disabled={!data || data.entries.length === 0}
-        >
-          <Trans>Unduh Buku Besar (CSV)</Trans>
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={exportPDF}
-          disabled={!data || data.entries.length === 0}
-        >
-          <Trans>Unduh PDF</Trans>
-        </Button>
-      </div>
+          csvLabel={<Trans>Unduh Buku Besar (CSV)</Trans>}
+        />
+      </ReportActions>
 
       {data ? (
-        <Card className="p-4">
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
-            <div className="flex items-baseline justify-between gap-4">
-              <dt>
-                <Trans>Arus Masuk</Trans>
-              </dt>
-              <dd className="tabular-nums">{formatIDR(data.summary.inflowIDR)}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4">
-              <dt>
-                <Trans>Arus Keluar</Trans>
-              </dt>
-              <dd className="tabular-nums">{formatIDR(data.summary.outflowIDR)}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 font-semibold sm:col-span-2 border-t border-border pt-2">
-              <dt>
-                <Trans>Bersih</Trans>
-              </dt>
-              <dd className={`tabular-nums${data.summary.netIDR < 0 ? ' text-destructive' : ''}`}>
-                {formatIDR(data.summary.netIDR)}
-              </dd>
-            </div>
-
-            <div className="flex items-baseline justify-between gap-4 text-muted-foreground text-sm sm:col-span-2 border-t border-border pt-2">
-              <dt>
-                <Trans>Penjualan</Trans>
-              </dt>
-              <dd className="tabular-nums">{formatIDR(data.summary.salesIDR)}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 text-muted-foreground text-sm">
-              <dt>
-                <Trans>Pendapatan Lain</Trans>
-              </dt>
-              <dd className="tabular-nums">{formatIDR(data.summary.otherIncomeIDR)}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 text-muted-foreground text-sm">
-              <dt>
-                <Trans>Pengembalian</Trans>
-              </dt>
-              <dd className="tabular-nums">{formatIDR(data.summary.refundsIDR)}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 text-muted-foreground text-sm">
-              <dt>
-                <Trans>Pengeluaran</Trans>
-              </dt>
-              <dd className="tabular-nums">{formatIDR(data.summary.expensesIDR)}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 text-muted-foreground text-sm">
-              <dt>
-                <Trans>Pembelian</Trans>
-              </dt>
-              <dd className="tabular-nums">{formatIDR(data.summary.purchasesIDR)}</dd>
-            </div>
-          </dl>
-        </Card>
+        <>
+          <ReportStats
+            items={[
+              {
+                key: 'in',
+                label: <Trans>Arus Masuk</Trans>,
+                value: formatIDR(data.summary.inflowIDR),
+              },
+              {
+                key: 'out',
+                label: <Trans>Arus Keluar</Trans>,
+                value: formatIDR(data.summary.outflowIDR),
+              },
+              {
+                key: 'net',
+                label: <Trans>Bersih</Trans>,
+                value: formatIDR(data.summary.netIDR),
+                negative: data.summary.netIDR < 0,
+              },
+            ]}
+          />
+          <SettingsSection title={<Trans>Rincian</Trans>}>
+            <dl className="divide-y">
+              {[
+                { key: 'sales', label: <Trans>Penjualan</Trans>, value: data.summary.salesIDR },
+                {
+                  key: 'income',
+                  label: <Trans>Pendapatan Lain</Trans>,
+                  value: data.summary.otherIncomeIDR,
+                },
+                {
+                  key: 'refunds',
+                  label: <Trans>Pengembalian</Trans>,
+                  value: data.summary.refundsIDR,
+                },
+                {
+                  key: 'expenses',
+                  label: <Trans>Pengeluaran</Trans>,
+                  value: data.summary.expensesIDR,
+                },
+                {
+                  key: 'purchases',
+                  label: <Trans>Pembelian</Trans>,
+                  value: data.summary.purchasesIDR,
+                },
+              ].map((row) => (
+                <div key={row.key} className="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt>{row.label}</dt>
+                  <dd className="tabular-nums">{formatIDR(row.value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </SettingsSection>
+        </>
       ) : (
-        <Card className="p-4">
+        <div className="rounded-[10px] border bg-card p-4">
           <SummaryRowsSkeleton rows={6} />
-        </Card>
+        </div>
       )}
 
       {data === undefined ? (

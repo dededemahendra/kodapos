@@ -898,6 +898,7 @@ msgstr "Bagaimana penjualan 30 hari terakhir?"
 
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/split-payment-dialog.tsx
+#: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/reports/orders.tsx
 msgid "Bagi pembayaran"
 msgstr "Bagi pembayaran"
@@ -2377,8 +2378,8 @@ msgstr "Edit outlet"
 msgid "Edit outlet untuk {memberName}"
 msgstr "Edit outlet untuk {memberName}"
 
+#: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
-#: src/routes/_pos/reports/route.tsx
 msgid "Ekspor Akuntansi"
 msgstr "Ekspor Akuntansi"
 
@@ -3726,11 +3727,11 @@ msgstr "Kas masuk / keluar"
 
 #: src/components/app-shared.tsx
 #: src/components/dashboard-invoices.tsx
+#: src/components/reports/report-tabs.ts
 #: src/components/staff/staff-picker-card.tsx
 #: src/routes/_pos/history.tsx
 #: src/routes/_pos/onboarding/route.tsx
 #: src/routes/_pos/reports/cashiers.tsx
-#: src/routes/_pos/reports/route.tsx
 #: src/routes/_pos/settings/staff.tsx
 #: src/routes/_pos/shifts.tsx
 msgid "Kasir"
@@ -4286,8 +4287,8 @@ msgstr "Laba bersih"
 msgid "Laba kotor"
 msgstr "Laba kotor"
 
+#: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
-#: src/routes/_pos/reports/route.tsx
 msgid "Laba/Rugi"
 msgstr "Laba/Rugi"
 
@@ -4565,10 +4566,10 @@ msgstr "Manajer"
 #~ msgid "Manajer akun khusus"
 #~ msgstr "Manajer akun khusus"
 
+#: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
 #: src/routes/_pos/recipes.tsx
 #: src/routes/_pos/reports/margin.tsx
-#: src/routes/_pos/reports/route.tsx
 msgid "Margin"
 msgstr "Margin"
 
@@ -5572,9 +5573,9 @@ msgstr "Pembaruan"
 #~ msgstr "PEMBARUAN"
 
 #: src/components/app-shared.tsx
+#: src/components/reports/report-tabs.ts
 #: src/components/shift/shift-order-list.tsx
 #: src/routes/_pos/onboarding/route.tsx
-#: src/routes/_pos/reports/route.tsx
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Pembayaran"
 msgstr "Pembayaran"
@@ -5703,9 +5704,9 @@ msgstr "Pendapatan harian, 7 hari terakhir."
 msgid "Pendapatan lain"
 msgstr "Pendapatan lain"
 
+#: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
 #: src/routes/_pos/reports/export.tsx
-#: src/routes/_pos/reports/route.tsx
 msgid "Pendapatan Lain"
 msgstr "Pendapatan Lain"
 
@@ -5739,10 +5740,10 @@ msgstr "Pengaturan loyalitas disimpan."
 #~ msgid "Pengaturan struk & pembayaran kini ada di halaman Struk & Printer dan Pajak & Pembayaran."
 #~ msgstr "Pengaturan struk & pembayaran kini ada di halaman Struk & Printer dan Pajak & Pembayaran."
 
+#: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
 #: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
-#: src/routes/_pos/reports/route.tsx
 msgid "Pengeluaran"
 msgstr "Pengeluaran"
 
@@ -5766,9 +5767,9 @@ msgstr "Pengiriman masuk"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/reports/report-tabs.ts
 #: src/lib/document-title.test.ts
 #: src/routes/_pos/reports/export.tsx
-#: src/routes/_pos/reports/route.tsx
 #: src/routes/_pos/shifts.tsx
 msgid "Penjualan"
 msgstr "Penjualan"
@@ -5831,8 +5832,12 @@ msgid "Penjualan tunai offline tidak aktif. Transaksi baru tidak dapat diproses 
 msgstr "Penjualan tunai offline tidak aktif. Transaksi baru tidak dapat diproses sampai koneksi kembali."
 
 #: src/routes/_pos/reports/reconciliation.tsx
-msgid "Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke server dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat — masukkan manual, lalu simpan catatan ini."
-msgstr "Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke server dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat — masukkan manual, lalu simpan catatan ini."
+#~ msgid "Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke server dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat — masukkan manual, lalu simpan catatan ini."
+#~ msgstr "Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke server dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat — masukkan manual, lalu simpan catatan ini."
+
+#: src/routes/_pos/reports/reconciliation.tsx
+msgid "Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke server dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat. Masukkan manual, lalu simpan catatan ini."
+msgstr "Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke server dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat. Masukkan manual, lalu simpan catatan ini."
 
 #: src/components/marketing/feature-section.tsx
 msgid "Penjualan, produk, dan laba rugi yang diperbarui setiap transaksi."
@@ -5975,8 +5980,8 @@ msgstr "Pesan lagi"
 msgid "Pesan-antar"
 msgstr "Pesan-antar"
 
+#: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
-#: src/routes/_pos/reports/route.tsx
 #: src/routes/_pos/settings/general.tsx
 #: src/routes/_pos/shifts.tsx
 msgid "Pesanan"
@@ -6428,8 +6433,8 @@ msgstr "Privasi"
 
 #: src/components/app-shared.tsx
 #: src/components/marketing/marketing-footer.tsx
+#: src/components/reports/report-tabs.ts
 #: src/routes/_pos/reports/products.tsx
-#: src/routes/_pos/reports/route.tsx
 msgid "Produk"
 msgstr "Produk"
 
@@ -6526,12 +6531,14 @@ msgid "QRIS bawaan"
 msgstr "QRIS bawaan"
 
 #: src/components/sale/refund-dialog.tsx
+#: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/settings/tax.tsx
 msgid "QRIS dinamis"
 msgstr "QRIS dinamis"
 
 #: src/components/sale/refund-dialog.tsx
 #: src/components/sale/split-payment-dialog.tsx
+#: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/settings/tax.tsx
 msgid "QRIS statis"
 msgstr "QRIS statis"
@@ -6596,7 +6603,7 @@ msgstr "Refund pesanan"
 #~ msgid "Regional"
 #~ msgstr "Regional"
 
-#: src/routes/_pos/reports/route.tsx
+#: src/components/reports/report-tabs.ts
 msgid "Rekonsiliasi"
 msgstr "Rekonsiliasi"
 
@@ -6680,6 +6687,10 @@ msgstr "Reward diperbarui."
 msgid "Reward ditambahkan."
 msgstr "Reward ditambahkan."
 
+#: src/routes/_pos/reports/export.tsx
+msgid "Rincian"
+msgstr "Rincian"
+
 #: src/routes/_pos/inventory/purchases.tsx
 msgid "Rincian baris pembelian."
 msgstr "Rincian baris pembelian."
@@ -6690,8 +6701,8 @@ msgstr "Ringkas"
 
 #: src/components/app-shared.tsx
 #: src/components/customer/customer-detail-sheet.tsx
+#: src/components/reports/report-tabs.ts
 #: src/lib/document-title.test.ts
-#: src/routes/_pos/reports/route.tsx
 msgid "Ringkasan"
 msgstr "Ringkasan"
 
@@ -6702,6 +6713,10 @@ msgstr "Ringkasan dikirim."
 #: src/routes/_pos/settings/general.tsx
 msgid "Ringkasan email"
 msgstr "Ringkasan email"
+
+#: src/routes/_pos/reports/profit-loss.tsx
+msgid "Ringkasan laba rugi"
+msgstr "Ringkasan laba rugi"
 
 #: src/routes/_pos/reports/index.tsx
 #~ msgid "Ringkasan Laporan"
@@ -8533,6 +8548,7 @@ msgstr "Tumpah"
 #: src/components/sale/refund-dialog.tsx
 #: src/components/sale/split-payment-dialog.tsx
 #: src/components/shift/shift-order-list.tsx
+#: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/reports/orders.tsx
 #: src/routes/_pos/settings/tax.tsx
 msgid "Tunai"
@@ -8740,28 +8756,13 @@ msgstr "Undangan yang dikirim akan muncul di sini sampai diterima."
 msgid "Unduh Buku Besar (CSV)"
 msgstr "Unduh Buku Besar (CSV)"
 
-#: src/routes/_pos/reports/cashiers.tsx
-#: src/routes/_pos/reports/expenses.tsx
-#: src/routes/_pos/reports/margin.tsx
-#: src/routes/_pos/reports/other-income.tsx
-#: src/routes/_pos/reports/payments.tsx
-#: src/routes/_pos/reports/products.tsx
-#: src/routes/_pos/reports/profit-loss.tsx
-#: src/routes/_pos/reports/sales.tsx
+#: src/components/reports/report-ui.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Unduh CSV"
 msgstr "Unduh CSV"
 
 #: src/components/inventory/purchase-order-detail.tsx
-#: src/routes/_pos/reports/cashiers.tsx
-#: src/routes/_pos/reports/expenses.tsx
-#: src/routes/_pos/reports/export.tsx
-#: src/routes/_pos/reports/margin.tsx
-#: src/routes/_pos/reports/other-income.tsx
-#: src/routes/_pos/reports/payments.tsx
-#: src/routes/_pos/reports/products.tsx
-#: src/routes/_pos/reports/profit-loss.tsx
-#: src/routes/_pos/reports/sales.tsx
+#: src/components/reports/report-ui.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Unduh PDF"
 msgstr "Unduh PDF"

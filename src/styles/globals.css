@@ -238,6 +238,7 @@ html, body { margin: 0; padding: 0; min-height: 100vh; }
 /* List pages sit 8px inside the panel, as the reference's lists do. */
 @media (min-width: 768px) {
   [data-app-scroll] > main:has(table),
+  [data-app-scroll] > main:has([data-app-list]),
   [data-app-scroll] > div:has(table),
   [data-app-scroll] > div:has([data-app-list]) {
     padding: 8px;

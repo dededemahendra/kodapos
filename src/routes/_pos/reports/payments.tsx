@@ -5,6 +5,7 @@ import { api } from 'convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { CreditCard } from 'lucide-react';
 import { useMemo } from 'react';
+import { ExportButtons, ReportActions } from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
 import { Button } from '~/components/ui/button';
 import { DataTable } from '~/components/ui/data-table';
@@ -15,7 +16,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { Spinner } from '~/components/ui/spinner';
+import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -86,11 +87,7 @@ function PaymentsReport() {
   );
 
   if (data === undefined) {
-    return (
-      <div className="flex items-center justify-center py-12 text-muted-foreground">
-        <Spinner />
-      </div>
-    );
+    return <ListSkeleton rows={6} />;
   }
 
   if (rows.length === 0) {
@@ -152,14 +149,9 @@ function PaymentsReport() {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" size="sm" onClick={onDownload}>
-          <Trans>Unduh CSV</Trans>
-        </Button>
-        <Button type="button" variant="outline" size="sm" onClick={onDownloadPDF}>
-          <Trans>Unduh PDF</Trans>
-        </Button>
-      </div>
+      <ReportActions>
+        <ExportButtons onCSV={onDownload} onPDF={onDownloadPDF} />
+      </ReportActions>
       <DataTable
         columns={columns}
         data={rows}

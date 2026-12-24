@@ -1,7 +1,8 @@
-import { Trans } from '@lingui/react/macro';
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { createFileRoute, Link, Outlet, useLocation } from '@tanstack/react-router';
 import { RequirePermission } from '~/components/permission/require-permission';
 import { RangePicker } from '~/components/reports/range-picker';
+import { REPORT_TABS } from '~/components/reports/report-tabs';
 import {
   parseReportSearch,
   type ReportSearch,
@@ -15,47 +16,43 @@ export const Route = createFileRoute('/_pos/reports')({
   component: ReportsLayout,
 });
 
-const TABS = [
-  { to: '/reports', label: <Trans>Ringkasan</Trans> },
-  { to: '/reports/sales', label: <Trans>Penjualan</Trans> },
-  { to: '/reports/products', label: <Trans>Produk</Trans> },
-  { to: '/reports/margin', label: <Trans>Margin</Trans> },
-  { to: '/reports/profit-loss', label: <Trans>Laba/Rugi</Trans> },
-  { to: '/reports/payments', label: <Trans>Pembayaran</Trans> },
-  { to: '/reports/cashiers', label: <Trans>Kasir</Trans> },
-  { to: '/reports/orders', label: <Trans>Pesanan</Trans> },
-  { to: '/reports/reconciliation', label: <Trans>Rekonsiliasi</Trans> },
-  { to: '/reports/expenses', label: <Trans>Pengeluaran</Trans> },
-  { to: '/reports/other-income', label: <Trans>Pendapatan Lain</Trans> },
-  { to: '/reports/export', label: <Trans>Ekspor Akuntansi</Trans> },
-] as const;
-
 function ReportsLayout() {
+  const { t } = useLingui();
   const { search, setPreset, setCustom } = useReportRange();
+  // Reconciliation is outstanding work, not a period, so the dates change nothing there.
+  const dated = useLocation().pathname !== '/reports/reconciliation';
   return (
     <RequirePermission perm="canViewReports">
       <main className="p-6">
         <PageHeader title={<Trans>Laporan</Trans>} />
-        <div className="mt-2">
-          <RangePicker search={search} setPreset={setPreset} setCustom={setCustom} />
-        </div>
-        <nav className="mt-[8px] mb-[8px] flex flex-wrap gap-[8px]">
-          {TABS.map((t) => (
+        <nav data-app-list className="mt-2 flex flex-wrap gap-[8px]">
+          {REPORT_TABS.map((tab) => (
             <Link
-              key={t.to}
-              to={t.to}
+              key={tab.to}
+              to={tab.to}
               // TanStack merges sibling-route search into an all-optional type;
               // validateSearch guarantees prev is already a valid ReportSearch.
               search={(prev) => prev as ReportSearch}
-              activeOptions={{ exact: t.to === '/reports' }}
+              activeOptions={{ exact: tab.to === '/reports' }}
               className={pillClass}
               activeProps={{ className: pillActiveClass }}
               inactiveProps={{ className: pillIdleClass }}
             >
-              {t.label}
+              {t(tab.label)}
             </Link>
           ))}
         </nav>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            {dated ? (
+              <RangePicker search={search} setPreset={setPreset} setCustom={setCustom} />
+            ) : null}
+          </div>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <div id="report-actions" className="contents" />
+            <div id="table-tools" />
+          </div>
+        </div>
         <div className="mt-4">
           <Outlet />
         </div>

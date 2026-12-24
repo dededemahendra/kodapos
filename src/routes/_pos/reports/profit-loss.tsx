@@ -7,10 +7,11 @@ import {
   EXPENSE_CATEGORY_OPTIONS,
   type ExpenseCategory,
 } from '~/components/expenses/expense-categories';
+import { ExportButtons, ReportActions } from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
+import { SettingsSection } from '~/components/settings/primitives';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
-import { Card } from '~/components/ui/card';
 import {
   Empty,
   EmptyDescription,
@@ -112,19 +113,14 @@ function ProfitLossReport() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <Button type="button" variant="outline" size="sm" onClick={exportCSV} disabled={!data}>
-          <Trans>Unduh CSV</Trans>
-        </Button>
-        <Button type="button" variant="outline" size="sm" onClick={exportPDF} disabled={!data}>
-          <Trans>Unduh PDF</Trans>
-        </Button>
-      </div>
+      <ReportActions>
+        <ExportButtons onCSV={exportCSV} onPDF={exportPDF} disabled={!data} />
+      </ReportActions>
 
       {data === undefined ? (
-        <Card className="mx-auto max-w-md p-4">
+        <div className="rounded-[10px] border bg-card p-4">
           <SummaryRowsSkeleton rows={6} />
-        </Card>
+        </div>
       ) : data.revenueIDR === 0 &&
         data.refundsIDR === 0 &&
         data.expensesIDR === 0 &&
@@ -143,8 +139,8 @@ function ProfitLossReport() {
           </EmptyHeader>
         </Empty>
       ) : (
-        <Card className="mx-auto max-w-md p-4">
-          <dl className="space-y-2">
+        <SettingsSection title={<Trans>Ringkasan laba rugi</Trans>}>
+          <dl className="space-y-2 py-3">
             <div className="flex items-baseline justify-between gap-4">
               <dt>
                 <Trans>Pendapatan</Trans>
@@ -211,7 +207,7 @@ function ProfitLossReport() {
               </dd>
             </div>
           </dl>
-        </Card>
+        </SettingsSection>
       )}
 
       <p className="text-muted-foreground text-xs mt-3">

@@ -5,6 +5,7 @@ import { api } from 'convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { TrendingUp } from 'lucide-react';
 import { useMemo } from 'react';
+import { ExportButtons, ReportActions, ReportStats } from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
@@ -140,48 +141,33 @@ function MarginReport() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-4 text-sm">
-          <div>
-            <Trans>Pendapatan</Trans>:{' '}
-            <span className="font-semibold tabular-nums">
-              {data ? formatIDR(data.totalRevenueIDR) : '—'}
-            </span>
-          </div>
-          <div>
-            <Trans>Biaya</Trans>:{' '}
-            <span className="font-semibold tabular-nums">
-              {data ? formatIDR(data.totalCogsIDR) : '—'}
-            </span>
-          </div>
-          <div>
-            <Trans>Margin</Trans>:{' '}
-            <span className="font-semibold tabular-nums">
-              {data ? formatIDR(data.totalMarginIDR) : '—'}
-            </span>
-          </div>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={exportCSV}
-            disabled={!data || data.items.length === 0}
-          >
-            <Trans>Unduh CSV</Trans>
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={exportPDF}
-            disabled={!data || data.items.length === 0}
-          >
-            <Trans>Unduh PDF</Trans>
-          </Button>
-        </div>
-      </div>
+      <ReportActions>
+        <ExportButtons
+          onCSV={exportCSV}
+          onPDF={exportPDF}
+          disabled={!data || data.items.length === 0}
+        />
+      </ReportActions>
+
+      <ReportStats
+        items={[
+          {
+            key: 'revenue',
+            label: <Trans>Pendapatan</Trans>,
+            value: data ? formatIDR(data.totalRevenueIDR) : '-',
+          },
+          {
+            key: 'cost',
+            label: <Trans>Biaya</Trans>,
+            value: data ? formatIDR(data.totalCogsIDR) : '-',
+          },
+          {
+            key: 'margin',
+            label: <Trans>Margin</Trans>,
+            value: data ? formatIDR(data.totalMarginIDR) : '-',
+          },
+        ]}
+      />
 
       {data === undefined ? (
         <ListSkeleton rows={6} />
