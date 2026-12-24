@@ -5410,6 +5410,10 @@ msgstr "Use password"
 #~ msgid "Panduan lengkap setiap fitur kodapos."
 #~ msgstr "A complete guide to every kodapos feature."
 
+#: src/components/ui/detail-panel.tsx
+msgid "Panel samping"
+msgstr "Side panel"
+
 #: src/components/marketing/how-it-works.tsx
 msgid "Pantau dan kembangkan"
 msgstr "Track and grow"
@@ -6101,6 +6105,10 @@ msgstr "Select ingredient…"
 #: src/routes/_pos/settings/language.tsx
 #~ msgid "Pilih bahasa tampilan kasir."
 #~ msgstr "Select the cashier display language."
+
+#: src/components/ui/detail-panel.tsx
+msgid "Pilih baris untuk melihat detail."
+msgstr "Pick a row to see its details."
 
 #: src/components/import/csv-import-dialog.tsx
 msgid "Pilih file CSV"

@@ -117,7 +117,7 @@ export function RecipeEditor({ menuItemId }: { menuItemId: Id<'menuItems'> }) {
         </span>
       }
     >
-      <div className="py-3">
+      <div className="@container py-3">
         {recipe === undefined || ingredients === undefined ? (
           <p className="text-muted-foreground">
             <Trans>Memuat…</Trans>
@@ -134,7 +134,7 @@ export function RecipeEditor({ menuItemId }: { menuItemId: Id<'menuItems'> }) {
               <FieldGroup>
                 {lines.map((line) => (
                   <div key={line.key} className="flex flex-wrap items-end gap-2">
-                    <div className="min-w-40 flex-1">
+                    <div className="min-w-40 flex-1 basis-full @lg:basis-0">
                       <Field>
                         <FieldLabel>
                           <Trans>Bahan</Trans>

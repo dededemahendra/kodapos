@@ -5410,6 +5410,10 @@ msgstr "Pakai sandi"
 #~ msgid "Panduan lengkap setiap fitur kodapos."
 #~ msgstr "Panduan lengkap setiap fitur kodapos."
 
+#: src/components/ui/detail-panel.tsx
+msgid "Panel samping"
+msgstr "Panel samping"
+
 #: src/components/marketing/how-it-works.tsx
 msgid "Pantau dan kembangkan"
 msgstr "Pantau dan kembangkan"
@@ -6101,6 +6105,10 @@ msgstr "Pilih bahan…"
 #: src/routes/_pos/settings/language.tsx
 #~ msgid "Pilih bahasa tampilan kasir."
 #~ msgstr "Pilih bahasa tampilan kasir."
+
+#: src/components/ui/detail-panel.tsx
+msgid "Pilih baris untuk melihat detail."
+msgstr "Pilih baris untuk melihat detail."
 
 #: src/components/import/csv-import-dialog.tsx
 msgid "Pilih file CSV"

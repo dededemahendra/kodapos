@@ -1,5 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import {
+  panelState,
+  registerPanel,
+  setPanelShown,
+  togglePanel,
+} from '../../src/components/ui/detail-panel-store';
 
 const read = (path: string) => readFileSync(`src/${path}`, 'utf8');
 
@@ -33,5 +39,34 @@ describe('record details', () => {
     // The page behind stays usable, so a customer can be swapped mid-form.
     expect(read('components/customer/customer-detail-sheet.tsx')).toContain('[open, customerId]');
     expect(read('routes/_pos/recipes.tsx')).toContain('key={editRow.itemId}');
+  });
+});
+
+describe('the panel toggle', () => {
+  it('is offered only while a page has a panel, and remembers whether it shows', () => {
+    const off = registerPanel();
+    expect(panelState()).toEqual({ available: true, shown: false });
+    togglePanel();
+    expect(panelState().shown).toBe(true);
+    togglePanel();
+    expect(panelState().shown).toBe(false);
+    setPanelShown(true);
+    off();
+    expect(panelState()).toEqual({ available: false, shown: false });
+  });
+
+  it('sits in the page header', () => {
+    expect(read('components/app-header.tsx')).toContain('<DetailPanelToggle />');
+  });
+
+  it('thins the bar in its icon as the panel closes', () => {
+    const icon = read('components/ui/detail-panel.tsx');
+    expect(icon).toContain('origin-right');
+    expect(icon).toContain('scale-x-[0.33]');
+    expect(icon).toContain('transition-transform duration-200');
+  });
+
+  it('opens by widening, so the list beside it reflows as it goes', () => {
+    expect(read('components/ui/detail-panel.tsx')).toContain("animate={{ width: 'auto' }}");
   });
 });

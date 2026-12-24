@@ -6,6 +6,7 @@ import { navLinks } from '~/components/app-shared';
 import { NavUser } from '~/components/nav-user';
 import { NotificationsMenu } from '~/components/notifications-menu';
 import { Button } from '~/components/ui/button';
+import { DetailPanelToggle } from '~/components/ui/detail-panel';
 import { SidebarTrigger, useSidebar } from '~/components/ui/sidebar';
 import { openCommandPalette } from '~/lib/command-palette-open';
 import { cn } from '~/lib/utils';
@@ -31,7 +32,10 @@ export function AppHeader() {
         <SidebarTrigger className={cn(state === 'expanded' && 'md:hidden')} />
         <AppBreadcrumbs page={activeItem ?? null} />
       </div>
-      <div id="app-header-actions" className="hidden items-center gap-2 md:flex" />
+      <div className="hidden items-center gap-2 md:flex">
+        <div id="app-header-actions" className="flex items-center gap-2" />
+        <DetailPanelToggle />
+      </div>
       <div className="flex items-center gap-2 md:hidden">
         <Button aria-label={t`Cari`} size="icon-sm" variant="ghost" onClick={openCommandPalette}>
           <Search />
