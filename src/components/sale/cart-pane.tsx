@@ -1,6 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
-import { Banknote, Ellipsis, PauseCircle, Trash2, X } from 'lucide-react';
+import { Banknote, Ellipsis, PauseCircle, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Button } from '~/components/ui/button';
 import {
   DropdownMenu,
@@ -163,9 +163,15 @@ export function CartPane({
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto px-3">
         {empty ? (
-          <p className="text-muted-foreground text-sm mt-6 text-center">
-            <Trans>Belum ada item.</Trans>
-          </p>
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+            <ShoppingBag className="size-6 text-muted-foreground" aria-hidden />
+            <p className="text-sm font-medium">
+              <Trans>Belum ada item.</Trans>
+            </p>
+            <p className="text-xs text-muted-foreground">
+              <Trans>Ketuk menu untuk menambah pesanan.</Trans>
+            </p>
+          </div>
         ) : (
           <ul>
             {cart.lines.map((line) => (
@@ -197,14 +203,6 @@ export function CartPane({
             </span>
             <span className="tabular-nums">−{formatIDR(discountIDR)}</span>
           </div>
-        ) : !empty && can('canDiscount') ? (
-          <button
-            type="button"
-            onClick={onAddPromo}
-            className="text-left text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
-          >
-            + <Trans>Tambah promo</Trans>
-          </button>
         ) : null}
         {manualDiscount && !empty ? (
           <div className="flex items-center justify-between text-success">
@@ -221,14 +219,22 @@ export function CartPane({
               </button>
             </span>
           </div>
-        ) : !empty && can('canDiscount') ? (
-          <button
-            type="button"
-            onClick={onAddManualDiscount}
-            className="block text-left text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
-          >
-            + <Trans>Diskon manual</Trans>
-          </button>
+        ) : null}
+        {!empty && can('canDiscount') && !(promo && manualDiscount) ? (
+          <div className="flex flex-wrap gap-2 py-1">
+            {promo ? null : (
+              <Button type="button" variant="outline" size="sm" onClick={onAddPromo}>
+                <Plus />
+                <Trans>Tambah promo</Trans>
+              </Button>
+            )}
+            {manualDiscount ? null : (
+              <Button type="button" variant="outline" size="sm" onClick={onAddManualDiscount}>
+                <Plus />
+                <Trans>Diskon manual</Trans>
+              </Button>
+            )}
+          </div>
         ) : null}
         {serviceChargeIDR > 0 ? (
           <Row
@@ -262,29 +268,19 @@ export function CartPane({
             ))}
           </div>
         )}
-        {onSplit ? (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onSplit}
-            disabled={empty}
-            className="w-full mt-2"
-            size="lg"
-          >
-            <Trans>Bagi pembayaran</Trans>
-          </Button>
-        ) : null}
-        {onGiftCard ? (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onGiftCard}
-            disabled={empty}
-            className="w-full mt-2"
-            size="lg"
-          >
-            <Trans>Kartu hadiah</Trans>
-          </Button>
+        {onSplit || onGiftCard ? (
+          <div className="mt-2 grid grid-flow-col auto-cols-fr gap-2">
+            {onSplit ? (
+              <Button type="button" variant="outline" onClick={onSplit} disabled={empty}>
+                <Trans>Bagi pembayaran</Trans>
+              </Button>
+            ) : null}
+            {onGiftCard ? (
+              <Button type="button" variant="outline" onClick={onGiftCard} disabled={empty}>
+                <Trans>Kartu hadiah</Trans>
+              </Button>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </aside>

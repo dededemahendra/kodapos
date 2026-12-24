@@ -20,11 +20,11 @@ export function SaleScreenSkeleton() {
           ))}
         </div>
         <div className="flex-1 overflow-hidden p-3">
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
-            {Array.from({ length: 9 }).map((_, i) => (
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-2">
+            {Array.from({ length: 12 }).map((_, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: positional skeletons
-              <div key={`card-${i}`} className="rounded-md border p-3">
-                <Skeleton className="mb-2 h-16 w-full rounded" />
+              <div key={`card-${i}`} className="rounded-[8px] border bg-card p-3">
+                <Skeleton className="mb-2 size-8 rounded-full" />
                 <Skeleton className="h-4 w-3/4" />
                 <Skeleton className="mt-2 h-3 w-1/2" />
               </div>

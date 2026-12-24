@@ -4037,6 +4037,10 @@ msgstr "Availability"
 msgid "Ketik 4 karakter terakhir yang tercetak di struk."
 msgstr "Type the last 4 characters printed on the receipt."
 
+#: src/components/sale/cart-pane.tsx
+msgid "Ketuk menu untuk menambah pesanan."
+msgstr "Tap a menu item to add it."
+
 #: src/components/reports/report-picker.tsx
 msgid "Keuangan"
 msgstr "Finance"
@@ -7053,6 +7057,7 @@ msgstr "All remaining"
 msgid "Sembunyikan password"
 msgstr "Hide password"
 
+#: src/components/sale/menu-pane.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/index.tsx
 #: src/routes/_pos/recipes.tsx
@@ -7060,10 +7065,9 @@ msgstr "Hide password"
 msgid "Semua"
 msgstr "All"
 
-#. placeholder {0}: items.length
 #: src/components/sale/menu-pane.tsx
-msgid "Semua ({0})"
-msgstr "All ({0})"
+#~ msgid "Semua ({0})"
+#~ msgstr "All ({0})"
 
 #: src/routes/_pos/inventory/index.tsx
 msgid "Semua bahan masih di atas ambang pemesanan ulang."

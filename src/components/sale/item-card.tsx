@@ -28,14 +28,17 @@ export function ItemCard({
     <button
       type="button"
       onClick={onTap}
-      className={`flex flex-col text-left rounded-[8px] border border-border bg-background p-2 hover:bg-accent ${pressClass} ${
+      className={`flex flex-col text-left rounded-[8px] border border-border bg-card p-3 hover:bg-accent ${pressClass} ${
         soldOut ? 'opacity-60' : ''
       }`}
     >
       {imageUrl ? (
-        <img src={imageUrl} alt="" className="w-full h-16 rounded-[6px] object-cover mb-2" />
+        <img src={imageUrl} alt="" className="mb-2 h-24 w-full rounded-[6px] object-cover" />
       ) : (
-        <div className="w-full h-16 rounded-[6px] bg-foreground/[0.06] grid place-items-center text-muted-foreground text-xs mb-2">
+        <div
+          aria-hidden
+          className="mb-2 grid size-8 place-items-center rounded-full bg-foreground/[0.06] text-xs text-muted-foreground"
+        >
           {item.name.charAt(0)}
         </div>
       )}
@@ -58,7 +61,7 @@ export function ItemCard({
           formatIDR(item.priceIDR)
         )}
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-2">
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 empty:hidden">
         {hasModifiers ? (
           <span className="inline-block rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">
             <Trans>Pilihan</Trans>
