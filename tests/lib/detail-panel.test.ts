@@ -76,3 +76,24 @@ describe('the panel box', () => {
     expect(read('components/ui/detail-panel.tsx')).toContain('my-2 mr-2 flex w-[360px]');
   });
 });
+
+describe('the panel surface', () => {
+  it('is lighter than the page beside it', () => {
+    const css = read('styles/globals.css');
+    expect(css).toContain('--panel: #1b1b1b;');
+    expect(read('components/ui/detail-panel.tsx')).toContain('bg-panel');
+  });
+
+  it('splits a record into pill tabs without losing what was typed', () => {
+    const tabs = read('components/ui/panel-tabs.tsx');
+    expect(tabs).toContain('role="tab"');
+    // Both stay mounted, so a half-typed recipe survives a look at the other.
+    expect(tabs).toContain('hidden={tab.id !== active}');
+    for (const view of [
+      'routes/_pos/recipes.tsx',
+      'components/customer/customer-detail-sheet.tsx',
+    ]) {
+      expect(read(view), view).toContain('<PanelTabs');
+    }
+  });
+});

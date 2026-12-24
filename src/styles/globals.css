@@ -86,6 +86,12 @@
   --pill-active: #29292b;
   --pill-border: #262626;
   --pill-foreground: #ababab;
+  /* The side panel sits a step above the page, with its own pills. */
+  --panel: #1b1b1b;
+  --panel-border: #262626;
+  --panel-pill: #222223;
+  --panel-pill-active: #303032;
+  --panel-pill-border: #4a4a4c;
 
   --radius: 12px;
   --spacing: 0.25rem;
@@ -149,6 +155,11 @@
   --color-pill-active: var(--pill-active);
   --color-pill-border: var(--pill-border);
   --color-pill-foreground: var(--pill-foreground);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-panel-pill: var(--panel-pill);
+  --color-panel-pill-active: var(--panel-pill-active);
+  --color-panel-pill-border: var(--panel-pill-border);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --shadow-2xs: var(--shadow-2xs);

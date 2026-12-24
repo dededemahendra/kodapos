@@ -6654,6 +6654,7 @@ msgid "Ringkas"
 msgstr "Ringkas"
 
 #: src/components/app-shared.tsx
+#: src/components/customer/customer-detail-sheet.tsx
 #: src/lib/document-title.test.ts
 #: src/routes/_pos/reports/route.tsx
 msgid "Ringkasan"

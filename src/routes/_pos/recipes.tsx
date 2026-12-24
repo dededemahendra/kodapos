@@ -18,6 +18,7 @@ import {
   EmptyTitle,
 } from '~/components/ui/empty';
 import { PageHeader } from '~/components/ui/page-header';
+import { PanelTabs } from '~/components/ui/panel-tabs';
 import { StatusBadge } from '~/components/ui/status-badge';
 import { Toolbar } from '~/components/ui/toolbar';
 import { formatIDR } from '~/lib/money';
@@ -216,10 +217,51 @@ function RecipesInner() {
         title={editRow?.name}
         description={<Trans>Sunting bahan dan jumlah untuk resep item ini.</Trans>}
       >
-        <div className="mt-4">
-          {editRow ? <RecipeEditor key={editRow.itemId} menuItemId={editRow.itemId} /> : null}
-        </div>
+        {editRow ? (
+          <PanelTabs
+            tabs={[
+              {
+                id: 'recipe',
+                label: <Trans>Resep</Trans>,
+                content: <RecipeEditor key={editRow.itemId} menuItemId={editRow.itemId} />,
+              },
+              {
+                id: 'margin',
+                label: <Trans>Margin</Trans>,
+                // The live row, so a saved recipe changes these at once.
+                content: (
+                  <RecipeFigures row={rows?.find((r) => r.itemId === editRow.itemId) ?? editRow} />
+                ),
+              },
+            ]}
+          />
+        ) : null}
       </DetailPanel>
     </main>
+  );
+}
+
+/** What the recipe means for the item's price. */
+function RecipeFigures({ row }: { row: RecipeRow }) {
+  const margin = row.hasRecipe ? recipeMarginPct(row.priceIDR, row.costPerCupIDR) : null;
+  const figures = [
+    { key: 'price', label: <Trans>Harga</Trans>, value: formatIDR(row.priceIDR) },
+    {
+      key: 'cost',
+      label: <Trans>HPP/cup</Trans>,
+      value: row.hasRecipe ? formatIDR(Math.round(row.costPerCupIDR)) : '—',
+    },
+    { key: 'margin', label: <Trans>Margin</Trans>, value: margin === null ? '—' : `${margin}%` },
+    { key: 'lines', label: <Trans>Bahan</Trans>, value: row.lineCount },
+  ];
+  return (
+    <dl className="divide-y">
+      {figures.map((f) => (
+        <div key={f.key} className="flex justify-between gap-4 py-3">
+          <dt className="text-muted-foreground">{f.label}</dt>
+          <dd className="font-medium tabular-nums">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
