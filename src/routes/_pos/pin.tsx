@@ -80,10 +80,10 @@ function PinPickerPage() {
             seed={s._id}
             name={s.name}
             role={s.role}
-            hasPin={!!s.pinHash}
+            hasPin={s.hasPin}
             onClick={() => {
               setError(null);
-              if (!s.pinHash) {
+              if (!s.hasPin) {
                 void selectWithoutPin(s._id);
               } else {
                 setPicking({ id: s._id, name: s.name, hasPin: true });

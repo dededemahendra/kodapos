@@ -48,3 +48,14 @@ describe('hours and pay are for owners', () => {
     expect(own.some((s) => JSON.stringify(s).includes('"hourlyRateIDR":20000'))).toBe(true);
   });
 });
+
+describe('PIN hashes', () => {
+  it('never leave the server, only whether a PIN is set', async () => {
+    const { owner, manager } = await setup();
+    for (const who of [owner, manager]) {
+      const staff = await who.query(api.staff.list, {});
+      expect(JSON.stringify(staff)).not.toContain('pinHash');
+      expect(staff.find((s) => s.name === 'Andi')?.hasPin).toBe(true);
+    }
+  });
+});

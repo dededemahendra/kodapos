@@ -57,7 +57,7 @@ export function SwitchToOwner() {
         onClick={() => {
           setError(null);
           // Owner without a PIN set → switch directly (mirrors the /pin flow).
-          if (!owner.pinHash) {
+          if (!owner.hasPin) {
             void activate();
           } else {
             setOpen(true);

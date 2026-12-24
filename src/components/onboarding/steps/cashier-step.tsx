@@ -107,10 +107,10 @@ export function CashierStep() {
               <span className="font-medium">{owner.name}</span>
             </div>
             <Button
-              variant={owner.pinHash ? 'outline' : 'default'}
+              variant={owner.hasPin ? 'outline' : 'default'}
               onClick={() => setPickingOwner(true)}
             >
-              {owner.pinHash ? <Trans>Ganti PIN</Trans> : <Trans>Atur PIN</Trans>}
+              {owner.hasPin ? <Trans>Ganti PIN</Trans> : <Trans>Atur PIN</Trans>}
             </Button>
           </div>
         )}

@@ -52,7 +52,7 @@ type StaffRow = {
   _creationTime: number;
   cafeId: Id<'cafes'>;
   name: string;
-  pinHash?: string;
+  hasPin: boolean;
   role: 'owner' | 'cashier';
   archived: boolean;
   createdAt: number;
@@ -609,7 +609,7 @@ function StaffDetail({
       {/* ── Actions (PIN + Archive) ──────────────────────────────────────── */}
       <div className="flex items-center gap-3 pt-1 border-t border-border/30">
         <Button type="button" variant="outline" size="sm" onClick={onResetPinClick}>
-          {row.pinHash ? t`Ganti PIN` : t`Set PIN`}
+          {row.hasPin ? t`Ganti PIN` : t`Set PIN`}
         </Button>
         {!row.archived && (
           <ConfirmArchive

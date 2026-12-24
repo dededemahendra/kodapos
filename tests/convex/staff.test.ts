@@ -39,7 +39,8 @@ describe('staff', () => {
     expect(list).toHaveLength(2);
     const andi = list.find((s) => s.name === 'Andi');
     expect(andi?.role).toBe('cashier');
-    expect(andi?.pinHash).toMatch(/^[0-9a-f]+:[0-9a-f]+$/);
+    const stored = await t.run((ctx) => ctx.db.get(andi!._id));
+    expect(stored?.pinHash).toMatch(/^[0-9a-f]+:[0-9a-f]+$/);
   });
 
   it('create rejects malformed PIN', async () => {

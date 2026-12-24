@@ -36,7 +36,8 @@ const cafeStaffDoc = v.object({
   _creationTime: v.number(),
   cafeId: v.id('cafes'),
   name: v.string(),
-  pinHash: v.optional(v.string()),
+  /** Whether a PIN is set. The hash itself stays on the server. */
+  hasPin: v.boolean(),
   role: v.union(v.literal('owner'), v.literal('cashier')),
   archived: v.boolean(),
   createdAt: v.number(),
@@ -68,7 +69,11 @@ export const list = query({
       .withIndex('by_cafe_active', (q) => q.eq('cafeId', cafeId))
       .collect();
     // What someone earns is for the owner's eyes only.
-    const visible = role === 'owner' ? rows : rows.map(({ hourlyRateIDR: _, ...rest }) => rest);
+    const visible = rows.map(({ pinHash, hourlyRateIDR, ...rest }) => ({
+      ...rest,
+      hasPin: pinHash !== undefined,
+      ...(role === 'owner' && hourlyRateIDR !== undefined ? { hourlyRateIDR } : {}),
+    }));
     return visible
       .filter((s) => includeArchived || !s.archived)
       .sort((a, b) => {
