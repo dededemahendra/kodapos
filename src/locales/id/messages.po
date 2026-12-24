@@ -419,6 +419,10 @@ msgstr "24 jam"
 msgid "30 hari"
 msgstr "30 hari"
 
+#: src/components/dashboard.tsx
+msgid "30 hari terakhir"
+msgstr "30 hari terakhir"
+
 #: src/routes/_pos/settings/general.tsx
 msgid "30 menit"
 msgstr "30 menit"
@@ -437,9 +441,17 @@ msgstr "58 mm"
 msgid "7 hari"
 msgstr "7 hari"
 
+#: src/components/dashboard.tsx
+msgid "7 hari terakhir"
+msgstr "7 hari terakhir"
+
 #: src/routes/_pos/settings/receipt.tsx
 msgid "80 mm"
 msgstr "80 mm"
+
+#: src/components/dashboard.tsx
+msgid "90 hari terakhir"
+msgstr "90 hari terakhir"
 
 #: src/components/dashboard-activity.tsx
 #~ msgid "About 2 hours ago"
@@ -3201,6 +3213,7 @@ msgstr "Harga varian (Rp)"
 msgid "Harga varian menggantikan harga dasar item saat dipilih di kasir."
 msgstr "Harga varian menggantikan harga dasar item saat dipilih di kasir."
 
+#: src/components/dashboard.tsx
 #: src/components/reports/range-picker.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Hari ini"
@@ -3637,8 +3650,12 @@ msgid "Jumlah tamu minimal 1."
 msgstr "Jumlah tamu minimal 1."
 
 #: src/components/channel-sales-chart.tsx
-msgid "Jumlah transaksi per metode, 7 hari terakhir."
-msgstr "Jumlah transaksi per metode, 7 hari terakhir."
+msgid "Jumlah transaksi per metode, {days} hari terakhir."
+msgstr "Jumlah transaksi per metode, {days} hari terakhir."
+
+#: src/components/channel-sales-chart.tsx
+#~ msgid "Jumlah transaksi per metode, 7 hari terakhir."
+#~ msgstr "Jumlah transaksi per metode, 7 hari terakhir."
 
 #: src/routes/_pos/settings/profile.tsx
 msgid "Kafe"
@@ -5684,6 +5701,7 @@ msgstr "Pencetak termal (USB)"
 #: src/components/all-outlets/outlets-revenue-chart.tsx
 #: src/components/all-outlets/outlets-table.tsx
 #: src/components/net-revenue-chart.tsx
+#: src/components/stats.tsx
 #: src/routes/_pos/all-outlets.tsx
 #: src/routes/_pos/reports/cashiers.tsx
 #: src/routes/_pos/reports/index.tsx
@@ -5714,8 +5732,12 @@ msgid "Pendapatan hari ini"
 msgstr "Pendapatan hari ini"
 
 #: src/components/net-revenue-chart.tsx
-msgid "Pendapatan harian, 7 hari terakhir."
-msgstr "Pendapatan harian, 7 hari terakhir."
+msgid "Pendapatan harian, {days} hari terakhir."
+msgstr "Pendapatan harian, {days} hari terakhir."
+
+#: src/components/net-revenue-chart.tsx
+#~ msgid "Pendapatan harian, 7 hari terakhir."
+#~ msgstr "Pendapatan harian, 7 hari terakhir."
 
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "Pendapatan lain"
@@ -6637,6 +6659,10 @@ msgstr "Rekonsiliasi"
 #: src/routes/_pos/inventory/index.tsx
 msgid "Rendah"
 msgstr "Rendah"
+
+#: src/components/dashboard.tsx
+msgid "Rentang tanggal"
+msgstr "Rentang tanggal"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/recipe-editor.tsx
@@ -8911,6 +8937,10 @@ msgstr "Varian ditambahkan."
 #: src/routes/_pos/settings/staff.tsx
 msgid "Void transaksi"
 msgstr "Void transaksi"
+
+#: src/components/stats.tsx
+msgid "vs {days} hari sebelumnya"
+msgstr "vs {days} hari sebelumnya"
 
 #: src/components/stats.tsx
 msgid "vs kemarin"

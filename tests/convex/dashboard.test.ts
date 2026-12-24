@@ -82,3 +82,50 @@ describe('dashboard.kpis paid-only invariant', () => {
     expect(kpis.itemsSold).toBe(1);
   });
 });
+
+describe('dashboard date ranges', () => {
+  const DAY = 24 * 60 * 60 * 1000;
+
+  async function sellAt(refs: Refs, clientId: string, daysAgo: number) {
+    await refs.asOwner.mutation(api.orders.createCashSale, {
+      clientId,
+      shiftId: refs.shiftId,
+      cashierId: refs.cashierId,
+      lines: [{ menuItemId: refs.itemId, qty: 1, modifierOptionIds: [] }],
+      cashTenderedIDR: 20000,
+      createdAtClient: Date.now() - daysAgo * DAY,
+    });
+  }
+
+  it('sums the chosen range and compares it with the range before', async () => {
+    const t = convexTest(schema, modules);
+    const refs = await setup(t);
+    await sellAt(refs, 'today', 0);
+    await sellAt(refs, 'three', 3);
+    await sellAt(refs, 'ten', 10);
+    await sellAt(refs, 'forty', 40);
+
+    // With no range it is still today against yesterday.
+    expect((await refs.asOwner.query(api.dashboard.kpis, {})).orders).toBe(1);
+    const week = await refs.asOwner.query(api.dashboard.kpis, { days: 7 });
+    expect(week.orders).toBe(2);
+    expect(week.revenueIDR).toBe(36000);
+    expect(week.ordersDeltaPct).toBe(100);
+    expect((await refs.asOwner.query(api.dashboard.kpis, { days: 30 })).orders).toBe(3);
+    expect((await refs.asOwner.query(api.dashboard.kpis, { days: 90 })).orders).toBe(4);
+  });
+
+  it('gives the charts one bucket a day for the chosen range', async () => {
+    const t = convexTest(schema, modules);
+    const refs = await setup(t);
+    await sellAt(refs, 'ten', 10);
+
+    expect(await refs.asOwner.query(api.dashboard.revenueDaily, {})).toHaveLength(7);
+    const month = await refs.asOwner.query(api.dashboard.revenueDaily, { days: 30 });
+    expect(month).toHaveLength(30);
+    expect(month.reduce((sum, r) => sum + r.revenueIDR, 0)).toBe(18000);
+    const methods = await refs.asOwner.query(api.dashboard.paymentMethods, { days: 90 });
+    expect(methods).toHaveLength(90);
+    expect(methods.reduce((sum, r) => sum + r.cash, 0)).toBe(1);
+  });
+});

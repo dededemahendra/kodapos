@@ -3,6 +3,7 @@ import { api } from 'convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { MetricCard } from '~/components/arc/metric-card/metric-card';
 import { Skeleton } from '~/components/ui/skeleton';
+import type { RangeDays } from '~/lib/dashboard-range';
 
 /** '+12,5%' or '−94,7%'. The sign is what colours the badge. */
 function change(pct: number) {
@@ -10,9 +11,9 @@ function change(pct: number) {
   return `${pct > 0 ? '+' : pct < 0 ? '−' : ''}${size}%`;
 }
 
-export function DashboardStats() {
+export function DashboardStats({ days }: { days: RangeDays }) {
   const { t } = useLingui();
-  const data = useQuery(api.dashboard.kpis, {});
+  const data = useQuery(api.dashboard.kpis, days === 1 ? {} : { days });
 
   if (data === undefined) {
     return ['revenue', 'orders', 'average', 'items'].map((key) => (
@@ -22,7 +23,7 @@ export function DashboardStats() {
 
   const tiles = [
     {
-      label: t`Pendapatan hari ini`,
+      label: days === 1 ? t`Pendapatan hari ini` : t`Pendapatan`,
       value: data.revenueIDR,
       delta: data.revenueDeltaPct,
       prefix: 'Rp\u00a0',
@@ -44,7 +45,7 @@ export function DashboardStats() {
       value={Math.round(tile.value)}
       {...(tile.prefix ? { prefix: tile.prefix } : {})}
       locale="id-ID"
-      context={t`vs kemarin`}
+      context={days === 1 ? t`vs kemarin` : t`vs ${days} hari sebelumnya`}
       change={change(tile.delta)}
     />
   ));

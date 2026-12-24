@@ -38,3 +38,15 @@ describe('dashboard', () => {
     expect(read('components/dashboard-invoices.tsx')).not.toContain('mask-');
   });
 });
+
+describe('dashboard range', () => {
+  it('offers today, 7, 30 and 90 days, and passes the choice to the figures and charts', () => {
+    const page = read('components/dashboard.tsx');
+    for (const value of ['1', '7', '30', '90']) {
+      expect(page).toContain(`<SelectItem value="${value}">`);
+    }
+    expect(page).toContain('<DashboardStats days={days} />');
+    expect(page).toContain('<NetRevenueChart days={chartDays} />');
+    expect(page).toContain('<ChannelSalesChart days={chartDays} />');
+  });
+});

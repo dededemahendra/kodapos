@@ -6,9 +6,9 @@ import { DashboardCard } from '~/components/dashboard-card';
 import { CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card';
 import { formatCount, formatDayKey } from '~/lib/formater';
 
-export function ChannelSalesChart() {
+export function ChannelSalesChart({ days }: { days: 7 | 30 | 90 }) {
   const { t } = useLingui();
-  const data = useQuery(api.dashboard.paymentMethods, {});
+  const data = useQuery(api.dashboard.paymentMethods, days === 7 ? {} : { days });
 
   return (
     <DashboardCard className="gap-0 md:col-span-2">
@@ -17,7 +17,7 @@ export function ChannelSalesChart() {
           <Trans>Metode pembayaran</Trans>
         </CardTitle>
         <CardDescription>
-          <Trans>Jumlah transaksi per metode, 7 hari terakhir.</Trans>
+          <Trans>Jumlah transaksi per metode, {days} hari terakhir.</Trans>
         </CardDescription>
       </CardHeader>
       <CardContent>

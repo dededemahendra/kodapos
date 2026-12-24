@@ -6,9 +6,9 @@ import { DashboardCard } from '~/components/dashboard-card';
 import { CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card';
 import { formatDayKey, formatIDR, formatIDRCompact } from '~/lib/formater';
 
-export function NetRevenueChart() {
+export function NetRevenueChart({ days }: { days: 7 | 30 | 90 }) {
   const { t } = useLingui();
-  const data = useQuery(api.dashboard.revenueDaily, {});
+  const data = useQuery(api.dashboard.revenueDaily, days === 7 ? {} : { days });
   const total = data?.reduce((sum, r) => sum + r.revenueIDR, 0);
 
   return (
@@ -23,7 +23,7 @@ export function NetRevenueChart() {
           ) : null}
         </div>
         <CardDescription>
-          <Trans>Pendapatan harian, 7 hari terakhir.</Trans>
+          <Trans>Pendapatan harian, {days} hari terakhir.</Trans>
         </CardDescription>
       </CardHeader>
       <CardContent>
