@@ -13,6 +13,12 @@ describe('buildInviteEmail', () => {
     expect(text).toContain('https://app.example/signin');
   });
 
+  it('keeps a business name from becoming markup', () => {
+    const { html } = buildInviteEmail({ businessName: '<img src=x>', signInUrl: null });
+    expect(html).not.toContain('<img src=x>');
+    expect(html).toContain('&lt;img src=x&gt;');
+  });
+
   it('omits the link line when no sign-in URL is provided', () => {
     const { text } = buildInviteEmail({ businessName: 'Kopi Senja', signInUrl: null });
     expect(text).not.toContain('http');

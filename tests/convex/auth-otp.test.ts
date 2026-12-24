@@ -20,11 +20,24 @@ describe('buildOtpEmail', () => {
 
   it('omits the magic link when no link is provided', () => {
     const { text: t2, html: h2 } = buildOtpEmail('12345678');
-    expect(t2).not.toContain('Tap to sign in');
-    expect(h2).not.toContain('Tap to sign in');
+    expect(t2).not.toContain('Log in to kodapos:');
+    expect(h2).not.toContain('<a ');
     // The code is still present.
     expect(t2).toContain('12345678');
     expect(h2).toContain('12345678');
+  });
+
+  it('offers the magic link as a button above the code', () => {
+    expect(html).toContain('>Log in to kodapos</a>');
+    expect(html.indexOf('>Log in to kodapos</a>')).toBeLessThan(html.indexOf('>12345678<'));
+    expect(html).toContain('background:#5e6ad2');
+  });
+
+  it('shows the logo only when it has somewhere to load it from', () => {
+    expect(html).not.toContain('<img');
+    expect(buildOtpEmail('12345678', link, 'https://x/email-logo.png').html).toContain(
+      'src="https://x/email-logo.png"'
+    );
   });
 
   it('has no em-dash', () => {

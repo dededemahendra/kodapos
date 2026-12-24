@@ -2,6 +2,7 @@ import { v } from 'convex/values';
 import { api, internal } from './_generated/api';
 import type { Id } from './_generated/dataModel';
 import { action, internalAction } from './_generated/server';
+import { emailLogoUrl } from './lib/emailLayout';
 import { buildInviteEmail } from './lib/inviteEmail';
 import {
   buildReceiptHtml,
@@ -120,7 +121,11 @@ export const sendInviteEmailScheduled = internalAction({
     const origin = process.env.SITE_URL ?? null;
     const signInUrl = origin ? `${origin}/signin` : null;
     try {
-      const { subject, html, text } = buildInviteEmail({ businessName, signInUrl });
+      const { subject, html, text } = buildInviteEmail({
+        businessName,
+        signInUrl,
+        logoUrl: emailLogoUrl(origin ?? undefined),
+      });
       await sendEmail({ to, subject, html, text });
     } catch (err) {
       console.error(`sendInviteEmailScheduled failed for ${to}:`, err);
