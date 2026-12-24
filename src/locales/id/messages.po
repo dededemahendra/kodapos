@@ -1209,6 +1209,11 @@ msgstr "Belum ada bahan."
 msgid "Belum ada data pada rentang ini."
 msgstr "Belum ada data pada rentang ini."
 
+#: src/components/channel-sales-chart.tsx
+#: src/components/net-revenue-chart.tsx
+msgid "Belum ada data."
+msgstr "Belum ada data."
+
 #: src/routes/_pos/menu/modifiers.index.tsx
 msgid "Belum ada grup modifier."
 msgstr "Belum ada grup modifier."
@@ -6193,6 +6198,10 @@ msgstr "Pilih kategori lain atau tambah item di menu."
 msgid "Pilih kategori terlebih dahulu."
 msgstr "Pilih kategori terlebih dahulu."
 
+#: src/components/channel-sales-chart.tsx
+msgid "Pilih metode untuk ditampilkan."
+msgstr "Pilih metode untuk ditampilkan."
+
 #: src/components/promo/promo-form-dialog.tsx
 msgid "Pilih minimal satu target."
 msgstr "Pilih minimal satu target."
@@ -7834,8 +7843,10 @@ msgstr "Tandai selesai"
 msgid "Tandai tersedia"
 msgstr "Tandai tersedia"
 
+#: src/components/channel-sales-chart.tsx
 #: src/components/customer/customer-detail-sheet.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/net-revenue-chart.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
 #: src/components/schedule/shift-form-dialog.tsx
 #: src/routes/_pos/inventory/adjustments.tsx

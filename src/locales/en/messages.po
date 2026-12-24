@@ -1209,6 +1209,11 @@ msgstr "No ingredients yet."
 msgid "Belum ada data pada rentang ini."
 msgstr "No data in this range yet."
 
+#: src/components/channel-sales-chart.tsx
+#: src/components/net-revenue-chart.tsx
+msgid "Belum ada data."
+msgstr "No data yet."
+
 #: src/routes/_pos/menu/modifiers.index.tsx
 msgid "Belum ada grup modifier."
 msgstr "No modifier groups yet."
@@ -6193,6 +6198,10 @@ msgstr "Pick another category or add items in the menu."
 msgid "Pilih kategori terlebih dahulu."
 msgstr "Select a category first."
 
+#: src/components/channel-sales-chart.tsx
+msgid "Pilih metode untuk ditampilkan."
+msgstr "Choose a method to show."
+
 #: src/components/promo/promo-form-dialog.tsx
 msgid "Pilih minimal satu target."
 msgstr "Choose at least one target."
@@ -7834,8 +7843,10 @@ msgstr "Mark handled"
 msgid "Tandai tersedia"
 msgstr "Mark available"
 
+#: src/components/channel-sales-chart.tsx
 #: src/components/customer/customer-detail-sheet.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/net-revenue-chart.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
 #: src/components/schedule/shift-form-dialog.tsx
 #: src/routes/_pos/inventory/adjustments.tsx

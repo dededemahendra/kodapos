@@ -8,7 +8,7 @@ import { DashboardStats } from '~/components/stats';
 
 export function Dashboard() {
   return (
-    <div className="space-y-4 p-4">
+    <div data-arc className="space-y-4 p-4">
       <AiInsights />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardStats />

@@ -394,3 +394,46 @@ input[type='number']:hover::-webkit-inner-spin-button,
 input[type='number']:focus::-webkit-inner-spin-button {
   opacity: 1;
 }
+
+/* The line chart and metric card name their own colours and spacing. Point them at ours. */
+[data-arc] {
+  --surface: var(--card);
+  --surface-raised: var(--popover);
+  --border-strong: var(--input);
+  --text-secondary: var(--muted-foreground);
+  --text-muted: var(--muted-foreground);
+  --radius-surface: 8px;
+  --radius-pill: 9999px;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 0.75rem;
+  --space-6: 1rem;
+  --space-8: 1rem;
+  --text-3xl: 1.5rem;
+  --v2-text-caption: 12px;
+  --font-body: var(--font-sans);
+  --font-display: var(--font-sans);
+  --leading-body: 1.5;
+  --tracking-body: 0;
+  --tracking-display: -0.01em;
+  --shadow-floating: var(--shadow-md);
+  --shadow-resting: none;
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-standard: 220ms;
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-arc] .v2-badge {
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: color-mix(in oklab, currentColor 12%, transparent);
+  color: var(--muted-foreground);
+}
+[data-arc] .v2-badge[data-tone="green"] {
+  color: var(--success);
+}
+[data-arc] .v2-badge[data-tone="red"] {
+  color: var(--destructive);
+}

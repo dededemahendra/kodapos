@@ -16,6 +16,7 @@
       "!src/routeTree.gen.ts",
       "!src/styles/globals.css",
       "!convex/_generated",
+      "!src/components/arc",
       "!src/locales/**/*.po",
       "!src/locales/**/messages.js",
       "!src/locales/**/messages.mjs",

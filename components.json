@@ -18,6 +18,7 @@
     "hooks": "~/hooks"
   },
   "registries": {
-    "@efferd": "https://efferd.com/r/{style}/{name}.json"
+    "@efferd": "https://efferd.com/r/{style}/{name}.json",
+    "@uiarc": "https://uiarc.dev/r/{name}.json"
   }
 }

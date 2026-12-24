@@ -1,68 +1,51 @@
-import { Trans } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 import { api } from 'convex/_generated/api';
 import { useQuery } from 'convex/react';
-import { DashboardCard } from '~/components/dashboard-card';
-import { Delta, DeltaIcon, DeltaValue } from '~/components/delta';
-import { CardContent, CardFooter, CardHeader, CardTitle } from '~/components/ui/card';
+import { MetricCard } from '~/components/arc/metric-card/metric-card';
 import { Skeleton } from '~/components/ui/skeleton';
-import { formatCount, formatIDR } from '~/lib/formater';
+
+/** '+12,5%' or '−94,7%'. The sign is what colours the badge. */
+function change(pct: number) {
+  const size = Math.abs(pct).toLocaleString('id-ID', { maximumFractionDigits: 1 });
+  return `${pct > 0 ? '+' : pct < 0 ? '−' : ''}${size}%`;
+}
 
 export function DashboardStats() {
+  const { t } = useLingui();
   const data = useQuery(api.dashboard.kpis, {});
 
-  const tiles: { label: React.ReactNode; value: React.ReactNode; delta: number | undefined }[] = [
+  if (data === undefined) {
+    return ['revenue', 'orders', 'average', 'items'].map((key) => (
+      <Skeleton key={key} className="h-[140px] rounded-[8px]" />
+    ));
+  }
+
+  const tiles = [
     {
-      label: <Trans>Pendapatan hari ini</Trans>,
-      value: data !== undefined ? formatIDR(data.revenueIDR) : undefined,
-      delta: data?.revenueDeltaPct,
+      label: t`Pendapatan hari ini`,
+      value: data.revenueIDR,
+      delta: data.revenueDeltaPct,
+      prefix: 'Rp\u00a0',
     },
+    { label: t`Transaksi`, value: data.orders, delta: data.ordersDeltaPct },
     {
-      label: <Trans>Transaksi</Trans>,
-      value: data !== undefined ? formatCount(data.orders) : undefined,
-      delta: data?.ordersDeltaPct,
+      label: t`Rata-rata transaksi`,
+      value: data.avgOrderIDR,
+      delta: data.avgOrderDeltaPct,
+      prefix: 'Rp\u00a0',
     },
-    {
-      label: <Trans>Rata-rata transaksi</Trans>,
-      value: data !== undefined ? formatIDR(data.avgOrderIDR) : undefined,
-      delta: data?.avgOrderDeltaPct,
-    },
-    {
-      label: <Trans>Item terjual</Trans>,
-      value: data !== undefined ? formatCount(data.itemsSold) : undefined,
-      delta: data?.itemsSoldDeltaPct,
-    },
+    { label: t`Item terjual`, value: data.itemsSold, delta: data.itemsSoldDeltaPct },
   ];
 
-  return (
-    <>
-      {tiles.map((tile, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: static tile order never changes
-        <DashboardCard className="" key={index}>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="font-normal text-xs tracking-wide">{tile.label}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-row items-center gap-2">
-            {tile.value !== undefined ? (
-              <p className="font-semibold text-2xl tabular-nums">{tile.value}</p>
-            ) : (
-              <Skeleton className="h-8 w-24" />
-            )}
-          </CardContent>
-          <CardFooter className="gap-1 rounded-b-xl bg-background text-xs">
-            {tile.delta !== undefined ? (
-              <Delta value={tile.delta}>
-                <DeltaIcon />
-                <DeltaValue />
-              </Delta>
-            ) : (
-              <Skeleton className="h-4 w-12" />
-            )}
-            <span className="text-muted-foreground">
-              <Trans>vs kemarin</Trans>
-            </span>
-          </CardFooter>
-        </DashboardCard>
-      ))}
-    </>
-  );
+  return tiles.map((tile) => (
+    <MetricCard
+      key={tile.label}
+      label={tile.label}
+      value={Math.round(tile.value)}
+      {...(tile.prefix ? { prefix: tile.prefix } : {})}
+      locale="id-ID"
+      context={t`vs kemarin`}
+      change={change(tile.delta)}
+    />
+  ));
 }
