@@ -16,3 +16,25 @@ describe('shapes', () => {
     expect(row.match(/rounded-full/g)).toHaveLength(3);
   });
 });
+
+describe('option chips', () => {
+  const files = [
+    'components/sale/modifier-picker-dialog.tsx',
+    'components/public/item-picker-sheet.tsx',
+  ];
+
+  it('fill on hover and sink on press, like outline buttons', () => {
+    for (const file of files) {
+      const source = read(file);
+      expect(source, file).not.toContain('hover:border-ring');
+      expect(source, file).toContain('hover:bg-accent');
+      expect(source, file).toContain('pressClass');
+    }
+  });
+
+  it('has round quantity buttons in the register picker', () => {
+    const dialog = read('components/sale/modifier-picker-dialog.tsx');
+    expect(dialog).not.toContain('size="sm"');
+    expect(dialog.match(/size="icon-sm"/g)).toHaveLength(2);
+  });
+});

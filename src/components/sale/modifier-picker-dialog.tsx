@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
+import { pressClass } from '~/components/ui/press';
 import { formatIDR } from '~/lib/money';
 import type { CartLineModifier } from './cart-reducer';
 import type { ItemForSale } from './menu-pane';
@@ -149,10 +150,10 @@ export function ModifierPickerDialog({
                       type="button"
                       key={v._id}
                       onClick={() => setVariantId(v._id)}
-                      className={`text-sm px-3 py-1.5 rounded-full border ${
+                      className={`text-sm px-3 py-1.5 rounded-full border ${pressClass} ${
                         checked
                           ? 'bg-selected text-selected-foreground border-ring'
-                          : 'bg-background text-foreground border-border hover:border-ring'
+                          : 'bg-background text-foreground border-border hover:bg-accent'
                       }`}
                     >
                       {v.name} ({formatIDR(v.priceIDR)})
@@ -184,10 +185,10 @@ export function ModifierPickerDialog({
                         type="button"
                         key={opt._id}
                         onClick={() => toggle(ag.group._id, opt._id, ag.group.maxSelect)}
-                        className={`text-sm px-3 py-1.5 rounded-full border ${
+                        className={`text-sm px-3 py-1.5 rounded-full border ${pressClass} ${
                           checked
                             ? 'bg-selected text-selected-foreground border-ring'
-                            : 'bg-background text-foreground border-border hover:border-ring'
+                            : 'bg-background text-foreground border-border hover:bg-accent'
                         }`}
                       >
                         {opt.name}
@@ -208,8 +209,9 @@ export function ModifierPickerDialog({
             <div className="flex items-center gap-1 ml-auto">
               <Button
                 type="button"
-                size="sm"
+                size="icon-sm"
                 variant="outline"
+                className="rounded-full"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
               >
                 −
@@ -217,8 +219,9 @@ export function ModifierPickerDialog({
               <span className="w-7 text-center tabular-nums">{qty}</span>
               <Button
                 type="button"
-                size="sm"
+                size="icon-sm"
                 variant="outline"
+                className="rounded-full"
                 onClick={() => setQty((q) => Math.min(99, q + 1))}
               >
                 +

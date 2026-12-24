@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { Id } from 'convex/_generated/dataModel';
 import { useEffect, useState } from 'react';
 import { Button } from '~/components/ui/button';
+import { pressClass } from '~/components/ui/press';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '~/components/ui/sheet';
 import { formatIDR } from '~/lib/money';
 import type { MenuItem, PickResult } from './types';
@@ -126,10 +127,10 @@ export function ItemPickerSheet({
                       type="button"
                       key={v.id}
                       onClick={() => setVariantId(v.id)}
-                      className={`rounded-full border px-3 py-1.5 text-sm ${
+                      className={`rounded-full border px-3 py-1.5 text-sm ${pressClass} ${
                         checked
                           ? 'border-ring bg-selected text-selected-foreground'
-                          : 'border-border bg-background text-foreground hover:border-ring'
+                          : 'border-border bg-background text-foreground hover:bg-accent'
                       }`}
                     >
                       {v.name} ({formatIDR(v.priceIDR)})
@@ -162,10 +163,10 @@ export function ItemPickerSheet({
                         type="button"
                         key={opt.id}
                         onClick={() => toggle(group.id, opt.id, group.maxSelect)}
-                        className={`rounded-full border px-3 py-1.5 text-sm ${
+                        className={`rounded-full border px-3 py-1.5 text-sm ${pressClass} ${
                           checked
                             ? 'border-ring bg-selected text-selected-foreground'
-                            : 'border-border bg-background text-foreground hover:border-ring'
+                            : 'border-border bg-background text-foreground hover:bg-accent'
                         }`}
                       >
                         {opt.name}
