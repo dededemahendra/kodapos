@@ -3,7 +3,7 @@ import { api } from 'convex/_generated/api';
 import type { Doc, Id } from 'convex/_generated/dataModel';
 import { nextTierFor, tierFor } from 'convex/lib/loyalty';
 import { useMutation, useQuery } from 'convex/react';
-import { Pencil, Receipt } from 'lucide-react';
+import { Receipt, UserPen } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
 import { CustomerFormDialog } from '~/components/customer/customer-form-dialog';
 import { Badge } from '~/components/ui/badge';
@@ -165,12 +165,13 @@ export function CustomerDetailSheet({
                       </Button>
                       <Button
                         type="button"
-                        variant="ghost"
-                        size="sm"
+                        variant="outline"
+                        size="icon-sm"
+                        aria-label={t`Ubah`}
+                        title={t`Ubah`}
                         onClick={() => setEditOpen(true)}
                       >
-                        <Pencil />
-                        <Trans>Ubah</Trans>
+                        <UserPen />
                       </Button>
                     </div>
 
