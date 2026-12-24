@@ -85,12 +85,15 @@ export function NotificationsMenu() {
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
-        <Button aria-label={t`Notifikasi`} size="icon-sm" variant="ghost" className="relative">
+        <Button
+          aria-label={total > 0 ? t`Notifikasi (${total})` : t`Notifikasi`}
+          size="icon-sm"
+          variant="ghost"
+          className="relative"
+        >
           <BellIcon />
           {total > 0 ? (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium leading-none text-destructive-foreground">
-              {total > 9 ? '9+' : total}
-            </span>
+            <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-destructive ring-2 ring-background" />
           ) : null}
         </Button>
       </DropdownMenuTrigger>

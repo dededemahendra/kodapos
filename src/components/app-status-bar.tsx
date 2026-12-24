@@ -1,32 +1,53 @@
 import { useLingui } from '@lingui/react';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui as useMacro } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
+import { HelpCircle } from 'lucide-react';
 import { footerNavLinks } from '~/components/app-shared';
 import { NavUser } from '~/components/nav-user';
 import { NotificationsMenu } from '~/components/notifications-menu';
 import { Button } from '~/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '~/components/ui/dropdown-menu';
 
-/** The 40px strip under the panel, desktop only. */
+/** The 40px strip under the panel, desktop only: help, notifications, account. */
 export function AppStatusBar() {
   const { i18n } = useLingui();
+  const { t } = useMacro();
 
   return (
-    <div className="fixed right-[8px] bottom-0 hidden h-[40px] items-center gap-1 md:flex">
-      <span className="mr-2 text-[12px] text-muted-foreground">
-        <Trans>Akses awal</Trans>
-      </span>
-      {footerNavLinks.map((item) => (
-        <Button asChild key={item.path} size="icon-sm" variant="ghost">
-          <Link
-            to={item.path as string}
-            aria-label={i18n._(item.title)}
-            title={i18n._(item.title)}
-            className="text-muted-foreground [&>svg]:size-[14px]"
+    <div className="fixed right-[8px] bottom-0 hidden h-[40px] items-center gap-[8px] md:flex">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={t`Bantuan`}
+            className="text-muted-foreground"
           >
-            {item.icon}
-          </Link>
-        </Button>
-      ))}
+            <HelpCircle />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" side="top" className="w-52">
+          {footerNavLinks.map((item) => (
+            <DropdownMenuItem asChild key={item.path}>
+              <Link to={item.path as string}>
+                {item.icon}
+                {i18n._(item.title)}
+              </Link>
+            </DropdownMenuItem>
+          ))}
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel className="font-normal text-muted-foreground text-xs">
+            <Trans>Akses awal</Trans>
+          </DropdownMenuLabel>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <NotificationsMenu />
       <NavUser />
     </div>

@@ -1012,6 +1012,7 @@ msgstr "Bakery"
 msgid "Balik urutan"
 msgstr "Balik urutan"
 
+#: src/components/app-status-bar.tsx
 #: src/components/nav-user.tsx
 msgid "Bantuan"
 msgstr "Bantuan"
@@ -5405,6 +5406,10 @@ msgstr "Normal"
 #: src/routes/_pos/settings/general.tsx
 msgid "Notifikasi"
 msgstr "Notifikasi"
+
+#: src/components/notifications-menu.tsx
+msgid "Notifikasi ({total})"
+msgstr "Notifikasi ({total})"
 
 #: src/routes/_pos/settings/tax.tsx
 msgid "NPWP (opsional)"
