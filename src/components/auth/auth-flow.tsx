@@ -12,7 +12,7 @@ import {
   authLinkClass,
   authNoteClass,
 } from '~/components/auth/auth-card';
-import { OtpInput } from '~/components/auth/otp-input';
+import { CODE_LENGTH, CodeField } from '~/components/auth/code-field';
 import { Button } from '~/components/ui/button';
 import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
@@ -68,6 +68,7 @@ export function AuthFlow({
   // Whether a code has been emailed (otp + reset modes share this gate).
   const [codeSent, setCodeSent] = useState(false);
   const [resetCode, setResetCode] = useState('');
+  const [otpCode, setOtpCode] = useState('');
   const [cooldown, setCooldown] = useState(0);
 
   // Resend cooldown ticker.
@@ -89,6 +90,7 @@ export function AuthFlow({
     setInfo(null);
     setCodeSent(false);
     setResetCode('');
+    setOtpCode('');
     setCooldown(0);
     setPassword(initialField);
     setNewPassword(initialField);
@@ -198,7 +200,6 @@ export function AuthFlow({
         await signIn('resend-otp', { email: addr });
         setCodeSent(true);
         setCooldown(RESEND_COOLDOWN_SECONDS);
-        setInfo(t`Kode dikirim ke email Anda.`);
       } else {
         // Passwordless-first: most accounts have no password to reset, so the
         // reset send throws before any email goes out. Fall back to a sign-in
@@ -337,10 +338,22 @@ export function AuthFlow({
     ) : mode === 'password' ? (
       <Trans>Masuk dengan sandi</Trans>
     ) : codeSent ? (
-      <Trans>Masukkan kode</Trans>
+      <Trans>Cek email Anda</Trans>
     ) : (
       <Trans>Apa alamat email Anda?</Trans>
     );
+
+  const sentTo = email.value.trim();
+
+  function onCodeSubmit(e: FormEvent<HTMLFormElement>): void {
+    e.preventDefault();
+    if (otpCode.length === CODE_LENGTH) {
+      void onOtpComplete(otpCode);
+      return;
+    }
+    showError(null);
+    showError(t`Masukkan kode 8 digit.`);
+  }
 
   const backLink = (to: Mode) => (
     <div className="mt-4 text-center">
@@ -487,13 +500,34 @@ export function AuthFlow({
               </FieldGroup>
             </form>
           ) : (
-            <div className="space-y-4">
-              <OtpInput
-                digits={8}
-                onComplete={(code) => void onOtpComplete(code)}
-                errorMessage={authError ?? undefined}
-                disabled={submitting}
-              />
+            <div className="flex flex-col gap-4">
+              {mode === 'otp' && (
+                <p className="-mt-3 mb-2 text-balance text-center text-[13px] leading-[19px] text-muted-foreground">
+                  <Trans>
+                    Kami mengirim email ke <span className="text-foreground">{sentTo}</span>. Buka
+                    tautannya, atau masukkan kodenya di sini.
+                  </Trans>
+                </p>
+              )}
+              <form onSubmit={onCodeSubmit} className="flex flex-col gap-4">
+                <CodeField
+                  onChange={(code) => {
+                    setOtpCode(code);
+                    if (code.length === CODE_LENGTH) void onOtpComplete(code);
+                  }}
+                  invalid={authError !== null}
+                  disabled={submitting}
+                />
+                <Button
+                  type="submit"
+                  variant="secondary"
+                  className={authButtonClass}
+                  disabled={submitting}
+                >
+                  {submitting && <Spinner data-icon="inline-start" />}
+                  <Trans>Lanjutkan dengan kode</Trans>
+                </Button>
+              </form>
               <div className="text-center">
                 <Button
                   type="button"
@@ -540,7 +574,7 @@ export function AuthFlow({
                   <p className="text-center text-sm text-muted-foreground">
                     <Trans>Masukkan kode</Trans>
                   </p>
-                  <OtpInput digits={8} onComplete={setResetCode} disabled={submitting} />
+                  <CodeField onChange={setResetCode} disabled={submitting} />
                 </div>
                 <Field>
                   <FieldLabel htmlFor="new-password">

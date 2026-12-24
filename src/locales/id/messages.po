@@ -1973,6 +1973,10 @@ msgstr "Catatan akan muncul di sini saat penjualan offline terkirim."
 #~ msgid "Catatan kaki struk"
 #~ msgstr "Catatan kaki struk"
 
+#: src/components/auth/auth-flow.tsx
+msgid "Cek email Anda"
+msgstr "Cek email Anda"
+
 #: src/routes/_pos/shifts.tsx
 msgid "Cek kotak masuk penerima."
 msgstr "Cek kotak masuk penerima."
@@ -3682,6 +3686,10 @@ msgstr "Kafe"
 msgid "Kafe tidak ditemukan."
 msgstr "Kafe tidak ditemukan."
 
+#: src/components/auth/auth-flow.tsx
+msgid "Kami mengirim email ke <0>{sentTo}</0>. Buka tautannya, atau masukkan kodenya di sini."
+msgstr "Kami mengirim email ke <0>{sentTo}</0>. Buka tautannya, atau masukkan kodenya di sini."
+
 #: src/routes/_pos/forecast.tsx
 msgid "Kami sedang belajar"
 msgstr "Kami sedang belajar"
@@ -4157,6 +4165,7 @@ msgstr "Kirim undangan"
 msgid "Kirim WhatsApp"
 msgstr "Kirim WhatsApp"
 
+#: src/components/auth/code-field.tsx
 #: src/components/auth/otp-input.tsx
 msgid "Kode"
 msgstr "Kode"
@@ -4166,8 +4175,8 @@ msgid "Kode & cakupan"
 msgstr "Kode & cakupan"
 
 #: src/components/auth/auth-flow.tsx
-msgid "Kode dikirim ke email Anda."
-msgstr "Kode dikirim ke email Anda."
+#~ msgid "Kode dikirim ke email Anda."
+#~ msgstr "Kode dikirim ke email Anda."
 
 #: src/components/auth/auth-flow.tsx
 msgid "Kode dikirim ulang."
@@ -4394,6 +4403,10 @@ msgstr "Lanjutkan dengan email"
 #: src/components/auth/social-buttons.tsx
 msgid "Lanjutkan dengan Google"
 msgstr "Lanjutkan dengan Google"
+
+#: src/components/auth/auth-flow.tsx
+msgid "Lanjutkan dengan kode"
+msgstr "Lanjutkan dengan kode"
 
 #: src/components/auth/auth-flow.tsx
 msgid "Lanjutkan dengan sandi"
@@ -4723,6 +4736,7 @@ msgid "Masukkan email Anda"
 msgstr "Masukkan email Anda"
 
 #: src/components/auth/auth-flow.tsx
+#: src/components/auth/code-field.tsx
 #: src/components/sale/promo-picker-dialog.tsx
 #: src/routes/_admin/login.tsx
 msgid "Masukkan kode"

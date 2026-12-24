@@ -31,3 +31,22 @@ describe('sign-in and sign-up pages', () => {
     }
   });
 });
+
+describe('code step', () => {
+  const flow = readFileSync('src/components/auth/auth-flow.tsx', 'utf8');
+
+  it('uses one field and a button, and says where the code went', () => {
+    expect(flow).not.toContain('<OtpInput');
+    expect(flow).toContain('<CodeField');
+    expect(flow).toContain('<Trans>Lanjutkan dengan kode</Trans>');
+    expect(flow).toContain('<Trans>Cek email Anda</Trans>');
+    expect(flow).toContain('const sentTo = email.value.trim();');
+  });
+
+  it('keeps only digits, and asks the phone to offer the code', () => {
+    const field = readFileSync('src/components/auth/code-field.tsx', 'utf8');
+    expect(field).toContain(".replace(/\\D/g, '')");
+    expect(field).toContain('autoComplete="one-time-code"');
+    expect(field).toContain('inputMode="numeric"');
+  });
+});
