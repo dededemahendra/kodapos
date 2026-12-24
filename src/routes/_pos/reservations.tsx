@@ -253,7 +253,12 @@ function ReservationsPage() {
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
           <PopoverTrigger asChild>
-            <Button type="button" size="sm" variant="outline">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="rounded-[8px] compact:rounded-[8px]"
+            >
               <CalendarDays />
               {dateLabel(day)}
             </Button>
