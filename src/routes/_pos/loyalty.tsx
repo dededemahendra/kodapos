@@ -108,7 +108,7 @@ function Stat({ label, value }: { label: ReactNode; value: number | undefined })
     <div className="rounded-[10px] border bg-card px-3 py-2.5">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-lg font-semibold tabular-nums">
-        {value === undefined ? '—' : formatCount(value)}
+        {value === undefined ? '-' : formatCount(value)}
       </p>
     </div>
   );

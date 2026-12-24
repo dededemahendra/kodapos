@@ -58,7 +58,7 @@ function PurchasesPage() {
         accessorKey: 'supplierName',
         enableSorting: false,
         header: () => <Trans>Pemasok</Trans>,
-        cell: ({ row }) => <span>{row.original.supplierName ?? '—'}</span>,
+        cell: ({ row }) => <span>{row.original.supplierName ?? '-'}</span>,
       },
       {
         accessorKey: 'lineCount',

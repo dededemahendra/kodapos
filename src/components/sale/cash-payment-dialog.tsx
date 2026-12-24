@@ -329,7 +329,7 @@ export function CashPaymentDialog({
               <Trans>Kembalian</Trans>
             </span>
             <span className="font-semibold tabular-nums">
-              {changeNum >= 0 ? formatIDR(changeNum) : '—'}
+              {changeNum >= 0 ? formatIDR(changeNum) : '-'}
             </span>
           </div>
 

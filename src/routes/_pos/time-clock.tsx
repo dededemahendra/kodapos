@@ -31,7 +31,6 @@ import { Toolbar } from '~/components/ui/toolbar';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
-import { usePermissions } from '~/lib/permissions';
 import { toast } from '~/lib/toast';
 
 export const Route = createFileRoute('/_pos/time-clock')({
@@ -47,7 +46,8 @@ function formatMinutes(m: number) {
 type View = 'attendance' | 'hours' | 'payroll';
 
 function TimeClockPage() {
-  const { isOwner } = usePermissions();
+  // The server gives hours and pay to the owner's account only.
+  const isOwner = useQuery(api.cafes.myCafe, {})?.role === 'owner';
   const [view, setView] = useState<View>('attendance');
   const [preset, setPreset] = useState<Preset>('last7');
   // Each view puts its own controls at the right end of the toolbar.
@@ -198,7 +198,7 @@ function ClockSection() {
       cell: ({ row }) => (
         <span className="tabular-nums text-muted-foreground">
           {row.original.since === null
-            ? '—'
+            ? '-'
             : new Date(row.original.since).toLocaleTimeString('id-ID', {
                 hour: '2-digit',
                 minute: '2-digit',

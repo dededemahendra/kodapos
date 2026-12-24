@@ -46,7 +46,7 @@ export function DashboardStats({ days }: { days: RangeDays }) {
       {...(tile.prefix ? { prefix: tile.prefix } : {})}
       locale="id-ID"
       context={days === 1 ? t`vs kemarin` : t`vs ${days} hari sebelumnya`}
-      change={change(tile.delta)}
+      {...(tile.delta === null ? {} : { change: change(tile.delta) })}
     />
   ));
 }

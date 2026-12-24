@@ -1,6 +1,11 @@
 import { v } from 'convex/values';
 import { mutation, query } from './_generated/server';
-import { requireActiveOutlet, requireOwned, tryActiveOutlet } from './lib/auth';
+import {
+  requireActiveOutlet,
+  requireBusinessOwner,
+  requireOwned,
+  tryActiveOutlet,
+} from './lib/auth';
 import { hashPin, verifyPin as verifyPinHash } from './lib/pin';
 
 const permissionsValidator = v.object({
@@ -57,12 +62,14 @@ export const list = query({
   args: { includeArchived: v.optional(v.boolean()) },
   returns: v.array(cafeStaffDoc),
   handler: async (ctx, { includeArchived = false }) => {
-    const { cafeId } = await requireActiveOutlet(ctx);
+    const { cafeId, role } = await requireActiveOutlet(ctx);
     const rows = await ctx.db
       .query('cafeStaff')
       .withIndex('by_cafe_active', (q) => q.eq('cafeId', cafeId))
       .collect();
-    return rows
+    // What someone earns is for the owner's eyes only.
+    const visible = role === 'owner' ? rows : rows.map(({ hourlyRateIDR: _, ...rest }) => rest);
+    return visible
       .filter((s) => includeArchived || !s.archived)
       .sort((a, b) => {
         if (a.role !== b.role) return a.role === 'owner' ? -1 : 1;
@@ -178,7 +185,7 @@ export const setHourlyRate = mutation({
   args: { id: v.id('cafeStaff'), hourlyRateIDR: v.number() },
   returns: v.null(),
   handler: async (ctx, { id, hourlyRateIDR }) => {
-    const { cafeId } = await requireActiveOutlet(ctx);
+    const { cafeId } = await requireBusinessOwner(ctx);
     await requireOwned(ctx, cafeId, id, 'Kasir');
     if (!Number.isInteger(hourlyRateIDR) || hourlyRateIDR < 0) {
       throw new Error('Tarif tidak valid.');

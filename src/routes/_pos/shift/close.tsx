@@ -136,7 +136,7 @@ function ShiftClosePage() {
       });
       setClosedShift({
         ...current,
-        cashierName: summary?.cashierName ?? '—',
+        cashierName: summary?.cashierName ?? '-',
         countedCashIDR: counted,
         closedAt: Date.now(),
         ...(queuedCashIDR > 0 ? { queuedCashIDR } : {}),

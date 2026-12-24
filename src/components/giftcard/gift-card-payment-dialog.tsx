@@ -203,7 +203,7 @@ export function GiftCardPaymentDialog({
             <Reveal open={insufficient}>
               {insufficient ? (
                 <p className="text-xs text-warning">
-                  <Trans>Saldo kurang — gunakan Bagi pembayaran.</Trans>
+                  <Trans>Saldo kurang. Gunakan Bagi pembayaran.</Trans>
                 </p>
               ) : null}
             </Reveal>

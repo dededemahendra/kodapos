@@ -151,12 +151,12 @@ function ItemsListPage() {
       },
       {
         id: 'category',
-        meta: { filter: (r) => categoryName.get(r.categoryId) ?? '—' },
+        meta: { filter: (r) => categoryName.get(r.categoryId) ?? '-' },
         enableSorting: false,
         header: () => <Trans>Kategori</Trans>,
         cell: ({ row }) => (
           <span className="text-muted-foreground">
-            {categoryName.get(row.original.categoryId) ?? '—'}
+            {categoryName.get(row.original.categoryId) ?? '-'}
           </span>
         ),
       },

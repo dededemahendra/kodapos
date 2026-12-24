@@ -17,5 +17,10 @@ export async function currentStockQty(
     .query('inventoryMovements')
     .withIndex('by_cafe_ingredient', (q) => q.eq('cafeId', cafeId).eq('ingredientId', ingredientId))
     .collect();
-  return movements.reduce((sum, m) => sum + m.delta, 0);
+  return roundQty(movements.reduce((sum, m) => sum + m.delta, 0));
+}
+
+/** Three decimals: enough for grams, without the noise of adding floats. */
+export function roundQty(qty: number): number {
+  return Math.round(qty * 1000) / 1000;
 }

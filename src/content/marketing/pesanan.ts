@@ -14,8 +14,8 @@ export const PESANAN: FeaturePageContent = {
     en: 'Orders: tables, QR, and kitchen',
   },
   seoDescription: {
-    id: 'Meja, pemesanan mandiri lewat QR, reservasi, dan papan dapur real-time — semua tersambung, tanpa nota kertas yang tercecer.',
-    en: 'Tables, QR self-ordering, reservations, and a real-time kitchen board — all connected, with no paper tickets to lose.',
+    id: 'Meja, pemesanan mandiri lewat QR, reservasi, dan papan dapur real-time, semua tersambung, tanpa nota kertas yang tercecer.',
+    en: 'Tables, QR self-ordering, reservations, and a real-time kitchen board, all connected, with no paper tickets to lose.',
   },
   navLabel: { id: 'Pesanan', en: 'Orders' },
   sections: [
@@ -27,8 +27,8 @@ export const PESANAN: FeaturePageContent = {
         en: 'From the table to the kitchen, no paper.',
       },
       lede: {
-        id: 'Tamu memesan dari meja atau lewat kode QR, staf menerimanya di kasir, dan tiketnya langsung sampai ke dapur — semua real-time, tanpa nota yang tercecer atau salah baca.',
-        en: 'Guests order from the table or a QR code, staff accept it at the register, and the ticket lands in the kitchen instantly — all in real time, with no paper slip to lose or misread.',
+        id: 'Tamu memesan dari meja atau lewat kode QR, staf menerimanya di kasir, dan tiketnya langsung sampai ke dapur, semua real-time, tanpa nota yang tercecer atau salah baca.',
+        en: 'Guests order from the table or a QR code, staff accept it at the register, and the ticket lands in the kitchen instantly, all in real time, with no paper slip to lose or misread.',
       },
       shot: 'tables',
       shotAlt: {
@@ -46,15 +46,15 @@ export const PESANAN: FeaturePageContent = {
         {
           title: { id: 'Tamu pindai QR di meja', en: 'Guest scans the table QR' },
           body: {
-            id: 'Setiap meja punya kode QR sendiri, dicetak sekali dan terus berfungsi — tidak perlu dicetak ulang setiap hari.',
-            en: 'Every table has its own QR code, printed once and it keeps working — no need to reprint it every day.',
+            id: 'Setiap meja punya kode QR sendiri, dicetak sekali dan terus berfungsi, tidak perlu dicetak ulang setiap hari.',
+            en: 'Every table has its own QR code, printed once and it keeps working, no need to reprint it every day.',
           },
         },
         {
           title: { id: 'Pilih menu di ponsel', en: 'Pick items on the phone' },
           body: {
             id: 'Tamu memilih item, varian, dan modifier langsung dari menu yang tampil di ponselnya, sama seperti yang dilihat kasir.',
-            en: 'The guest picks items, variants, and modifiers straight from the menu on their phone — the same menu staff see at the register.',
+            en: 'The guest picks items, variants, and modifiers straight from the menu on their phone, the same menu staff see at the register.',
           },
         },
         {
@@ -67,8 +67,8 @@ export const PESANAN: FeaturePageContent = {
         {
           title: { id: 'Staf menekan Terima', en: 'Staff tap Accept' },
           body: {
-            id: 'Sudah dibayar maupun belum, setiap pesanan menunggu staf menekan Terima sebelum masuk ke dapur — tidak ada pesanan yang lolos tanpa dilihat staf.',
-            en: 'Paid or not, every order waits for staff to tap Accept before it reaches the kitchen — no order slips through unseen.',
+            id: 'Sudah dibayar maupun belum, setiap pesanan menunggu staf menekan Terima sebelum masuk ke dapur, tidak ada pesanan yang lolos tanpa dilihat staf.',
+            en: 'Paid or not, every order waits for staff to tap Accept before it reaches the kitchen, no order slips through unseen.',
           },
         },
         {
@@ -88,8 +88,8 @@ export const PESANAN: FeaturePageContent = {
         en: 'QR self-ordering',
       },
       body: {
-        id: 'Tamu memesan dari menu yang sama seperti di kasir, tapi setiap harga dihitung ulang oleh server — bukan dari angka yang dikirim ponsel tamu.',
-        en: "Guests order from the same menu staff use at the register, but every price is recomputed by the server — never trusted from whatever the guest's phone sends.",
+        id: 'Tamu memesan dari menu yang sama seperti di kasir, tapi setiap harga dihitung ulang oleh server, bukan dari angka yang dikirim ponsel tamu.',
+        en: "Guests order from the same menu staff use at the register, but every price is recomputed by the server, never trusted from whatever the guest's phone sends.",
       },
       bullets: [
         {
@@ -129,12 +129,12 @@ export const PESANAN: FeaturePageContent = {
       },
       bullets: [
         {
-          id: 'Antrean di kasir dan papan dapur sama-sama query real-time — begitu tamu memesan, staf langsung melihatnya tanpa refresh.',
-          en: 'The register queue and the kitchen board are both real-time queries — the moment a guest orders, staff see it with no refresh.',
+          id: 'Antrean di kasir dan papan dapur sama-sama query real-time, begitu tamu memesan, staf langsung melihatnya tanpa refresh.',
+          en: 'The register queue and the kitchen board are both real-time queries, the moment a guest orders, staff see it with no refresh.',
         },
         {
           id: 'Pesanan yang sudah dibayar lewat QRIS tidak bisa ditolak begitu saja; harus diterima, atau ditangani manual di luar sistem.',
-          en: 'An order already paid through QRIS cannot simply be rejected — it has to be accepted, or handled manually outside the system.',
+          en: 'An order already paid through QRIS cannot simply be rejected, it has to be accepted, or handled manually outside the system.',
         },
         {
           id: 'Saat staf menerima pesanan yang sudah dibayar, totalnya dihitung ulang; kalau harganya berubah sejak pembayaran, sistem menolak dan meminta penanganan manual, bukan diam-diam membiarkan selisihnya.',
@@ -161,8 +161,8 @@ export const PESANAN: FeaturePageContent = {
       },
       bullets: [
         {
-          id: 'Papan dapur adalah query real-time — tiket baru langsung tampil tanpa perlu refresh layar.',
-          en: 'The kitchen board is a real-time query — a new ticket appears instantly, no screen refresh needed.',
+          id: 'Papan dapur adalah query real-time, tiket baru langsung tampil tanpa perlu refresh layar.',
+          en: 'The kitchen board is a real-time query, a new ticket appears instantly, no screen refresh needed.',
         },
         {
           id: 'Tiket berjalan lebih dulu masuk, lebih dulu tampil dalam status yang sama, jadi dapur tahu urutan mana yang harus dikerjakan lebih dulu.',
@@ -192,8 +192,8 @@ export const PESANAN: FeaturePageContent = {
         en: 'Tables and reservations, one screen',
       },
       body: {
-        id: 'Kartu meja langsung menunjukkan mana yang terisi, berapa totalnya, dan berapa item yang dipesan — tanpa harus membuka pesanan satu per satu.',
-        en: 'Table cards show at a glance which ones are occupied, their running total, and how many items are on order — no need to open each order to check.',
+        id: 'Kartu meja langsung menunjukkan mana yang terisi, berapa totalnya, dan berapa item yang dipesan, tanpa harus membuka pesanan satu per satu.',
+        en: 'Table cards show at a glance which ones are occupied, their running total, and how many items are on order, no need to open each order to check.',
       },
       bullets: [
         {
@@ -201,8 +201,8 @@ export const PESANAN: FeaturePageContent = {
           en: 'Every table card shows occupied status, a running total, and an item count directly on the card.',
         },
         {
-          id: 'Satu meja hanya bisa punya satu tab terbuka — sistem menolak membuka tab kedua selagi tab pertama masih aktif.',
-          en: 'A table can only have one open tab at a time — the system refuses to open a second while the first is still active.',
+          id: 'Satu meja hanya bisa punya satu tab terbuka, sistem menolak membuka tab kedua selagi tab pertama masih aktif.',
+          en: 'A table can only have one open tab at a time, the system refuses to open a second while the first is still active.',
         },
         {
           id: 'Meja dengan reservasi hari ini langsung ditandai di kartunya, jadi staf tahu meja mana yang harus disiapkan.',
@@ -246,8 +246,8 @@ export const PESANAN: FeaturePageContent = {
       ],
       doesNot: [
         {
-          id: 'Belum ada denah meja visual — meja adalah daftar bernama, tanpa kapasitas kursi.',
-          en: 'No visual floor plan yet — tables are a named list, with no seat capacity.',
+          id: 'Belum ada denah meja visual, meja adalah daftar bernama, tanpa kapasitas kursi.',
+          en: 'No visual floor plan yet, tables are a named list, with no seat capacity.',
         },
         {
           id: 'Belum bisa menggabung, memisah, atau memindahkan pesanan antar meja.',
@@ -284,8 +284,8 @@ export const PESANAN: FeaturePageContent = {
             en: 'Can a QR order reach the kitchen without staff knowing?',
           },
           a: {
-            id: 'Tidak. Setiap pesanan QR — termasuk yang sudah dibayar — harus diterima staf lewat tombol Terima sebelum masuk ke dapur.',
-            en: 'No. Every QR order — including one already paid — must be accepted by staff via the Accept button before it reaches the kitchen.',
+            id: 'Tidak. Setiap pesanan QR, termasuk yang sudah dibayar, harus diterima staf lewat tombol Terima sebelum masuk ke dapur.',
+            en: 'No. Every QR order, including one already paid, must be accepted by staff via the Accept button before it reaches the kitchen.',
           },
         },
         {
@@ -304,8 +304,8 @@ export const PESANAN: FeaturePageContent = {
             en: 'If a guest already paid via QRIS but a menu price changes before staff accept, what happens?',
           },
           a: {
-            id: 'Sistem menghitung ulang totalnya saat diterima. Kalau ada selisih dari yang sudah dibayar, penerimaan ditolak dan harus ditangani manual — bukan dibiarkan lewat begitu saja.',
-            en: 'The system recomputes the total at the moment of acceptance. If it drifts from what was already paid, acceptance is refused and must be handled manually — it is never let through silently.',
+            id: 'Sistem menghitung ulang totalnya saat diterima. Kalau ada selisih dari yang sudah dibayar, penerimaan ditolak dan harus ditangani manual, bukan dibiarkan lewat begitu saja.',
+            en: 'The system recomputes the total at the moment of acceptance. If it drifts from what was already paid, acceptance is refused and must be handled manually, it is never let through silently.',
           },
         },
         {

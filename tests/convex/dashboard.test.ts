@@ -111,6 +111,7 @@ describe('dashboard date ranges', () => {
     expect(week.orders).toBe(2);
     expect(week.revenueIDR).toBe(36000);
     expect(week.ordersDeltaPct).toBe(100);
+    expect((await refs.asOwner.query(api.dashboard.kpis, { days: 30 })).ordersDeltaPct).toBe(200);
     expect((await refs.asOwner.query(api.dashboard.kpis, { days: 30 })).orders).toBe(3);
     expect((await refs.asOwner.query(api.dashboard.kpis, { days: 90 })).orders).toBe(4);
   });
@@ -127,5 +128,23 @@ describe('dashboard date ranges', () => {
     const methods = await refs.asOwner.query(api.dashboard.paymentMethods, { days: 90 });
     expect(methods).toHaveLength(90);
     expect(methods.reduce((sum, r) => sum + r.cash, 0)).toBe(1);
+  });
+});
+
+describe('dashboard with nothing to compare with', () => {
+  it('gives no change rather than +100%', async () => {
+    const t = convexTest(schema, modules);
+    const refs = await setup(t);
+    await refs.asOwner.mutation(api.orders.createCashSale, {
+      clientId: 'first',
+      shiftId: refs.shiftId,
+      cashierId: refs.cashierId,
+      lines: [{ menuItemId: refs.itemId, qty: 1, modifierOptionIds: [] }],
+      cashTenderedIDR: 20000,
+      createdAtClient: Date.now(),
+    });
+    const kpis = await refs.asOwner.query(api.dashboard.kpis, {});
+    expect(kpis.revenueDeltaPct).toBeNull();
+    expect(kpis.ordersDeltaPct).toBeNull();
   });
 });

@@ -597,7 +597,7 @@ export const search = query({
       ...(o.orderType !== undefined ? { orderType: o.orderType } : {}),
       paymentMethod: o.paymentMethod,
       paymentStatus: o.paymentStatus,
-      cashierName: nameById.get(o.cashierId) ?? '—',
+      cashierName: nameById.get(o.cashierId) ?? '-',
       lineCount: o.lines.length,
     }));
     return { page, isDone: result.isDone, continueCursor: result.continueCursor };
@@ -627,7 +627,7 @@ export const getById = query({
       }));
     return {
       ...order,
-      cashierName: cashier?.name ?? '—',
+      cashierName: cashier?.name ?? '-',
       payments,
     };
   },

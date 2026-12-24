@@ -40,8 +40,9 @@ function dayBuckets<T extends object>(
   };
 }
 
-function pctDelta(cur: number, prev: number): number {
-  if (prev === 0) return cur > 0 ? 100 : 0;
+/** Null when there is nothing before to compare with. */
+function pctDelta(cur: number, prev: number): number | null {
+  if (prev === 0) return null;
   return ((cur - prev) / prev) * 100;
 }
 
@@ -56,13 +57,13 @@ export const kpis = query({
   returns: v.object({
     revenueIDR: v.number(),
     refundsIDR: v.number(),
-    revenueDeltaPct: v.number(),
+    revenueDeltaPct: v.union(v.number(), v.null()),
     orders: v.number(),
-    ordersDeltaPct: v.number(),
+    ordersDeltaPct: v.union(v.number(), v.null()),
     avgOrderIDR: v.number(),
-    avgOrderDeltaPct: v.number(),
+    avgOrderDeltaPct: v.union(v.number(), v.null()),
     itemsSold: v.number(),
-    itemsSoldDeltaPct: v.number(),
+    itemsSoldDeltaPct: v.union(v.number(), v.null()),
   }),
   handler: async (ctx, { days }) => {
     const { cafeId } = await requireActiveOutlet(ctx);
@@ -77,13 +78,13 @@ export async function computeKpis(
 ): Promise<{
   revenueIDR: number;
   refundsIDR: number;
-  revenueDeltaPct: number;
+  revenueDeltaPct: number | null;
   orders: number;
-  ordersDeltaPct: number;
+  ordersDeltaPct: number | null;
   avgOrderIDR: number;
-  avgOrderDeltaPct: number;
+  avgOrderDeltaPct: number | null;
   itemsSold: number;
-  itemsSoldDeltaPct: number;
+  itemsSoldDeltaPct: number | null;
 }> {
   const tz = await tzFor(ctx, cafeId);
   const now = Date.now();
@@ -229,7 +230,7 @@ export const recentOrders = query({
       let cashier = names.get(o.cashierId);
       if (cashier === undefined) {
         const staff = await ctx.db.get(o.cashierId);
-        cashier = staff?.name ?? '—';
+        cashier = staff?.name ?? '-';
         names.set(o.cashierId, cashier);
       }
       out.push({

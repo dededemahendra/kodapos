@@ -102,7 +102,7 @@ function WastePage() {
         enableSorting: false,
         header: () => <Trans>Catatan</Trans>,
         cell: ({ row }) => (
-          <span className="text-muted-foreground">{row.original.note ?? '—'}</span>
+          <span className="text-muted-foreground">{row.original.note ?? '-'}</span>
         ),
       },
     ],

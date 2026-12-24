@@ -52,7 +52,7 @@ export const listForShift = query({
       .map((r) => ({
         _id: r._id,
         cashierId: r.cashierId,
-        cashierName: nameById.get(r.cashierId) ?? '—',
+        cashierName: nameById.get(r.cashierId) ?? '-',
         type: r.type,
         at: r.at,
       }));

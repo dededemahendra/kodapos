@@ -29,7 +29,7 @@ describe('dashboard', () => {
 
   it('keeps stock quantities short and names visible', () => {
     const stock = read('components/billing-health.tsx');
-    expect(stock).toContain('maximumFractionDigits: 1');
+    expect(stock).toContain('maximumFractionDigits: 2');
     expect(stock).toContain('min-w-0 flex-1 truncate');
   });
 

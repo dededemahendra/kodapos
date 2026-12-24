@@ -146,10 +146,10 @@ function ReservationsPage() {
       },
       {
         id: 'table',
-        meta: { filter: (r) => r.tableName ?? '—' },
+        meta: { filter: (r) => r.tableName ?? '-' },
         enableSorting: false,
         header: () => <Trans>Meja</Trans>,
-        cell: ({ row }) => row.original.tableName ?? '—',
+        cell: ({ row }) => row.original.tableName ?? '-',
       },
       {
         id: 'status',

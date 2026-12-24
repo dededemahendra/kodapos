@@ -224,7 +224,7 @@ function ShiftHistoryPage() {
         const s = row.original;
         return (
           <div className="tabular-nums">
-            {s.countedCashIDR !== null ? formatIDR(s.countedCashIDR) : '—'}
+            {s.countedCashIDR !== null ? formatIDR(s.countedCashIDR) : '-'}
             {/* Offline cash that landed after this shift was counted. Shown so
                 the recomputed expected cash is explainable rather than looking
                 like a number that quietly moved. */}
@@ -249,7 +249,7 @@ function ShiftHistoryPage() {
       header: () => <Trans>Selisih</Trans>,
       cell: ({ row }) => {
         const v = row.original.varianceIDR;
-        if (v === null) return <span className="text-muted-foreground">—</span>;
+        if (v === null) return <span className="text-muted-foreground">-</span>;
         return (
           <span
             className={cn(

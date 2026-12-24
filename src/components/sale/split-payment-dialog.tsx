@@ -333,7 +333,7 @@ export function SplitPaymentDialog({
                                 <Trans>Kembalian</Trans>
                               </span>{' '}
                               <span className="font-semibold tabular-nums">
-                                {row.tendered && changeNum >= 0 ? formatIDR(changeNum) : '—'}
+                                {row.tendered && changeNum >= 0 ? formatIDR(changeNum) : '-'}
                               </span>
                             </span>
                           </div>

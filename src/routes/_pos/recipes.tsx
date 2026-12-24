@@ -107,7 +107,7 @@ function RecipesInner() {
           row.original.hasRecipe ? (
             <span className="tabular-nums">{formatIDR(row.original.costPerCupIDR)}</span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <span className="text-muted-foreground">-</span>
           ),
       },
       {
@@ -124,7 +124,7 @@ function RecipesInner() {
           return m !== null ? (
             <span className="tabular-nums">{m}%</span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <span className="text-muted-foreground">-</span>
           );
         },
       },
@@ -249,9 +249,9 @@ function RecipeFigures({ row }: { row: RecipeRow }) {
     {
       key: 'cost',
       label: <Trans>HPP/cup</Trans>,
-      value: row.hasRecipe ? formatIDR(Math.round(row.costPerCupIDR)) : '—',
+      value: row.hasRecipe ? formatIDR(Math.round(row.costPerCupIDR)) : '-',
     },
-    { key: 'margin', label: <Trans>Margin</Trans>, value: margin === null ? '—' : `${margin}%` },
+    { key: 'margin', label: <Trans>Margin</Trans>, value: margin === null ? '-' : `${margin}%` },
     { key: 'lines', label: <Trans>Bahan</Trans>, value: row.lineCount },
   ];
   return (

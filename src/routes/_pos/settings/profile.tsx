@@ -282,7 +282,7 @@ function SettingsProfile() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="_none">
-                    <Trans>— Pilih —</Trans>
+                    <Trans>Pilih</Trans>
                   </SelectItem>
                   <SelectItem value="cafe">
                     <Trans>Kafe</Trans>

@@ -7,10 +7,10 @@ describe('formatRestockText', () => {
       { name: 'Susu', qty: 4, unit: 'ml' },
       { name: 'Biji kopi', qty: 3, unit: 'g' },
     ]);
-    expect(text).toBe('Daftar Belanja — Kopi Senja\n- Susu: 4 ml\n- Biji kopi: 3 g');
+    expect(text).toBe('Daftar Belanja: Kopi Senja\n- Susu: 4 ml\n- Biji kopi: 3 g');
   });
   it('header only when no lines', () => {
-    expect(formatRestockText('Kopi Senja', [])).toBe('Daftar Belanja — Kopi Senja');
+    expect(formatRestockText('Kopi Senja', [])).toBe('Daftar Belanja: Kopi Senja');
   });
 });
 

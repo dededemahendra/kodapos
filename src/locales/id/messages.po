@@ -17,8 +17,8 @@ msgid " · belum ada PIN"
 msgstr " · belum ada PIN"
 
 #: src/routes/_pos/settings/profile.tsx
-msgid "— Pilih —"
-msgstr "— Pilih —"
+#~ msgid "— Pilih —"
+#~ msgstr "— Pilih —"
 
 #: src/components/menu/item-edit-form.tsx
 #~ msgid "— Pilih kategori —"
@@ -6165,6 +6165,10 @@ msgstr "Pesanan yang diselesaikan selama shift ini akan muncul di sini."
 msgid "Pesanan, meja, dan dapur"
 msgstr "Pesanan, meja, dan dapur"
 
+#: src/routes/_pos/settings/profile.tsx
+msgid "Pilih"
+msgstr "Pilih"
+
 #. placeholder {0}: item.name
 #: src/routes/_pos/menu/labels.tsx
 msgid "Pilih {0}"
@@ -6862,12 +6866,16 @@ msgid "Saldo kartu harus lebih dari 0."
 msgstr "Saldo kartu harus lebih dari 0."
 
 #: src/components/giftcard/gift-card-payment-dialog.tsx
-msgid "Saldo kurang — gunakan Bagi pembayaran."
-msgstr "Saldo kurang — gunakan Bagi pembayaran."
+#~ msgid "Saldo kurang — gunakan Bagi pembayaran."
+#~ msgstr "Saldo kurang — gunakan Bagi pembayaran."
 
 #: src/components/sale/split-payment-dialog.tsx
 msgid "Saldo kurang."
 msgstr "Saldo kurang."
+
+#: src/components/giftcard/gift-card-payment-dialog.tsx
+msgid "Saldo kurang. Gunakan Bagi pembayaran."
+msgstr "Saldo kurang. Gunakan Bagi pembayaran."
 
 #: src/components/customer/customer-detail-sheet.tsx
 msgid "Saldo poin sudah berubah."

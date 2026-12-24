@@ -69,7 +69,7 @@ export function BillingHealth() {
               <li key={item.id} className="flex items-center justify-between px-6 py-2">
                 <span className="min-w-0 flex-1 truncate text-sm">{item.name}</span>
                 <span className="ml-4 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                  {item.currentStockQty.toLocaleString('id-ID', { maximumFractionDigits: 1 })}/
+                  {item.currentStockQty.toLocaleString('id-ID', { maximumFractionDigits: 2 })}/
                   {item.reorderThreshold} {item.unit}
                 </span>
               </li>
