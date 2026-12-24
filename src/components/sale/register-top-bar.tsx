@@ -38,9 +38,11 @@ export function RegisterTopBar() {
       {/* Sits under the bar rather than inside it: every operational screen
           (register, tables, kitchen, incoming orders) shares this chrome, and
           the outage affects all of them. Renders nothing while online. */}
-      <header className="[&_a]:rounded-full [&_button]:rounded-full sticky top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-2 border-b bg-background px-4">
-        <div className="flex items-center gap-2">
-          {cafe?.name && <span className="text-sm font-semibold">{cafe.name}</span>}
+      <header className="[&_a]:rounded-full [&_button]:rounded-full sticky top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-2 border-b bg-background px-2 md:px-4 max-md:[&_a]:px-2 max-md:[&_button]:px-2">
+        <div className="flex min-w-0 items-center gap-1 overflow-x-auto md:gap-2">
+          {cafe?.name && (
+            <span className="hidden text-sm font-semibold sm:inline">{cafe.name}</span>
+          )}
           <Button asChild size="sm" variant={isActive('/tables') ? 'secondary' : 'ghost'}>
             <Link to="/tables">
               <LayoutGrid className="shrink-0" />
@@ -79,7 +81,7 @@ export function RegisterTopBar() {
             </Link>
           </Button>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 md:gap-2">
           {lowStockAlerts && lowStockCount > 0 ? (
             <Button asChild size="sm" variant="ghost" className="text-warning hover:text-warning">
               <Link to="/inventory">
