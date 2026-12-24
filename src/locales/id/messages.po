@@ -9102,6 +9102,10 @@ msgstr "WITA (Makassar)"
 msgid "Ya. kodapos mendukung QRIS statis dan dinamis, plus tunai, split, dan kartu hadiah."
 msgstr "Ya. kodapos mendukung QRIS statis dan dinamis, plus tunai, split, dan kartu hadiah."
 
+#: src/components/latest-change.tsx
+msgid "Yang baru"
+msgstr "Yang baru"
+
 #: src/components/marketing/feature-page.tsx
 msgid "Yang belum"
 msgstr "Yang belum"
