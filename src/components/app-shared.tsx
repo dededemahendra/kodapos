@@ -135,6 +135,7 @@ export const navGroups: SidebarNavGroup[] = [
         title: msg`Laporan`,
         icon: <BarChart3 />,
         requires: 'canViewReports',
+        opensAt: '/reports',
         subItems: [
           { title: msg`Ringkasan`, path: '/reports', icon: <LayoutList /> },
           { title: msg`Penjualan`, path: '/reports/sales', icon: <Receipt /> },
