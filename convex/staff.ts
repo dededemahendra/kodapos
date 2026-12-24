@@ -38,6 +38,11 @@ const cafeStaffDoc = v.object({
   name: v.string(),
   /** Whether a PIN is set. The hash itself stays on the server. */
   hasPin: v.boolean(),
+  /**
+   * Only for screens left open across a release, which ask for a PIN when this
+   * is truthy. Always the same marker. Safe to remove in a later release.
+   */
+  pinHash: v.optional(v.literal('set')),
   role: v.union(v.literal('owner'), v.literal('cashier')),
   archived: v.boolean(),
   createdAt: v.number(),
@@ -72,6 +77,7 @@ export const list = query({
     const visible = rows.map(({ pinHash, hourlyRateIDR, ...rest }) => ({
       ...rest,
       hasPin: pinHash !== undefined,
+      ...(pinHash !== undefined ? { pinHash: 'set' as const } : {}),
       ...(role === 'owner' && hourlyRateIDR !== undefined ? { hourlyRateIDR } : {}),
     }));
     return visible

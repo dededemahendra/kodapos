@@ -54,7 +54,9 @@ describe('PIN hashes', () => {
     const { owner, manager } = await setup();
     for (const who of [owner, manager]) {
       const staff = await who.query(api.staff.list, {});
-      expect(JSON.stringify(staff)).not.toContain('pinHash');
+      // Screens left open across a release still test `pinHash` for truthiness,
+      // so it stays as a fixed marker that carries nothing about the PIN.
+      for (const row of staff) expect(row.pinHash).toBe(row.hasPin ? 'set' : undefined);
       expect(staff.find((s) => s.name === 'Andi')?.hasPin).toBe(true);
     }
   });
