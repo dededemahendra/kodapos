@@ -518,7 +518,7 @@ msgstr "It will be sent when you are online."
 msgid "Akses"
 msgstr "Access"
 
-#: src/components/app-status-bar.tsx
+#: src/components/outlet-switcher.tsx
 msgid "Akses awal"
 msgstr "Early access"
 
@@ -1012,7 +1012,6 @@ msgstr "Bakery"
 msgid "Balik urutan"
 msgstr "Reverse order"
 
-#: src/components/app-status-bar.tsx
 #: src/components/nav-user.tsx
 msgid "Bantuan"
 msgstr "Help"
@@ -5403,6 +5402,7 @@ msgstr "Normal"
 #~ msgstr "Nothing urgent needs your attention."
 
 #: src/components/notifications-menu.tsx
+#: src/components/outlet-switcher.tsx
 #: src/routes/_pos/settings/general.tsx
 msgid "Notifikasi"
 msgstr "Notifications"

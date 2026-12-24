@@ -4,7 +4,7 @@ import { useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import { Search, SquarePen } from 'lucide-react';
 import type { SidebarNavItem } from '~/components/app-shared';
-import { footerNavLinks, navGroups } from '~/components/app-shared';
+import { navGroups } from '~/components/app-shared';
 import { LatestChange } from '~/components/latest-change';
 import { NavGroup } from '~/components/nav-group';
 import { OutletSwitcher } from '~/components/outlet-switcher';
@@ -14,9 +14,6 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
   useSidebar,
 } from '~/components/ui/sidebar';
 import { openCommandPalette } from '~/lib/command-palette-open';
@@ -24,7 +21,7 @@ import { usePermissions } from '~/lib/permissions';
 import { cn } from '~/lib/utils';
 
 export function AppSidebar() {
-  const { i18n, t } = useLingui();
+  const { t } = useLingui();
   const { can, isOwner, isPlatformAdmin, isLoading } = usePermissions();
   const { isMobile, setOpenMobile } = useSidebar();
   const closeMobile = () => {
@@ -87,18 +84,6 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="gap-0 p-0">
         <LatestChange />
-        <SidebarMenu className="p-2 md:hidden">
-          {footerNavLinks.map((item) => (
-            <SidebarMenuItem key={item.path ?? item.title.id}>
-              <SidebarMenuButton asChild className="text-muted-foreground" size="sm">
-                <Link onClick={closeMobile} to={item.path as string}>
-                  {item.icon}
-                  <span>{i18n._(item.title)}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );

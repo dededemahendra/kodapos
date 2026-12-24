@@ -14,7 +14,7 @@ import { cn } from '~/lib/utils';
 
 /**
  * The panel's title row. On desktop it holds only the page name: search lives
- * in the sidebar and the account controls in the status bar under the panel.
+ * and the account controls in the sidebar's workspace menu.
  */
 export function AppHeader() {
   const { t } = useLingui();

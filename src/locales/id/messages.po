@@ -518,7 +518,7 @@ msgstr "Akan dikirim saat online."
 msgid "Akses"
 msgstr "Akses"
 
-#: src/components/app-status-bar.tsx
+#: src/components/outlet-switcher.tsx
 msgid "Akses awal"
 msgstr "Akses awal"
 
@@ -1012,7 +1012,6 @@ msgstr "Bakery"
 msgid "Balik urutan"
 msgstr "Balik urutan"
 
-#: src/components/app-status-bar.tsx
 #: src/components/nav-user.tsx
 msgid "Bantuan"
 msgstr "Bantuan"
@@ -5403,6 +5402,7 @@ msgstr "Normal"
 #~ msgstr "Nothing urgent needs your attention."
 
 #: src/components/notifications-menu.tsx
+#: src/components/outlet-switcher.tsx
 #: src/routes/_pos/settings/general.tsx
 msgid "Notifikasi"
 msgstr "Notifikasi"

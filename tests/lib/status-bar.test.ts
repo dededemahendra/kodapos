@@ -1,18 +1,26 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const read = (path: string) => readFileSync(`src/components/${path}`, 'utf8');
+const read = (path: string) => readFileSync(`src/${path}`, 'utf8');
 
-describe('status strip', () => {
-  it('holds one help menu, with the early-access note inside it', () => {
-    const bar = read('app-status-bar.tsx');
-    expect(bar.match(/<DropdownMenuTrigger/g)).toHaveLength(1);
-    expect(bar.indexOf('Akses awal')).toBeGreaterThan(bar.indexOf('<DropdownMenuContent'));
+describe('workspace menu', () => {
+  it('holds notifications, account and help', () => {
+    const menu = read('components/outlet-switcher.tsx');
+    expect(menu).toContain('<NotificationsPanel');
+    expect(menu).toContain('<AccountMenuItems');
+    expect(menu).toContain('footerNavLinks');
+    expect(menu).toContain('Akses awal');
   });
 
-  it('marks unread notifications with a dot that stays inside the button', () => {
-    const bell = read('notifications-menu.tsx');
-    expect(bell).toContain('absolute right-1.5 top-1.5 size-2 rounded-full bg-destructive');
-    expect(bell).not.toContain("total > 9 ? '9+'");
+  it('replaces the strip under the panel', () => {
+    expect(existsSync('src/components/app-status-bar.tsx')).toBe(false);
+    const layout = read('routes/_pos.tsx');
+    expect(layout).toContain('md:mb-[8px] md:h-[calc(100svh-16px)]');
+    expect(layout).not.toContain('AppStatusBar');
+  });
+
+  it('marks unread notifications with a dot, not a count badge', () => {
+    expect(read('components/outlet-switcher.tsx')).toContain('bg-destructive');
+    expect(read('components/notifications-menu.tsx')).not.toContain("total > 9 ? '9+'");
   });
 });
