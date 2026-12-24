@@ -38,3 +38,12 @@ describe('option chips', () => {
     expect(dialog.match(/size="icon-sm"/g)).toHaveLength(2);
   });
 });
+
+describe('hold order form', () => {
+  it('spaces its fields apart', () => {
+    const dialog = read('components/sale/hold-order-dialog.tsx');
+    expect(dialog).toMatch(
+      /<FieldGroup className="gap-4 compact:gap-\[14px\]">\s*<Field>[\s\S]*<\/Field>\s*<\/FieldGroup>/
+    );
+  });
+});

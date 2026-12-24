@@ -12,7 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
@@ -117,33 +117,35 @@ export function HoldOrderDialog({
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
-          <Field>
-            <FieldLabel htmlFor="hold-label">
-              <Trans>Nama / meja</Trans>
-            </FieldLabel>
-            <Input
-              id="hold-label"
-              value={label}
-              onChange={(e) => setLabel(e.target.value)}
-              maxLength={40}
-              autoFocus
-              placeholder={t`Nama / meja`}
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="hold-table">
-              <Trans>Meja</Trans>
-            </FieldLabel>
-            <SearchSelect
-              id="hold-table"
-              value={tableValue}
-              onValueChange={setTableValue}
-              options={[
-                { value: NO_TABLE, label: t`Tanpa meja` },
-                ...tableOptions.map((tbl) => ({ value: tbl._id, label: tbl.name })),
-              ]}
-            />
-          </Field>
+          <FieldGroup className="gap-4 compact:gap-[14px]">
+            <Field>
+              <FieldLabel htmlFor="hold-label">
+                <Trans>Nama / meja</Trans>
+              </FieldLabel>
+              <Input
+                id="hold-label"
+                value={label}
+                onChange={(e) => setLabel(e.target.value)}
+                maxLength={40}
+                autoFocus
+                placeholder={t`Nama / meja`}
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="hold-table">
+                <Trans>Meja</Trans>
+              </FieldLabel>
+              <SearchSelect
+                id="hold-table"
+                value={tableValue}
+                onValueChange={setTableValue}
+                options={[
+                  { value: NO_TABLE, label: t`Tanpa meja` },
+                  ...tableOptions.map((tbl) => ({ value: tbl._id, label: tbl.name })),
+                ]}
+              />
+            </Field>
+          </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               <Trans>Batal</Trans>
