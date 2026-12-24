@@ -41,7 +41,7 @@ export function MovementHistorySheet({
       recordKey={ingredient?._id ?? null}
       title={
         <>
-          <Trans>Riwayat</Trans> — {ingredient?.name}
+          <Trans>Riwayat</Trans> {ingredient?.name}
         </>
       }
       description={<Trans>Riwayat pergerakan stok untuk bahan ini.</Trans>}
@@ -72,17 +72,17 @@ export function MovementHistorySheet({
           <>
             <table className="w-full">
               <thead>
-                <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                  <th className="py-2">
+                <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <th className="py-2 font-medium">
                     <Trans>Tanggal</Trans>
                   </th>
-                  <th className="py-2">
+                  <th className="py-2 font-medium">
                     <Trans>Tipe</Trans>
                   </th>
-                  <th className="py-2 text-right">
+                  <th className="py-2 text-right font-medium">
                     <Trans>Perubahan</Trans>
                   </th>
-                  <th className="py-2 text-right">
+                  <th className="py-2 text-right font-medium">
                     <Trans>Saldo</Trans>
                   </th>
                 </tr>

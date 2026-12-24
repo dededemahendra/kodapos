@@ -904,7 +904,6 @@ msgstr "ingredient"
 #: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/index.tsx
-#: src/routes/_pos/inventory/purchases.tsx
 #: src/routes/_pos/inventory/waste.tsx
 #: src/routes/_pos/recipes.tsx
 msgid "Bahan"
@@ -1487,7 +1486,6 @@ msgstr "Cost per unit (Rp)"
 
 #: src/components/inventory/purchase-form.tsx
 #: src/components/inventory/purchase-order-form-dialog.tsx
-#: src/routes/_pos/inventory/purchases.tsx
 msgid "Biaya/satuan"
 msgstr "Cost/unit"
 
@@ -6506,7 +6504,6 @@ msgstr "Static QRIS"
 
 #: src/components/inventory/purchase-form.tsx
 #: src/components/inventory/purchase-order-form-dialog.tsx
-#: src/routes/_pos/inventory/purchases.tsx
 msgid "Qty"
 msgstr "Qty"
 
@@ -7433,7 +7430,6 @@ msgstr "Sound on successful sale"
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/offline-receipt-dialog.tsx
 #: src/components/sale/receipt-preview.tsx
-#: src/routes/_pos/inventory/purchases.tsx
 #: src/routes/display.tsx
 msgid "Subtotal"
 msgstr "Subtotal"

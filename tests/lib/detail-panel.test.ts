@@ -97,3 +97,22 @@ describe('the panel surface', () => {
     }
   });
 });
+
+describe('panel headings and tables', () => {
+  it('join a title without a long dash', () => {
+    for (const view of views) {
+      const source = read(view);
+      const title = source.slice(source.indexOf('<DetailPanel'), source.indexOf('</DetailPanel>'));
+      expect(title, view).not.toMatch(/title=\{[\s\S]{0,200}?—/);
+    }
+  });
+
+  it('write column names as words, not capitals', () => {
+    for (const view of views) expect(read(view), view).not.toContain('uppercase text-muted');
+  });
+
+  it('lists a purchase as one line per ingredient', () => {
+    const page = read('routes/_pos/inventory/purchases.tsx');
+    expect(page.slice(page.indexOf('function PurchaseDetailSheet'))).not.toContain('<table');
+  });
+});
