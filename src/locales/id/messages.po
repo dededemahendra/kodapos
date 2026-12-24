@@ -233,10 +233,14 @@ msgstr "{0} poin = {1}."
 msgid "{0} promo aktif"
 msgstr "{0} promo aktif"
 
+#: src/components/forecast/render-driver.tsx
+#~ msgid "{0}% — biasanya sepi di hari {day}"
+#~ msgstr "{0}% — biasanya sepi di hari {day}"
+
 #. placeholder {0}: driver.pct
 #: src/components/forecast/render-driver.tsx
-msgid "{0}% — biasanya sepi di hari {day}"
-msgstr "{0}% — biasanya sepi di hari {day}"
+msgid "{0}%, biasanya sepi di hari {day}"
+msgstr "{0}%, biasanya sepi di hari {day}"
 
 #: src/routes/_pos/menu/labels.tsx
 msgid "{assigned} barcode dibuat."
@@ -340,10 +344,14 @@ msgstr "+ Tambah baris"
 msgid "+{0} lainnya"
 msgstr "+{0} lainnya"
 
+#: src/components/forecast/render-driver.tsx
+#~ msgid "+{0}% — biasanya ramai di hari {day}"
+#~ msgstr "+{0}% — biasanya ramai di hari {day}"
+
 #. placeholder {0}: driver.pct
 #: src/components/forecast/render-driver.tsx
-msgid "+{0}% — biasanya ramai di hari {day}"
-msgstr "+{0}% — biasanya ramai di hari {day}"
+msgid "+{0}%, biasanya ramai di hari {day}"
+msgstr "+{0}%, biasanya ramai di hari {day}"
 
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "= Laba bersih"
@@ -600,6 +608,7 @@ msgstr "Alamat (opsional)"
 
 #: src/components/inventory/stock-adjust-dialog.tsx
 #: src/components/inventory/waste-dialog.tsx
+#: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/waste.tsx
 msgid "Alasan"
@@ -901,7 +910,6 @@ msgstr "bahan"
 #: src/components/inventory/recipe-editor.tsx
 #: src/components/inventory/stock-take-dialog.tsx
 #: src/components/inventory/waste-dialog.tsx
-#: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/index.tsx
 #: src/routes/_pos/inventory/waste.tsx
@@ -1804,6 +1812,7 @@ msgstr "Cari bantuan, mis. QRIS, shift, stok"
 msgid "Cari grup…"
 msgstr "Cari grup…"
 
+#: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/menu/index.tsx
 #: src/routes/_pos/recipes.tsx
 msgid "Cari item…"
@@ -2043,15 +2052,23 @@ msgstr "Coba ubah rentang tanggal di atas."
 #~ msgid "Conversion Rate"
 #~ msgstr "Conversion Rate"
 
-#. placeholder {0}: Math.abs(driver.pct)
 #: src/components/forecast/render-driver.tsx
-msgid "Cuaca — perkiraan naik {0}%"
-msgstr "Cuaca — perkiraan naik {0}%"
+#~ msgid "Cuaca — perkiraan naik {0}%"
+#~ msgstr "Cuaca — perkiraan naik {0}%"
+
+#: src/components/forecast/render-driver.tsx
+#~ msgid "Cuaca — perkiraan turun {0}%"
+#~ msgstr "Cuaca — perkiraan turun {0}%"
 
 #. placeholder {0}: Math.abs(driver.pct)
 #: src/components/forecast/render-driver.tsx
-msgid "Cuaca — perkiraan turun {0}%"
-msgstr "Cuaca — perkiraan turun {0}%"
+msgid "Cuaca: perkiraan naik {0}%"
+msgstr "Cuaca: perkiraan naik {0}%"
+
+#. placeholder {0}: Math.abs(driver.pct)
+#: src/components/forecast/render-driver.tsx
+msgid "Cuaca: perkiraan turun {0}%"
+msgstr "Cuaca: perkiraan turun {0}%"
 
 #: src/components/marketing/why-indonesia.tsx
 msgid "Cukup tablet, HP, atau laptop yang sudah Anda punya."
@@ -3264,10 +3281,14 @@ msgstr "Hubungkan layanan luar."
 msgid "Hubungkan penyedia di halaman Integrasi."
 msgstr "Hubungkan penyedia di halaman Integrasi."
 
+#: src/components/forecast/render-driver.tsx
+#~ msgid "Hujan — perkiraan turun {0}%"
+#~ msgstr "Hujan — perkiraan turun {0}%"
+
 #. placeholder {0}: Math.abs(driver.pct)
 #: src/components/forecast/render-driver.tsx
-msgid "Hujan — perkiraan turun {0}%"
-msgstr "Hujan — perkiraan turun {0}%"
+msgid "Hujan: perkiraan turun {0}%"
+msgstr "Hujan: perkiraan turun {0}%"
 
 #: src/routes/_pos/settings/profile.tsx
 msgid "Identitas"
@@ -3344,6 +3365,7 @@ msgstr "Isi saldo"
 #: src/components/all-outlets/outlets-table.tsx
 #: src/components/menu/category-table.tsx
 #: src/components/shift/shift-order-list.tsx
+#: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/inventory/purchases.tsx
 #: src/routes/_pos/recipes.tsx
 #: src/routes/_pos/reports/margin.tsx
@@ -4014,6 +4036,10 @@ msgstr "Ketersediaan"
 msgid "Ketik 4 karakter terakhir yang tercetak di struk."
 msgstr "Ketik 4 karakter terakhir yang tercetak di struk."
 
+#: src/routes/_pos/forecast.tsx
+msgid "Keyakinan"
+msgstr "Keyakinan"
+
 #: src/routes/_pos/ai.tsx
 #: src/routes/_pos/shifts.tsx
 msgid "Kirim"
@@ -4410,13 +4436,21 @@ msgid "Lewati semua"
 msgstr "Lewati semua"
 
 #: src/components/forecast/render-driver.tsx
-msgid "Libur {label} — perkiraan naik {pct}%"
-msgstr "Libur {label} — perkiraan naik {pct}%"
+#~ msgid "Libur {label} — perkiraan naik {pct}%"
+#~ msgstr "Libur {label} — perkiraan naik {pct}%"
+
+#: src/components/forecast/render-driver.tsx
+#~ msgid "Libur {label} — perkiraan turun {0}%"
+#~ msgstr "Libur {label} — perkiraan turun {0}%"
+
+#: src/components/forecast/render-driver.tsx
+msgid "Libur {label}: perkiraan naik {pct}%"
+msgstr "Libur {label}: perkiraan naik {pct}%"
 
 #. placeholder {0}: Math.abs(pct)
 #: src/components/forecast/render-driver.tsx
-msgid "Libur {label} — perkiraan turun {0}%"
-msgstr "Libur {label} — perkiraan turun {0}%"
+msgid "Libur {label}: perkiraan turun {0}%"
+msgstr "Libur {label}: perkiraan turun {0}%"
 
 #: src/components/marketing/cta-band.tsx
 #: src/components/marketing/hero.tsx
@@ -5851,6 +5885,10 @@ msgstr "Perbarui lokasi cuaca"
 msgid "Peringatan stok rendah"
 msgstr "Peringatan stok rendah"
 
+#: src/routes/_pos/forecast.tsx
+msgid "Perkiraan"
+msgstr "Perkiraan"
+
 #: src/components/inventory/waste-dialog.tsx
 msgid "Perkiraan kerugian:"
 msgstr "Perkiraan kerugian:"
@@ -6827,8 +6865,8 @@ msgid "Sandi baru"
 msgstr "Sandi baru"
 
 #: src/routes/_pos/forecast.tsx
-msgid "Saran"
-msgstr "Saran"
+#~ msgid "Saran"
+#~ msgstr "Saran"
 
 #: src/components/ai-restock-advice.tsx
 msgid "Saran Restock AI"
@@ -6838,13 +6876,17 @@ msgstr "Saran Restock AI"
 msgid "Saran stok otomatis"
 msgstr "Saran stok otomatis"
 
+#. placeholder {0}: line.name
+#: src/routes/_pos/forecast.tsx
+msgid "Saran untuk {0}"
+msgstr "Saran untuk {0}"
+
 #: src/components/marketing/hero.tsx
 msgid "Satu aplikasi untuk kasir, stok, dan laporan. Jual lebih cepat, jaga margin, dan ambil keputusan dengan bantuan AI."
 msgstr "Satu aplikasi untuk kasir, stok, dan laporan. Jual lebih cepat, jaga margin, dan ambil keputusan dengan bantuan AI."
 
 #: src/components/import/csv-import-dialog.tsx
 #: src/components/inventory/ingredient-form.tsx
-#: src/routes/_pos/forecast.tsx
 msgid "Satuan"
 msgstr "Satuan"
 
@@ -8232,6 +8274,7 @@ msgstr "Tidak ada yang cocok dengan filter ini."
 
 #: src/components/settings/settings-modal.tsx
 #: src/components/ui/search-select.tsx
+#: src/routes/_pos/forecast.tsx
 msgid "Tidak ada yang cocok."
 msgstr "Tidak ada yang cocok."
 
