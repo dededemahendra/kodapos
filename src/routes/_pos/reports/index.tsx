@@ -12,7 +12,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { StatCardsSkeleton } from '~/components/ui/loading-skeletons';
 import { formatIDR } from '~/lib/money';
 
 export const Route = createFileRoute('/_pos/reports/')({
@@ -22,10 +21,7 @@ export const Route = createFileRoute('/_pos/reports/')({
 function OverviewReport() {
   const { range } = useReportRange();
   const data = useQuery(api.reports.overview, { range });
-  if (data === undefined) {
-    return <StatCardsSkeleton count={4} />;
-  }
-  if (data.orders === 0) {
+  if (data?.orders === 0) {
     return (
       <Empty>
         <EmptyHeader>
@@ -45,10 +41,18 @@ function OverviewReport() {
   return (
     <ReportStats
       items={[
-        { key: 'revenue', label: <Trans>Pendapatan</Trans>, value: formatIDR(data.revenueIDR) },
-        { key: 'orders', label: <Trans>Transaksi</Trans>, value: data.orders },
-        { key: 'aov', label: <Trans>Rata-rata/transaksi</Trans>, value: formatIDR(data.aovIDR) },
-        { key: 'items', label: <Trans>Item terjual</Trans>, value: data.itemsSold },
+        {
+          key: 'revenue',
+          label: <Trans>Pendapatan</Trans>,
+          value: data && formatIDR(data.revenueIDR),
+        },
+        { key: 'orders', label: <Trans>Transaksi</Trans>, value: data?.orders },
+        {
+          key: 'aov',
+          label: <Trans>Rata-rata/transaksi</Trans>,
+          value: data && formatIDR(data.aovIDR),
+        },
+        { key: 'items', label: <Trans>Item terjual</Trans>, value: data?.itemsSold },
       ]}
     />
   );

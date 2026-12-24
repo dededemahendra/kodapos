@@ -24,7 +24,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -198,19 +197,21 @@ function ExpensesReport() {
           {
             key: 'total',
             label: <Trans>Total</Trans>,
-            value: data ? formatIDR(data.totalIDR) : '-',
+            value: data && formatIDR(data.totalIDR),
           },
-          ...(data?.byCategory ?? []).map((c) => ({
+          // Every category holds a box while loading, so the table does not jump.
+          ...(
+            data?.byCategory ??
+            EXPENSE_CATEGORY_OPTIONS.map((o) => ({ category: o.value, amountIDR: undefined }))
+          ).map((c) => ({
             key: c.category,
             label: catLabel(c.category),
-            value: formatIDR(c.amountIDR),
+            value: c.amountIDR === undefined ? undefined : formatIDR(c.amountIDR),
           })),
         ]}
       />
 
-      {data === undefined ? (
-        <ListSkeleton rows={6} />
-      ) : data.rows.length === 0 ? (
+      {data?.rows.length === 0 ? (
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -227,7 +228,7 @@ function ExpensesReport() {
       ) : (
         <DataTable
           columns={columns}
-          data={data.rows}
+          data={data?.rows}
           emptyState={null}
           initialSort={[{ id: 'at', desc: true }]}
         />

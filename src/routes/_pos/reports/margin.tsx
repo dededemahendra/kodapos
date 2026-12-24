@@ -17,7 +17,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -154,24 +153,22 @@ function MarginReport() {
           {
             key: 'revenue',
             label: <Trans>Pendapatan</Trans>,
-            value: data ? formatIDR(data.totalRevenueIDR) : '-',
+            value: data && formatIDR(data.totalRevenueIDR),
           },
           {
             key: 'cost',
             label: <Trans>Biaya</Trans>,
-            value: data ? formatIDR(data.totalCogsIDR) : '-',
+            value: data && formatIDR(data.totalCogsIDR),
           },
           {
             key: 'margin',
             label: <Trans>Margin</Trans>,
-            value: data ? formatIDR(data.totalMarginIDR) : '-',
+            value: data && formatIDR(data.totalMarginIDR),
           },
         ]}
       />
 
-      {data === undefined ? (
-        <ListSkeleton rows={6} />
-      ) : data.items.length === 0 ? (
+      {data?.items.length === 0 ? (
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -188,7 +185,7 @@ function MarginReport() {
       ) : (
         <DataTable
           columns={columns}
-          data={data.items}
+          data={data?.items}
           emptyState={null}
           initialSort={[{ id: 'marginIDR', desc: true }]}
         />

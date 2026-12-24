@@ -5,7 +5,12 @@ import { api } from 'convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { FileSpreadsheet } from 'lucide-react';
 import { type ReactNode, useMemo } from 'react';
-import { ExportButtons, ReportActions, ReportStats } from '~/components/reports/report-ui';
+import {
+  AmountRowsSkeleton,
+  ExportButtons,
+  ReportActions,
+  ReportStats,
+} from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
 import { SettingsSection } from '~/components/settings/primitives';
 import { Badge } from '~/components/ui/badge';
@@ -18,7 +23,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton, SummaryRowsSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -320,14 +324,25 @@ function AccountingExport() {
           </SettingsSection>
         </>
       ) : (
-        <div className="rounded-[10px] border bg-card p-4">
-          <SummaryRowsSkeleton rows={6} />
-        </div>
+        <>
+          <ReportStats
+            threeUp
+            items={[
+              { key: 'in', label: <Trans>Arus Masuk</Trans>, value: undefined },
+              { key: 'out', label: <Trans>Arus Keluar</Trans>, value: undefined },
+              { key: 'net', label: <Trans>Bersih</Trans>, value: undefined },
+              { key: 'count', label: <Trans>Transaksi</Trans>, value: undefined },
+              { key: 'average', label: <Trans>Rata-rata penjualan</Trans>, value: undefined },
+              { key: 'margin', label: <Trans>Margin bersih</Trans>, value: undefined },
+            ]}
+          />
+          <SettingsSection title={<Trans>Rincian</Trans>}>
+            <AmountRowsSkeleton rows={5} />
+          </SettingsSection>
+        </>
       )}
 
-      {data === undefined ? (
-        <ListSkeleton rows={6} />
-      ) : data.entries.length === 0 ? (
+      {data?.entries.length === 0 ? (
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -342,7 +357,7 @@ function AccountingExport() {
           </EmptyHeader>
         </Empty>
       ) : (
-        <DataTable columns={columns} data={reversed} emptyState={null} />
+        <DataTable columns={columns} data={data && reversed} emptyState={null} />
       )}
     </div>
   );

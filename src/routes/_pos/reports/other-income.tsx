@@ -19,7 +19,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -161,14 +160,12 @@ function OtherIncomeReport() {
           {
             key: 'total',
             label: <Trans>Total</Trans>,
-            value: data ? formatIDR(data.totalIDR) : '-',
+            value: data && formatIDR(data.totalIDR),
           },
         ]}
       />
 
-      {data === undefined ? (
-        <ListSkeleton rows={6} />
-      ) : data.rows.length === 0 ? (
+      {data?.rows.length === 0 ? (
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -185,7 +182,7 @@ function OtherIncomeReport() {
       ) : (
         <DataTable
           columns={columns}
-          data={data.rows}
+          data={data?.rows}
           emptyState={null}
           initialSort={[{ id: 'at', desc: true }]}
         />

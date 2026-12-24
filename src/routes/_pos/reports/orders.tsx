@@ -5,6 +5,7 @@ import type { Id } from 'convex/_generated/dataModel';
 import { usePaginatedQuery, useQuery } from 'convex/react';
 import { Receipt, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { DetailRowsSkeleton } from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
 import { ORDER_TYPE_OPTIONS } from '~/components/sale/order-types';
 import { ReceiptPreview } from '~/components/sale/receipt-preview';
@@ -196,6 +197,8 @@ function OrdersReport() {
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
+      ) : pageStatus === 'LoadingFirstPage' && code === null ? (
+        <DetailRowsSkeleton rows={8} className="rounded-[10px] border bg-card px-4" />
       ) : pageStatus === 'LoadingFirstPage' || (autoLoading && !gaveUp) ? (
         <div className="flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground">
           <Spinner />

@@ -23,7 +23,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { Skeleton } from '~/components/ui/skeleton';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
@@ -63,17 +62,8 @@ function SalesReport() {
     revenueIDR: { label: t`Pendapatan`, color: 'var(--chart-1)' },
   } satisfies ChartConfig;
 
-  if (data === undefined) {
-    return (
-      <div className="space-y-4">
-        <Skeleton className="h-60 w-full rounded-lg" />
-        <ListSkeleton rows={6} />
-      </div>
-    );
-  }
-
-  const hasSales = data.days.some((d) => d.orders > 0);
-  if (!hasSales) {
+  const hasSales = data?.days.some((d) => d.orders > 0);
+  if (data && !hasSales) {
     return (
       <Empty>
         <EmptyHeader>
@@ -122,32 +112,38 @@ function SalesReport() {
   return (
     <div className="space-y-4">
       <ReportActions>
-        <ExportButtons onCSV={onDownload} onPDF={onDownloadPDF} />
+        <ExportButtons onCSV={onDownload} onPDF={onDownloadPDF} disabled={!data} />
       </ReportActions>
       <div className="rounded-[10px] border bg-card p-4">
-        <ChartContainer config={chartConfig} className="aspect-auto h-60 w-full">
-          <BarChart accessibilityLayer data={data.days}>
-            <CartesianGrid vertical={false} />
-            <XAxis
-              dataKey="day"
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              tickFormatter={(value) => String(value).slice(5)}
-            />
-            <ChartTooltip
-              content={
-                <ChartTooltipContent formatter={(value) => formatIDR(Math.round(Number(value)))} />
-              }
-              cursor={false}
-            />
-            <Bar dataKey="revenueIDR" fill="var(--color-revenueIDR)" radius={4} />
-          </BarChart>
-        </ChartContainer>
+        {data ? (
+          <ChartContainer config={chartConfig} className="aspect-auto h-60 w-full">
+            <BarChart accessibilityLayer data={data.days}>
+              <CartesianGrid vertical={false} />
+              <XAxis
+                dataKey="day"
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                tickFormatter={(value) => String(value).slice(5)}
+              />
+              <ChartTooltip
+                content={
+                  <ChartTooltipContent
+                    formatter={(value) => formatIDR(Math.round(Number(value)))}
+                  />
+                }
+                cursor={false}
+              />
+              <Bar dataKey="revenueIDR" fill="var(--color-revenueIDR)" radius={4} />
+            </BarChart>
+          </ChartContainer>
+        ) : (
+          <Skeleton className="h-60 w-full" />
+        )}
       </div>
       <DataTable
         columns={columns}
-        data={data.days}
+        data={data?.days}
         emptyState={null}
         initialSort={[{ id: 'day', desc: false }]}
       />

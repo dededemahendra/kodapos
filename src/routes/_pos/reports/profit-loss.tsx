@@ -7,7 +7,7 @@ import {
   EXPENSE_CATEGORY_OPTIONS,
   type ExpenseCategory,
 } from '~/components/expenses/expense-categories';
-import { ExportButtons, ReportActions } from '~/components/reports/report-ui';
+import { AmountRowsSkeleton, ExportButtons, ReportActions } from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
 import { SettingsSection } from '~/components/settings/primitives';
 import { Badge } from '~/components/ui/badge';
@@ -19,7 +19,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { SummaryRowsSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -118,9 +117,9 @@ function ProfitLossReport() {
       </ReportActions>
 
       {data === undefined ? (
-        <div className="rounded-[10px] border bg-card p-4">
-          <SummaryRowsSkeleton rows={6} />
-        </div>
+        <SettingsSection title={<Trans>Ringkasan laba rugi</Trans>}>
+          <AmountRowsSkeleton rows={8} />
+        </SettingsSection>
       ) : data.revenueIDR === 0 &&
         data.refundsIDR === 0 &&
         data.expensesIDR === 0 &&

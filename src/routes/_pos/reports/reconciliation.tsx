@@ -5,11 +5,11 @@ import type { Id } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
 import { TriangleAlert } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { DetailRowsSkeleton } from '~/components/reports/report-ui';
 import { ReceiptPreview } from '~/components/sale/receipt-preview';
 import { SettingsSection } from '~/components/settings/primitives';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { formatIDR } from '~/lib/money';
 import { partitionQueued } from '~/lib/offline/queued-sales';
 import { offlineReceiptNumber } from '~/lib/offline/receipt-number';
@@ -107,7 +107,7 @@ function ReconciliationReport() {
         ) : null}
 
         {!outbox.loaded ? (
-          <ListSkeleton rows={2} />
+          <DetailRowsSkeleton rows={2} />
         ) : deadLettered.length === 0 ? (
           <p className="py-3 text-muted-foreground">
             <Trans>Tidak ada penjualan yang gagal terkirim di perangkat ini.</Trans>
@@ -166,7 +166,7 @@ function ReconciliationReport() {
         }
       >
         {rows === undefined ? (
-          <ListSkeleton rows={3} />
+          <DetailRowsSkeleton rows={3} />
         ) : rows.length === 0 ? (
           <p className="py-3 text-muted-foreground">
             <Trans>Tidak ada selisih yang perlu ditinjau.</Trans>{' '}

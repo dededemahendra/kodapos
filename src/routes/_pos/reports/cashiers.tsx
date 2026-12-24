@@ -16,7 +16,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -51,11 +50,7 @@ function CashiersReport() {
     []
   );
 
-  if (data === undefined) {
-    return <ListSkeleton rows={6} />;
-  }
-
-  if (data.rows.length === 0) {
+  if (data?.rows.length === 0) {
     return (
       <Empty>
         <EmptyHeader>
@@ -107,11 +102,11 @@ function CashiersReport() {
   return (
     <div className="space-y-4">
       <ReportActions>
-        <ExportButtons onCSV={onDownload} onPDF={onDownloadPDF} />
+        <ExportButtons onCSV={onDownload} onPDF={onDownloadPDF} disabled={!data} />
       </ReportActions>
       <DataTable
         columns={columns}
-        data={data.rows}
+        data={data?.rows}
         emptyState={null}
         initialSort={[{ id: 'revenueIDR', desc: true }]}
       />
