@@ -235,6 +235,7 @@ function AccountingExport() {
     }
   }
 
+  const saleCount = data?.entries.filter((e) => e.type === 'sale').length ?? 0;
   const reversed = useMemo(() => (data ? [...data.entries].reverse() : []), [data]);
 
   return (
@@ -251,6 +252,7 @@ function AccountingExport() {
       {data ? (
         <>
           <ReportStats
+            threeUp
             items={[
               {
                 key: 'in',
@@ -266,6 +268,20 @@ function AccountingExport() {
                 key: 'net',
                 label: <Trans>Bersih</Trans>,
                 value: formatIDR(data.summary.netIDR),
+                negative: data.summary.netIDR < 0,
+              },
+              { key: 'count', label: <Trans>Transaksi</Trans>, value: data.entries.length },
+              {
+                key: 'average',
+                label: <Trans>Rata-rata penjualan</Trans>,
+                value: saleCount ? formatIDR(Math.round(data.summary.salesIDR / saleCount)) : '-',
+              },
+              {
+                key: 'margin',
+                label: <Trans>Margin bersih</Trans>,
+                value: data.summary.inflowIDR
+                  ? `${Math.round((data.summary.netIDR / data.summary.inflowIDR) * 100)}%`
+                  : '-',
                 negative: data.summary.netIDR < 0,
               },
             ]}

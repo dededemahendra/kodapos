@@ -4585,6 +4585,10 @@ msgstr "Margin (Rp)"
 msgid "Margin %"
 msgstr "Margin %"
 
+#: src/routes/_pos/reports/export.tsx
+msgid "Margin bersih"
+msgstr "Margin bersih"
+
 #: src/routes/_pos/reports/margin.tsx
 msgid "Margin memakai biaya bahan terkini."
 msgstr "Margin memakai biaya bahan terkini."
@@ -6570,6 +6574,10 @@ msgstr "Rabu"
 msgid "Rata-rata"
 msgstr "Rata-rata"
 
+#: src/routes/_pos/reports/export.tsx
+msgid "Rata-rata penjualan"
+msgstr "Rata-rata penjualan"
+
 #: src/components/stats.tsx
 #: src/routes/_pos/all-outlets.tsx
 msgid "Rata-rata transaksi"
@@ -8506,6 +8514,7 @@ msgstr "Total tagihan"
 #: src/components/stats.tsx
 #: src/routes/_pos/all-outlets.tsx
 #: src/routes/_pos/reports/cashiers.tsx
+#: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/reports/index.tsx
 #: src/routes/_pos/reports/payments.tsx
 #: src/routes/_pos/reports/sales.tsx

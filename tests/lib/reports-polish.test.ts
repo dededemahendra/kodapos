@@ -86,3 +86,11 @@ describe('report dates', () => {
     expect(reports.match(/to: path/g)).toHaveLength(2);
   });
 });
+
+describe('ledger metrics', () => {
+  it('adds how many entries, the average sale and the net margin, three to a row', () => {
+    const page = read('export.tsx');
+    for (const key of ['count', 'average', 'margin']) expect(page).toContain(`key: '${key}'`);
+    expect(page).toContain('<ReportStats\n            threeUp');
+  });
+});

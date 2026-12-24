@@ -37,11 +37,19 @@ export function ExportButtons({
 /** A row of headline figures, one box each, sharing the full width. */
 export function ReportStats({
   items,
+  threeUp = false,
 }: {
+  /** Three to a row, for a set that would otherwise wrap unevenly. */
+  threeUp?: boolean;
   items: { key: string; label: ReactNode; value: ReactNode; negative?: boolean }[];
 }) {
   return (
-    <dl className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
+    <dl
+      className={cn(
+        'grid gap-3',
+        threeUp ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-[repeat(auto-fit,minmax(180px,1fr))]'
+      )}
+    >
       {items.map((item) => (
         <div key={item.key} className="rounded-[10px] border bg-card px-4 py-3">
           <dt className="text-xs text-muted-foreground">{item.label}</dt>
