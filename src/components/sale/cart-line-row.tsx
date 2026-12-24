@@ -41,10 +41,11 @@ export function CartLineRow({
         <div className="flex items-center gap-1">
           <Button
             type="button"
-            size="sm"
+            size="icon-sm"
             variant="outline"
             onClick={onDecrement}
             aria-label={t`Kurangi jumlah`}
+            className="rounded-full"
           >
             −
           </Button>
@@ -53,21 +54,22 @@ export function CartLineRow({
           </span>
           <Button
             type="button"
-            size="sm"
+            size="icon-sm"
             variant="outline"
             onClick={onIncrement}
             aria-label={t`Tambah jumlah`}
+            className="rounded-full"
             disabled={line.qty >= 99}
           >
             +
           </Button>
           <Button
             type="button"
-            size="sm"
+            size="icon-sm"
             variant="ghost"
             onClick={onRemove}
             aria-label={t`Hapus baris`}
-            className="text-muted-foreground hover:text-red-600"
+            className="rounded-full text-muted-foreground hover:text-destructive"
           >
             ×
           </Button>

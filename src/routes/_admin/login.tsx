@@ -1,14 +1,15 @@
 import { useAuthActions } from '@convex-dev/auth/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { type FormEvent, useState } from 'react';
-import { AuthCard } from '~/components/auth/auth-card';
+import { type FormEvent, useEffect, useState } from 'react';
+import { AuthCard, authButtonClass, authFieldClass } from '~/components/auth/auth-card';
 import { OtpInput } from '~/components/auth/otp-input';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
 import { validateEmail } from '~/lib/auth-validation';
+import { useErrorToast } from '~/lib/form-errors';
 import { privatePage } from '~/lib/seo';
 
 export const Route = createFileRoute('/_admin/login')({
@@ -24,6 +25,10 @@ function OperatorLogin() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const showError = useErrorToast();
+  useEffect(() => {
+    showError(error);
+  }, [error, showError]);
 
   async function onSend(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,19 +66,25 @@ function OperatorLogin() {
     <AuthCard title={<Trans>Masuk operator</Trans>}>
       {!sent ? (
         <form onSubmit={onSend}>
-          <FieldGroup>
+          <FieldGroup className="gap-4">
             <Field>
-              <FieldLabel htmlFor="email">Email</FieldLabel>
+              <FieldLabel htmlFor="email" className="sr-only">
+                Email
+              </FieldLabel>
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={t`nama@email.com`}
+                placeholder={t`Masukkan email Anda`}
+                className={authFieldClass}
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
-            <Button type="submit" className="w-full" disabled={submitting || email.length === 0}>
+            <Button
+              type="submit"
+              className={authButtonClass}
+              disabled={submitting || email.length === 0}
+            >
               {submitting && <Spinner data-icon="inline-start" />}
               <Trans>Kirim kode</Trans>
             </Button>

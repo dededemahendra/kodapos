@@ -5,14 +5,8 @@ import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
+import { DetailPanel } from '~/components/ui/detail-panel';
 import { Input } from '~/components/ui/input';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from '~/components/ui/sheet';
 import { Spinner } from '~/components/ui/spinner';
 import { StatusBadge } from '~/components/ui/status-badge';
 import type { StatusBadgeVariant } from '~/components/ui/status-badge-variant';
@@ -110,7 +104,7 @@ export function PurchaseOrderDetail({
     setSubmitting(true);
     try {
       await receive({ id, lines: receiveRows });
-      toast.success(t`Barang diterima.`);
+      toast.success(t`Barang diterima.`, { description: t`Stok sudah bertambah.` });
       // Keep the sheet open; the get/list queries refetch live so the user
       // sees the updated received/sisa values.
     } catch (err) {
@@ -125,7 +119,9 @@ export function PurchaseOrderDetail({
     if (!id) return;
     try {
       await cancel({ id });
-      toast.success(t`Pesanan beli dibatalkan.`);
+      toast.success(t`Pesanan beli dibatalkan.`, {
+        description: t`Sisa pesanan tidak akan diterima.`,
+      });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal membatalkan pesanan beli.`;
@@ -186,115 +182,112 @@ export function PurchaseOrderDetail({
     : 0;
 
   return (
-    <Sheet open={id !== null} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-md">
-        <SheetHeader>
-          <SheetTitle>{detail?.supplierName ?? <Trans>Tanpa pemasok</Trans>}</SheetTitle>
-          <SheetDescription className="sr-only">
-            <Trans>Detail pesanan beli dan penerimaan barang.</Trans>
-          </SheetDescription>
-        </SheetHeader>
-
-        <div className="mt-4 text-sm">
-          {detail === undefined ? (
-            <div className="flex justify-center py-8">
-              <Spinner className="size-6" />
+    <DetailPanel
+      open={id !== null}
+      onOpenChange={onOpenChange}
+      recordKey={id}
+      title={detail?.supplierName ?? <Trans>Tanpa pemasok</Trans>}
+      description={<Trans>Detail pesanan beli dan penerimaan barang.</Trans>}
+    >
+      <div className="mt-4 text-sm">
+        {detail === undefined ? (
+          <div className="flex justify-center py-8">
+            <Spinner className="size-6" />
+          </div>
+        ) : detail === null ? (
+          <p className="text-muted-foreground">
+            <Trans>Pesanan beli tidak ditemukan.</Trans>
+          </p>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center gap-3">
+              <StatusCell status={detail.status} />
+              <span className="text-muted-foreground tabular-nums">
+                <Trans>Dipesan</Trans> {formatIDR(orderedTotal)}
+              </span>
+              <span className="text-muted-foreground tabular-nums">
+                <Trans>Diterima</Trans> {formatIDR(receivedTotal)}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="ml-auto"
+                onClick={exportPDF}
+              >
+                <Trans>Unduh PDF</Trans>
+              </Button>
             </div>
-          ) : detail === null ? (
-            <p className="text-muted-foreground">
-              <Trans>Pesanan beli tidak ditemukan.</Trans>
-            </p>
-          ) : (
-            <>
-              <div className="flex flex-wrap items-center gap-3">
-                <StatusCell status={detail.status} />
-                <span className="text-muted-foreground tabular-nums">
-                  <Trans>Dipesan</Trans> {formatIDR(orderedTotal)}
-                </span>
-                <span className="text-muted-foreground tabular-nums">
-                  <Trans>Diterima</Trans> {formatIDR(receivedTotal)}
-                </span>
+
+            {detail.note ? <p className="mt-3 text-muted-foreground">{detail.note}</p> : null}
+
+            <div className="mt-4 space-y-3">
+              {detail.lines.map((line) => (
+                <div key={line.ingredientId} className="rounded-md border border-border p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-medium">{line.ingredientName}</span>
+                    <span className="text-muted-foreground tabular-nums">
+                      {formatIDR(Math.round(line.unitCostIDR))}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs text-muted-foreground tabular-nums">
+                    <Trans>Dipesan</Trans> {line.orderedQty} {line.unit} · <Trans>Diterima</Trans>{' '}
+                    {line.receivedQty} · <Trans>Sisa</Trans> {line.remainingQty}
+                  </div>
+                  {editable && line.remainingQty > 0 ? (
+                    <div className="mt-2 flex items-center gap-2">
+                      <Input
+                        type="number"
+                        min="0"
+                        max={line.remainingQty}
+                        step="1"
+                        className="w-24"
+                        aria-label={t`Terima ${line.ingredientName}`}
+                        value={drafts[line.ingredientId] ?? ''}
+                        onChange={(e) =>
+                          setDraft(line.ingredientId, e.target.value, line.remainingQty)
+                        }
+                      />
+                      <span className="text-xs text-muted-foreground">{line.unit}</span>
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+
+            {editable ? (
+              <div className="mt-4 flex items-center justify-between gap-2">
+                <Button type="button" variant="ghost" onClick={() => setConfirmCancel(true)}>
+                  <Trans>Batalkan PO</Trans>
+                </Button>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
-                  className="ml-auto"
-                  onClick={exportPDF}
+                  disabled={submitting || receiveRows.length === 0}
+                  onClick={onReceive}
                 >
-                  <Trans>Unduh PDF</Trans>
+                  {submitting && <Spinner data-icon="inline-start" />}
+                  <Trans>Terima</Trans>
                 </Button>
               </div>
+            ) : null}
+          </>
+        )}
+      </div>
 
-              {detail.note ? <p className="mt-3 text-muted-foreground">{detail.note}</p> : null}
-
-              <div className="mt-4 space-y-3">
-                {detail.lines.map((line) => (
-                  <div key={line.ingredientId} className="rounded-md border border-border p-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="font-medium">{line.ingredientName}</span>
-                      <span className="text-muted-foreground tabular-nums">
-                        {formatIDR(Math.round(line.unitCostIDR))}
-                      </span>
-                    </div>
-                    <div className="mt-1 text-xs text-muted-foreground tabular-nums">
-                      <Trans>Dipesan</Trans> {line.orderedQty} {line.unit} · <Trans>Diterima</Trans>{' '}
-                      {line.receivedQty} · <Trans>Sisa</Trans> {line.remainingQty}
-                    </div>
-                    {editable && line.remainingQty > 0 ? (
-                      <div className="mt-2 flex items-center gap-2">
-                        <Input
-                          type="number"
-                          min="0"
-                          max={line.remainingQty}
-                          step="1"
-                          className="w-24"
-                          aria-label={t`Terima ${line.ingredientName}`}
-                          value={drafts[line.ingredientId] ?? ''}
-                          onChange={(e) =>
-                            setDraft(line.ingredientId, e.target.value, line.remainingQty)
-                          }
-                        />
-                        <span className="text-xs text-muted-foreground">{line.unit}</span>
-                      </div>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-
-              {editable ? (
-                <div className="mt-4 flex items-center justify-between gap-2">
-                  <Button type="button" variant="ghost" onClick={() => setConfirmCancel(true)}>
-                    <Trans>Batalkan PO</Trans>
-                  </Button>
-                  <Button
-                    type="button"
-                    disabled={submitting || receiveRows.length === 0}
-                    onClick={onReceive}
-                  >
-                    {submitting && <Spinner data-icon="inline-start" />}
-                    <Trans>Terima</Trans>
-                  </Button>
-                </div>
-              ) : null}
-            </>
-          )}
-        </div>
-
-        <ConfirmDialog
-          open={confirmCancel}
-          onOpenChange={setConfirmCancel}
-          title={<Trans>Batalkan PO?</Trans>}
-          description={
-            <Trans>
-              Barang yang sudah diterima tetap berada di stok. Pesanan tidak bisa menerima barang
-              lagi setelah dibatalkan.
-            </Trans>
-          }
-          confirmLabel={<Trans>Batalkan PO</Trans>}
-          destructive
-          onConfirm={onCancel}
-        />
-      </SheetContent>
-    </Sheet>
+      <ConfirmDialog
+        open={confirmCancel}
+        onOpenChange={setConfirmCancel}
+        title={<Trans>Batalkan PO?</Trans>}
+        description={
+          <Trans>
+            Barang yang sudah diterima tetap berada di stok. Pesanan tidak bisa menerima barang lagi
+            setelah dibatalkan.
+          </Trans>
+        }
+        confirmLabel={<Trans>Batalkan PO</Trans>}
+        destructive
+        onConfirm={onCancel}
+      />
+    </DetailPanel>
   );
 }

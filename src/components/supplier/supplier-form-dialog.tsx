@@ -7,13 +7,15 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 export function SupplierFormDialog({
@@ -32,7 +34,7 @@ export function SupplierFormDialog({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -50,16 +52,15 @@ export function SupplierFormDialog({
     try {
       if (isEdit && supplier) {
         await update({ id: supplier._id, name, phone });
-        toast.success(t`Pemasok diperbarui.`);
+        toast.success(t`Pemasok diperbarui.`, { description: t`Bisa dipilih saat membuat PO.` });
       } else {
         await create({ name, phone });
-        toast.success(t`Pemasok ditambahkan.`);
+        toast.success(t`Pemasok ditambahkan.`, { description: t`Bisa dipilih saat membuat PO.` });
       }
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan pemasok.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -72,6 +73,9 @@ export function SupplierFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah pemasok</Trans> : <Trans>Tambah pemasok</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Tempat Anda membeli bahan.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -100,7 +104,6 @@ export function SupplierFormDialog({
                 required
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

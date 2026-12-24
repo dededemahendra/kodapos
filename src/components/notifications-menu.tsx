@@ -43,14 +43,10 @@ const orderKey = (id: string) => `so:${id}`;
 const lowKey = (id: string, qty: number) => `ls:${id}:${qty}`;
 
 /**
- * Notification center in the header. Aggregates the live operational signals the
- * app already computes (incoming self-orders, low ingredient stock) into rich,
- * per-item rows that link to where they're resolved and can be dismissed
- * individually or all at once. Dismissals persist per-device.
+ * The live operational signals the app already computes (incoming self-orders,
+ * low ingredient stock). Dismissals persist per-device.
  */
-export function NotificationsMenu() {
-  const { t } = useLingui();
-  const [open, setOpen] = useState(false);
+export function useNotifications() {
   const [dismissed, setDismissed] = useState<Set<string>>(() => loadDismissed());
 
   const [lowStockAlerts] = useBoolPreference('lowStockAlerts', true);
@@ -82,89 +78,120 @@ export function NotificationsMenu() {
     );
   }
 
+  return { orders, lowItems, moreLowStock, total, dismiss, clearAll };
+}
+
+/** Per-item rows that link to where they're resolved and can be dismissed. */
+export function NotificationsPanel({
+  data,
+  onNavigate,
+}: {
+  data: ReturnType<typeof useNotifications>;
+  onNavigate: () => void;
+}) {
+  const { t } = useLingui();
+  const { orders, lowItems, moreLowStock, total, dismiss, clearAll } = data;
+
+  return (
+    <>
+      <div className="flex items-center justify-between gap-2 px-3 py-2">
+        <span className="text-sm font-semibold">
+          <Trans>Notifikasi</Trans>
+        </span>
+        {total > 0 ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="h-7 px-2 text-xs"
+            onClick={clearAll}
+          >
+            <Trans>Bersihkan</Trans>
+          </Button>
+        ) : null}
+      </div>
+      <DropdownMenuSeparator className="my-0" />
+
+      {total === 0 ? (
+        <div className="flex flex-col items-center gap-2 px-3 py-10 text-center">
+          <span className="flex size-10 items-center justify-center rounded-full bg-accent">
+            <BellOff className="size-5 text-muted-foreground" />
+          </span>
+          <p className="text-sm font-medium">
+            <Trans>Semua beres</Trans>
+          </p>
+          <p className="text-xs text-muted-foreground">
+            <Trans>Tidak ada notifikasi baru.</Trans>
+          </p>
+        </div>
+      ) : (
+        <div className="max-h-[22rem] overflow-y-auto py-1">
+          {orders.map((o) => (
+            <NotificationRow
+              key={o.id}
+              to="/self-orders"
+              tone="bg-secondary text-foreground"
+              icon={<ConciergeBell className="size-4" />}
+              title={o.tableName ?? t`Pesanan masuk`}
+              subtitle={`${o.lineCount} item · ${formatIDR(o.totalIDR ?? o.subtotalIDR)}`}
+              dismissLabel={t`Tutup notifikasi`}
+              onNavigate={() => onNavigate()}
+              onDismiss={() => dismiss(orderKey(o.id))}
+            />
+          ))}
+          {lowItems.map((i) => (
+            <NotificationRow
+              key={i.id}
+              to="/inventory"
+              tone="bg-warning/15 text-warning"
+              icon={<AlertTriangle className="size-4" />}
+              title={i.name}
+              subtitle={t`Sisa ${i.currentStockQty} ${i.unit}, ambang ${i.reorderThreshold}`}
+              dismissLabel={t`Tutup notifikasi`}
+              onNavigate={() => onNavigate()}
+              onDismiss={() => dismiss(lowKey(i.id, i.currentStockQty))}
+            />
+          ))}
+          {moreLowStock > 0 ? (
+            <Link
+              to="/inventory"
+              onClick={() => onNavigate()}
+              className="flex items-center justify-center gap-1 px-3 py-2 text-xs text-muted-foreground hover:text-foreground"
+            >
+              <Trans>Lihat semua {moreLowStock} bahan stok rendah lainnya</Trans>
+              <ChevronRight className="size-3.5" />
+            </Link>
+          ) : null}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** The bell, for headers that have no workspace menu (phones). */
+export function NotificationsMenu() {
+  const { t } = useLingui();
+  const [open, setOpen] = useState(false);
+  const data = useNotifications();
+  const { total } = data;
+
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
-        <Button aria-label={t`Notifikasi`} size="icon-sm" variant="ghost" className="relative">
+        <Button
+          aria-label={total > 0 ? t`Notifikasi (${total})` : t`Notifikasi`}
+          size="icon-sm"
+          variant="ghost"
+          className="relative"
+        >
           <BellIcon />
           {total > 0 ? (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium leading-none text-white">
-              {total > 9 ? '9+' : total}
-            </span>
+            <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-destructive ring-2 ring-background" />
           ) : null}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80 overflow-hidden p-0">
-        <div className="flex items-center justify-between gap-2 px-3 py-2">
-          <span className="text-sm font-semibold">
-            <Trans>Notifikasi</Trans>
-          </span>
-          {total > 0 ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="h-7 px-2 text-xs"
-              onClick={clearAll}
-            >
-              <Trans>Bersihkan</Trans>
-            </Button>
-          ) : null}
-        </div>
-        <DropdownMenuSeparator className="my-0" />
-
-        {total === 0 ? (
-          <div className="flex flex-col items-center gap-2 px-3 py-10 text-center">
-            <span className="flex size-10 items-center justify-center rounded-full bg-muted">
-              <BellOff className="size-5 text-muted-foreground" />
-            </span>
-            <p className="text-sm font-medium">
-              <Trans>Semua beres</Trans>
-            </p>
-            <p className="text-xs text-muted-foreground">
-              <Trans>Tidak ada notifikasi baru.</Trans>
-            </p>
-          </div>
-        ) : (
-          <div className="max-h-[22rem] overflow-y-auto py-1">
-            {orders.map((o) => (
-              <NotificationRow
-                key={o.id}
-                to="/self-orders"
-                tone="bg-primary/10 text-primary"
-                icon={<ConciergeBell className="size-4" />}
-                title={o.tableName ?? t`Pesanan masuk`}
-                subtitle={`${o.lineCount} item · ${formatIDR(o.totalIDR ?? o.subtotalIDR)}`}
-                dismissLabel={t`Tutup notifikasi`}
-                onNavigate={() => setOpen(false)}
-                onDismiss={() => dismiss(orderKey(o.id))}
-              />
-            ))}
-            {lowItems.map((i) => (
-              <NotificationRow
-                key={i.id}
-                to="/inventory"
-                tone="bg-amber-500/15 text-amber-600 dark:text-amber-500"
-                icon={<AlertTriangle className="size-4" />}
-                title={i.name}
-                subtitle={t`Sisa ${i.currentStockQty} ${i.unit}, ambang ${i.reorderThreshold}`}
-                dismissLabel={t`Tutup notifikasi`}
-                onNavigate={() => setOpen(false)}
-                onDismiss={() => dismiss(lowKey(i.id, i.currentStockQty))}
-              />
-            ))}
-            {moreLowStock > 0 ? (
-              <Link
-                to="/inventory"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-1 px-3 py-2 text-xs text-muted-foreground hover:text-foreground"
-              >
-                <Trans>Lihat semua {moreLowStock} bahan stok rendah lainnya</Trans>
-                <ChevronRight className="size-3.5" />
-              </Link>
-            ) : null}
-          </div>
-        )}
+        <NotificationsPanel data={data} onNavigate={() => setOpen(false)} />
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -194,7 +221,7 @@ function NotificationRow({
       <Link
         to={to}
         onClick={onNavigate}
-        className="flex min-w-0 flex-1 items-start gap-3 rounded-md px-1 py-2 hover:bg-muted/50"
+        className="flex min-w-0 flex-1 items-start gap-3 rounded-md px-1 py-2 hover:bg-accent/60"
       >
         <span
           className={cn(
@@ -217,7 +244,7 @@ function NotificationRow({
           e.stopPropagation();
           onDismiss();
         }}
-        className="mt-2 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-muted hover:text-foreground focus:opacity-100 group-hover/n:opacity-100"
+        className="mt-2 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground focus:opacity-100 group-hover/n:opacity-100"
       >
         <X className="size-3.5" />
       </button>

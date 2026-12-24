@@ -50,16 +50,11 @@ function OnboardingLayout() {
   }, [currentIndex]);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-muted">
-      {/* Soft vignette for depth, theme-aware and subtle on the muted canvas. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_120%_at_50%_-10%,transparent_42%,color-mix(in_oklch,var(--foreground)_7%,transparent)_100%)]"
-      />
+    <div className="relative min-h-screen overflow-hidden bg-background">
       <AnimatedGroup className="relative mx-auto flex min-h-screen w-full max-w-2xl flex-col px-6 py-10 sm:py-14">
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center gap-2">
-            <BrandMark className="h-6 w-auto text-primary" />
+            <BrandMark className="h-6 w-auto text-foreground" />
             <span className="text-lg font-semibold tracking-tight">kodapos</span>
           </div>
           <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
@@ -69,7 +64,7 @@ function OnboardingLayout() {
 
         <WizardStepper steps={STEPS} currentIndex={currentIndex} className="mt-8" />
 
-        <div className="relative mt-8 rounded-2xl border border-border bg-background p-6 shadow-xl ring-1 ring-border/50 sm:p-8">
+        <div className="relative mt-8 rounded-2xl border border-border bg-card p-6 sm:p-8">
           <DecorIcon position="top-left" />
           <DecorIcon position="top-right" />
           <DecorIcon position="bottom-left" />

@@ -3,9 +3,9 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
 import { useMutation } from 'convex/react';
 import { ListChecks, UtensilsCrossed } from 'lucide-react';
-import { toast } from 'sonner';
 import { OnboardingStepHeader } from '~/components/onboarding/step-header';
 import { Button } from '~/components/ui/button';
+import { toast } from '~/lib/toast';
 
 export function MenuStep() {
   const { t } = useLingui();

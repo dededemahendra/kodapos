@@ -80,7 +80,7 @@ function DocsPage() {
     <div className="mx-auto flex w-full max-w-screen-2xl gap-8 px-4 py-6 lg:px-6">
       {/* Left: grouped nav */}
       <aside className="hidden w-56 shrink-0 lg:block">
-        <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto pb-8">
+        <div className="sticky top-0 max-h-[calc(100svh-7rem)] overflow-y-auto pb-8">
           <DocsNav activeSlug={active.slug} locale={locale} />
         </div>
       </aside>
@@ -167,7 +167,7 @@ function DocsPage() {
 
       {/* Right: on this page */}
       <aside className="hidden w-56 shrink-0 xl:block">
-        <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto pb-8">
+        <div className="sticky top-0 max-h-[calc(100svh-7rem)] overflow-y-auto pb-8">
           <OnThisPage
             sections={active.sections.map((s, i) => ({
               id: ids[i]!,
@@ -212,8 +212,8 @@ function DocBlockView({
       );
     case 'note':
       return (
-        <div className="flex gap-2.5 rounded-lg border border-primary/20 bg-primary/5 p-3 text-sm leading-6 text-foreground">
-          <Lightbulb className="mt-0.5 size-4 shrink-0 text-primary" />
+        <div className="flex gap-2.5 rounded-lg border border-selected/20 bg-selected/5 p-3 text-sm leading-6 text-foreground">
+          <Lightbulb className="mt-0.5 size-4 shrink-0 text-foreground" />
           <p>{localized(block.text, locale)}</p>
         </div>
       );
@@ -275,7 +275,7 @@ function OnThisPage({ sections }: { sections: { id: string; label: string }[] })
               className={cn(
                 '-ml-px block border-l py-1 pl-3 transition-colors',
                 activeId === s.id
-                  ? 'border-primary font-medium text-foreground'
+                  ? 'border-selected font-medium text-foreground'
                   : 'border-transparent text-muted-foreground hover:text-foreground'
               )}
             >
@@ -294,7 +294,7 @@ function PagerLink({ dir, slug, title }: { dir: 'prev' | 'next'; slug: string; t
       to="/docs"
       search={{ topic: slug }}
       className={cn(
-        'rounded-lg border p-3 transition-colors hover:border-primary/50',
+        'rounded-lg border p-3 transition-colors hover:border-input',
         dir === 'next' && 'sm:text-right'
       )}
     >

@@ -9,13 +9,16 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
+import { RevealItem, RevealList } from '~/components/ui/reveal';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { purchaseTotalIDR } from '~/lib/purchase';
 import { toast } from '~/lib/toast';
@@ -50,7 +53,7 @@ export function PurchaseForm({
   const [supplier, setSupplier] = useState('');
   const [lines, setLines] = useState<DraftLine[]>([emptyLine()]);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   const unitById = useMemo(() => {
     const m = new Map<Id<'ingredients'>, 'g' | 'ml' | 'piece'>();
@@ -99,13 +102,12 @@ export function PurchaseForm({
         ...(supplier.trim() ? { supplierName: supplier.trim() } : {}),
         lines: parsed,
       });
-      toast.success(t`Pembelian dicatat.`);
+      toast.success(t`Pembelian dicatat.`, { description: t`Stok sudah bertambah.` });
       reset();
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mencatat pembelian.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -124,6 +126,9 @@ export function PurchaseForm({
           <DialogTitle>
             <Trans>Catat Pembelian</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Stok bertambah otomatis.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -138,53 +143,57 @@ export function PurchaseForm({
                 maxLength={80}
               />
             </Field>
-            <div className="space-y-3">
-              {lines.map((line) => {
-                const unit = line.ingredientId ? unitById.get(line.ingredientId) : null;
-                return (
-                  <div key={line.key} className="flex items-end gap-2">
-                    <div className="flex-1">
-                      <IngredientPicker
-                        value={line.ingredientId}
-                        onChange={(id) => updateLine(line.key, { ingredientId: id })}
-                      />
-                    </div>
-                    <div className="w-20">
-                      <Input
-                        type="number"
-                        min="1"
-                        step="1"
-                        placeholder={unit ? t`Qty (${unit})` : t`Qty`}
-                        value={line.qty}
-                        onChange={(e) => updateLine(line.key, { qty: e.target.value })}
-                      />
-                    </div>
-                    <div className="w-28">
-                      <Input
-                        type="number"
-                        min="0"
-                        step="1"
-                        placeholder={t`Biaya/satuan`}
-                        value={line.unitCostIDR}
-                        onChange={(e) => updateLine(line.key, { unitCostIDR: e.target.value })}
-                      />
-                    </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={t`Hapus baris`}
-                      onClick={() =>
-                        setLines((prev) =>
-                          prev.length > 1 ? prev.filter((l) => l.key !== line.key) : prev
-                        )
-                      }
-                    >
-                      <Trash2 />
-                    </Button>
-                  </div>
-                );
-              })}
+            <div className="flex flex-col gap-3">
+              <RevealList>
+                {lines.map((line) => {
+                  const unit = line.ingredientId ? unitById.get(line.ingredientId) : null;
+                  return (
+                    <RevealItem key={line.key}>
+                      <div className="flex items-end gap-2">
+                        <div className="flex-1">
+                          <IngredientPicker
+                            value={line.ingredientId}
+                            onChange={(id) => updateLine(line.key, { ingredientId: id })}
+                          />
+                        </div>
+                        <div className="w-20">
+                          <Input
+                            type="number"
+                            min="1"
+                            step="1"
+                            placeholder={unit ? t`Qty (${unit})` : t`Qty`}
+                            value={line.qty}
+                            onChange={(e) => updateLine(line.key, { qty: e.target.value })}
+                          />
+                        </div>
+                        <div className="w-28">
+                          <Input
+                            type="number"
+                            min="0"
+                            step="1"
+                            placeholder={t`Biaya/satuan`}
+                            value={line.unitCostIDR}
+                            onChange={(e) => updateLine(line.key, { unitCostIDR: e.target.value })}
+                          />
+                        </div>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={t`Hapus baris`}
+                          onClick={() =>
+                            setLines((prev) =>
+                              prev.length > 1 ? prev.filter((l) => l.key !== line.key) : prev
+                            )
+                          }
+                        >
+                          <Trash2 />
+                        </Button>
+                      </div>
+                    </RevealItem>
+                  );
+                })}
+              </RevealList>
               <Button
                 type="button"
                 variant="ghost"
@@ -200,7 +209,6 @@ export function PurchaseForm({
               </span>
               <span className="font-semibold tabular-nums">{formatIDR(total)}</span>
             </div>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button

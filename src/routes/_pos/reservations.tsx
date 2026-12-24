@@ -111,7 +111,7 @@ function ReservationsPage() {
     async (id: ReservationRow['id'], next: ReservationStatus, successMsg: string) => {
       try {
         await setStatus({ id, status: next });
-        toast.success(successMsg);
+        toast.success(successMsg, { description: t`Status reservasi berubah.` });
       } catch (err) {
         toast.error(err instanceof Error ? err.message : t`Gagal memperbarui status.`);
       }
@@ -146,12 +146,23 @@ function ReservationsPage() {
       },
       {
         id: 'table',
+        meta: { filter: (r) => r.tableName ?? '-' },
         enableSorting: false,
         header: () => <Trans>Meja</Trans>,
-        cell: ({ row }) => row.original.tableName ?? '—',
+        cell: ({ row }) => row.original.tableName ?? '-',
       },
       {
         id: 'status',
+        meta: {
+          filter: (r) =>
+            ({
+              booked: t({ message: 'Dipesan', context: 'reservation status' }),
+              seated: t`Duduk`,
+              completed: t`Selesai`,
+              cancelled: t`Dibatalkan`,
+              no_show: t`Tidak datang`,
+            })[r.status],
+        },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) => {
@@ -242,7 +253,12 @@ function ReservationsPage() {
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
           <PopoverTrigger asChild>
-            <Button type="button" size="sm" variant="outline">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="rounded-[8px] compact:rounded-[8px]"
+            >
               <CalendarDays />
               {dateLabel(day)}
             </Button>
@@ -308,7 +324,7 @@ function ReservationsPage() {
           if (!removeTarget) return;
           try {
             await remove({ id: removeTarget.id });
-            toast.success(t`Reservasi dihapus.`);
+            toast.success(t`Reservasi dihapus.`, { description: t`Tidak tampil lagi di daftar.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal menghapus reservasi.`;
             toast.error(message);

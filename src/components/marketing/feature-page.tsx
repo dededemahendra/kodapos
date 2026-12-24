@@ -44,16 +44,16 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
               return (
                 <section key={i} className="mx-auto max-w-6xl px-6 pt-20 md:pt-28">
                   <Reveal className="mx-auto max-w-2xl text-center">
-                    <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-foreground">
                       {L(section.eyebrow)}
                     </p>
-                    <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+                    <h1 className="mt-3 text-4xl font-medium tracking-tighter sm:text-5xl">
                       {L(section.title)}
                     </h1>
                     <p className="mt-4 text-lg text-muted-foreground">{L(section.lede)}</p>
                     <Button asChild size="lg" className="mt-8">
                       <Link
-                        to="/signin"
+                        to="/signup"
                         onClick={() =>
                           track('marketing_cta_clicked', {
                             location: 'feature_page',
@@ -83,11 +83,11 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                 <section
                   key={i}
                   id={section.id}
-                  className={`scroll-mt-16 py-20 ${band ? 'border-y border-border bg-muted/30' : ''}`}
+                  className={`scroll-mt-16 py-12 ${band ? 'border-y border-border bg-muted/30' : ''}`}
                 >
                   <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-2">
                     <Reveal className={imageFirst ? 'md:order-2' : ''}>
-                      <h2 className="text-3xl font-extrabold tracking-tight">
+                      <h2 className="text-3xl font-medium tracking-tighter">
                         {L(section.heading)}
                       </h2>
                       <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -96,7 +96,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                       <ul className="mt-6 space-y-2.5">
                         {section.bullets.map((b, bi) => (
                           <li key={bi} className="flex items-start gap-2.5 text-sm">
-                            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                            <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                             <span>{L(b)}</span>
                           </li>
                         ))}
@@ -116,7 +116,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
 
             case 'flow':
               return (
-                <section key={i} className="py-20">
+                <section key={i} className="py-12">
                   <div className="mx-auto max-w-5xl px-6">
                     <SectionHeading>{L(section.heading)}</SectionHeading>
                     <div className="grid gap-5 md:grid-cols-3">
@@ -124,7 +124,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                         <Reveal key={si} delay={si * 0.08}>
                           <Card className="h-full">
                             <CardContent className="p-6">
-                              <span className="text-sm font-semibold text-primary">
+                              <span className="text-sm font-semibold text-foreground">
                                 {String(si + 1).padStart(2, '0')}
                               </span>
                               <h3 className="mt-2 font-semibold">{L(step.title)}</h3>
@@ -144,7 +144,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
               // A statement of scope, not a warning. Same visual weight as any
               // other section: no alert colours, no cautionary iconography.
               return (
-                <section key={i} className="border-y border-border bg-muted/30 py-20">
+                <section key={i} className="border-y border-border bg-muted/30 py-12">
                   <div className="mx-auto max-w-5xl px-6">
                     <SectionHeading align="left" sub={L(section.lede)}>
                       {L(section.heading)}
@@ -157,7 +157,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                         <ul className="mt-4 space-y-2.5">
                           {section.does.map((d, di) => (
                             <li key={di} className="flex items-start gap-2.5 text-sm">
-                              <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                              <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                               <span>{L(d)}</span>
                             </li>
                           ))}
@@ -186,7 +186,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
 
             case 'faq':
               return (
-                <section key={i} id="fitur-faq" className="scroll-mt-16 py-20">
+                <section key={i} id="fitur-faq" className="scroll-mt-16 py-12">
                   <div className="mx-auto max-w-6xl px-6">
                     <SectionHeading>{L(section.heading)}</SectionHeading>
                     <Reveal className="mx-auto max-w-2xl">

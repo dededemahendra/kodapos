@@ -10,21 +10,19 @@ import { Calendar } from '~/components/ui/calendar';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { fieldButtonClass } from '~/components/ui/field-button';
 import { Input } from '~/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '~/components/ui/select';
+import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
+import { TimePicker } from '~/components/ui/time-picker';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 /** A row from `api.reservations.list`. */
@@ -78,7 +76,7 @@ export function ReservationFormDialog({
   const [note, setNote] = useState('');
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (!open) return;
@@ -165,7 +163,7 @@ export function ReservationFormDialog({
           ...(customerId ? { customerId } : {}),
           ...(tableId ? { tableId } : {}),
         });
-        toast.success(t`Reservasi diperbarui.`);
+        toast.success(t`Reservasi diperbarui.`, { description: t`Perubahan sudah tersimpan.` });
       } else {
         await create({
           customerName: trimmedName,
@@ -177,13 +175,12 @@ export function ReservationFormDialog({
           ...(customerId ? { customerId } : {}),
           ...(tableId ? { tableId } : {}),
         });
-        toast.success(t`Reservasi dibuat.`);
+        toast.success(t`Reservasi dibuat.`, { description: t`Tampil di daftar reservasi.` });
       }
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan reservasi.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -196,6 +193,9 @@ export function ReservationFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah reservasi</Trans> : <Trans>Buat reservasi</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Catat tamu dan mejanya.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -203,19 +203,15 @@ export function ReservationFormDialog({
               <FieldLabel htmlFor="reservation-customer">
                 <Trans>Pelanggan</Trans>
               </FieldLabel>
-              <Select value={customerValue} onValueChange={onCustomerChange}>
-                <SelectTrigger id="reservation-customer">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_CUSTOMER}>{t`Tanpa pelanggan`}</SelectItem>
-                  {(customers ?? []).map((c) => (
-                    <SelectItem key={c._id} value={c._id}>
-                      {c.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="reservation-customer"
+                value={customerValue}
+                onValueChange={onCustomerChange}
+                options={[
+                  { value: NO_CUSTOMER, label: t`Tanpa pelanggan` },
+                  ...(customers ?? []).map((c) => ({ value: c._id, label: c.name })),
+                ]}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="reservation-name">
@@ -249,7 +245,7 @@ export function ReservationFormDialog({
                     id="reservation-date"
                     type="button"
                     variant="outline"
-                    className="justify-start font-normal"
+                    className={fieldButtonClass}
                   >
                     <CalendarDays />
                     {date ? formatDateLabel(date) : <Trans>Pilih tanggal</Trans>}
@@ -274,12 +270,7 @@ export function ReservationFormDialog({
               <FieldLabel htmlFor="reservation-time">
                 <Trans>Waktu</Trans>
               </FieldLabel>
-              <Input
-                id="reservation-time"
-                type="time"
-                value={time}
-                onChange={(e) => setTime(e.target.value)}
-              />
+              <TimePicker id="reservation-time" value={time} onChange={(value) => setTime(value)} />
             </Field>
             <Field>
               <FieldLabel htmlFor="reservation-party">
@@ -297,19 +288,15 @@ export function ReservationFormDialog({
               <FieldLabel htmlFor="reservation-table">
                 <Trans>Meja</Trans>
               </FieldLabel>
-              <Select value={tableValue} onValueChange={setTableValue}>
-                <SelectTrigger id="reservation-table">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_TABLE}>{t`Tanpa meja`}</SelectItem>
-                  {(tables ?? []).map((tbl) => (
-                    <SelectItem key={tbl._id} value={tbl._id}>
-                      {tbl.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="reservation-table"
+                value={tableValue}
+                onValueChange={setTableValue}
+                options={[
+                  { value: NO_TABLE, label: t`Tanpa meja` },
+                  ...(tables ?? []).map((tbl) => ({ value: tbl._id, label: tbl.name })),
+                ]}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="reservation-duration">
@@ -334,7 +321,6 @@ export function ReservationFormDialog({
                 maxLength={200}
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

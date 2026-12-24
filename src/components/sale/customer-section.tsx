@@ -164,7 +164,7 @@ export function CustomerSection({
             <button
               type="button"
               onClick={() => setShowCreate(true)}
-              className="text-left text-primary hover:underline"
+              className="text-left text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
             >
               + <Trans>Tambah pelanggan baru</Trans>
             </button>
@@ -263,7 +263,7 @@ export function CustomerSection({
                 </SelectContent>
               </Select>
               {value.redeemRewardId && value.redeemRewardIDR ? (
-                <div className="flex justify-between text-emerald-700">
+                <div className="flex justify-between text-success">
                   <span>
                     <Trans>Diskon reward</Trans>
                   </span>
@@ -286,7 +286,7 @@ export function CustomerSection({
                     onClick={() => onChange({ ...value, redeemPoints: p })}
                     className={`text-xs px-2 py-1 rounded-md border ${
                       value.redeemPoints === p
-                        ? 'border-ring bg-accent text-primary'
+                        ? 'border-ring bg-accent text-accent-foreground'
                         : 'border-border bg-background hover:bg-muted'
                     }`}
                   >
@@ -299,7 +299,7 @@ export function CustomerSection({
                     onClick={() => onChange({ ...value, redeemPoints: maxPoints })}
                     className={`text-xs px-2 py-1 rounded-md border ${
                       value.redeemPoints === maxPoints
-                        ? 'border-ring bg-accent text-primary'
+                        ? 'border-ring bg-accent text-accent-foreground'
                         : 'border-border bg-background hover:bg-muted'
                     }`}
                   >
@@ -325,7 +325,7 @@ export function CustomerSection({
                 ) : null}
               </div>
               {redeemIDR > 0 ? (
-                <div className="flex justify-between text-emerald-700">
+                <div className="flex justify-between text-success">
                   <span>
                     <Trans>Poin ditukar ({value.redeemPoints})</Trans>
                   </span>

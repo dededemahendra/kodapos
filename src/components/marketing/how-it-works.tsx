@@ -31,13 +31,13 @@ function MenuSetupIllustration() {
           }}
         >
           {/* thumbnail circle */}
-          <div className="size-6 shrink-0 rounded-full bg-primary/20" />
+          <div className="size-6 shrink-0 rounded-full bg-selected/20" />
           {/* name bar */}
           <div className={`h-2 ${item.w} rounded-full bg-muted-foreground/20`} />
           {/* spacer */}
           <div className="flex-1" />
           {/* price bar */}
-          <div className="h-2 w-10 rounded-full bg-primary/30" />
+          <div className="h-2 w-10 rounded-full bg-selected/30" />
         </motion.div>
       ))}
     </motion.div>
@@ -60,7 +60,7 @@ function QrDots() {
           <div
             // biome-ignore lint/suspicious/noArrayIndexKey: static illustration grid
             key={i}
-            className={`size-1 rounded-[1px] ${corner || interior ? 'bg-primary' : 'bg-primary/20'}`}
+            className={`size-1 rounded-[1px] ${corner || interior ? 'bg-selected' : 'bg-selected/20'}`}
           />
         );
       })}
@@ -96,14 +96,14 @@ function OrderPaymentIllustration() {
       <div className="flex items-center gap-2 border-t border-border pt-2">
         <div className="h-2 w-8 rounded-full bg-foreground/30" />
         <div className="flex-1" />
-        <div className="h-2 w-12 rounded-full bg-primary/50" />
+        <div className="h-2 w-12 rounded-full bg-selected/50" />
       </div>
       {/* QRIS hint */}
       <div className="flex items-center justify-between gap-2 pt-1">
         <div className="rounded-md border border-border bg-background p-1.5">
           <QrDots />
         </div>
-        <div className="rounded-full bg-primary px-3 py-1 text-[10px] font-semibold leading-none text-primary-foreground">
+        <div className="rounded-full bg-selected px-3 py-1 text-[10px] font-semibold leading-none text-selected-foreground">
           Bayar
         </div>
       </div>
@@ -128,7 +128,7 @@ function ReportsAiIllustration() {
           <motion.div
             // biome-ignore lint/suspicious/noArrayIndexKey: static bar heights
             key={i}
-            className={`flex-1 origin-bottom rounded-sm ${i % 2 === 0 ? 'bg-primary' : 'bg-primary/40'}`}
+            className={`flex-1 origin-bottom rounded-sm ${i % 2 === 0 ? 'bg-selected' : 'bg-selected/40'}`}
             style={{ height: `${h}%` }}
             variants={{
               hidden: { scaleY: 0, opacity: 0 },
@@ -205,7 +205,7 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="how-it-works" className="scroll-mt-16 py-20">
+      <section id="how-it-works" className="scroll-mt-16 py-12">
         <div className="mx-auto max-w-5xl px-6">
           <SectionHeading sub={<Trans>Tanpa pelatihan panjang, tanpa pemasangan rumit.</Trans>}>
             <Trans>Mulai dalam tiga langkah</Trans>
@@ -233,7 +233,7 @@ export function HowItWorks() {
                     <CardContent className="p-5 flex flex-col gap-4">
                       {/* badge + icon row */}
                       <div className="flex items-center gap-2">
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold leading-none text-primary-foreground">
+                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-selected text-[11px] font-bold leading-none text-selected-foreground">
                           {step.badge}
                         </span>
                         <Icon className="size-4 text-muted-foreground" aria-hidden="true" />

@@ -192,7 +192,7 @@ export const ledger = query({
         dateKey: keyOf(p.at),
         type: 'purchase',
         ref: shortRef(p._id),
-        description: p.supplierName ?? '—',
+        description: p.supplierName ?? '-',
         account: 'Pembelian',
         inflowIDR: 0,
         outflowIDR: p.totalIDR,

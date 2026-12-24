@@ -48,7 +48,9 @@ function AdminBusinessesPage() {
     if (!confirm) return;
     try {
       await setSuspended({ businessId: confirm.businessId, suspended: confirm.next });
-      toast.success(confirm.next ? 'Business suspended' : 'Business reactivated');
+      toast.success(confirm.next ? 'Business suspended' : 'Business reactivated', {
+        description: confirm.next ? 'Its staff cannot use it.' : 'Its staff can use it again.',
+      });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Action failed');
     } finally {

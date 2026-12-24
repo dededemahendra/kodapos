@@ -6,8 +6,10 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   type Row,
+  type RowData,
   type SortingState,
   useReactTable,
+  type VisibilityState,
 } from '@tanstack/react-table';
 import {
   ChevronDown,
@@ -18,7 +20,9 @@ import {
   ChevronsUpDown,
   ChevronUp,
 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { MotionConfig, motion } from 'motion/react';
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '~/components/ui/button';
 import {
   Select,
@@ -36,8 +40,44 @@ import {
   TableHeader,
   TableRow,
 } from '~/components/ui/table';
+import { ActiveFilters, TableTools } from '~/components/ui/table-tools';
+import { getRowsPerPage } from '~/lib/interface-preferences';
 import { cn } from '~/lib/utils';
-import { tableViewState } from './data-table-state';
+import { type Filters, filterRows, rowId, tableViewState } from './data-table-state';
+
+declare module '@tanstack/react-table' {
+  interface ColumnMeta<TData extends RowData, TValue> {
+    /** Set to offer this column as a filter: the text a row is filtered by. */
+    filter?: (row: TData) => string;
+  }
+}
+
+/** Which columns are hidden, remembered per page on this device. */
+function useHiddenColumns(key: string) {
+  const [visibility, setVisibility] = useState<VisibilityState>({});
+  useEffect(() => {
+    try {
+      setVisibility(JSON.parse(localStorage.getItem(key) ?? '{}'));
+    } catch {
+      // Storage can be blocked; the default is every column.
+    }
+  }, [key]);
+  useEffect(() => {
+    try {
+      if (Object.keys(visibility).length) localStorage.setItem(key, JSON.stringify(visibility));
+    } catch {
+      // Same: remembering is a convenience.
+    }
+  }, [key, visibility]);
+  return [visibility, setVisibility] as const;
+}
+
+const MotionRow = motion.create(TableRow);
+// Sorting is frequent, so rows move quickly; new rows only fade.
+const ROW_TRANSITION = {
+  layout: { duration: 0.2, ease: [0.77, 0, 0.175, 1] },
+  opacity: { duration: 0.15, ease: [0.23, 1, 0.32, 1] },
+} as const;
 
 export interface DataTableProps<T> {
   columns: ColumnDef<T, unknown>[];
@@ -47,6 +87,8 @@ export interface DataTableProps<T> {
   emptyState: ReactNode;
   /** Per-row className, e.g. tint low-stock rows. */
   getRowClassName?: (row: T) => string;
+  /** Makes each row open something, by click or Enter. */
+  onRowClick?: (row: T) => void;
   /** Initial sort, e.g. [{ id: 'name', desc: false }]. */
   initialSort?: SortingState;
   /** Skeleton row count while loading. */
@@ -61,17 +103,34 @@ export function DataTable<T>({
   data,
   emptyState,
   getRowClassName,
+  onRowClick,
   initialSort = [],
   skeletonRows = 6,
-  pageSize = 10,
+  pageSize = getRowsPerPage(),
 }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>(initialSort);
   const view = tableViewState(data);
+  const [filters, setFilters] = useState<Filters>({});
+  const ids = columns.map((c) => c.id ?? ('accessorKey' in c ? String(c.accessorKey) : ''));
+  const [columnVisibility, setColumnVisibility] = useHiddenColumns(`columns:${ids.join()}`);
+
+  const getters = Object.fromEntries(
+    columns.flatMap((c, i) => (c.meta?.filter ? [[ids[i] as string, c.meta.filter]] : []))
+  );
+  // Recomputed only when the data or the picks change, so paging stays put.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: getters follow columns
+  const shown = useMemo(() => filterRows(data ?? [], getters, filters), [data, filters, columns]);
+
+  // Toolbars leave a slot for the tools; tables without one get their own row.
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => setSlot(document.getElementById('table-tools')), []);
 
   const table = useReactTable({
-    data: data ?? [],
+    data: shown,
     columns,
-    state: { sorting },
+    getRowId: rowId,
+    state: { sorting, columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -86,9 +145,32 @@ export function DataTable<T>({
   const fromRow = totalRows === 0 ? 0 : pageIndex * currentPageSize + 1;
   const toRow = Math.min((pageIndex + 1) * currentPageSize, totalRows);
   const PAGE_SIZES = [10, 20, 50, 100];
+  // Rows are only re-measured when their order changes.
+  const order = table
+    .getRowModel()
+    .rows.map((row) => row.id)
+    .join();
+
+  const tools =
+    view === 'data' ? (
+      <TableTools
+        table={table}
+        rows={data ?? []}
+        filters={filters}
+        onFilters={setFilters}
+        sorting={sorting}
+        onSorting={setSorting}
+      />
+    ) : null;
 
   return (
-    <div className="rounded-md border bg-card">
+    <div className="rounded-lg border bg-card in-data-app-panel:rounded-none in-data-app-panel:border-0 in-data-app-panel:bg-transparent">
+      {slot ? (
+        createPortal(tools, slot)
+      ) : tools ? (
+        <div className="flex justify-end px-2 pt-2 pb-3 in-data-app-panel:px-0">{tools}</div>
+      ) : null}
+      <ActiveFilters table={table} filters={filters} onFilters={setFilters} />
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((hg) => (
@@ -146,6 +228,17 @@ export function DataTable<T>({
                 ))}
               </TableRow>
             ))
+          ) : view === 'data' && shown.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={columns.length} className="py-8 text-center">
+                <p className="mb-2 text-muted-foreground text-sm">
+                  <Trans>Tidak ada yang cocok dengan filter ini.</Trans>
+                </p>
+                <Button type="button" variant="outline" size="sm" onClick={() => setFilters({})}>
+                  <Trans>Hapus semua</Trans>
+                </Button>
+              </TableCell>
+            </TableRow>
           ) : view === 'empty' ? (
             <TableRow>
               <TableCell colSpan={columns.length} className="p-0">
@@ -153,15 +246,34 @@ export function DataTable<T>({
               </TableCell>
             </TableRow>
           ) : (
-            table.getRowModel().rows.map((row: Row<T>) => (
-              <TableRow key={row.id} className={cn(getRowClassName?.(row.original))}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
+            <MotionConfig reducedMotion="user">
+              {table.getRowModel().rows.map((row: Row<T>) => (
+                <MotionRow
+                  key={row.id}
+                  layout="position"
+                  layoutDependency={order}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={ROW_TRANSITION}
+                  className={cn(onRowClick && 'cursor-pointer', getRowClassName?.(row.original))}
+                  {...(onRowClick && {
+                    tabIndex: 0,
+                    onClick: () => onRowClick(row.original),
+                    onKeyDown: (e: React.KeyboardEvent) => {
+                      if (e.key === 'Enter' && e.target === e.currentTarget) {
+                        onRowClick(row.original);
+                      }
+                    },
+                  })}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </MotionRow>
+              ))}
+            </MotionConfig>
           )}
         </TableBody>
       </Table>

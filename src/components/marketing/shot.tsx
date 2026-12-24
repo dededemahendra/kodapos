@@ -28,9 +28,7 @@ export function ScreenshotFrame({
 }
 
 /**
- * A captured app screenshot. Renders a light and a dark file and lets CSS pick,
- * because the viewer's theme is a class on <html>, not a media query the browser
- * can resolve at request time.
+ * A captured app screenshot.
  *
  * `alt` is required and must describe what the screen SHOWS. These images are
  * the evidence for a feature claim, not decoration.
@@ -44,21 +42,14 @@ export function Shot({
   alt: string;
   priority?: boolean;
 }) {
-  const common = {
-    alt,
-    width: 1440,
-    height: 900,
-    loading: priority ? ('eager' as const) : ('lazy' as const),
-    className: 'w-full',
-  };
   return (
-    <>
-      <img {...common} src={shotSrc(id, 'light')} className={`${common.className} dark:hidden`} />
-      <img
-        {...common}
-        src={shotSrc(id, 'dark')}
-        className={`${common.className} hidden dark:block`}
-      />
-    </>
+    <img
+      src={shotSrc(id)}
+      alt={alt}
+      width={1440}
+      height={900}
+      loading={priority ? 'eager' : 'lazy'}
+      className="w-full"
+    />
   );
 }

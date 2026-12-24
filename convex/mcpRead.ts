@@ -33,13 +33,13 @@ export const kpis = internalQuery({
   returns: v.object({
     revenueIDR: v.number(),
     refundsIDR: v.number(),
-    revenueDeltaPct: v.number(),
+    revenueDeltaPct: v.union(v.number(), v.null()),
     orders: v.number(),
-    ordersDeltaPct: v.number(),
+    ordersDeltaPct: v.union(v.number(), v.null()),
     avgOrderIDR: v.number(),
-    avgOrderDeltaPct: v.number(),
+    avgOrderDeltaPct: v.union(v.number(), v.null()),
     itemsSold: v.number(),
-    itemsSoldDeltaPct: v.number(),
+    itemsSoldDeltaPct: v.union(v.number(), v.null()),
   }),
   handler: async (ctx, { cafeId }) => computeKpis(ctx, cafeId),
 });

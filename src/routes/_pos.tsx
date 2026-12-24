@@ -2,15 +2,15 @@ import { Trans } from '@lingui/react/macro';
 import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
 import { Authenticated, AuthLoading, Unauthenticated, useMutation, useQuery } from 'convex/react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
 import { AppHeader } from '~/components/app-header';
 import { AppSidebar } from '~/components/app-sidebar';
 import { CommandPalette } from '~/components/command-palette';
 import { RegisterTopBar } from '~/components/sale/register-top-bar';
 import { Button } from '~/components/ui/button';
-import { LoadingCounter } from '~/components/ui/loading-counter';
+import { DetailPanelSlot } from '~/components/ui/detail-panel';
+import { LoadingScreen } from '~/components/ui/loading-screen';
 import { SidebarInset, SidebarProvider } from '~/components/ui/sidebar';
-import { Toaster } from '~/components/ui/sonner';
 import { currentHostApp } from '~/lib/host';
 import { useReplayOnReconnect } from '~/lib/offline/replay';
 import { useAutoLock } from '~/lib/use-auto-lock';
@@ -51,7 +51,7 @@ function PosLayout() {
   return (
     <div className="min-h-screen bg-muted">
       <AuthLoading>
-        <LoadingCounter />
+        <LoadingScreen />
       </AuthLoading>
       <Unauthenticated>
         <SignedOutRedirect />
@@ -62,11 +62,26 @@ function PosLayout() {
         <CommandPalette />
         <OnboardingGate>
           {showNav ? (
-            <SidebarProvider>
+            <SidebarProvider
+              className="bg-sidebar"
+              style={{ '--sidebar-width': '244px' } as CSSProperties}
+            >
               <AppSidebar />
-              <SidebarInset>
+              <SidebarInset
+                data-app-panel
+                className="min-w-0 md:peer-data-[state=collapsed]:ml-[8px] md:transition-[margin] md:duration-200 md:ease-linear motion-reduce:transition-none md:mt-[8px] md:mr-[8px] md:mb-[8px] md:h-[calc(100svh-16px)] md:overflow-hidden md:rounded-[12px] md:border"
+              >
                 <AppHeader />
-                <Outlet />
+                <div className="flex min-h-0 flex-1">
+                  <div
+                    data-app-scroll
+                    data-scroll-restoration-id="app-panel"
+                    className="flex min-h-0 min-w-0 flex-1 flex-col md:overflow-y-auto"
+                  >
+                    <Outlet />
+                  </div>
+                  <DetailPanelSlot />
+                </div>
               </SidebarInset>
             </SidebarProvider>
           ) : isOperational ? (
@@ -80,7 +95,6 @@ function PosLayout() {
             <Outlet />
           )}
         </OnboardingGate>
-        <Toaster />
       </Authenticated>
     </div>
   );
@@ -178,7 +192,7 @@ function OnboardingGate({ children }: { children: ReactNode }) {
   // Still resolving cafe state or still accepting invites: don't flash content
   // (an invited manager's cafe becomes non-null once accept commits).
   if (cafe === undefined || accepting) {
-    return <LoadingCounter />;
+    return <LoadingScreen />;
   }
   if (shouldOnboard) {
     return null; // redirecting to /onboarding/profile

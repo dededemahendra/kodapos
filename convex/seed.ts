@@ -222,6 +222,11 @@ const STAFF_NAMES = [
 ] as const;
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
+/** A day-of-week forecast reason whose wording agrees with its sign. */
+function dowDriver(pct: number, dow: number) {
+  return { code: pct >= 0 ? ('dow_busy' as const) : ('dow_quiet' as const), pct, dow };
+}
+
 /** A timestamp on day `daysAgo` ago, at a random business hour. */
 function dateInRange(rng: Rng, now: number, daysAgo: number): number {
   const dayStart = now - daysAgo * DAY_MS;
@@ -1314,6 +1319,32 @@ export const run = internalMutation({
       bump('expenses');
     }
 
+    // ── Restock what the seeded sales used up ───────────────────────────────
+    // The first three end up running low, to show the warnings; the rest comfortable.
+    for (const [index, ingredientId] of ingredientIds.entries()) {
+      const ing = await ctx.db.get(ingredientId);
+      if (!ing) continue;
+      const moves = await ctx.db
+        .query('inventoryMovements')
+        .withIndex('by_cafe_ingredient', (q) =>
+          q.eq('cafeId', cafeId).eq('ingredientId', ingredientId)
+        )
+        .collect();
+      const onHand = moves.reduce((sum, m) => sum + m.delta, 0);
+      const low = index < 3;
+      const target = Math.ceil(ing.reorderThreshold * (low ? 0.5 : 3));
+      if (!low && onHand >= target) continue;
+      await ctx.db.insert('inventoryMovements', {
+        cafeId,
+        ingredientId,
+        delta: target - onHand,
+        reason: target >= onHand ? 'purchase' : 'adjustment',
+        reasonLabel: target >= onHand ? 'Pembelian rutin' : 'Stok opname',
+        at: now - DAY_MS,
+      });
+      bump('inventoryMovements');
+    }
+
     // ── Other income (~15) ──────────────────────────────────────────────────────
     const incomeSources = [
       'Sewa ruang acara',
@@ -1344,13 +1375,7 @@ export const run = internalMutation({
         tomorrowQty: rng.i(5, 40),
         sevenDayQty: rng.i(40, 250),
         confidence: rng.pick(['low', 'med', 'high'] as const),
-        drivers: [
-          {
-            code: rng.pick(['dow_busy', 'dow_quiet'] as const),
-            pct: rng.i(-20, 30),
-            dow: rng.i(0, 6),
-          },
-        ],
+        drivers: [dowDriver(rng.i(-20, 30), rng.i(0, 6))],
       }));
       const id = await ctx.db.insert('forecasts', {
         cafeId,

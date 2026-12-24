@@ -4,7 +4,13 @@ import { useConvex, useQuery } from 'convex/react';
 import { BadgePercent } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import {
   Empty,
   EmptyDescription,
@@ -14,6 +20,7 @@ import {
 } from '~/components/ui/empty';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatPromoValue } from '~/lib/promo';
 import type { CartPromo } from './cart-reducer';
 
@@ -53,7 +60,7 @@ export function PromoPickerDialog({
   // Active promos only (list() defaults to non-archived).
   const promos = useQuery(api.promotions.list, open ? {} : 'skip');
   const [code, setCode] = useState('');
-  const [codeError, setCodeError] = useState(false);
+  const showError = useErrorToast();
   const [resolving, setResolving] = useState(false);
 
   function pick(promo: CartPromo) {
@@ -65,11 +72,10 @@ export function PromoPickerDialog({
     const trimmed = code.trim();
     if (trimmed.length === 0) return;
     setResolving(true);
-    setCodeError(false);
     try {
       const promo = await convex.query(api.promotions.resolveByCode, { code: trimmed });
       if (promo) pick(toCartPromo(promo));
-      else setCodeError(true);
+      else showError(t`Kode tidak valid.`);
     } finally {
       setResolving(false);
     }
@@ -82,6 +88,9 @@ export function PromoPickerDialog({
           <DialogTitle>
             <Trans>Pilih promo</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Untuk pesanan ini.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-2">
           <div className="flex items-center gap-2">
@@ -89,7 +98,6 @@ export function PromoPickerDialog({
               value={code}
               onChange={(e) => {
                 setCode(e.target.value.toUpperCase());
-                setCodeError(false);
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') void applyCode();
@@ -101,11 +109,6 @@ export function PromoPickerDialog({
               <Trans>Pakai</Trans>
             </Button>
           </div>
-          {codeError ? (
-            <p className="text-sm text-destructive">
-              <Trans>Kode tidak valid.</Trans>
-            </p>
-          ) : null}
         </div>
         <div className="text-xs font-medium uppercase text-muted-foreground">
           <Trans>atau pilih promo</Trans>

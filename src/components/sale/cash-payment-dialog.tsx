@@ -7,7 +7,9 @@ import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { Reveal } from '~/components/ui/reveal';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { enqueue } from '~/lib/offline/outbox';
 import { isUsable, load } from '~/lib/offline/register-cache';
@@ -80,7 +82,7 @@ export function CashPaymentDialog({
   const loyaltyCfg = useQuery(api.loyalty.getConfig) ?? DEFAULT_LOYALTY;
   const [tendered, setTendered] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [customer, setCustomer] = useState<CustomerSelection>({ redeemPoints: 0 });
   const clientIdRef = useRef<string>('');
 
@@ -277,7 +279,7 @@ export function CashPaymentDialog({
         </DialogHeader>
         <div className="space-y-3">
           {offline ? (
-            <p className="rounded-md border border-amber-300 bg-amber-100 px-3 py-2 text-xs text-amber-900">
+            <p className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning">
               <Trans>
                 Penjualan disimpan di perangkat ini dan dikirim otomatis saat koneksi kembali. Poin
                 dan pelanggan tidak bisa dipakai selama offline.
@@ -292,20 +294,22 @@ export function CashPaymentDialog({
             />
           )}
 
-          <div className="rounded-md bg-muted px-3 py-2 space-y-1">
-            {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-emerald-700">
-                <span>
-                  <Trans>Poin ditukar</Trans>
-                </span>
-                <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
-              </div>
-            ) : null}
+          <div className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2">
+            <Reveal open={redeemIDR > 0}>
+              {redeemIDR > 0 ? (
+                <div className="flex justify-between text-xs text-success">
+                  <span>
+                    <Trans>Poin ditukar</Trans>
+                  </span>
+                  <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
+                </div>
+              ) : null}
+            </Reveal>
             <div className="text-center">
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
               </div>
-              <div className="text-2xl font-semibold text-primary tabular-nums">
+              <div className="text-2xl font-semibold text-heading tabular-nums">
                 {formatIDR(totalIDR)}
               </div>
             </div>
@@ -314,7 +318,7 @@ export function CashPaymentDialog({
           <div
             className={`rounded-md border-2 px-3 py-2 text-right font-mono text-2xl tabular-nums ${
               tenderedNum >= totalIDR && tenderedNum > 0
-                ? 'border-ring bg-accent text-primary'
+                ? 'border-ring bg-accent text-accent-foreground'
                 : 'border-border text-foreground'
             }`}
           >
@@ -325,7 +329,7 @@ export function CashPaymentDialog({
               <Trans>Kembalian</Trans>
             </span>
             <span className="font-semibold tabular-nums">
-              {changeNum >= 0 ? formatIDR(changeNum) : '—'}
+              {changeNum >= 0 ? formatIDR(changeNum) : '-'}
             </span>
           </div>
 
@@ -361,8 +365,6 @@ export function CashPaymentDialog({
               </button>
             ))}
           </div>
-
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
           <Button
             type="button"

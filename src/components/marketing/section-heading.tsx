@@ -34,7 +34,7 @@ export function SectionHeading({
         viewport={VP}
         variants={container}
       >
-        <motion.h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl" variants={item}>
+        <motion.h2 className="text-3xl font-medium tracking-tighter sm:text-4xl" variants={item}>
           {children}
         </motion.h2>
         {sub ? (

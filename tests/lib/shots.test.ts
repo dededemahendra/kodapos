@@ -23,9 +23,8 @@ describe('shot manifest', () => {
     );
   });
 
-  it('builds a public URL per theme', () => {
-    expect(shotSrc('kitchen', 'light')).toBe('/shots/kitchen-light.webp');
-    expect(shotSrc('kitchen', 'dark')).toBe('/shots/kitchen-dark.webp');
+  it('builds a public URL', () => {
+    expect(shotSrc('kitchen')).toBe('/shots/kitchen.webp');
   });
 
   it('keeps the app manifest and the capture-script manifest from drifting apart', () => {

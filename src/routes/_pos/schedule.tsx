@@ -90,7 +90,7 @@ function SchedulePage() {
     if (!removing) return;
     try {
       await remove({ id: removing.id });
-      toast.success(t`Jadwal dihapus.`);
+      toast.success(t`Jadwal dihapus.`, { description: t`Tidak tampil lagi di jadwal.` });
       setRemoving(null);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal menghapus jadwal.`);

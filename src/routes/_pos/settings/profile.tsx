@@ -3,7 +3,6 @@ import { createFileRoute } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
 import { useAction, useMutation, useQuery } from 'convex/react';
 import { useMemo, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import {
   RowSep,
   SettingRow,
@@ -13,7 +12,6 @@ import {
 import { SaveBar } from '~/components/settings/save-bar';
 import { useEditableState } from '~/components/settings/use-editable-state';
 import { Button } from '~/components/ui/button';
-import { FieldGroup } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton } from '~/components/ui/loading-skeletons';
 import {
@@ -25,6 +23,9 @@ import {
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
 import { Switch } from '~/components/ui/switch';
+import { TimePicker } from '~/components/ui/time-picker';
+import { useErrorToast } from '~/lib/form-errors';
+import { toast } from '~/lib/toast';
 import { uploadToStorage } from '~/lib/upload';
 
 export const Route = createFileRoute('/_pos/settings/profile')({
@@ -89,7 +90,7 @@ function SettingsProfile() {
   const [geocoding, setGeocoding] = useState(false);
 
   const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Build a stable draft from the cafe object
@@ -203,7 +204,9 @@ function SettingsProfile() {
     try {
       const res = await geocodeFromCity();
       if (res.status === 'ok') {
-        toast.success(t`Lokasi cuaca diperbarui.`);
+        toast.success(t`Lokasi cuaca diperbarui.`, {
+          description: t`Prakiraan memakai lokasi ini.`,
+        });
       } else if (res.status === 'error') {
         // Open-Meteo unreachable — don't mislead the owner into thinking their
         // city is wrong.
@@ -223,7 +226,7 @@ function SettingsProfile() {
   // ---------------------------------------------------------------------------
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6">
       <SettingsPageHeader
         title={<Trans>Profil kafe</Trans>}
         description={<Trans>Kelola identitas, kontak, dan jam operasional kafe Anda.</Trans>}
@@ -233,7 +236,7 @@ function SettingsProfile() {
       {/* 1. Identitas                                                         */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Identitas</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Nama kafe</Trans>}
             control={
@@ -279,7 +282,7 @@ function SettingsProfile() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="_none">
-                    <Trans>— Pilih —</Trans>
+                    <Trans>Pilih</Trans>
                   </SelectItem>
                   <SelectItem value="cafe">
                     <Trans>Kafe</Trans>
@@ -351,14 +354,14 @@ function SettingsProfile() {
               </div>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 2. Kontak                                                            */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Kontak</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Nomor HP</Trans>}
             control={
@@ -412,14 +415,14 @@ function SettingsProfile() {
               />
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 3. Alamat                                                            */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Alamat</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Alamat</Trans>}
             control={
@@ -457,14 +460,14 @@ function SettingsProfile() {
               />
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 4. Wilayah                                                           */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Wilayah</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Zona waktu</Trans>}
             control={
@@ -510,14 +513,14 @@ function SettingsProfile() {
               </Button>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 5. Jam operasional                                                   */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Jam operasional</Trans>}>
-        <FieldGroup>
+        <div>
           {draft.operatingHours.map((h, i) => (
             <div key={h.day}>
               {i > 0 && <RowSep />}
@@ -530,19 +533,19 @@ function SettingsProfile() {
                       onCheckedChange={(checked) => updateHour(i, { open: checked })}
                       aria-label={dayLabels[i]}
                     />
-                    <Input
-                      type="time"
+                    <TimePicker
                       value={h.openTime}
-                      onChange={(e) => updateHour(i, { openTime: e.target.value })}
+                      onChange={(value) => updateHour(i, { openTime: value })}
                       disabled={!h.open}
+                      aria-label={dayLabels[i]}
                       className="w-28"
                     />
                     <span className="text-muted-foreground text-sm">–</span>
-                    <Input
-                      type="time"
+                    <TimePicker
                       value={h.closeTime}
-                      onChange={(e) => updateHour(i, { closeTime: e.target.value })}
+                      onChange={(value) => updateHour(i, { closeTime: value })}
                       disabled={!h.open}
+                      aria-label={dayLabels[i]}
                       className="w-28"
                     />
                   </div>
@@ -550,13 +553,12 @@ function SettingsProfile() {
               />
             </div>
           ))}
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* Error + SaveBar                                                       */}
       {/* ------------------------------------------------------------------ */}
-      {error && <p className="text-sm text-destructive">{error}</p>}
 
       <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
     </div>

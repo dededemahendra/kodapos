@@ -1,10 +1,23 @@
-import { createFileRoute, redirect } from '@tanstack/react-router';
+import { msg } from '@lingui/core/macro';
+import { createFileRoute } from '@tanstack/react-router';
+import { AuthFlow } from '~/components/auth/auth-flow';
+import { RedirectWhenAuthenticated } from '~/components/auth/redirect-when-authenticated';
+import { seo } from '~/lib/seo';
+import { headTitle, usePageTitle } from '~/lib/use-page-title';
 
-// The dedicated signup page is gone: registration now happens inline on
-// /signin (enter email, get a code, account is created on first verify).
-// Keep this route as a permanent redirect so old links and bookmarks resolve.
+const TITLE = msg`Daftar`;
+
 export const Route = createFileRoute('/_public/signup')({
-  beforeLoad: () => {
-    throw redirect({ to: '/signin' });
-  },
+  head: () => seo({ title: headTitle(TITLE), path: '/signup', noindex: true }),
+  component: SignupPage,
 });
+
+function SignupPage() {
+  usePageTitle(TITLE);
+  return (
+    <>
+      <RedirectWhenAuthenticated />
+      <AuthFlow intent="signup" initialMode="choose" />
+    </>
+  );
+}

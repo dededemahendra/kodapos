@@ -18,6 +18,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '~/componen
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -26,6 +27,7 @@ import { Input } from '~/components/ui/input';
 import { Skeleton } from '~/components/ui/skeleton';
 import { Spinner } from '~/components/ui/spinner';
 import { Textarea } from '~/components/ui/textarea';
+import { useErrorToast } from '~/lib/form-errors';
 
 export const Route = createFileRoute('/_pos/settings/integrations')({
   component: SettingsIntegrationsPage,
@@ -178,7 +180,7 @@ function SettingsIntegrations() {
   const [aiKey, setAiKey] = useState('');
   const [aiModel, setAiModel] = useState('gpt-4o-mini');
   const [busyKey, setBusyKey] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   if (s === undefined) {
     return (
@@ -331,8 +333,6 @@ function SettingsIntegrations() {
         }
       />
 
-      {error && <p className="text-sm text-destructive">{error}</p>}
-
       {CATEGORIES.map((category) => {
         const entries = CATALOG.filter((c) => c.category === category);
         return (
@@ -349,7 +349,7 @@ function SettingsIntegrations() {
                   <Card key={entry.key}>
                     <CardHeader className="pb-2">
                       <div className="flex items-center justify-between gap-3">
-                        <CardTitle className="min-w-0 text-base">
+                        <CardTitle className="min-w-0 text-base font-semibold">
                           <IntegrationLogo entryKey={entry.key} name={resolvedName} />
                         </CardTitle>
                         {isConnected ? (
@@ -401,6 +401,9 @@ function SettingsIntegrations() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{dialogTitle}</DialogTitle>
+            <DialogDescription>
+              <Trans>Hubungkan layanan luar.</Trans>
+            </DialogDescription>
           </DialogHeader>
 
           {dialogKey === 'qris' ? (
@@ -500,7 +503,7 @@ function SettingsIntegrations() {
                       key={p}
                       type="button"
                       size="sm"
-                      variant={aiProvider === p ? 'default' : 'outline'}
+                      variant={aiProvider === p ? 'selected' : 'outline'}
                       onClick={() => {
                         setAiProvider(p);
                         setAiModel(AI_PROVIDER_META[p].defaultModel);

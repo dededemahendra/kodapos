@@ -4,7 +4,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
 import type { Doc } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
-import { Archive, Pencil, Plus, Truck } from 'lucide-react';
+import { Archive, Copy, Pencil, Phone, Plus, Truck } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { RequirePermission } from '~/components/permission/require-permission';
 import { SupplierFormDialog } from '~/components/supplier/supplier-form-dialog';
@@ -121,12 +121,30 @@ function SuppliersInner() {
                   {
                     label: <Trans>Ubah</Trans>,
                     icon: <Pencil />,
+                    shortcut: 'E',
                     onSelect: () => openEdit(row.original),
                   },
+                  {
+                    label: <Trans>Salin nama</Trans>,
+                    icon: <Copy />,
+                    shortcut: 'C',
+                    copy: row.original.name,
+                  },
+                  ...(row.original.phone
+                    ? [
+                        {
+                          label: <Trans>Salin nomor HP</Trans>,
+                          icon: <Phone />,
+                          shortcut: 'P',
+                          copy: row.original.phone,
+                        },
+                      ]
+                    : []),
                   {
                     label: <Trans>Arsipkan</Trans>,
                     icon: <Archive />,
                     destructive: true,
+                    shortcut: 'Backspace',
                     separatorBefore: true,
                     onSelect: () => setArchiveTarget(row.original),
                   },
@@ -220,7 +238,9 @@ function SuppliersInner() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Pemasok diarsipkan.`);
+            toast.success(t`Pemasok diarsipkan.`, {
+              description: t`Tidak muncul lagi di pilihan.`,
+            });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan pemasok.`;
             toast.error(message);

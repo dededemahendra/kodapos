@@ -66,7 +66,7 @@ function FiturIndex() {
       <MarketingHeader />
       <main className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-medium tracking-tighter sm:text-5xl">
             <Trans>Semua yang dibutuhkan kafe Anda</Trans>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
@@ -84,10 +84,7 @@ function FiturIndex() {
             return (
               <Reveal key={i} delay={i * 0.05}>
                 {area.to ? (
-                  <Link
-                    to={area.to}
-                    className="block h-full transition-colors hover:border-primary"
-                  >
+                  <Link to={area.to} className="block h-full transition-colors hover:border-input">
                     <Card className="h-full">{body}</Card>
                   </Link>
                 ) : (

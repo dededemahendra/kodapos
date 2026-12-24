@@ -313,7 +313,7 @@ function ConfirmationView({
 
   const sub =
     status === 'accepted'
-      ? { icon: CheckCircle2, tone: 'text-green-600', label: t`Pesanan diterima ✓` }
+      ? { icon: CheckCircle2, tone: 'text-success', label: t`Pesanan diterima ✓` }
       : status === 'rejected'
         ? { icon: XCircle, tone: 'text-destructive', label: t`Pesanan ditolak` }
         : { icon: Clock, tone: 'text-muted-foreground', label: t`Menunggu konfirmasi…` };
@@ -323,7 +323,7 @@ function ConfirmationView({
     <div className="flex min-h-screen items-center justify-center p-6">
       <Card className="w-full max-w-sm">
         <CardContent className="flex flex-col items-center gap-3 p-6 text-center">
-          <CheckCircle2 className="size-12 text-primary" aria-hidden />
+          <CheckCircle2 className="size-12 text-success" aria-hidden />
           <h1 className="text-xl font-semibold">
             <Trans>Pesanan terkirim</Trans>
           </h1>

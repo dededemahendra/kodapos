@@ -56,16 +56,24 @@ export function DashboardInvoices() {
   const data = useQuery(api.dashboard.recentOrders, {});
 
   return (
-    <DashboardCard className="relative gap-0 overflow-hidden md:col-span-2">
-      <CardHeader className="border-b">
-        <CardTitle className="text-base">
-          <Trans>Transaksi terbaru</Trans>
-        </CardTitle>
-        <CardDescription>
-          <Trans>Pesanan terakhir dan statusnya.</Trans>
-        </CardDescription>
+    <DashboardCard className="gap-0 md:col-span-2">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 border-b">
+        <div className="space-y-1">
+          <CardTitle className="text-base font-semibold">
+            <Trans>Transaksi terbaru</Trans>
+          </CardTitle>
+          <CardDescription>
+            <Trans>Pesanan terakhir dan statusnya.</Trans>
+          </CardDescription>
+        </div>
+        <Button asChild variant="outline" size="sm">
+          <Link to="/history">
+            <Trans>Lihat semua</Trans>
+            <ArrowRightIcon aria-hidden="true" />
+          </Link>
+        </Button>
       </CardHeader>
-      <CardContent className="mask-b-from-50% mask-b-to-100% px-0">
+      <CardContent className="px-0 in-data-app-panel:px-0">
         <Table>
           <TableCaption className="sr-only">
             <Trans>Transaksi terbaru dengan kasir, waktu, dan total.</Trans>
@@ -138,14 +146,6 @@ export function DashboardInvoices() {
           </TableBody>
         </Table>
       </CardContent>
-      <div className="mask-t-from-30% absolute inset-x-0 bottom-0 flex h-1/5 items-center justify-center bg-background">
-        <Button asChild className="relative" variant="ghost">
-          <Link to="/history">
-            <Trans>Lihat semua</Trans>
-            <ArrowRightIcon aria-hidden="true" />
-          </Link>
-        </Button>
-      </div>
     </DashboardCard>
   );
 }

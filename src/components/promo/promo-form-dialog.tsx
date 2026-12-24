@@ -8,13 +8,15 @@ import { Checkbox } from '~/components/ui/checkbox';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/ui/popover';
+import { Reveal } from '~/components/ui/reveal';
 import {
   Select,
   SelectContent,
@@ -23,6 +25,7 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 type PromoType = 'percent' | 'fixed';
@@ -93,7 +96,7 @@ export function PromoFormDialog({
   const [targetItemIds, setTargetItemIds] = useState<Id<'menuItems'>[]>([]);
   const [targetCategoryIds, setTargetCategoryIds] = useState<Id<'categories'>[]>([]);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -146,16 +149,15 @@ export function PromoFormDialog({
           ...codeArg,
           ...targetArg,
         });
-        toast.success(t`Promo diperbarui.`);
+        toast.success(t`Promo diperbarui.`, { description: t`Berlaku di kasir.` });
       } else {
         await create({ name, type, value: parsedValue, scope, ...codeArg, ...targetArg });
-        toast.success(t`Promo ditambahkan.`);
+        toast.success(t`Promo ditambahkan.`, { description: t`Berlaku di kasir.` });
       }
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan promo.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -168,6 +170,9 @@ export function PromoFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah promo</Trans> : <Trans>Tambah promo</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Diskon untuk kasir.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -242,43 +247,46 @@ export function PromoFormDialog({
                 </SelectContent>
               </Select>
             </Field>
-            {scope === 'item' && (
-              <Field>
-                <FieldLabel>
-                  <Trans>Item target</Trans>
-                </FieldLabel>
-                <TargetPicker
-                  options={(items ?? []).map((i) => ({ id: i._id, name: i.name }))}
-                  selected={targetItemIds}
-                  onToggle={(id) =>
-                    setTargetItemIds((prev) =>
-                      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-                    )
-                  }
-                  placeholder={t`Pilih item`}
-                  countLabel={(n) => t`${n} item dipilih`}
-                />
-              </Field>
-            )}
-            {scope === 'category' && (
-              <Field>
-                <FieldLabel>
-                  <Trans>Kategori target</Trans>
-                </FieldLabel>
-                <TargetPicker
-                  options={(categories ?? []).map((c) => ({ id: c._id, name: c.name }))}
-                  selected={targetCategoryIds}
-                  onToggle={(id) =>
-                    setTargetCategoryIds((prev) =>
-                      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-                    )
-                  }
-                  placeholder={t`Pilih kategori`}
-                  countLabel={(n) => t`${n} kategori dipilih`}
-                />
-              </Field>
-            )}
-            {error && <FieldError>{error}</FieldError>}
+            <Reveal open={scope === 'item'}>
+              {scope === 'item' && (
+                <Field>
+                  <FieldLabel>
+                    <Trans>Item target</Trans>
+                  </FieldLabel>
+                  <TargetPicker
+                    options={(items ?? []).map((i) => ({ id: i._id, name: i.name }))}
+                    selected={targetItemIds}
+                    onToggle={(id) =>
+                      setTargetItemIds((prev) =>
+                        prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+                      )
+                    }
+                    placeholder={t`Pilih item`}
+                    countLabel={(n) => t`${n} item dipilih`}
+                  />
+                </Field>
+              )}
+            </Reveal>
+            <Reveal open={scope === 'category'}>
+              {scope === 'category' && (
+                <Field>
+                  <FieldLabel>
+                    <Trans>Kategori target</Trans>
+                  </FieldLabel>
+                  <TargetPicker
+                    options={(categories ?? []).map((c) => ({ id: c._id, name: c.name }))}
+                    selected={targetCategoryIds}
+                    onToggle={(id) =>
+                      setTargetCategoryIds((prev) =>
+                        prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+                      )
+                    }
+                    placeholder={t`Pilih kategori`}
+                    countLabel={(n) => t`${n} kategori dipilih`}
+                  />
+                </Field>
+              )}
+            </Reveal>
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

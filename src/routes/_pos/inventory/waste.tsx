@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
 import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
@@ -41,6 +41,7 @@ function WastePage() {
   const rows = useQuery(api.waste.recent, {}) as WasteRow[] | undefined;
   const totalLoss = (rows ?? []).reduce((sum, r) => sum + r.totalCostIDR, 0);
 
+  const { t } = useLingui();
   const columns = useMemo<ColumnDef<WasteRow, unknown>[]>(
     () => [
       {
@@ -54,6 +55,7 @@ function WastePage() {
       },
       {
         accessorKey: 'ingredientName',
+        meta: { filter: (r) => r.ingredientName },
         enableSorting: false,
         header: () => <Trans>Bahan</Trans>,
         cell: ({ row }) => row.original.ingredientName,
@@ -70,6 +72,16 @@ function WastePage() {
       },
       {
         id: 'reason',
+        meta: {
+          filter: (r) =>
+            ({
+              rusak: t`Rusak`,
+              basi: t`Basi/Kedaluwarsa`,
+              tumpah: t`Tumpah`,
+              salah_masak: t`Salah masak`,
+              lainnya: t`Lainnya`,
+            })[r.wasteReason] ?? r.wasteReason,
+        },
         enableSorting: false,
         header: () => <Trans>Alasan</Trans>,
         cell: ({ row }) => (
@@ -90,11 +102,11 @@ function WastePage() {
         enableSorting: false,
         header: () => <Trans>Catatan</Trans>,
         cell: ({ row }) => (
-          <span className="text-muted-foreground">{row.original.note ?? '—'}</span>
+          <span className="text-muted-foreground">{row.original.note ?? '-'}</span>
         ),
       },
     ],
-    []
+    [t]
   );
 
   const emptyState = (

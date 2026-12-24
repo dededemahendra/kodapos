@@ -6,7 +6,7 @@ import { Authenticated, AuthLoading, Unauthenticated, useQuery } from 'convex/re
 import { useEffect } from 'react';
 import { AdminShell } from '~/components/admin/admin-shell';
 import { Button } from '~/components/ui/button';
-import { LoadingCounter } from '~/components/ui/loading-counter';
+import { LoadingScreen } from '~/components/ui/loading-screen';
 import { currentHostApp, hostRoutingEnforced } from '~/lib/host';
 
 export const Route = createFileRoute('/_admin')({
@@ -28,7 +28,7 @@ function AdminLayout() {
   return (
     <>
       <AuthLoading>
-        <LoadingCounter />
+        <LoadingScreen />
       </AuthLoading>
       <Unauthenticated>
         <OperatorSignInGate />
@@ -57,7 +57,7 @@ function OperatorSignInGate() {
 function OperatorGate() {
   const me = useQuery(api.admin.me, {});
   const { signOut } = useAuthActions();
-  if (me === undefined) return <LoadingCounter />;
+  if (me === undefined) return <LoadingScreen />;
   if (me?.isPlatformAdmin !== true) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">

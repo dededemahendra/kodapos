@@ -164,7 +164,7 @@ export const current = query({
       .unique();
     if (!open) return null;
     const cashier = await ctx.db.get(open.cashierId);
-    return { ...open, cashierName: cashier?.name ?? '—' };
+    return { ...open, cashierName: cashier?.name ?? '-' };
   },
 });
 
@@ -181,7 +181,7 @@ export const open = mutation({
       .unique();
     if (existingOpen) {
       const existingCashier = await ctx.db.get(existingOpen.cashierId);
-      const name = existingCashier?.name ?? '—';
+      const name = existingCashier?.name ?? '-';
       throw new Error(`Shift sudah dibuka oleh ${name}. Tutup dulu sebelum buka baru.`);
     }
     return await ctx.db.insert('shifts', {
@@ -297,7 +297,7 @@ export const closeoutSummary = query({
     const cashier = await ctx.db.get(shift.cashierId);
     const countedCashIDR = shift.countedCashIDR ?? null;
     return {
-      cashierName: cashier?.name ?? '—',
+      cashierName: cashier?.name ?? '-',
       openingFloatIDR: shift.openingFloatIDR,
       cashSalesIDR,
       cashInIDR,
@@ -361,7 +361,7 @@ async function summarizeShift(ctx: QueryCtx, shift: Doc<'shifts'>, lateOrderIds?
     _id: shift._id,
     openedAt: shift.openedAt,
     closedAt: shift.closedAt ?? shift.openedAt,
-    cashierName: cashier?.name ?? '—',
+    cashierName: cashier?.name ?? '-',
     openingFloatIDR: shift.openingFloatIDR,
     countedCashIDR,
     ordersCount: paid.length,

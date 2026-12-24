@@ -177,7 +177,9 @@ export function CsvImportDialog({ open, onOpenChange, kind, onImport }: Props) {
     try {
       const res = await onImport(rows);
       setResult(res);
-      toast.success(t`${res.created} dibuat, ${res.skipped} dilewati, ${res.errors.length} gagal`);
+      toast.success(t`Impor selesai.`, {
+        description: t`${res.created} dibuat, ${res.skipped} dilewati, ${res.errors.length} gagal`,
+      });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal mengimpor.`);
     } finally {

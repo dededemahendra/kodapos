@@ -54,7 +54,7 @@ function AdminOverview() {
         />
       </div>
 
-      <Link to="/users" className="text-primary text-sm underline">
+      <Link to="/users" className="text-foreground text-sm underline">
         Manage users
       </Link>
     </div>
@@ -90,7 +90,7 @@ function StatCard({
         )}
         {hint ? <CardDescription className="mt-1 text-xs">{hint}</CardDescription> : null}
         {delta !== undefined && delta > 0 ? (
-          <CardDescription className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">
+          <CardDescription className="mt-1 text-xs text-success">
             +{formatCount(delta)} in last 7 days
           </CardDescription>
         ) : null}

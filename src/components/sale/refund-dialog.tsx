@@ -5,7 +5,13 @@ import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { Checkbox } from '~/components/ui/checkbox';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import {
   Select,
@@ -123,7 +129,7 @@ export function RefundDialog({
         lines,
         ...(reason.trim() ? { reason: reason.trim() } : {}),
       });
-      toast.success(t`Pesanan direfund.`);
+      toast.success(t`Pesanan direfund.`, { description: t`Tercatat di riwayat.` });
       onOpenChange(false);
       onDone();
     } catch (err) {
@@ -140,6 +146,9 @@ export function RefundDialog({
           <DialogTitle>
             <Trans>Refund pesanan</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Kembalikan uang pelanggan.</Trans>
+          </DialogDescription>
         </DialogHeader>
         {info === undefined ? (
           <div className="flex justify-center py-8">

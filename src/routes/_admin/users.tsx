@@ -40,7 +40,9 @@ function AdminUsersPage() {
   const onFix = async (userId: Id<'users'>) => {
     try {
       const { fixed } = await fixAccess({ userId });
-      toast.success(fixed ? 'Outlet access repaired' : 'Nothing to fix');
+      toast.success(fixed ? 'Outlet access repaired' : 'Nothing to fix', {
+        description: fixed ? 'The user can open their outlets again.' : 'Access was already right.',
+      });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Failed to fix access');
     }
@@ -51,10 +53,16 @@ function AdminUsersPage() {
     try {
       if (confirm.kind === 'deactivate') {
         await setDeactivated({ userId: confirm.userId, deactivated: confirm.next });
-        toast.success(confirm.next ? 'User deactivated' : 'User reactivated');
+        toast.success(confirm.next ? 'User deactivated' : 'User reactivated', {
+          description: confirm.next ? 'They can no longer sign in.' : 'They can sign in again.',
+        });
       } else {
         await setAdmin({ userId: confirm.userId, isAdmin: confirm.next });
-        toast.success(confirm.next ? 'Admin granted' : 'Admin removed');
+        toast.success(confirm.next ? 'Admin granted' : 'Admin removed', {
+          description: confirm.next
+            ? 'They can open the admin area.'
+            : 'They can no longer open it.',
+        });
       }
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Action failed');

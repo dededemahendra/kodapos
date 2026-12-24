@@ -102,7 +102,7 @@ function HelpPage() {
       <div className="mx-auto max-w-4xl space-y-10">
         {/* Hero */}
         <section className="rounded-2xl border bg-muted/40 px-6 py-10 text-center">
-          <span className="mx-auto mb-3 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <span className="mx-auto mb-3 flex size-11 items-center justify-center rounded-xl bg-secondary text-foreground">
             <LifeBuoy className="size-5" />
           </span>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -117,7 +117,7 @@ function HelpPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t`Cari bantuan, mis. QRIS, shift, stok`}
-              className="h-11 rounded-xl pl-10 text-base shadow-sm"
+              className="h-11 pl-10 text-base"
               aria-label={t`Cari bantuan`}
             />
           </div>
@@ -140,9 +140,9 @@ function HelpPage() {
                       search={{ topic: c.docSlug }}
                       className="group"
                     >
-                      <Card className="h-full transition-colors group-hover:border-primary/50">
+                      <Card className="h-full transition-colors group-hover:border-input">
                         <CardContent className="flex items-start gap-3 p-4">
-                          <span className="rounded-md bg-muted p-2 text-primary">
+                          <span className="rounded-md bg-muted p-2 text-foreground">
                             <Icon className="size-4" />
                           </span>
                           <div className="min-w-0">
@@ -172,9 +172,9 @@ function HelpPage() {
                       key={c.key}
                       type="button"
                       onClick={() => openCategory(c.key)}
-                      className="group flex flex-col items-start gap-2 rounded-xl border p-4 text-left transition-colors hover:border-primary/50 hover:bg-muted/40"
+                      className="group flex flex-col items-start gap-2 rounded-xl border p-4 text-left transition-colors hover:border-input hover:bg-muted/40"
                     >
-                      <span className="rounded-md bg-muted p-2 text-primary">
+                      <span className="rounded-md bg-muted p-2 text-foreground">
                         <Icon className="size-4" />
                       </span>
                       <span className="font-medium text-sm">{localized(c.label, locale)}</span>

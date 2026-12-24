@@ -6,8 +6,15 @@ import { useMutation, useQuery } from 'convex/react';
 import { X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
+import { Reveal, RevealItem, RevealList } from '~/components/ui/reveal';
 import {
   Select,
   SelectContent,
@@ -16,15 +23,30 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
-import { toast } from '~/lib/toast';
 import { genUUID } from '~/lib/uuid';
 import type { CartState } from './cart-reducer';
 import { CustomerSection, type CustomerSelection } from './customer-section';
 import { usePaymentTotals } from './use-payment-totals';
 
 type SyncMethod = 'cash' | 'qris_static' | 'giftcard';
-type TenderRow = { method: SyncMethod; amount: string; tendered: string; code: string };
+// A row keeps its key so removing one slides out that row, not the last one.
+const emptyTender = (method: SyncMethod): TenderRow => ({
+  method,
+  amount: '',
+  tendered: '',
+  code: '',
+  key: genUUID(),
+});
+
+type TenderRow = {
+  method: SyncMethod;
+  amount: string;
+  tendered: string;
+  code: string;
+  key: string;
+};
 
 function parseAmount(s: string): number {
   if (!s) return 0;
@@ -76,7 +98,7 @@ export function SplitPaymentDialog({
   const createSplitSale = useMutation(api.orders.createSplitSale);
   const loyaltyCfg = useQuery(api.loyalty.getConfig) ?? DEFAULT_LOYALTY;
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [customer, setCustomer] = useState<CustomerSelection>({ redeemPoints: 0 });
   const clientIdRef = useRef<string>('');
 
@@ -91,9 +113,7 @@ export function SplitPaymentDialog({
   }, [cashEnabled, qrisStaticEnabled]);
 
   const firstMethod: SyncMethod = availableMethods[0] ?? 'cash';
-  const [rows, setRows] = useState<TenderRow[]>([
-    { method: firstMethod, amount: '', tendered: '', code: '' },
-  ]);
+  const [rows, setRows] = useState<TenderRow[]>([emptyTender(firstMethod)]);
   // Live balances for the gift-card codes currently typed, keyed by trimmed
   // code. `undefined` = still loading, `null` = not found / inactive. Reported
   // up by each gift-card row's own getByCode query.
@@ -106,7 +126,7 @@ export function SplitPaymentDialog({
       setError(null);
       setCustomer({ redeemPoints: 0 });
       setGiftBalances({});
-      setRows([{ method: availableMethods[0] ?? 'cash', amount: '', tendered: '', code: '' }]);
+      setRows([emptyTender(availableMethods[0] ?? 'cash')]);
     }
   }, [open, availableMethods]);
 
@@ -147,10 +167,7 @@ export function SplitPaymentDialog({
     setRows((rs) => rs.map((r, idx) => (idx === i ? { ...r, ...patch } : r)));
   }
   function addRow() {
-    setRows((rs) => [
-      ...rs,
-      { method: availableMethods[0] ?? 'cash', amount: '', tendered: '', code: '' },
-    ]);
+    setRows((rs) => [...rs, emptyTender(availableMethods[0] ?? 'cash')]);
   }
   function removeRow(i: number) {
     setRows((rs) => (rs.length <= 1 ? rs : rs.filter((_, idx) => idx !== i)));
@@ -198,7 +215,6 @@ export function SplitPaymentDialog({
     } catch (err) {
       const msg = err instanceof Error ? err.message : t`Gagal memproses pembayaran.`;
       setError(msg);
-      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -211,8 +227,11 @@ export function SplitPaymentDialog({
           <DialogTitle>
             <Trans>Bagi pembayaran</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Gabungkan beberapa cara bayar.</Trans>
+          </DialogDescription>
         </DialogHeader>
-        <div className="space-y-3">
+        <div className="flex flex-col gap-3">
           <CustomerSection
             cafeLoyalty={loyaltyCfg}
             afterPromoIDR={afterPromoIDR}
@@ -220,116 +239,130 @@ export function SplitPaymentDialog({
             onChange={setCustomer}
           />
 
-          <div className="rounded-md bg-muted px-3 py-2 space-y-1">
-            {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-emerald-700">
-                <span>
-                  <Trans>Poin ditukar</Trans>
-                </span>
-                <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
-              </div>
-            ) : null}
+          <div className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2">
+            <Reveal open={redeemIDR > 0}>
+              {redeemIDR > 0 ? (
+                <div className="flex justify-between text-xs text-success">
+                  <span>
+                    <Trans>Poin ditukar</Trans>
+                  </span>
+                  <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
+                </div>
+              ) : null}
+            </Reveal>
             <div className="text-center">
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
               </div>
-              <div className="text-2xl font-semibold text-primary tabular-nums">
+              <div className="text-2xl font-semibold text-heading tabular-nums">
                 {formatIDR(totalIDR)}
               </div>
             </div>
           </div>
 
-          <div className="space-y-2">
-            {rows.map((row, i) => {
-              const amt = parseAmount(row.amount);
-              const tenderedNum = row.tendered ? Number.parseInt(row.tendered, 10) : 0;
-              const changeNum = tenderedNum - amt;
-              return (
-                <div key={i} className="rounded-md border border-border px-2.5 py-2 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <Select
-                      value={row.method}
-                      onValueChange={(v) => updateRow(i, { method: v as SyncMethod, tendered: '' })}
-                    >
-                      <SelectTrigger className="h-9 flex-1">
-                        <SelectValue placeholder={t`Metode`} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {availableMethods.includes('cash') ? (
-                          <SelectItem value="cash">
-                            <Trans>Tunai</Trans>
-                          </SelectItem>
+          <div className="flex flex-col gap-2">
+            <RevealList>
+              {rows.map((row, i) => {
+                const amt = parseAmount(row.amount);
+                const tenderedNum = row.tendered ? Number.parseInt(row.tendered, 10) : 0;
+                const changeNum = tenderedNum - amt;
+                return (
+                  <RevealItem key={row.key}>
+                    <div className="flex flex-col gap-2 rounded-md border border-border px-2.5 py-2">
+                      <div className="flex items-center gap-2">
+                        <Select
+                          value={row.method}
+                          onValueChange={(v) =>
+                            updateRow(i, { method: v as SyncMethod, tendered: '' })
+                          }
+                        >
+                          <SelectTrigger className="h-9 flex-1">
+                            <SelectValue placeholder={t`Metode`} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {availableMethods.includes('cash') ? (
+                              <SelectItem value="cash">
+                                <Trans>Tunai</Trans>
+                              </SelectItem>
+                            ) : null}
+                            {availableMethods.includes('qris_static') ? (
+                              <SelectItem value="qris_static">
+                                <Trans>QRIS statis</Trans>
+                              </SelectItem>
+                            ) : null}
+                            {availableMethods.includes('giftcard') ? (
+                              <SelectItem value="giftcard">
+                                <Trans>Kartu hadiah</Trans>
+                              </SelectItem>
+                            ) : null}
+                          </SelectContent>
+                        </Select>
+                        <Input
+                          inputMode="numeric"
+                          placeholder={t`Jumlah (Rp)`}
+                          value={row.amount}
+                          onChange={(e) =>
+                            updateRow(i, { amount: e.target.value.replace(/\D/g, '') })
+                          }
+                          className="h-9 w-28 text-right tabular-nums"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeRow(i)}
+                          disabled={rows.length <= 1}
+                          aria-label={t`Hapus tender`}
+                          className="rounded p-1 hover:bg-muted disabled:opacity-30"
+                        >
+                          <X className="size-4" />
+                        </button>
+                      </div>
+                      <Reveal open={row.method === 'cash'}>
+                        {row.method === 'cash' ? (
+                          <div className="flex items-center gap-2">
+                            <Input
+                              inputMode="numeric"
+                              placeholder={t`Uang diterima`}
+                              value={row.tendered}
+                              onChange={(e) =>
+                                updateRow(i, { tendered: e.target.value.replace(/\D/g, '') })
+                              }
+                              className="h-9 flex-1 text-right tabular-nums"
+                            />
+                            <span className="w-28 text-right text-xs">
+                              <span className="text-muted-foreground">
+                                <Trans>Kembalian</Trans>
+                              </span>{' '}
+                              <span className="font-semibold tabular-nums">
+                                {row.tendered && changeNum >= 0 ? formatIDR(changeNum) : '-'}
+                              </span>
+                            </span>
+                          </div>
                         ) : null}
-                        {availableMethods.includes('qris_static') ? (
-                          <SelectItem value="qris_static">
-                            <Trans>QRIS statis</Trans>
-                          </SelectItem>
+                      </Reveal>
+                      <Reveal open={row.method === 'giftcard'}>
+                        {row.method === 'giftcard' ? (
+                          <GiftCardTenderRow
+                            code={row.code}
+                            amountIDR={amt}
+                            onCodeChange={(code) => updateRow(i, { code })}
+                            onBalance={(code, balance) =>
+                              setGiftBalances((b) =>
+                                b[code] === balance ? b : { ...b, [code]: balance }
+                              )
+                            }
+                          />
                         ) : null}
-                        {availableMethods.includes('giftcard') ? (
-                          <SelectItem value="giftcard">
-                            <Trans>Kartu hadiah</Trans>
-                          </SelectItem>
-                        ) : null}
-                      </SelectContent>
-                    </Select>
-                    <Input
-                      inputMode="numeric"
-                      placeholder={t`Jumlah (Rp)`}
-                      value={row.amount}
-                      onChange={(e) => updateRow(i, { amount: e.target.value.replace(/\D/g, '') })}
-                      className="h-9 w-28 text-right tabular-nums"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeRow(i)}
-                      disabled={rows.length <= 1}
-                      aria-label={t`Hapus tender`}
-                      className="rounded p-1 hover:bg-muted disabled:opacity-30"
-                    >
-                      <X className="size-4" />
-                    </button>
-                  </div>
-                  {row.method === 'cash' ? (
-                    <div className="flex items-center gap-2">
-                      <Input
-                        inputMode="numeric"
-                        placeholder={t`Uang diterima`}
-                        value={row.tendered}
-                        onChange={(e) =>
-                          updateRow(i, { tendered: e.target.value.replace(/\D/g, '') })
-                        }
-                        className="h-9 flex-1 text-right tabular-nums"
-                      />
-                      <span className="w-28 text-right text-xs">
-                        <span className="text-muted-foreground">
-                          <Trans>Kembalian</Trans>
-                        </span>{' '}
-                        <span className="font-semibold tabular-nums">
-                          {row.tendered && changeNum >= 0 ? formatIDR(changeNum) : '—'}
-                        </span>
-                      </span>
+                      </Reveal>
                     </div>
-                  ) : null}
-                  {row.method === 'giftcard' ? (
-                    <GiftCardTenderRow
-                      code={row.code}
-                      amountIDR={amt}
-                      onCodeChange={(code) => updateRow(i, { code })}
-                      onBalance={(code, balance) =>
-                        setGiftBalances((b) =>
-                          b[code] === balance ? b : { ...b, [code]: balance }
-                        )
-                      }
-                    />
-                  ) : null}
-                </div>
-              );
-            })}
+                  </RevealItem>
+                );
+              })}
+            </RevealList>
 
             <button
               type="button"
               onClick={addRow}
-              className="text-left text-sm text-primary hover:underline"
+              className="text-left text-sm text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground"
             >
               + <Trans>Tambah tender</Trans>
             </button>
@@ -339,14 +372,10 @@ export function SplitPaymentDialog({
             <span className="text-muted-foreground">
               <Trans>Sisa</Trans>
             </span>
-            <span
-              className={`font-semibold tabular-nums ${remaining === 0 ? 'text-emerald-700' : ''}`}
-            >
+            <span className={`font-semibold tabular-nums ${remaining === 0 ? 'text-success' : ''}`}>
               {formatIDR(remaining)}
             </span>
           </div>
-
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
           <Button
             type="button"
@@ -395,38 +424,42 @@ function GiftCardTenderRow({
   const insufficient = balanceIDR !== null && amountIDR > 0 && amountIDR > balanceIDR;
 
   return (
-    <div className="space-y-1">
+    <div className="flex flex-col gap-1">
       <Input
         placeholder={t`Kode kartu`}
         value={code}
         onChange={(e) => onCodeChange(e.target.value)}
         className="h-9 uppercase tabular-nums"
       />
-      {trimmed && card === undefined ? (
-        <p className="text-xs text-muted-foreground">
-          <Trans>Memeriksa kartu…</Trans>
-        </p>
-      ) : trimmed && card === null ? (
-        <p className="text-xs text-red-600">
-          <Trans>Kartu hadiah tidak ditemukan.</Trans>
-        </p>
-      ) : card && card.status !== 'active' ? (
-        <p className="text-xs text-red-600">
-          <Trans>Kartu hadiah tidak aktif.</Trans>
-        </p>
-      ) : balanceIDR !== null ? (
-        <div className="flex justify-between text-xs">
-          <span className="text-muted-foreground">
-            <Trans>Saldo</Trans>
-          </span>
-          <span className="font-semibold tabular-nums">{formatIDR(balanceIDR)}</span>
-        </div>
-      ) : null}
-      {insufficient ? (
-        <p className="text-xs text-amber-700">
-          <Trans>Saldo kurang.</Trans>
-        </p>
-      ) : null}
+      <Reveal open={Boolean(trimmed)}>
+        {trimmed && card === undefined ? (
+          <p className="text-xs text-muted-foreground">
+            <Trans>Memeriksa kartu…</Trans>
+          </p>
+        ) : trimmed && card === null ? (
+          <p className="text-xs text-destructive">
+            <Trans>Kartu hadiah tidak ditemukan.</Trans>
+          </p>
+        ) : card && card.status !== 'active' ? (
+          <p className="text-xs text-destructive">
+            <Trans>Kartu hadiah tidak aktif.</Trans>
+          </p>
+        ) : balanceIDR !== null ? (
+          <div className="flex justify-between text-xs">
+            <span className="text-muted-foreground">
+              <Trans>Saldo</Trans>
+            </span>
+            <span className="font-semibold tabular-nums">{formatIDR(balanceIDR)}</span>
+          </div>
+        ) : null}
+      </Reveal>
+      <Reveal open={insufficient}>
+        {insufficient ? (
+          <p className="text-xs text-warning">
+            <Trans>Saldo kurang.</Trans>
+          </p>
+        ) : null}
+      </Reveal>
     </div>
   );
 }

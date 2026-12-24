@@ -4,7 +4,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
 import type { Doc } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
-import { Archive, BadgePercent, Pencil, Plus } from 'lucide-react';
+import { Archive, BadgePercent, Copy, CopyPlus, Pencil, Plus, Tag } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { RequirePermission } from '~/components/permission/require-permission';
 import { PromoFormDialog } from '~/components/promo/promo-form-dialog';
@@ -69,6 +69,27 @@ function PromosInner() {
     setFormOpen(true);
   }
   // Stable so the `columns` memo (dep [t]) doesn't capture a changing ref.
+  const create = useMutation(api.promotions.create);
+  // A copy starts without the code, which has to stay unique.
+  const duplicate = useCallback(
+    async (p: Promo) => {
+      try {
+        await create({
+          name: t`${p.name} (salinan)`.slice(0, 60),
+          type: p.type,
+          value: p.value,
+          ...(p.scope ? { scope: p.scope } : {}),
+          ...(p.targetItemIds ? { targetItemIds: p.targetItemIds } : {}),
+          ...(p.targetCategoryIds ? { targetCategoryIds: p.targetCategoryIds } : {}),
+        });
+        toast.success(t`Promo diduplikat.`, { description: t`Salinannya tanpa kode.` });
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : t`Gagal menyimpan promo.`);
+      }
+    },
+    [create, t]
+  );
+
   const openEdit = useCallback((p: Promo) => {
     setFormPromo(p);
     setFormOpen(true);
@@ -94,6 +115,7 @@ function PromosInner() {
       },
       {
         id: 'type',
+        meta: { filter: (r) => (r.type === 'percent' ? t`Persen` : t`Nominal`) },
         enableSorting: false,
         header: () => <Trans>Tipe</Trans>,
         cell: ({ row }) =>
@@ -118,6 +140,14 @@ function PromosInner() {
       },
       {
         id: 'code',
+        meta: {
+          filter: (r) =>
+            r.scope === 'item'
+              ? t({ message: 'Item', context: 'promo scope badge' })
+              : r.scope === 'category'
+                ? t`Kategori`
+                : t`Order`,
+        },
         enableSorting: false,
         header: () => <Trans>Kode & cakupan</Trans>,
         cell: ({ row }) => {
@@ -148,6 +178,7 @@ function PromosInner() {
       },
       {
         id: 'status',
+        meta: { filter: (r) => (r.archived ? t`Arsip` : t`Aktif`) },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) =>
@@ -174,12 +205,36 @@ function PromosInner() {
                   {
                     label: <Trans>Ubah</Trans>,
                     icon: <Pencil />,
+                    shortcut: 'E',
                     onSelect: () => openEdit(row.original),
                   },
+                  {
+                    label: <Trans>Duplikat</Trans>,
+                    icon: <CopyPlus />,
+                    shortcut: 'D',
+                    onSelect: () => void duplicate(row.original),
+                  },
+                  {
+                    label: <Trans>Salin nama</Trans>,
+                    icon: <Copy />,
+                    shortcut: 'C',
+                    copy: row.original.name,
+                  },
+                  ...(row.original.code
+                    ? [
+                        {
+                          label: <Trans>Salin kode</Trans>,
+                          icon: <Tag />,
+                          shortcut: 'K',
+                          copy: row.original.code,
+                        },
+                      ]
+                    : []),
                   {
                     label: <Trans>Arsipkan</Trans>,
                     icon: <Archive />,
                     destructive: true,
+                    shortcut: 'Backspace',
                     separatorBefore: true,
                     onSelect: () => setArchiveTarget(row.original),
                   },
@@ -276,7 +331,7 @@ function PromosInner() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Promo diarsipkan.`);
+            toast.success(t`Promo diarsipkan.`, { description: t`Tidak bisa dipakai di kasir.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan promo.`;
             toast.error(message);

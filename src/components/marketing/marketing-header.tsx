@@ -2,7 +2,6 @@ import { Trans } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import { MotionConfig, motion } from 'motion/react';
 import { BrandMark } from '~/components/brand-mark';
-import { ThemeToggle } from '~/components/theme-toggle';
 import { Button } from '~/components/ui/button';
 import { track } from '~/lib/analytics/track';
 
@@ -33,8 +32,7 @@ export function MarketingHeader() {
             </a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <ThemeToggle className="size-9" />
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="ghost" size="sm">
               <Link
                 to="/signin"
                 onClick={() =>
@@ -44,9 +42,13 @@ export function MarketingHeader() {
                 <Trans>Masuk</Trans>
               </Link>
             </Button>
-            <Button asChild size="sm">
+            <Button
+              asChild
+              size="sm"
+              className="rounded-full bg-heading text-selected-foreground hover:bg-selected active:bg-selected"
+            >
               <Link
-                to="/signin"
+                to="/signup"
                 onClick={() =>
                   track('marketing_cta_clicked', { location: 'header', label: 'start_free' })
                 }

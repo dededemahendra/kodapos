@@ -96,7 +96,7 @@ export function PublicMenuView({
                     </div>
                     <span
                       aria-hidden
-                      className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-medium text-primary-foreground"
+                      className="flex size-8 shrink-0 items-center justify-center rounded-full bg-selected text-lg font-medium text-selected-foreground"
                     >
                       +
                     </span>
@@ -109,7 +109,7 @@ export function PublicMenuView({
       </div>
 
       {cartCount > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 border-t border-border bg-background p-3 shadow-lg">
+        <div className="fixed inset-x-0 bottom-0 border-t border-border bg-background p-3">
           <Button type="button" size="lg" className="w-full justify-between" onClick={onOpenCart}>
             <span>
               <Trans>Lihat keranjang ({cartCount})</Trans>

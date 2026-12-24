@@ -54,7 +54,7 @@ export function IngredientPicker({
         }}
       />
       {showList ? (
-        <ul className="absolute z-10 left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-md border border-border bg-background shadow-md">
+        <ul className="absolute z-10 left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-md border border-border bg-popover shadow-md">
           {matches.length === 0 ? (
             <li className="px-3 py-2 text-sm text-muted-foreground">
               <Trans>Tidak ada bahan cocok.</Trans>
@@ -64,7 +64,7 @@ export function IngredientPicker({
               <li key={ing._id}>
                 <button
                   type="button"
-                  className="w-full text-left px-3 py-2 text-sm hover:bg-muted"
+                  className="w-full text-left px-3 py-2 text-sm hover:bg-accent"
                   onMouseDown={() => {
                     onChange(ing._id);
                     setSearch('');
@@ -83,7 +83,7 @@ export function IngredientPicker({
             <li className="border-t border-border">
               <button
                 type="button"
-                className="w-full text-left px-3 py-2 text-sm text-primary hover:bg-muted"
+                className="w-full text-left px-3 py-2 text-sm text-foreground hover:bg-accent"
                 onMouseDown={() => {
                   onRequestCreate(search.trim());
                   setSearch('');

@@ -10,6 +10,17 @@ export function validateEmail(value: string): MessageDescriptor | null {
   return null;
 }
 
+/**
+ * For blur and typing: an empty field is unfinished, not wrong, so "required"
+ * waits until the form is submitted.
+ */
+export function validateWhileEditing(
+  value: string,
+  validate: (value: string) => MessageDescriptor | null
+): MessageDescriptor | null {
+  return value.trim().length === 0 ? null : validate(value);
+}
+
 export function validatePasswordRequired(value: string): MessageDescriptor | null {
   if (value.length === 0) return msg`Password wajib diisi.`;
   return null;

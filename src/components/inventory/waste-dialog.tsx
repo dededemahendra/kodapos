@@ -7,12 +7,15 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
+import { Reveal } from '~/components/ui/reveal';
+import { SearchSelect } from '~/components/ui/search-select';
 import {
   Select,
   SelectContent,
@@ -21,6 +24,7 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { toast } from '~/lib/toast';
 
@@ -52,7 +56,7 @@ export function WasteDialog({
   const [reason, setReason] = useState<WasteReason>(REASONS[0]);
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -80,12 +84,11 @@ export function WasteDialog({
         wasteReason: reason,
         ...(note.trim() ? { note: note.trim() } : {}),
       });
-      toast.success(t`Limbah dicatat.`);
+      toast.success(t`Limbah dicatat.`, { description: t`Stok sudah dikurangi.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mencatat limbah.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -98,6 +101,9 @@ export function WasteDialog({
           <DialogTitle>
             <Trans>Catat limbah</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Bahan yang terbuang.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -105,27 +111,24 @@ export function WasteDialog({
               <FieldLabel htmlFor="waste-ingredient">
                 <Trans>Bahan</Trans>
               </FieldLabel>
-              <Select value={ingredientId} onValueChange={setIngredientId}>
-                <SelectTrigger id="waste-ingredient">
-                  <SelectValue placeholder={t`Pilih bahan`} />
-                </SelectTrigger>
-                <SelectContent>
-                  {ingredients?.map((i) => (
-                    <SelectItem key={i._id} value={i._id}>
-                      {i.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="waste-ingredient"
+                value={ingredientId}
+                onValueChange={setIngredientId}
+                placeholder={t`Pilih bahan`}
+                options={(ingredients ?? []).map((i) => ({ value: i._id, label: i.name }))}
+              />
             </Field>
-            {selected && (
-              <div className="rounded-md bg-muted px-3 py-2 text-sm">
-                <Trans>Stok saat ini:</Trans>{' '}
-                <span className="font-semibold tabular-nums">
-                  {selected.currentStockQty} {selected.canonicalUnit}
-                </span>
-              </div>
-            )}
+            <Reveal open={Boolean(selected)}>
+              {selected && (
+                <div className="rounded-md bg-muted px-3 py-2 text-sm">
+                  <Trans>Stok saat ini:</Trans>{' '}
+                  <span className="font-semibold tabular-nums">
+                    {selected.currentStockQty} {selected.canonicalUnit}
+                  </span>
+                </div>
+              )}
+            </Reveal>
             <Field>
               <FieldLabel htmlFor="waste-qty">
                 <Trans>Jumlah dibuang</Trans>
@@ -169,13 +172,14 @@ export function WasteDialog({
                 maxLength={200}
               />
             </Field>
-            {selected && qtyNum > 0 && (
-              <div className="text-sm text-muted-foreground">
-                <Trans>Perkiraan kerugian:</Trans>{' '}
-                <span className="font-semibold tabular-nums">{formatIDR(estLoss)}</span>
-              </div>
-            )}
-            {error && <FieldError>{error}</FieldError>}
+            <Reveal open={Boolean(selected && qtyNum > 0)}>
+              {selected && qtyNum > 0 && (
+                <div className="text-sm text-muted-foreground">
+                  <Trans>Perkiraan kerugian:</Trans>{' '}
+                  <span className="font-semibold tabular-nums">{formatIDR(estLoss)}</span>
+                </div>
+              )}
+            </Reveal>
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

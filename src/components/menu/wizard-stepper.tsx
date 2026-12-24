@@ -26,9 +26,9 @@ export function WizardStepper({ steps, currentIndex, className }: WizardStepperP
               <span
                 className={cn(
                   'inline-flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors',
-                  isDone && 'border-primary bg-primary text-primary-foreground',
+                  isDone && 'border-selected bg-selected text-selected-foreground',
                   isCurrent &&
-                    'border-primary bg-primary text-primary-foreground ring-4 ring-primary/10',
+                    'border-selected bg-selected text-selected-foreground ring-4 ring-selected/10',
                   !isCurrent &&
                     !isDone &&
                     isEnabled &&
@@ -54,7 +54,7 @@ export function WizardStepper({ steps, currentIndex, className }: WizardStepperP
             </div>
             {!isLast && (
               <span
-                className={cn('mx-3 h-px flex-1', isDone ? 'bg-primary' : 'bg-border')}
+                className={cn('mx-3 h-px flex-1', isDone ? 'bg-selected' : 'bg-border')}
                 aria-hidden="true"
               />
             )}

@@ -10,6 +10,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
+import { pillActiveClass, pillClass, pillIdleClass } from '~/components/ui/pill';
+import { cn } from '~/lib/utils';
 import { ItemCard } from './item-card';
 
 export type ItemForSale = {
@@ -51,9 +53,10 @@ export function MenuPane({
         flash={scanFlash}
         className="px-3 py-2 border-b border-border"
       />
-      <div className="flex gap-1 overflow-x-auto px-3 py-2 border-b border-border">
+      <div className="flex shrink-0 gap-2 overflow-x-auto px-3 py-2 border-b border-border">
         <CategoryTab
-          label={t`Semua (${items.length})`}
+          label={t`Semua`}
+          count={items.length}
           active={activeCategoryId === 'all'}
           onClick={() => setActiveCategoryId('all')}
         />
@@ -62,7 +65,8 @@ export function MenuPane({
           return (
             <CategoryTab
               key={c._id}
-              label={`${c.name} (${count})`}
+              label={c.name}
+              count={count}
               active={activeCategoryId === c._id}
               onClick={() => setActiveCategoryId(c._id)}
             />
@@ -85,7 +89,7 @@ export function MenuPane({
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-2">
             {visible.map((row) => (
               <ItemCard
                 key={row.item._id}
@@ -107,10 +111,12 @@ export function MenuPane({
 
 function CategoryTab({
   label,
+  count,
   active,
   onClick,
 }: {
   label: string;
+  count: number;
   active: boolean;
   onClick: () => void;
 }) {
@@ -118,13 +124,12 @@ function CategoryTab({
     <button
       type="button"
       onClick={onClick}
-      className={`shrink-0 text-sm px-3 py-1.5 rounded-md ${
-        active
-          ? 'bg-primary text-primary-foreground'
-          : 'bg-muted text-muted-foreground hover:bg-background hover:text-foreground'
-      }`}
+      aria-pressed={active}
+      // Taller than the admin pill: this one is tapped, often in a hurry.
+      className={cn(pillClass, 'h-[32px] shrink-0 px-3', active ? pillActiveClass : pillIdleClass)}
     >
       {label}
+      <span className="tabular-nums text-muted-foreground">{count}</span>
     </button>
   );
 }

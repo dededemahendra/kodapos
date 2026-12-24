@@ -184,7 +184,9 @@ export function SaleScreen({
     dispatch({ type: 'clearCart' });
     setCurrentTable(null);
     setPriceCategoryId(null);
-    toast.success(t`Penjualan disimpan di perangkat. Akan dikirim saat online.`);
+    toast.success(t`Penjualan disimpan di perangkat.`, {
+      description: t`Akan dikirim saat online.`,
+    });
   }
 
   // Refresh the offline snapshot whenever the register data changes while the
@@ -570,7 +572,7 @@ export function SaleScreen({
           onClick={() => setMobileView('menu')}
           className={`flex-1 rounded-md py-2 text-sm font-medium ${
             mobileView === 'menu'
-              ? 'bg-primary text-primary-foreground'
+              ? 'bg-selected text-selected-foreground'
               : 'bg-muted text-muted-foreground'
           }`}
         >
@@ -581,7 +583,7 @@ export function SaleScreen({
           onClick={() => setMobileView('order')}
           className={`flex-1 rounded-md py-2 text-sm font-medium ${
             mobileView === 'order'
-              ? 'bg-primary text-primary-foreground'
+              ? 'bg-selected text-selected-foreground'
               : 'bg-muted text-muted-foreground'
           }`}
         >
@@ -592,7 +594,7 @@ export function SaleScreen({
         <div
           className={`flex flex-wrap items-center gap-2 border-b px-3 py-2 md:col-span-2 ${
             activePriceCategory
-              ? 'border-amber-300 bg-amber-100 text-amber-900'
+              ? 'border-warning/30 bg-warning/10 text-warning'
               : 'border-border bg-background'
           }`}
         >
@@ -747,6 +749,7 @@ export function SaleScreen({
               <Trans>Batal</Trans>
             </AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 dispatch({ type: 'clearCart' });
                 setPriceCategoryId(null);

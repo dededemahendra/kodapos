@@ -28,7 +28,7 @@ export function useOwnerPin(): {
   const owner = staff?.find((s) => s.role === 'owner');
   return {
     ownerId: owner?._id,
-    hasPin: !!owner?.pinHash,
+    hasPin: !!owner?.hasPin,
     loaded: staff !== undefined,
   };
 }

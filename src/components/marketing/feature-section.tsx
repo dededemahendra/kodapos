@@ -11,7 +11,7 @@ const VP = { once: true, margin: '-80px' } as const;
 export function FeatureSection() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="features" className="scroll-mt-16 border-y border-border bg-muted/30 py-20">
+      <section id="features" className="scroll-mt-16 border-y border-border bg-muted/30 py-12">
         <div className="mx-auto max-w-5xl px-6">
           <SectionHeading sub={<Trans>Dari pesanan pertama sampai laporan akhir bulan.</Trans>}>
             <Trans>Semua yang dibutuhkan kafe Anda, dalam satu tempat</Trans>
@@ -26,7 +26,7 @@ export function FeatureSection() {
                 <div className="mb-4 flex flex-col items-start gap-2">
                   {/* "100%" fades + rises slightly */}
                   <motion.span
-                    className="text-4xl font-bold text-primary leading-none"
+                    className="text-4xl font-medium text-foreground leading-none"
                     initial="hidden"
                     whileInView="visible"
                     viewport={VP}
@@ -40,7 +40,7 @@ export function FeatureSection() {
                   {/* Underline draws in via pathLength 0 → 1 */}
                   <svg
                     viewBox="0 0 80 12"
-                    className="w-20 h-3 text-primary"
+                    className="w-20 h-3 text-foreground"
                     fill="none"
                     aria-hidden="true"
                   >
@@ -82,7 +82,7 @@ export function FeatureSection() {
                   style={{ width: 64, height: 64 }}
                 >
                   {/* Soft radial glow behind the shield */}
-                  <div className="absolute inset-0 rounded-full bg-primary/5" />
+                  <div className="absolute inset-0 rounded-full bg-selected/5" />
                   {/* Outermost ring - fades in last (inside-out stagger reversed = outside-in reveal) */}
                   <motion.div
                     className="absolute inset-0 rounded-full border border-border/20"
@@ -143,7 +143,7 @@ export function FeatureSection() {
                       },
                     }}
                   >
-                    <ShieldCheck className="size-6 text-primary" />
+                    <ShieldCheck className="size-6 text-foreground" />
                   </motion.div>
                 </div>
                 <h3 className="text-lg font-medium">
@@ -160,7 +160,7 @@ export function FeatureSection() {
             {/* Card 3: Bar-chart card - Laporan waktu nyata */}
             <Card className="col-span-full sm:col-span-3 lg:col-span-2">
               <CardContent className="p-6">
-                <div className="mb-4 h-12 w-full text-primary">
+                <div className="mb-4 h-12 w-full text-foreground">
                   <motion.div
                     className="flex h-full items-end gap-1.5"
                     aria-hidden="true"
@@ -175,7 +175,7 @@ export function FeatureSection() {
                       <motion.div
                         // biome-ignore lint/suspicious/noArrayIndexKey: static bar heights
                         key={i}
-                        className={`flex-1 origin-bottom rounded-sm ${i % 2 === 0 ? 'bg-primary' : 'bg-primary/40'}`}
+                        className={`flex-1 origin-bottom rounded-sm ${i % 2 === 0 ? 'bg-selected' : 'bg-selected/40'}`}
                         style={{ height: `${h}%` }}
                         variants={{
                           hidden: { scaleY: 0, opacity: 0 },
@@ -203,7 +203,7 @@ export function FeatureSection() {
             {/* Card 4: Demand forecast - Prakiraan permintaan */}
             <Card className="col-span-full lg:col-span-3">
               <CardContent className="p-6">
-                <div className="mb-4 h-12 w-full text-primary">
+                <div className="mb-4 h-12 w-full text-foreground">
                   <svg
                     viewBox="0 0 180 44"
                     className="h-full w-full"

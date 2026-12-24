@@ -7,6 +7,7 @@ import { useMutation, useQuery } from 'convex/react';
 import {
   Archive,
   ClipboardList,
+  Copy,
   History,
   Package,
   PackagePlus,
@@ -149,6 +150,7 @@ function InventoryIndex() {
       },
       {
         id: 'status',
+        meta: { filter: (r) => (r.archived ? t`Arsip` : isLow(r) ? t`Rendah` : t`Aktif`) },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) => {
@@ -184,22 +186,32 @@ function InventoryIndex() {
                 {
                   label: <Trans>Catat stok masuk</Trans>,
                   icon: <PackagePlus />,
+                  shortcut: 'S',
                   onSelect: () => setAdjustId(row.original._id),
                 },
                 {
                   label: <Trans>Ubah bahan</Trans>,
                   icon: <Pencil />,
+                  shortcut: 'E',
                   onSelect: () => setEditId(row.original._id),
                 },
                 {
                   label: <Trans>Lihat riwayat</Trans>,
                   icon: <History />,
+                  shortcut: 'R',
                   onSelect: () => setHistoryRow(row.original),
+                },
+                {
+                  label: <Trans>Salin nama</Trans>,
+                  icon: <Copy />,
+                  shortcut: 'C',
+                  copy: row.original.name,
                 },
                 {
                   label: <Trans>Arsipkan</Trans>,
                   icon: <Archive />,
                   destructive: true,
+                  shortcut: 'Backspace',
                   separatorBefore: true,
                   onSelect: () => setArchiveRow(row.original),
                 },
@@ -357,7 +369,7 @@ function InventoryIndex() {
           if (!archiveRow) return;
           try {
             await archive({ id: archiveRow._id });
-            toast.success(t`Bahan diarsipkan.`);
+            toast.success(t`Bahan diarsipkan.`, { description: t`Tidak muncul lagi di pilihan.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan bahan.`;
             toast.error(message);

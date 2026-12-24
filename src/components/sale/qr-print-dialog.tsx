@@ -3,7 +3,6 @@ import { api } from 'convex/_generated/api';
 import type { Id } from 'convex/_generated/dataModel';
 import { useMutation } from 'convex/react';
 import { Printer } from 'lucide-react';
-import { QRCodeSVG } from 'qrcode.react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import {
@@ -13,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
+import { RoundedQr } from '~/components/ui/rounded-qr';
 import { Spinner } from '~/components/ui/spinner';
 import { toast } from '~/lib/toast';
 
@@ -81,13 +81,11 @@ export function QrPrintDialog({
                 [data-print-qr]) hides app chrome so only this is printed. */}
             <div
               data-print-qr
-              className="flex flex-col items-center gap-3 rounded-lg border bg-white p-6 text-center text-black"
+              className="flex flex-col items-center gap-2 rounded-[16px] bg-white p-5 text-center text-black"
             >
-              <div className="text-lg font-semibold">{tableName}</div>
-              <QRCodeSVG value={orderUrl} size={220} />
-              <div className="break-all text-xs text-muted-foreground print:text-black">
-                {orderUrl}
-              </div>
+              <div className="text-base font-semibold">{tableName}</div>
+              <RoundedQr value={orderUrl} size={240} />
+              <div className="break-all text-[11px] text-black/50 print:text-black">{orderUrl}</div>
             </div>
 
             <Button type="button" onClick={() => window.print()}>

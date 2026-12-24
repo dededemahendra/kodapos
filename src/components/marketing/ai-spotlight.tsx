@@ -50,7 +50,7 @@ function AiChatPreview() {
           aria-hidden="true"
           className="flex flex-col items-center gap-3 border-r border-border bg-muted/20 py-4"
         >
-          <span className="size-6 rounded-md bg-primary/20" />
+          <span className="size-6 rounded-md bg-selected/20" />
           <span className="size-4 rounded bg-muted-foreground/20" />
           <span className="size-4 rounded bg-muted-foreground/20" />
           <span className="size-4 rounded bg-muted-foreground/20" />
@@ -61,8 +61,8 @@ function AiChatPreview() {
         <div className="flex min-w-0 flex-col">
           {/* Header */}
           <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-            <span className="flex size-7 items-center justify-center rounded-full bg-primary/10">
-              <MessageCircle className="size-4 text-primary" />
+            <span className="flex size-7 items-center justify-center rounded-full bg-selected/10">
+              <MessageCircle className="size-4 text-muted-foreground" />
             </span>
             <span className="text-sm font-medium">
               <Trans>Asisten AI</Trans>
@@ -128,7 +128,7 @@ function ChatBubble({
       <div
         className={
           isUser
-            ? 'ml-auto max-w-[78%] rounded-2xl bg-primary px-3.5 py-2 text-sm text-primary-foreground'
+            ? 'ml-auto max-w-[78%] rounded-2xl bg-secondary px-3.5 py-2 text-sm text-secondary-foreground'
             : 'max-w-[85%] rounded-2xl bg-muted px-3.5 py-2 text-sm text-foreground'
         }
       >
@@ -141,7 +141,7 @@ function ChatBubble({
 export function AiSpotlight() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden py-20">
+      <section className="relative overflow-hidden py-12">
         {/* Centered copy */}
         <div className="mx-auto max-w-2xl px-6 text-center">
           <motion.span
@@ -151,12 +151,12 @@ export function AiSpotlight() {
             viewport={VP}
             variants={makeSlide(0)}
           >
-            <MessageCircle className="size-3.5 text-primary" />
+            <MessageCircle className="size-3.5 text-muted-foreground" />
             <Trans>Asisten AI</Trans>
           </motion.span>
 
           <motion.h2
-            className="mt-5 text-balance text-4xl font-extrabold tracking-tight md:text-5xl"
+            className="mt-5 text-balance text-4xl font-medium tracking-tighter md:text-5xl"
             initial="hidden"
             whileInView="visible"
             viewport={VP}
@@ -188,7 +188,7 @@ export function AiSpotlight() {
             {CHECKS.map((label, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: static list
               <span key={i} className="inline-flex items-center gap-1.5">
-                <Check className="size-3.5 text-emerald-600" />
+                <Check className="size-3.5 text-success" />
                 {label}
               </span>
             ))}
@@ -203,7 +203,7 @@ export function AiSpotlight() {
           >
             <Button asChild size="lg">
               <Link
-                to="/signin"
+                to="/signup"
                 onClick={() =>
                   track('marketing_cta_clicked', { location: 'ai_spotlight', label: 'start_free' })
                 }
@@ -222,8 +222,7 @@ export function AiSpotlight() {
           viewport={VP}
           variants={makeSlide(0.2)}
         >
-          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-transparent from-60% to-background" />
-          <div className="relative overflow-hidden rounded-2xl border border-border bg-background p-2 shadow-xl ring-1 ring-border/50">
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-background p-2">
             <AiChatPreview />
           </div>
         </motion.div>

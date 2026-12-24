@@ -236,10 +236,12 @@ test.describe('sale (auth-gated)', () => {
 
     await page.goto('/reports');
     await waitForUrlHydrated(page, /\/reports/);
-    await page.getByRole('button', { name: /Hari ini/ }).click();
+    // Reports open on today, so the date button already says so.
+    await expect(page.getByRole('button', { name: /Hari ini/ })).toBeVisible();
     await expect(page.getByText(/Rp 20\.000/).first()).toBeVisible();
 
-    await page.getByRole('link', { name: /Penjualan/ }).click();
+    await page.getByRole('button', { name: 'Ringkasan', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Penjualan', exact: true }).click();
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: /Unduh CSV/ }).click();
     const download = await downloadPromise;

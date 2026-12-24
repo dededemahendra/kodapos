@@ -1,164 +1,129 @@
+/* The only typeface, self-hosted. */
+@import "@fontsource-variable/geist";
 @import "tailwindcss";
 /* Registers the enter/exit animation utilities (animate-in, fade-in, zoom-in,
    slide-in-from-*) that the shadcn dropdown/select/popover/dialog components
    reference for their open/close reveal. Without this they are dead classes. */
 @import "tw-animate-css";
 
+/* The app is dark only: __root.tsx renders <html class="dark">, so `dark:`
+   variants always apply. Kept as a class so a light theme can return later. */
 @custom-variant dark (&:is(.dark *));
+/* Desktop app controls: inside the panel, and in pop-ups opened from it. The
+   register, sign-in and public pages have no panel and keep their own sizes. */
+@custom-variant compact {
+  @media (min-width: 768px) {
+    &:where([data-app-panel] *, body:has([data-app-panel]) [role='dialog'] *, body:has([data-app-panel]) [role='alertdialog'] *, body:has([data-app-panel]) [role='menu'] *, body:has([data-app-panel]) [role='listbox'] *) {
+      @slot;
+    }
+  }
+}
 
+/* Linear-inspired theme. See docs/superpowers/specs/2026-12-24-linear-restyle-design.md.
+   Contrast and values are pinned by tests/lib/theme-tokens.test.ts. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: var(--font-sans);
   background: var(--background);
   color: var(--foreground);
 
-  /* tweakcn "Claude" — light */
-  --background: oklch(0.9818 0.0054 95.0986);
-  --foreground: oklch(0.3438 0.0269 95.7226);
-  --card: oklch(0.9818 0.0054 95.0986);
-  --card-foreground: oklch(0.1908 0.0020 106.5859);
-  --popover: oklch(1.0000 0 0);
-  --popover-foreground: oklch(0.2671 0.0196 98.9390);
-  --primary: oklch(0.6171 0.1375 39.0427);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.9245 0.0138 92.9892);
-  --secondary-foreground: oklch(0.4334 0.0177 98.6048);
-  --muted: oklch(0.9341 0.0153 90.2390);
-  --muted-foreground: oklch(0.6059 0.0075 97.4233);
-  --accent: oklch(0.9245 0.0138 92.9892);
-  --accent-foreground: oklch(0.2671 0.0196 98.9390);
-  /* Deliberately NOT the Claude theme's near-black destructive
-     (oklch(0.1908 0.0020 106.5859)). Void/refund/delete are the highest-stakes
-     actions in the POS, so they keep a red that reads as dangerous at a glance. */
-  --destructive: oklch(0.6861 0.2061 14.9941);
-  --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.8847 0.0069 97.3627);
-  --input: oklch(0.7621 0.0156 98.3528);
-  --ring: oklch(0.6171 0.1375 39.0427);
-  /* Categorical chart ramp, assigned in this fixed order and never cycled.
-     Replaces the Claude theme's shipped set, which was not usable as a
-     categorical palette: chart-2 and chart-4 were violet (off-brand against
-     the warm surfaces), and chart-3/chart-4 were near-identical pale tints
-     that sat below the chroma floor, under 3:1 on the card, and only ΔE 6.6
-     apart to NORMAL vision — indistinguishable as two series.
-     chart-1 keeps the theme's terracotta; the rest step around the wheel for
-     separation, skipping the violet range entirely. Validated in both modes:
-     every hue clears the lightness band, the 0.10 chroma floor, 3:1 contrast
-     on its surface, and ΔE ≥ 8 between adjacent pairs under protan/deutan
-     simulation (worst adjacent pair is 13.1 light / 12.7 dark). Re-run the
-     checks before changing any value here. */
-  --chart-1: oklch(0.5583 0.1276 43); /* terracotta — brand */
-  --chart-2: oklch(0.5800 0.1200 196); /* teal */
-  --chart-3: oklch(0.6300 0.1300 80); /* gold */
-  --chart-4: oklch(0.5200 0.1200 250); /* blue */
-  --chart-5: oklch(0.5200 0.1100 145); /* green */
-  /* Base corner radius. Drives the whole rounded-* scale (sm/md/lg/xl…), so
-     changing this one value rounds every component at once; rounded-full
-     (avatars) and rounded-none (explicit opt-outs) are unaffected. */
-  --radius: 0.5rem;
-  --sidebar: oklch(0.9663 0.0080 98.8792);
-  --sidebar-foreground: oklch(0.3590 0.0051 106.6524);
-  --sidebar-primary: oklch(0.6171 0.1375 39.0427);
-  --sidebar-primary-foreground: oklch(0.9881 0 0);
-  --sidebar-accent: oklch(0.9245 0.0138 92.9892);
-  --sidebar-accent-foreground: oklch(0.3250 0 0);
-  --sidebar-border: oklch(0.9401 0 0);
-  --sidebar-ring: oklch(0.7731 0 0);
-  /* Label color for filled buttons (default/destructive). Those variants used
-     the theme's white *-foreground, which fails AA on every fill in both
-     modes: 3.90:1 and 3.12:1 on light/dark primary, 3.11:1 and 3.76:1 on
-     light/dark destructive — all under the 4.5:1 threshold for text this size.
-     This is the theme's warm brown hue dropped in lightness, not a neutral
-     black: same hue and chroma, just darker. It clears AA on all four pairs
-     (4.64 / 5.79 / 5.81 / 4.80). Pinned as a literal rather than following
-     --foreground, because both fills are mid-lightness in BOTH modes, so a
-     label that flipped to the dark-mode cream would wash straight out.
-     Outline/secondary/ghost are unaffected — they use --foreground. */
-  --btn-ink: oklch(0.2000 0.0269 95.7226);
-  /* Geist is the only typeface. Geist Mono is its monospace cut, kept for
-     font-mono because receipts, cash-tendered amounts and barcodes need
-     fixed-width digits to line up. */
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
-  --shadow-color: oklch(0 0 0);
-  --shadow-opacity: 0.1;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-offset-x: 0;
-  --shadow-offset-y: 1px;
-  --letter-spacing: 0em;
-  --spacing: 0.25rem;
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-  --tracking-normal: 0em;
-}
+  /* Surfaces step up in lightness; borders, not shadows, separate them. */
+  --background: #090909;
+  --card: #0d0d0d;
+  --popover: #161616;
+  --muted: #161616;
+  --secondary: #232325;
+  --accent: #232325;
+  --border: #1e1e1e;
+  --input: #383b3f;
 
-/* Dark mode is driven by a `.dark` class on <html>. An inline head script
-   (see __root.tsx) adds the class before paint based on the stored theme
-   preference (light/dark/system); in "system" mode it follows the OS via
-   prefers-color-scheme. This is the single source of truth for dark tokens. */
-.dark {
-  color-scheme: dark;
-  /* tweakcn "Claude" — dark */
-  --background: oklch(0.2679 0.0036 106.6427);
-  --foreground: oklch(0.8074 0.0142 93.0137);
-  --card: oklch(0.2679 0.0036 106.6427);
-  --card-foreground: oklch(0.9818 0.0054 95.0986);
-  --popover: oklch(0.3085 0.0035 106.6039);
-  --popover-foreground: oklch(0.9211 0.0040 106.4781);
-  --primary: oklch(0.6724 0.1308 38.7559);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.9818 0.0054 95.0986);
-  --secondary-foreground: oklch(0.3085 0.0035 106.6039);
-  --muted: oklch(0.2213 0.0038 106.7070);
-  --muted-foreground: oklch(0.7713 0.0169 99.0657);
-  --accent: oklch(0.2130 0.0078 95.4245);
-  --accent-foreground: oklch(0.9663 0.0080 98.8792);
-  --destructive: oklch(0.6368 0.2078 25.3313);
-  --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.3618 0.0101 106.8928);
-  --input: oklch(0.4336 0.0113 100.2195);
-  --ring: oklch(0.6724 0.1308 38.7559);
-  /* Dark steps are chosen against the dark card, not flipped from the light
-     ramp: same five hues, lifted into the dark mode's tighter L 0.48–0.67
-     band so they stay separable and clear 3:1 on oklch(0.2679 0.0036 106.64).
-     The theme shipped chart-3/chart-4 here as near-black and dark violet,
-     which read as "no series" on this surface. */
-  --chart-1: oklch(0.6500 0.1300 43); /* terracotta — brand */
-  --chart-2: oklch(0.6400 0.1100 196); /* teal */
-  --chart-3: oklch(0.6600 0.1200 80); /* gold */
-  --chart-4: oklch(0.6000 0.1200 250); /* blue */
-  --chart-5: oklch(0.6200 0.1200 145); /* green */
-  --sidebar: oklch(0.2357 0.0024 67.7077);
-  --sidebar-foreground: oklch(0.8074 0.0142 93.0137);
-  --sidebar-primary: oklch(0.6724 0.1308 38.7559);
-  --sidebar-primary-foreground: oklch(0.9881 0 0);
-  --sidebar-accent: oklch(0.1680 0.0020 106.6177);
-  --sidebar-accent-foreground: oklch(0.8074 0.0142 93.0137);
-  /* The Claude theme ships the same light sidebar-border/ring in both modes
-     (oklch(0.9401 0 0) / oklch(0.7731 0 0)), which paints near-white hairlines
-     on every element inside the sidebar here (see the [data-sidebar] rule
-     below). Lifted off --border instead so dividers read as dividers. */
-  --sidebar-border: oklch(0.3618 0.0101 106.8928);
-  --sidebar-ring: oklch(0.6724 0.1308 38.7559);
+  --foreground: #d0d6e0;
+  --heading: #ffffff;
+  --card-foreground: #d0d6e0;
+  --popover-foreground: #d0d6e0;
+  --secondary-foreground: #e5e5e6;
+  --accent-foreground: #ffffff;
+  --muted-foreground: #8a8f98;
+
+  /* Indigo is for the main action button only. Chosen items (tabs, options,
+     switches) use --selected so they never compete with it. */
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --selected: #e5e5e6;
+  --selected-foreground: #08090a;
+  /* A switch that is on. Its own token, so indigo fills stay deliberate. */
+  --toggle: var(--primary);
+  --ring: #6e79d6;
+
+  /* Status colours carry meaning (void, refund, low stock). Warning is orange
+     rather than yellow so it cannot be mistaken for the main action. */
+  --destructive: #eb5757;
+  --destructive-foreground: #08090a;
+  --success: #27a644;
+  --warning: #f2994a;
+
+  /* Categorical chart ramp, assigned in this fixed order and never cycled.
+     Validated on --card for lightness band, chroma, 3:1 contrast and
+     colour-blind separation of adjacent pairs. Re-run those checks before
+     changing a value or the order. */
+  --chart-1: #6366f1; /* violet */
+  --chart-2: #0a9fb0; /* teal */
+  --chart-3: #c98500; /* gold */
+  --chart-4: #8b5cf6; /* lavender */
+  --chart-5: #27a644; /* green */
+
+  --sidebar: #090909;
+  --sidebar-foreground: #929294;
+  --sidebar-primary: #e5e5e6;
+  --sidebar-primary-foreground: #08090a;
+  --sidebar-accent: #232325;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1e1e1e;
+  --sidebar-ring: var(--ring);
+  /* List rows and pill tabs, sampled from the reference. */
+  --row: #1a1a1a;
+  --pill: #1c1c1c;
+  --pill-active: #29292b;
+  --pill-border: #262626;
+  --pill-foreground: #ababab;
+  /* The side panel sits a step above the page, with its own pills. */
+  --panel: #1b1b1b;
+  --panel-border: #262626;
+  --panel-pill: #222223;
+  --panel-pill-active: #303032;
+  --panel-pill-border: #4a4a4c;
+
+  --radius: 12px;
+  --spacing: 0.25rem;
+  /* One family everywhere. `font-mono` marks figures, which get equal-width
+     digits below instead of a second typeface. */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Resting surfaces have no shadow; only floating layers do. */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow: 0 0 #0000;
+  --shadow-md: 0 4px 32px 0 rgb(8 9 10 / 0.6);
+  --shadow-lg: 0 4px 32px 0 rgb(8 9 10 / 0.6);
+  --shadow-xl: 0 4px 32px 0 rgb(8 9 10 / 0.6);
+  --shadow-2xl: 0 4px 32px 0 rgb(8 9 10 / 0.6);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
+  --color-toggle: var(--toggle);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -167,6 +132,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -183,24 +150,18 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-shadow-color: var(--shadow-color);
+  --color-row: var(--row);
+  --color-pill: var(--pill);
+  --color-pill-active: var(--pill-active);
+  --color-pill-border: var(--pill-border);
+  --color-pill-foreground: var(--pill-foreground);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-panel-pill: var(--panel-pill);
+  --color-panel-pill-active: var(--panel-pill-active);
+  --color-panel-pill-border: var(--panel-pill-border);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-  --font-serif: var(--font-serif);
-  --radius: var(--radius);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-  --tracking-normal: var(--tracking-normal);
-  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
-  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
-  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
-  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
-  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
   --shadow-2xs: var(--shadow-2xs);
   --shadow-xs: var(--shadow-xs);
   --shadow-sm: var(--shadow-sm);
@@ -209,44 +170,127 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
-  --shadow-opacity: var(--shadow-opacity);
-  --shadow-blur: var(--shadow-blur);
-  --shadow-spread: var(--shadow-spread);
-  --shadow-offset-x: var(--shadow-offset-x);
-  --shadow-offset-y: var(--shadow-offset-y);
-  --letter-spacing: var(--letter-spacing);
   --spacing: var(--spacing);
 }
 
+@theme {
+  /* Badges 4px, buttons and inputs 6px, everything larger 12px. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
+
+  /* The type never gets heavier than 590. */
+  --font-weight-medium: 510;
+  --font-weight-semibold: 590;
+  --font-weight-bold: 590;
+  --font-weight-extrabold: 590;
+  --font-weight-black: 590;
+
+  /* Tracking tightens as type grows. */
+  --tracking-tighter: -0.022em;
+  --tracking-tight: -0.012em;
+  --text-xl--letter-spacing: -0.012em;
+  --text-2xl--letter-spacing: -0.012em;
+  --text-3xl--letter-spacing: -0.012em;
+  --text-4xl--letter-spacing: -0.022em;
+  --text-5xl--letter-spacing: -0.022em;
+  --text-6xl--letter-spacing: -0.022em;
+  --text-7xl--letter-spacing: -0.022em;
+}
+
 @layer base {
-  /* Tailwind v4 defaults bare `border-*` utilities to currentColor, which made
-     the header/sidebar borders render in the foreground color (near-white in
-     dark mode). Default them to the border token so they match the dashboard
-     grid hairlines (which use bg-border explicitly). */
+  :focus-visible {
+    outline: 1px solid var(--ring);
+    outline-offset: -1px;
+  }
+
+  /* Tailwind v4 defaults bare `border-*` utilities to currentColor. Default
+     them to the border token so hairlines stay hairlines. */
   *,
   ::after,
   ::before {
     border-color: var(--border);
   }
-  /* The sidebar surface (--sidebar) sits close to --border, so its dividers
-     would vanish. Default borders inside the sidebar to --sidebar-border,
-     which is lifted clear of the surface — keeping a visible, distinct weight
-     from the content/dashboard hairlines. */
   [data-sidebar='sidebar'],
   [data-sidebar='sidebar'] * {
     border-color: var(--sidebar-border);
   }
   body {
-    letter-spacing: var(--tracking-normal);
+    letter-spacing: -0.01em;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
   }
 }
 
 html, body { margin: 0; padding: 0; min-height: 100vh; }
 
+/* List pages sit 8px inside the panel, as the reference's lists do. */
+@media (min-width: 768px) {
+  [data-app-scroll] > main:has(table),
+  [data-app-scroll] > main:has([data-app-list]),
+  [data-app-scroll] > div:has(table),
+  [data-app-scroll] > div:has([data-app-list]) {
+    padding: 8px;
+  }
+}
+
+/* The app panel fades from #121212 under its header to #0a0a0a at the foot. */
+@media (min-width: 768px) {
+  [data-app-panel] {
+    background: linear-gradient(to bottom, #121212 44px, #0a0a0a);
+  }
+}
+
 /* Smooth in-page anchor scrolling (e.g. the docs "On this page" links),
    disabled when the user prefers reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+}
+
+/* Thin scrollbars. Chrome ignores these pseudo-elements once `scrollbar-width`
+   is set, so that is only for browsers without them. */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+  }
+}
+
+/* Personal choices from Settings. */
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+html[data-pointer='true']
+  :is(button, a[href], [role='button'], [role='switch'], [role='menuitem'], [role='option']):not(:disabled) {
+  cursor: pointer;
 }
 
 /* Density mode — root font-size scaling (rem-based UI scales with it).
@@ -274,20 +318,42 @@ html[data-density="comfortable"] {
 @utility animate-accordion-down { animation: accordion-down 0.2s ease-out; }
 @utility animate-accordion-up { animation: accordion-up 0.2s ease-out; }
 
-/* Meteor streaks (magicui Meteors). The per-meteor animation-duration/delay are
-   set inline; this utility just registers the keyframes + timing function. */
-@keyframes meteor {
-  0% { transform: rotate(var(--angle)) translateX(0); opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: rotate(var(--angle)) translateX(-500px); opacity: 0; }
-}
-@utility animate-meteor { animation: meteor linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .animate-meteor { animation: none; opacity: 0; }
-}
-
 /* Receipt + label printing. Hides everything except the print-area root. */
 @media print {
+  /* Paper is white and the app is dark, so every text and surface token is
+     reset here. Without this, receipts and labels print pale grey on white. */
+  :root {
+    color-scheme: light;
+    --background: #ffffff;
+    --card: #ffffff;
+    --popover: #ffffff;
+    --muted: #ffffff;
+    --secondary: #ffffff;
+    --accent: #ffffff;
+    --border: #767676;
+    --input: #767676;
+    --foreground: #000000;
+    --heading: #000000;
+    --card-foreground: #000000;
+    --popover-foreground: #000000;
+    --secondary-foreground: #000000;
+    --accent-foreground: #000000;
+    --muted-foreground: #333333;
+    --destructive: #a61b1b;
+    --success: #146c2e;
+    --warning: #8a4b00;
+  }
+  /* The panel scrolls on screen; on paper it must not clip or offset. */
+  [data-app-panel],
+  [data-app-scroll] {
+    position: static !important;
+    display: block !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    background: none !important;
+  }
   body * {
     visibility: hidden;
   }
@@ -309,3 +375,68 @@ html[data-density="comfortable"] {
   }
 }
 
+/* The native stepper is a square box with no way to round it, so draw our own.
+   The top half still counts up and the bottom half down. */
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 6px;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' fill='none' stroke='%238a8f98' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 4.5L4 2l2.5 2.5M1.5 7.5L4 10l2.5-2.5'/%3E%3C/svg%3E")
+    center no-repeat;
+  cursor: pointer;
+  opacity: 0;
+}
+input[type='number']:hover::-webkit-inner-spin-button,
+input[type='number']:focus::-webkit-inner-spin-button {
+  opacity: 1;
+}
+input[type='number']::-webkit-inner-spin-button:hover {
+  background-color: var(--secondary);
+}
+
+/* The line chart and metric card name their own colours and spacing. Point them at ours. */
+[data-arc] {
+  --surface: var(--card);
+  --surface-raised: var(--popover);
+  --border-strong: var(--input);
+  --text-secondary: var(--muted-foreground);
+  --text-muted: var(--muted-foreground);
+  --radius-surface: 8px;
+  --radius-pill: 9999px;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 0.75rem;
+  --space-6: 1rem;
+  --space-8: 1rem;
+  --text-3xl: 1.5rem;
+  --v2-text-caption: 12px;
+  --font-body: var(--font-sans);
+  --font-display: var(--font-sans);
+  --leading-body: 1.5;
+  --tracking-body: 0;
+  --tracking-display: -0.01em;
+  --shadow-floating: var(--shadow-md);
+  --shadow-resting: none;
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-standard: 220ms;
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-arc] .v2-badge {
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: color-mix(in oklab, currentColor 12%, transparent);
+  color: var(--muted-foreground);
+}
+[data-arc] .v2-badge[data-tone="green"] {
+  color: var(--success);
+}
+[data-arc] .v2-badge[data-tone="red"] {
+  color: var(--destructive);
+}

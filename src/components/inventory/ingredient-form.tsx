@@ -8,11 +8,12 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import {
   Select,
@@ -22,6 +23,7 @@ import {
   SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 type CanonicalUnit = 'g' | 'ml' | 'piece';
@@ -50,7 +52,7 @@ export function IngredientForm({
   const [lastCostPerUnitIDR, setLastCostPerUnitIDR] = useState<string>('0');
   const [barcode, setBarcode] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   const unitLabels: Record<CanonicalUnit, string> = {
     g: t`Gram (g)`,
@@ -89,12 +91,13 @@ export function IngredientForm({
         lastCostPerUnitIDR: Number.parseInt(lastCostPerUnitIDR, 10) || 0,
         barcode: barcode.trim(),
       });
-      toast.success(isEdit ? t`Bahan diperbarui.` : t`Bahan ditambahkan.`);
+      toast.success(isEdit ? t`Bahan diperbarui.` : t`Bahan ditambahkan.`, {
+        description: t`Bisa dipakai di resep.`,
+      });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan bahan.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -107,6 +110,9 @@ export function IngredientForm({
           <DialogTitle>
             {isEdit ? <Trans>Ubah bahan</Trans> : <Trans>Tambah bahan</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Bahan baku untuk resep.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -180,7 +186,6 @@ export function IngredientForm({
                 placeholder={t`Pindai atau ketik barcode bahan`}
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             {isEdit && ingredientId ? (
@@ -194,7 +199,9 @@ export function IngredientForm({
                 }
                 onConfirm={async () => {
                   await archive({ id: ingredientId });
-                  toast.success(t`Bahan diarsipkan.`);
+                  toast.success(t`Bahan diarsipkan.`, {
+                    description: t`Tidak muncul lagi di pilihan.`,
+                  });
                   onOpenChange(false);
                 }}
               />

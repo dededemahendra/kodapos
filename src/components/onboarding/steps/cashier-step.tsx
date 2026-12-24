@@ -4,15 +4,22 @@ import { api } from 'convex/_generated/api';
 import { useMutation, useQuery } from 'convex/react';
 import { KeyRound, Plus, Users } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
-import { toast } from 'sonner';
 import { OnboardingStepHeader } from '~/components/onboarding/step-header';
 import { PinEntry } from '~/components/staff/pin-entry';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
-import { Field, FieldError, FieldLabel } from '~/components/ui/field';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
+import { Field, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton } from '~/components/ui/loading-skeletons';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
+import { toast } from '~/lib/toast';
 
 export function CashierStep() {
   const { t } = useLingui();
@@ -27,7 +34,7 @@ export function CashierStep() {
   const navigate = useNavigate();
   const [pickingOwner, setPickingOwner] = useState(false);
   const [pinError, setPinError] = useState<string | null>(null);
-  const [addError, setAddError] = useState<string | null>(null);
+  const setAddError = useErrorToast();
   const [adding, setAdding] = useState(false);
 
   if (staff === undefined) return <FormSkeleton rows={4} />;
@@ -100,10 +107,10 @@ export function CashierStep() {
               <span className="font-medium">{owner.name}</span>
             </div>
             <Button
-              variant={owner.pinHash ? 'outline' : 'default'}
+              variant={owner.hasPin ? 'outline' : 'default'}
               onClick={() => setPickingOwner(true)}
             >
-              {owner.pinHash ? <Trans>Ganti PIN</Trans> : <Trans>Atur PIN</Trans>}
+              {owner.hasPin ? <Trans>Ganti PIN</Trans> : <Trans>Atur PIN</Trans>}
             </Button>
           </div>
         )}
@@ -139,7 +146,6 @@ export function CashierStep() {
             {adding ? <Trans>…</Trans> : <Trans>Tambah</Trans>}
           </Button>
         </form>
-        {addError && <FieldError>{addError}</FieldError>}
         {cashiers.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">
             <Trans>Belum ada kasir tambahan.</Trans>
@@ -172,6 +178,9 @@ export function CashierStep() {
             <DialogTitle>
               <Trans>Atur PIN Pemilik</Trans>
             </DialogTitle>
+            <DialogDescription>
+              <Trans>Untuk tindakan khusus pemilik.</Trans>
+            </DialogDescription>
           </DialogHeader>
           <PinEntry
             onComplete={(pin) => {

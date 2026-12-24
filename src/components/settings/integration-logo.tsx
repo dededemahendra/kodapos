@@ -56,7 +56,7 @@ export function IntegrationLogo({ entryKey, name }: { entryKey: string; name: st
           <img src={def.src} alt="" className="max-h-5 max-w-[64px] object-contain" />
         </span>
       ) : def?.type === 'ai' ? (
-        <span className={cn(PLATE, 'bg-primary/10 text-primary')} aria-hidden>
+        <span className={cn(PLATE, 'bg-secondary text-foreground')} aria-hidden>
           <MessageCircle className="size-4" />
         </span>
       ) : (

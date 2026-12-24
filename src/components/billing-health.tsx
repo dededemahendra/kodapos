@@ -4,6 +4,7 @@ import { api } from 'convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { CircleCheck } from 'lucide-react';
 import { DashboardCard } from '~/components/dashboard-card';
+import { Button } from '~/components/ui/button';
 import {
   CardContent,
   CardDescription,
@@ -27,7 +28,7 @@ export function BillingHealth() {
   return (
     <DashboardCard className="gap-0">
       <CardHeader className="border-b">
-        <CardTitle className="text-balance text-base">
+        <CardTitle className="text-balance text-base font-semibold">
           <Trans>Kesehatan stok</Trans>
         </CardTitle>
         <CardDescription className="text-pretty">
@@ -35,7 +36,7 @@ export function BillingHealth() {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="flex flex-1 flex-col px-0">
+      <CardContent className="flex flex-1 flex-col px-0 in-data-app-panel:px-0">
         {data === undefined ? (
           <div className="flex w-full flex-col gap-3 px-6 py-4">
             <div className="flex items-center justify-between">
@@ -66,9 +67,10 @@ export function BillingHealth() {
           <ul className="w-full divide-y">
             {data.items.map((item) => (
               <li key={item.id} className="flex items-center justify-between px-6 py-2">
-                <span className="truncate text-sm">{item.name}</span>
+                <span className="min-w-0 flex-1 truncate text-sm">{item.name}</span>
                 <span className="ml-4 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                  {item.currentStockQty}/{item.reorderThreshold} {item.unit}
+                  {item.currentStockQty.toLocaleString('id-ID', { maximumFractionDigits: 2 })}/
+                  {item.reorderThreshold} {item.unit}
                 </span>
               </li>
             ))}
@@ -83,9 +85,11 @@ export function BillingHealth() {
 
       {data !== undefined && data.count > 0 && (
         <CardFooter className="border-t pt-4">
-          <Link to="/inventory" className="text-sm text-primary underline-offset-4 hover:underline">
-            <Trans>Tinjau inventaris</Trans>
-          </Link>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/inventory">
+              <Trans>Tinjau inventaris</Trans>
+            </Link>
+          </Button>
         </CardFooter>
       )}
     </DashboardCard>

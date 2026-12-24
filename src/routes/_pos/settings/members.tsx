@@ -14,6 +14,7 @@ import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -147,7 +148,7 @@ function InviteDialog({
         email: email.trim(),
         cafeIds: Array.from(checkedCafeIds),
       });
-      toast.success(t`Undangan terkirim.`);
+      toast.success(t`Undangan terkirim.`, { description: t`Minta mereka cek email.` });
       handleClose(false);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal mengirim undangan.`);
@@ -163,6 +164,9 @@ function InviteDialog({
           <DialogTitle>
             <Trans>Undang manajer</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Kirim akses lewat email.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form
           onSubmit={(e) => {
@@ -261,7 +265,7 @@ function EditOutletsDialog({
         memberId: member.memberId,
         cafeIds: Array.from(checkedCafeIds),
       });
-      toast.success(t`Outlet berhasil diperbarui.`);
+      toast.success(t`Outlet berhasil diperbarui.`, { description: t`Akses langsung berubah.` });
       onClose();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal memperbarui outlet.`);
@@ -275,6 +279,9 @@ function EditOutletsDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{member ? t`Edit outlet untuk ${memberName}` : null}</DialogTitle>
+          <DialogDescription>
+            <Trans>Pilih outlet yang boleh dibuka.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form
           onSubmit={(e) => {
@@ -358,7 +365,7 @@ function MembersBody() {
   }
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <SettingsPageHeader
           title={<Trans>Tim</Trans>}

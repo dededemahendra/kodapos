@@ -1,5 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
 import type { Doc, Id } from 'convex/_generated/dataModel';
@@ -8,7 +8,9 @@ import {
   Archive,
   Ban,
   CircleCheck,
+  Copy,
   Monitor,
+  Pencil,
   Plus,
   Power,
   Upload,
@@ -64,6 +66,7 @@ function ItemsListPage() {
   const [importOpen, setImportOpen] = useState(false);
 
   const categories = useQuery(api.menu.categories.list, {});
+  const navigate = useNavigate();
   const bulkImportItems = useMutation(api.menu.items.bulkImport);
   const allItems = useQuery(api.menu.items.list, {
     includeArchived: true,
@@ -148,11 +151,12 @@ function ItemsListPage() {
       },
       {
         id: 'category',
+        meta: { filter: (r) => categoryName.get(r.categoryId) ?? '-' },
         enableSorting: false,
         header: () => <Trans>Kategori</Trans>,
         cell: ({ row }) => (
           <span className="text-muted-foreground">
-            {categoryName.get(row.original.categoryId) ?? '—'}
+            {categoryName.get(row.original.categoryId) ?? '-'}
           </span>
         ),
       },
@@ -163,6 +167,7 @@ function ItemsListPage() {
       },
       {
         id: 'recipe',
+        meta: { filter: (r) => (r.hasRecipe ? t`Ada` : t`Belum`) },
         enableSorting: false,
         header: () => <Trans>Resep</Trans>,
         cell: ({ row }) =>
@@ -178,6 +183,7 @@ function ItemsListPage() {
       },
       {
         id: 'status',
+        meta: { filter: (r) => (r.archived ? t`Arsip` : r.isActive ? t`Aktif` : t`Nonaktif`) },
         enableSorting: false,
         header: () => <Trans>Status</Trans>,
         cell: ({ row }) => {
@@ -203,6 +209,10 @@ function ItemsListPage() {
       },
       {
         id: 'availability',
+        meta: {
+          filter: (r) =>
+            r.archived ? t`Arsip` : r.soldOut ? t`Habis` : r.isActive ? t`Tersedia` : t`Nonaktif`,
+        },
         enableSorting: false,
         header: () => <Trans>Ketersediaan</Trans>,
         cell: ({ row }) => {
@@ -244,12 +254,24 @@ function ItemsListPage() {
                 label={t`Aksi baris`}
                 items={[
                   {
+                    label: <Trans>Ubah</Trans>,
+                    icon: <Pencil />,
+                    shortcut: 'E',
+                    onSelect: () =>
+                      navigate({ to: '/menu/items/$itemId', params: { itemId: r._id } }),
+                  },
+                  {
                     label: r.isActive ? <Trans>Nonaktifkan</Trans> : <Trans>Aktifkan</Trans>,
                     icon: <Power />,
+                    shortcut: 'N',
                     onSelect: async () => {
                       try {
                         await setActive({ id: r._id, isActive: !r.isActive });
-                        toast.success(r.isActive ? t`Item dinonaktifkan.` : t`Item diaktifkan.`);
+                        toast.success(r.isActive ? t`Item dinonaktifkan.` : t`Item diaktifkan.`, {
+                          description: r.isActive
+                            ? t`Tidak muncul di kasir.`
+                            : t`Muncul lagi di kasir.`,
+                        });
                       } catch (err) {
                         toast.error(
                           err instanceof Error ? err.message : t`Gagal memperbarui item.`
@@ -260,11 +282,15 @@ function ItemsListPage() {
                   {
                     label: r.soldOut ? <Trans>Tandai tersedia</Trans> : <Trans>Tandai habis</Trans>,
                     icon: r.soldOut ? <CircleCheck /> : <Ban />,
+                    shortcut: 'H',
                     onSelect: async () => {
                       try {
                         await setSoldOut({ id: r._id, soldOut: !r.soldOut });
                         toast.success(
-                          r.soldOut ? t`Item ditandai tersedia.` : t`Item ditandai habis.`
+                          r.soldOut ? t`Item ditandai tersedia.` : t`Item ditandai habis.`,
+                          {
+                            description: r.soldOut ? t`Bisa dipesan lagi.` : t`Tidak bisa dipesan.`,
+                          }
                         );
                       } catch (err) {
                         toast.error(
@@ -274,9 +300,16 @@ function ItemsListPage() {
                     },
                   },
                   {
+                    label: <Trans>Salin nama</Trans>,
+                    icon: <Copy />,
+                    shortcut: 'C',
+                    copy: r.name,
+                  },
+                  {
                     label: <Trans>Arsipkan</Trans>,
                     icon: <Archive />,
                     destructive: true,
+                    shortcut: 'Backspace',
                     separatorBefore: true,
                     onSelect: () => setArchiveTarget(r),
                   },
@@ -424,7 +457,7 @@ function ItemsListPage() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Item diarsipkan.`);
+            toast.success(t`Item diarsipkan.`, { description: t`Tidak muncul lagi di kasir.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan item.`;
             toast.error(message);

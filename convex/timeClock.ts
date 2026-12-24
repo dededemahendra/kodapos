@@ -1,6 +1,6 @@
 import { v } from 'convex/values';
 import { mutation, query } from './_generated/server';
-import { requireActiveOutlet, requireOwned } from './lib/auth';
+import { requireActiveOutlet, requireBusinessOwner, requireOwned } from './lib/auth';
 import { rangeArg, resolveRange, tzFor } from './lib/time';
 
 export const clockIn = mutation({
@@ -65,7 +65,7 @@ export const currentlyIn = query({
       .sort((a, b) => a.clockInAt - b.clockInAt)
       .map((r) => ({
         cashierId: r.cashierId,
-        cashierName: nameById.get(r.cashierId) ?? '—',
+        cashierName: nameById.get(r.cashierId) ?? '-',
         clockInAt: r.clockInAt,
       }));
   },
@@ -87,7 +87,7 @@ export const report = query({
     toKey: v.string(),
   }),
   handler: async (ctx, { range }) => {
-    const { cafeId } = await requireActiveOutlet(ctx);
+    const { cafeId } = await requireBusinessOwner(ctx);
     const tz = await tzFor(ctx, cafeId);
     const now = Date.now();
     const { startMs, endMs, fromKey, toKey } = resolveRange(tz, range, now);
@@ -116,7 +116,7 @@ export const report = query({
     const reportRows = [...byCashier.entries()]
       .map(([cashierId, acc]) => ({
         cashierId: cashierId as (typeof rows)[number]['cashierId'],
-        cashierName: nameById.get(cashierId as (typeof rows)[number]['cashierId']) ?? '—',
+        cashierName: nameById.get(cashierId as (typeof rows)[number]['cashierId']) ?? '-',
         sessionCount: acc.sessionCount,
         totalMinutes: acc.totalMinutes,
       }))
@@ -146,7 +146,7 @@ export const payroll = query({
     toKey: v.string(),
   }),
   handler: async (ctx, { range }) => {
-    const { cafeId } = await requireActiveOutlet(ctx);
+    const { cafeId } = await requireBusinessOwner(ctx);
     const tz = await tzFor(ctx, cafeId);
     const now = Date.now();
     const { startMs, endMs, fromKey, toKey } = resolveRange(tz, range, now);

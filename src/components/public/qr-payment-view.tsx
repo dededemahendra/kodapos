@@ -65,7 +65,7 @@ export function QrPaymentView({
   if (paymentStatus === 'paid') {
     const sub =
       orderStatus === 'accepted'
-        ? { icon: CheckCircle2, tone: 'text-green-600', label: t`Pesanan diterima` }
+        ? { icon: CheckCircle2, tone: 'text-success', label: t`Pesanan diterima` }
         : orderStatus === 'rejected'
           ? { icon: XCircle, tone: 'text-destructive', label: t`Pesanan ditolak` }
           : { icon: Clock, tone: 'text-muted-foreground', label: t`Pesanan sedang diproses.` };
@@ -74,7 +74,7 @@ export function QrPaymentView({
       <div className="flex min-h-screen items-center justify-center p-6">
         <Card className="w-full max-w-sm">
           <CardContent className="flex flex-col items-center gap-3 p-6 text-center">
-            <CheckCircle2 className="size-12 text-green-600" aria-hidden />
+            <CheckCircle2 className="size-12 text-success" aria-hidden />
             <h1 className="text-xl font-semibold">
               <Trans>Pembayaran diterima</Trans>
             </h1>
@@ -133,10 +133,10 @@ export function QrPaymentView({
           <h1 className="text-xl font-semibold">
             <Trans>Tunjukkan QR ini untuk membayar</Trans>
           </h1>
-          <div className="rounded-lg border border-border bg-white p-3">
-            <QRCodeSVG value={qrString} size={240} marginSize={2} />
+          <div className="rounded-lg bg-white p-2">
+            <QRCodeSVG value={qrString} size={256} marginSize={4} />
           </div>
-          <div className="text-2xl font-semibold tabular-nums text-primary">
+          <div className="text-2xl font-semibold tabular-nums text-heading">
             {formatIDR(totalIDR)}
           </div>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">

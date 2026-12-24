@@ -5,10 +5,11 @@ import { useMutation, useQuery } from 'convex/react';
 import { type FormEvent, useState } from 'react';
 import { ShiftSummaryPanel } from '~/components/shift/shift-summary-panel';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
 import { useActiveCashier } from '~/lib/active-cashier';
+import { useErrorToast } from '~/lib/form-errors';
 
 export const Route = createFileRoute('/_pos/shift/open')({
   component: ShiftOpenPage,
@@ -21,7 +22,7 @@ function ShiftOpenPage() {
   const staff = useQuery(api.staff.list, {});
   const openShift = useMutation(api.shifts.open);
   const navigate = useNavigate();
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [submitting, setSubmitting] = useState(false);
 
   if (current === undefined || staff === undefined) {
@@ -104,7 +105,6 @@ function ShiftOpenPage() {
               required
             />
           </Field>
-          {error && <FieldError>{error}</FieldError>}
           <Button type="submit" disabled={submitting}>
             {submitting && <Spinner data-icon="inline-start" />}
             {submitting ? <Trans>Membuka…</Trans> : <Trans>Buka Shift</Trans>}

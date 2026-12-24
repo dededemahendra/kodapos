@@ -13,7 +13,6 @@ import {
 import { SaveBar } from '~/components/settings/save-bar';
 import { useEditableState } from '~/components/settings/use-editable-state';
 import { Button } from '~/components/ui/button';
-import { FieldGroup } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { FormSkeleton } from '~/components/ui/loading-skeletons';
 import {
@@ -25,6 +24,7 @@ import {
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
 import { Switch } from '~/components/ui/switch';
+import { useErrorToast } from '~/lib/form-errors';
 import { uploadToStorage } from '~/lib/upload';
 
 export const Route = createFileRoute('/_pos/settings/tax')({
@@ -94,7 +94,7 @@ function SettingsTax() {
   const [uploadingQr, setUploadingQr] = useState(false);
   const qrFileRef = useRef<HTMLInputElement>(null);
 
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [newQuickCash, setNewQuickCash] = useState('');
 
   const initialDraft = useMemo<TaxPaymentDraft | undefined>(() => {
@@ -248,7 +248,7 @@ function SettingsTax() {
   // ---------------------------------------------------------------------------
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6">
       <SettingsPageHeader
         title={<Trans>Pajak & Pembayaran</Trans>}
         description={<Trans>Atur pajak, biaya layanan, dan metode pembayaran.</Trans>}
@@ -258,7 +258,7 @@ function SettingsTax() {
       {/* 1. Pajak                                                             */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Pajak</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Aktifkan pajak</Trans>}
             control={
@@ -329,14 +329,14 @@ function SettingsTax() {
               />
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 2. Biaya layanan                                                     */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Biaya layanan</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Aktifkan biaya layanan</Trans>}
             control={
@@ -378,14 +378,14 @@ function SettingsTax() {
               </div>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* 3. Metode pembayaran                                                 */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Metode pembayaran</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Tunai</Trans>}
             control={
@@ -479,7 +479,7 @@ function SettingsTax() {
               </Select>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
@@ -487,7 +487,7 @@ function SettingsTax() {
       {/* ------------------------------------------------------------------ */}
       {draft.payment.methods.qrisStatic ? (
         <SettingsSection title={<Trans>QRIS Statis</Trans>}>
-          <FieldGroup>
+          <div>
             <SettingRow
               label={<Trans>Gambar QRIS</Trans>}
               description={<Trans>Unggah QR statis dari penyedia Anda.</Trans>}
@@ -497,7 +497,7 @@ function SettingsTax() {
                     <img
                       src={qrisImageUrl}
                       alt={t`QRIS statis`}
-                      className="size-24 rounded border border-border object-contain"
+                      className="size-24 rounded border border-border bg-white object-contain"
                     />
                   ) : null}
                   <input
@@ -559,7 +559,7 @@ function SettingsTax() {
                 />
               }
             />
-          </FieldGroup>
+          </div>
         </SettingsSection>
       ) : null}
 
@@ -567,7 +567,7 @@ function SettingsTax() {
       {/* 4. Tunai                                                             */}
       {/* ------------------------------------------------------------------ */}
       <SettingsSection title={<Trans>Tunai</Trans>}>
-        <FieldGroup>
+        <div>
           <SettingRow
             label={<Trans>Pembulatan</Trans>}
             control={
@@ -641,13 +641,12 @@ function SettingsTax() {
               </div>
             }
           />
-        </FieldGroup>
+        </div>
       </SettingsSection>
 
       {/* ------------------------------------------------------------------ */}
       {/* Error + SaveBar                                                       */}
       {/* ------------------------------------------------------------------ */}
-      {error && <p className="text-sm text-destructive">{error}</p>}
 
       <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
     </div>

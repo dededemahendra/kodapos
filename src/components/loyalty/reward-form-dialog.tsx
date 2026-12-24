@@ -7,13 +7,15 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 type Reward = Doc<'loyaltyRewards'>;
@@ -35,7 +37,7 @@ export function RewardFormDialog({
   const [pointsCost, setPointsCost] = useState('');
   const [discountIDR, setDiscountIDR] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   // Seed from the editing reward (or reset) whenever the dialog opens.
   useEffect(() => {
@@ -80,16 +82,15 @@ export function RewardFormDialog({
           pointsCost: points,
           discountIDR: discount,
         });
-        toast.success(t`Reward diperbarui.`);
+        toast.success(t`Reward diperbarui.`, { description: t`Bisa ditukar di kasir.` });
       } else {
         await create({ name: trimmedName, pointsCost: points, discountIDR: discount });
-        toast.success(t`Reward ditambahkan.`);
+        toast.success(t`Reward ditambahkan.`, { description: t`Bisa ditukar di kasir.` });
       }
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan reward.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -102,6 +103,9 @@ export function RewardFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah reward</Trans> : <Trans>Tambah reward</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Hadiah untuk tukar poin.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -146,7 +150,6 @@ export function RewardFormDialog({
                 required
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

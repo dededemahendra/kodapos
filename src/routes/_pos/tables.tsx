@@ -112,12 +112,12 @@ function TablesPage() {
                 <Link
                   to="/sale"
                   search={{ recall: table.heldOrderId }}
-                  className={`flex flex-col gap-1 rounded-lg border bg-card p-4 pr-9 text-card-foreground shadow-sm transition-colors hover:border-primary${
-                    reservation ? ' ring-1 ring-primary/30' : ''
+                  className={`flex flex-col gap-1 rounded-lg border bg-card p-4 pr-9 text-card-foreground transition-colors hover:border-input${
+                    reservation ? ' ring-1 ring-ring/30' : ''
                   }`}
                 >
                   <div className="flex items-center gap-1.5 font-medium">
-                    <span className="text-primary" aria-hidden="true">
+                    <span className="text-foreground" aria-hidden="true">
                       ●
                     </span>
                     <span className="truncate">{table.name}</span>
@@ -135,8 +135,8 @@ function TablesPage() {
                 <Link
                   to="/sale"
                   search={{ table: table._id }}
-                  className={`flex flex-col gap-1 rounded-lg border border-dashed bg-card p-4 pr-9 text-card-foreground transition-colors hover:border-primary${
-                    reservation ? ' ring-1 ring-primary/30' : ''
+                  className={`flex flex-col gap-1 rounded-lg border border-dashed bg-card p-4 pr-9 text-card-foreground transition-colors hover:border-input${
+                    reservation ? ' ring-1 ring-ring/30' : ''
                   }`}
                 >
                   <span className="truncate font-medium">{table.name}</span>

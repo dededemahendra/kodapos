@@ -8,9 +8,17 @@ import type { CartState } from '~/components/sale/cart-reducer';
 import { CustomerSection, type CustomerSelection } from '~/components/sale/customer-section';
 import { usePaymentTotals } from '~/components/sale/use-payment-totals';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
+import { Reveal } from '~/components/ui/reveal';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { genUUID } from '~/lib/uuid';
 
@@ -53,7 +61,7 @@ export function GiftCardPaymentDialog({
   const loyaltyCfg = useQuery(api.loyalty.getConfig) ?? DEFAULT_LOYALTY;
   const [code, setCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [customer, setCustomer] = useState<CustomerSelection>({ redeemPoints: 0 });
   const clientIdRef = useRef<string>('');
 
@@ -129,6 +137,9 @@ export function GiftCardPaymentDialog({
           <DialogTitle>
             <Trans>Kartu hadiah</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Bayar dengan saldo kartu.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <CustomerSection
@@ -138,26 +149,28 @@ export function GiftCardPaymentDialog({
             onChange={setCustomer}
           />
 
-          <div className="rounded-md bg-muted px-3 py-2 space-y-1">
-            {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-emerald-700">
-                <span>
-                  <Trans>Poin ditukar</Trans>
-                </span>
-                <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
-              </div>
-            ) : null}
+          <div className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2">
+            <Reveal open={redeemIDR > 0}>
+              {redeemIDR > 0 ? (
+                <div className="flex justify-between text-xs text-success">
+                  <span>
+                    <Trans>Poin ditukar</Trans>
+                  </span>
+                  <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
+                </div>
+              ) : null}
+            </Reveal>
             <div className="text-center">
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
               </div>
-              <div className="text-2xl font-semibold text-primary tabular-nums">
+              <div className="text-2xl font-semibold text-heading tabular-nums">
                 {formatIDR(totalIDR)}
               </div>
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="flex flex-col gap-1.5">
             <Input
               autoFocus
               placeholder={t`Kode kartu`}
@@ -165,34 +178,36 @@ export function GiftCardPaymentDialog({
               onChange={(e) => setCode(e.target.value)}
               className="uppercase tabular-nums"
             />
-            {lookupPending ? (
-              <p className="text-xs text-muted-foreground">
-                <Trans>Memeriksa kartu…</Trans>
-              </p>
-            ) : trimmed && card === null ? (
-              <p className="text-xs text-red-600">
-                <Trans>Kartu hadiah tidak ditemukan.</Trans>
-              </p>
-            ) : card && !isActive ? (
-              <p className="text-xs text-red-600">
-                <Trans>Kartu hadiah tidak aktif.</Trans>
-              </p>
-            ) : card ? (
-              <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">
-                  <Trans>Saldo</Trans>
-                </span>
-                <span className="font-semibold tabular-nums">{formatIDR(balanceIDR)}</span>
-              </div>
-            ) : null}
-            {insufficient ? (
-              <p className="text-xs text-amber-700">
-                <Trans>Saldo kurang — gunakan Bagi pembayaran.</Trans>
-              </p>
-            ) : null}
+            <Reveal open={Boolean(lookupPending || card || (trimmed && card === null))}>
+              {lookupPending ? (
+                <p className="text-xs text-muted-foreground">
+                  <Trans>Memeriksa kartu…</Trans>
+                </p>
+              ) : trimmed && card === null ? (
+                <p className="text-xs text-destructive">
+                  <Trans>Kartu hadiah tidak ditemukan.</Trans>
+                </p>
+              ) : card && !isActive ? (
+                <p className="text-xs text-destructive">
+                  <Trans>Kartu hadiah tidak aktif.</Trans>
+                </p>
+              ) : card ? (
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">
+                    <Trans>Saldo</Trans>
+                  </span>
+                  <span className="font-semibold tabular-nums">{formatIDR(balanceIDR)}</span>
+                </div>
+              ) : null}
+            </Reveal>
+            <Reveal open={insufficient}>
+              {insufficient ? (
+                <p className="text-xs text-warning">
+                  <Trans>Saldo kurang. Gunakan Bagi pembayaran.</Trans>
+                </p>
+              ) : null}
+            </Reveal>
           </div>
-
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
           <Button type="button" onClick={confirm} disabled={!canPay} className="w-full" size="lg">
             {submitting ? <Spinner data-icon="inline-start" /> : null}

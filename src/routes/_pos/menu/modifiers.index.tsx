@@ -4,7 +4,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
 import type { Doc } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
-import { Archive, Pencil, Plus, SlidersHorizontal } from 'lucide-react';
+import { Archive, Copy, Pencil, Plus, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
@@ -132,6 +132,7 @@ function ModifierGroupsPage() {
                 {
                   label: <Trans>Ubah grup</Trans>,
                   icon: <Pencil />,
+                  shortcut: 'E',
                   onSelect: () =>
                     navigate({
                       to: '/menu/modifiers/$groupId',
@@ -139,9 +140,16 @@ function ModifierGroupsPage() {
                     }),
                 },
                 {
+                  label: <Trans>Salin nama</Trans>,
+                  icon: <Copy />,
+                  shortcut: 'C',
+                  copy: row.original.name,
+                },
+                {
                   label: <Trans>Arsipkan</Trans>,
                   icon: <Archive />,
                   destructive: true,
+                  shortcut: 'Backspace',
                   separatorBefore: true,
                   onSelect: () => setArchiveTarget(row.original),
                 },
@@ -237,7 +245,7 @@ function ModifierGroupsPage() {
           if (!archiveTarget) return;
           try {
             await archive({ id: archiveTarget._id });
-            toast.success(t`Grup diarsipkan.`);
+            toast.success(t`Grup diarsipkan.`, { description: t`Tidak muncul lagi di kasir.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan grup.`;
             toast.error(message);

@@ -1,4 +1,4 @@
-import { getRouteApi } from '@tanstack/react-router';
+import { getRouteApi, useLocation } from '@tanstack/react-router';
 import type { RangeArgs } from 'convex/lib/time';
 
 export type ReportPreset = 'today' | 'yesterday' | 'last7' | 'last30';
@@ -46,11 +46,13 @@ export function toRange(search: ReportSearch): RangeArgs {
 export function useReportRange(): RangeControls {
   const search = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
+  // Named, or the dates would send every report back to the overview.
+  const path = useLocation().pathname as '/reports';
   return {
     search,
     range: toRange(search),
-    setPreset: (preset) => navigate({ search: { preset } }),
-    setCustom: (from, to) => navigate({ search: { from, to } }),
+    setPreset: (preset) => navigate({ to: path, search: { preset } }),
+    setCustom: (from, to) => navigate({ to: path, search: { from, to } }),
   };
 }
 

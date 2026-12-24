@@ -109,52 +109,41 @@ async function main() {
   const shots = SHOT_MANIFEST;
   const failures = [];
 
-  for (const theme of ['light', 'dark']) {
-    const context = await browser.newContext({
-      storageState: STATE_PATH,
-      reducedMotion: 'reduce',
-      viewport: { width: 1440, height: 900 },
-      deviceScaleFactor: 2,
-    });
-    // Pinned pre-paint: both are read by the root theme script before first
-    // paint, so setting them here avoids a toggle click and a flash of the
-    // wrong theme in the capture.
-    await context.addInitScript(
-      ([t]) => {
-        localStorage.setItem('kodapos.theme', t);
-        localStorage.setItem('kodapos.locale', 'id');
-      },
-      [theme]
-    );
-    const page = await context.newPage();
+  const context = await browser.newContext({
+    storageState: STATE_PATH,
+    reducedMotion: 'reduce',
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 2,
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('kodapos.locale', 'id');
+  });
+  const page = await context.newPage();
 
-    for (const shot of shots) {
-      const path = shot.path.replace(':qrToken', qrToken ?? '');
-      try {
-        await page.goto(`${BASE_URL}${path}`);
-        await page.waitForLoadState('networkidle');
-        await unlockPin(page);
-        await page.waitForSelector(shot.waitFor, { timeout: 20_000 });
-        // Geist loads from Google Fonts with display=swap and nothing in the app
-        // waits for it. Without this the capture races the font swap (FOUT).
-        await page.evaluate(() => document.fonts.ready);
-        const png = await page.screenshot({ type: 'png' });
-        const out = resolve(OUT_DIR, `${shot.id}-${theme}.webp`);
-        await sharp(png).webp({ quality: 82 }).toFile(out);
-        const bytes = statSync(out).size;
-        if (bytes > MAX_BYTES) {
-          console.warn(
-            `  ! ${shot.id}-${theme}.webp is ${Math.round(bytes / 1024)}KB (budget 150KB)`
-          );
-        }
-        console.log(`  ok ${shot.id}-${theme}.webp`);
-      } catch (err) {
-        failures.push(`${shot.id}-${theme}: ${err.message}`);
-        console.error(`  FAILED ${shot.id}-${theme}: ${err.message}`);
+  for (const shot of shots) {
+    const path = shot.path.replace(':qrToken', qrToken ?? '');
+    try {
+      await page.goto(`${BASE_URL}${path}`);
+      await page.waitForLoadState('networkidle');
+      await unlockPin(page);
+      await page.waitForSelector(shot.waitFor, { timeout: 20_000 });
+      // The fonts load with display=swap and nothing in the app
+      // waits for it. Without this the capture races the font swap (FOUT).
+      await page.evaluate(() => document.fonts.ready);
+      const png = await page.screenshot({ type: 'png' });
+      const out = resolve(OUT_DIR, `${shot.id}.webp`);
+      await sharp(png).webp({ quality: 82 }).toFile(out);
+      const bytes = statSync(out).size;
+      if (bytes > MAX_BYTES) {
+        console.warn(`  ! ${shot.id}.webp is ${Math.round(bytes / 1024)}KB (budget 150KB)`);
       }
+      console.log(`  ok ${shot.id}.webp`);
+    } catch (err) {
+      failures.push(`${shot.id}: ${err.message}`);
+      console.error(`  FAILED ${shot.id}: ${err.message}`);
     }
-    await context.close();
   }
+  await context.close();
 
   await browser.close();
 
@@ -162,7 +151,7 @@ async function main() {
     console.error(`\n${failures.length} shot(s) failed:\n${failures.join('\n')}`);
     process.exit(1);
   }
-  console.log(`\nCaptured ${shots.length * 2} screenshots into public/shots/`);
+  console.log(`\nCaptured ${shots.length} screenshots into public/shots/`);
 }
 
 main().catch((err) => {

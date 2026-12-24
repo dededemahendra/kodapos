@@ -1,10 +1,12 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import type { ColumnDef } from '@tanstack/react-table';
 import { api } from 'convex/_generated/api';
-import type { Id } from 'convex/_generated/dataModel';
+import type { Doc, Id } from 'convex/_generated/dataModel';
 import { useQuery } from 'convex/react';
 import { Receipt } from 'lucide-react';
 import { useState } from 'react';
 import { ReceiptPreview } from '~/components/sale/receipt-preview';
+import { DataTable } from '~/components/ui/data-table';
 import {
   Empty,
   EmptyDescription,
@@ -12,7 +14,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { formatIDR } from '~/lib/money';
 
 export function ShiftOrderList({ shiftId }: { shiftId: Id<'shifts'> }) {
@@ -20,52 +21,73 @@ export function ShiftOrderList({ shiftId }: { shiftId: Id<'shifts'> }) {
   const [openId, setOpenId] = useState<Id<'orders'> | null>(null);
   const orders = useQuery(api.orders.listForShift, { shiftId });
 
-  if (orders === undefined) {
-    return <ListSkeleton rows={5} />;
-  }
+  const methods: Record<Doc<'orders'>['paymentMethod'], string> = {
+    cash: t`Tunai`,
+    qris_static: 'QRIS',
+    qris_dynamic: 'QRIS',
+    giftcard: t`Kartu hadiah`,
+    split: t`Terbagi`,
+  };
 
-  if (orders.length === 0) {
-    return (
-      <Empty>
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Receipt />
-          </EmptyMedia>
-          <EmptyTitle>
-            <Trans>Belum ada pesanan di shift ini.</Trans>
-          </EmptyTitle>
-          <EmptyDescription>
-            <Trans>Pesanan yang diselesaikan selama shift ini akan muncul di sini.</Trans>
-          </EmptyDescription>
-        </EmptyHeader>
-      </Empty>
-    );
-  }
+  type OrderRow = NonNullable<typeof orders>[number];
+  const columns: ColumnDef<OrderRow, unknown>[] = [
+    {
+      accessorKey: 'createdAtClient',
+      header: () => <Trans>Waktu</Trans>,
+      cell: ({ row }) => (
+        <span className="tabular-nums">
+          {new Date(row.original.createdAtClient).toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+          })}
+        </span>
+      ),
+    },
+    {
+      id: 'items',
+      accessorFn: (o) => o.lines.length,
+      header: () => <Trans>Item</Trans>,
+      cell: ({ row }) => <span className="tabular-nums">{row.original.lines.length}</span>,
+    },
+    {
+      accessorKey: 'paymentMethod',
+      header: () => <Trans>Pembayaran</Trans>,
+      cell: ({ row }) => (
+        <span className="text-muted-foreground">{methods[row.original.paymentMethod]}</span>
+      ),
+      meta: { filter: (o) => methods[o.paymentMethod] },
+    },
+    {
+      accessorKey: 'totalIDR',
+      header: () => <Trans>Total</Trans>,
+      cell: ({ row }) => (
+        <span className="font-medium tabular-nums">{formatIDR(row.original.totalIDR)}</span>
+      ),
+    },
+  ];
 
   return (
     <>
-      <ul className="divide-y divide-border border border-border rounded-md">
-        {orders.map((o) => (
-          <li key={o._id}>
-            <button
-              type="button"
-              onClick={() => setOpenId(o._id)}
-              className="w-full text-left p-3 hover:bg-muted"
-            >
-              <div className="flex justify-between">
-                <span className="text-sm">
-                  {new Date(o.createdAtClient).toLocaleTimeString('id-ID')}
-                </span>
-                <span className="text-sm font-semibold tabular-nums">{formatIDR(o.totalIDR)}</span>
-              </div>
-              <div className="text-xs text-muted-foreground mt-0.5">
-                {t`${o.lines.length} item`} ·{' '}
-                {o.paymentMethod === 'cash' ? t`Tunai` : o.paymentMethod}
-              </div>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <DataTable
+        columns={columns}
+        data={orders}
+        onRowClick={(o) => setOpenId(o._id)}
+        emptyState={
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <Receipt />
+              </EmptyMedia>
+              <EmptyTitle>
+                <Trans>Belum ada pesanan di shift ini.</Trans>
+              </EmptyTitle>
+              <EmptyDescription>
+                <Trans>Pesanan yang diselesaikan selama shift ini akan muncul di sini.</Trans>
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        }
+      />
       <ReceiptPreview
         open={openId !== null}
         onOpenChange={(open) => {

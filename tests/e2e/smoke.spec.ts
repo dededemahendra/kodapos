@@ -13,12 +13,14 @@ test('public home renders and links to sign-in / sign-up', async ({ page }) => {
   await expect(header.getByRole('link', { name: /Daftar/ })).toBeVisible();
 });
 
-test('signup URL redirects to signin, which defaults to the code flow', async ({ page }) => {
+test('sign-in and sign-up each offer a method and link to the other', async ({ page }) => {
   await gotoHydrated(page, '/signup');
-  await waitForUrlHydrated(page, /\/signin$/);
-  // Passwordless-first: the email-code form is the default (no password field shown).
-  await expect(page.getByRole('button', { name: /Kirim kode/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Lanjutkan dengan email/ })).toBeVisible();
   await expect(page.getByLabel('Password')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Masuk', exact: true }).click();
+  await waitForUrlHydrated(page, /\/signin$/);
+  await page.getByRole('button', { name: /Lanjutkan dengan email/ }).click();
+  await expect(page.getByLabel('Email')).toBeVisible();
 });
 
 test('feature page renders and offers a sign-up path', async ({ page }) => {

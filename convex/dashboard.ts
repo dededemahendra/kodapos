@@ -10,11 +10,16 @@ import { DAY_MS, dayKeyFn, startOfLocalDay, tzFor } from './lib/time';
 const paymentStatus = v.union(v.literal('pending'), v.literal('paid'), v.literal('void'));
 const canonicalUnit = v.union(v.literal('g'), v.literal('ml'), v.literal('piece'));
 
-/** Buckets the last 7 cafe-local days (oldest → newest), keyed by day. Returns
- *  the ordered buckets plus a `windowStart` instant for the index range scan
- *  and a `bucketFor` that resolves an order's instant to its bucket (or null). */
-function sevenDayBuckets<T extends object>(
+/** The ranges the dashboard offers. 1 is today on its own. */
+const rangeDays = v.union(v.literal(1), v.literal(7), v.literal(30), v.literal(90));
+type RangeDays = 1 | 7 | 30 | 90;
+
+/** Buckets the last `days` cafe-local days (oldest → newest), keyed by day.
+ *  Returns the ordered buckets plus a `windowStart` instant for the index range
+ *  scan and a `bucketFor` that resolves an order's instant to its bucket. */
+function dayBuckets<T extends object>(
   tz: string,
+  days: number,
   nowMs: number,
   init: () => T
 ): {
@@ -23,20 +28,21 @@ function sevenDayBuckets<T extends object>(
   bucketFor: (atMs: number) => ({ day: string } & T) | undefined;
 } {
   const keyOf = dayKeyFn(tz);
-  const buckets = Array.from({ length: 7 }, (_, i) => ({
-    day: keyOf(nowMs - (6 - i) * DAY_MS),
+  const buckets = Array.from({ length: days }, (_, i) => ({
+    day: keyOf(nowMs - (days - 1 - i) * DAY_MS),
     ...init(),
   }));
   const byDay = new Map(buckets.map((b) => [b.day, b]));
   return {
-    windowStart: startOfLocalDay(tz, 6, nowMs),
+    windowStart: startOfLocalDay(tz, days - 1, nowMs),
     buckets,
     bucketFor: (atMs) => byDay.get(keyOf(atMs)),
   };
 }
 
-function pctDelta(cur: number, prev: number): number {
-  if (prev === 0) return cur > 0 ? 100 : 0;
+/** Null when there is nothing before to compare with. */
+function pctDelta(cur: number, prev: number): number | null {
+  if (prev === 0) return null;
   return ((cur - prev) / prev) * 100;
 }
 
@@ -44,44 +50,47 @@ function lineItemQty(o: Doc<'orders'>): number {
   return o.lines.reduce((sum, l) => sum + l.qty, 0);
 }
 
-/** Today's KPIs with deltas vs yesterday. */
+/** KPIs for the last `days` days (today by default), with deltas against the
+ *  same number of days before. */
 export const kpis = query({
-  args: {},
+  args: { days: v.optional(rangeDays) },
   returns: v.object({
     revenueIDR: v.number(),
     refundsIDR: v.number(),
-    revenueDeltaPct: v.number(),
+    revenueDeltaPct: v.union(v.number(), v.null()),
     orders: v.number(),
-    ordersDeltaPct: v.number(),
+    ordersDeltaPct: v.union(v.number(), v.null()),
     avgOrderIDR: v.number(),
-    avgOrderDeltaPct: v.number(),
+    avgOrderDeltaPct: v.union(v.number(), v.null()),
     itemsSold: v.number(),
-    itemsSoldDeltaPct: v.number(),
+    itemsSoldDeltaPct: v.union(v.number(), v.null()),
   }),
-  handler: async (ctx) => {
+  handler: async (ctx, { days }) => {
     const { cafeId } = await requireActiveOutlet(ctx);
-    return computeKpis(ctx, cafeId);
+    return computeKpis(ctx, cafeId, days);
   },
 });
 
 export async function computeKpis(
   ctx: QueryCtx,
-  cafeId: Id<'cafes'>
+  cafeId: Id<'cafes'>,
+  days: RangeDays = 1
 ): Promise<{
   revenueIDR: number;
   refundsIDR: number;
-  revenueDeltaPct: number;
+  revenueDeltaPct: number | null;
   orders: number;
-  ordersDeltaPct: number;
+  ordersDeltaPct: number | null;
   avgOrderIDR: number;
-  avgOrderDeltaPct: number;
+  avgOrderDeltaPct: number | null;
   itemsSold: number;
-  itemsSoldDeltaPct: number;
+  itemsSoldDeltaPct: number | null;
 }> {
   const tz = await tzFor(ctx, cafeId);
   const now = Date.now();
-  const todayStart = startOfLocalDay(tz, 0, now);
-  const yesterdayStart = startOfLocalDay(tz, 1, now);
+  // "today" is the chosen range and "yest" the range of the same length before it.
+  const todayStart = startOfLocalDay(tz, days - 1, now);
+  const yesterdayStart = startOfLocalDay(tz, 2 * days - 1, now);
 
   const rows = await ctx.db
     .query('orders')
@@ -131,14 +140,14 @@ export async function computeKpis(
   };
 }
 
-/** Daily paid revenue for the last 7 days (oldest → newest). */
+/** Daily paid revenue for the last `days` days, 7 by default (oldest → newest). */
 export const revenueDaily = query({
-  args: {},
+  args: { days: v.optional(rangeDays) },
   returns: v.array(v.object({ day: v.string(), revenueIDR: v.number() })),
-  handler: async (ctx) => {
+  handler: async (ctx, { days = 7 }) => {
     const { cafeId } = await requireActiveOutlet(ctx);
     const tz = await tzFor(ctx, cafeId);
-    const { windowStart, buckets, bucketFor } = sevenDayBuckets(tz, Date.now(), () => ({
+    const { windowStart, buckets, bucketFor } = dayBuckets(tz, days, Date.now(), () => ({
       revenueIDR: 0,
     }));
     const rows = await ctx.db
@@ -166,14 +175,14 @@ export const revenueDaily = query({
   },
 });
 
-/** Daily transaction counts by payment method, last 7 days (QRIS = static+dynamic). */
+/** Daily transaction counts by payment method, last `days` days (QRIS = static+dynamic). */
 export const paymentMethods = query({
-  args: {},
+  args: { days: v.optional(rangeDays) },
   returns: v.array(v.object({ day: v.string(), cash: v.number(), qris: v.number() })),
-  handler: async (ctx) => {
+  handler: async (ctx, { days = 7 }) => {
     const { cafeId } = await requireActiveOutlet(ctx);
     const tz = await tzFor(ctx, cafeId);
-    const { windowStart, buckets, bucketFor } = sevenDayBuckets(tz, Date.now(), () => ({
+    const { windowStart, buckets, bucketFor } = dayBuckets(tz, days, Date.now(), () => ({
       cash: 0,
       qris: 0,
     }));
@@ -221,7 +230,7 @@ export const recentOrders = query({
       let cashier = names.get(o.cashierId);
       if (cashier === undefined) {
         const staff = await ctx.db.get(o.cashierId);
-        cashier = staff?.name ?? '—';
+        cashier = staff?.name ?? '-';
         names.set(o.cashierId, cashier);
       }
       out.push({

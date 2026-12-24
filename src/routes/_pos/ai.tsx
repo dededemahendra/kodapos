@@ -97,7 +97,7 @@ function AiChatPage() {
   // --- Not connected: prompt to add a key -----------------------------------
   if (!connected) {
     return (
-      <main className="flex h-[calc(100svh-3.5rem)] items-center justify-center p-6">
+      <main className="flex h-[calc(100svh-44px)] md:h-full md:min-h-0 items-center justify-center p-6">
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -128,10 +128,10 @@ function AiChatPage() {
   // --- Empty: centered greeting + composer ----------------------------------
   if (messages.length === 0) {
     return (
-      <main className="flex h-[calc(100svh-3.5rem)] flex-col overflow-y-auto p-4">
+      <main className="flex h-[calc(100svh-44px)] md:h-full md:min-h-0 flex-col overflow-y-auto p-4">
         <div className="m-auto w-full max-w-2xl">
           <div className="mb-8 text-center">
-            <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-secondary text-foreground">
               <MessageCircle className="size-6" />
             </span>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -176,7 +176,7 @@ function AiChatPage() {
 
   // --- Chat mode: history + pinned composer ---------------------------------
   return (
-    <main className="flex h-[calc(100svh-3.5rem)] flex-col">
+    <main className="flex h-[calc(100svh-44px)] md:h-full md:min-h-0 flex-col">
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-2xl flex-col gap-4 p-6">
           {messages.map((m, i) => (
@@ -186,7 +186,7 @@ function AiChatPage() {
               className={cn('flex gap-3', m.role === 'user' && 'justify-end')}
             >
               {m.role === 'assistant' ? (
-                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
                   <MessageCircle className="size-4" />
                 </span>
               ) : null}
@@ -194,7 +194,7 @@ function AiChatPage() {
                 className={cn(
                   'max-w-[80%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed',
                   m.role === 'user'
-                    ? 'whitespace-pre-line bg-primary text-primary-foreground'
+                    ? 'whitespace-pre-line bg-secondary text-secondary-foreground'
                     : 'bg-muted text-foreground'
                 )}
               >
@@ -204,7 +204,7 @@ function AiChatPage() {
           ))}
           {streaming ? (
             <div className="flex gap-3">
-              <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
                 <MessageCircle className="size-4" />
               </span>
               <div className="max-w-[80%] rounded-2xl bg-muted px-3.5 py-2 text-sm leading-relaxed text-foreground">

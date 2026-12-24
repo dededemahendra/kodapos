@@ -5,7 +5,7 @@ export function formatRestockText(
   cafeName: string,
   lines: Array<{ name: string; qty: number; unit: string }>
 ): string {
-  const header = `Daftar Belanja — ${cafeName}`;
+  const header = `Daftar Belanja: ${cafeName}`;
   const body = lines.map((l) => `- ${l.name}: ${l.qty} ${l.unit}`).join('\n');
   return body ? `${header}\n${body}` : header;
 }

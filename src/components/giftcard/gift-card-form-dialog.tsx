@@ -7,13 +7,15 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { toast } from '~/lib/toast';
 
@@ -29,7 +31,7 @@ export function GiftCardIssueDialog({
   const [code, setCode] = useState('');
   const [balance, setBalance] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -50,12 +52,11 @@ export function GiftCardIssueDialog({
         throw new Error(t`Saldo kartu harus lebih dari 0.`);
       }
       await issue({ code, balanceIDR });
-      toast.success(t`Kartu hadiah diterbitkan.`);
+      toast.success(t`Kartu hadiah diterbitkan.`, { description: t`Kartu siap dipakai.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menerbitkan kartu hadiah.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -68,6 +69,9 @@ export function GiftCardIssueDialog({
           <DialogTitle>
             <Trans>Terbitkan kartu</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Kartu saldo untuk pelanggan.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -99,7 +103,6 @@ export function GiftCardIssueDialog({
                 required
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
@@ -129,7 +132,7 @@ export function GiftCardTopupDialog({
   const topup = useMutation(api.giftCards.topup);
   const [amount, setAmount] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -149,12 +152,11 @@ export function GiftCardTopupDialog({
         throw new Error(t`Jumlah pengisian harus lebih dari 0.`);
       }
       await topup({ id: card._id, amountIDR });
-      toast.success(t`Saldo kartu ditambahkan.`);
+      toast.success(t`Saldo kartu ditambahkan.`, { description: t`Saldo baru bisa dipakai.` });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal mengisi saldo kartu.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -167,6 +169,9 @@ export function GiftCardTopupDialog({
           <DialogTitle>
             <Trans>Isi saldo</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Tambah saldo kartu.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -195,7 +200,6 @@ export function GiftCardTopupDialog({
                 autoFocus
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

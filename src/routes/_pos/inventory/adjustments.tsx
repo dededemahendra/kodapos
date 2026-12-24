@@ -84,6 +84,7 @@ function AdjustmentsPage() {
       },
       {
         accessorKey: 'ingredientName',
+        meta: { filter: (r) => r.ingredientName },
         enableSorting: false,
         header: () => <Trans>Bahan</Trans>,
         cell: ({ row }) => row.original.ingredientName,
@@ -93,7 +94,7 @@ function AdjustmentsPage() {
         header: () => <Trans>Perubahan</Trans>,
         cell: ({ row }) => (
           <span
-            className={`tabular-nums ${row.original.delta < 0 ? 'text-destructive' : 'text-primary'}`}
+            className={`tabular-nums ${row.original.delta < 0 ? 'text-destructive' : 'text-success'}`}
           >
             {row.original.delta > 0 ? '+' : ''}
             {row.original.delta} {row.original.unit}
@@ -112,7 +113,7 @@ function AdjustmentsPage() {
               {labels[row.original.reasonLabel] ?? row.original.reasonLabel}
             </StatusBadge>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <span className="text-muted-foreground">-</span>
           ),
       },
       {
@@ -120,7 +121,7 @@ function AdjustmentsPage() {
         enableSorting: false,
         header: () => <Trans>Catatan</Trans>,
         cell: ({ row }) => (
-          <span className="text-muted-foreground">{row.original.note ?? '—'}</span>
+          <span className="text-muted-foreground">{row.original.note ?? '-'}</span>
         ),
       },
     ];

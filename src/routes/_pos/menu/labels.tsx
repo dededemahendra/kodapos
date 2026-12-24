@@ -18,6 +18,7 @@ import {
 } from '~/components/ui/empty';
 import { Input } from '~/components/ui/input';
 import { ListSkeleton } from '~/components/ui/loading-skeletons';
+import { PageHeader } from '~/components/ui/page-header';
 import {
   Select,
   SelectContent,
@@ -79,7 +80,7 @@ function LabelsContent() {
   async function onAssign(id: Id<'menuItems'>) {
     try {
       await assignBarcode({ id });
-      toast.success(t`Barcode dibuat.`);
+      toast.success(t`Barcode dibuat.`, { description: t`Siap dicetak.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal membuat barcode.`);
     }
@@ -88,7 +89,7 @@ function LabelsContent() {
   async function onAssignAll() {
     try {
       const { assigned } = await assignMissing({});
-      toast.success(t`${assigned} barcode dibuat.`);
+      toast.success(t`${assigned} barcode dibuat.`, { description: t`Siap dicetak.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal membuat barcode.`);
     }
@@ -140,42 +141,48 @@ function LabelsContent() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold">
-          <Trans>Label Barcode</Trans>
-        </h1>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" onClick={onAssignAll}>
-            <Trans>Buat semua</Trans>
-          </Button>
-          <Select value={size} onValueChange={(v) => setSize(v as LabelSize)}>
-            <SelectTrigger className="w-40" aria-label={t`Ukuran label`}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="kecil">{t`Kecil`}</SelectItem>
-              <SelectItem value="sedang">{t`Sedang`}</SelectItem>
-              <SelectItem value="besar">{t`Besar`}</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button type="button" onClick={() => window.print()} disabled={printItems.length === 0}>
-            <Printer />
-            <Trans>Cetak label</Trans>
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title={<Trans>Label Barcode</Trans>}
+        actions={
+          <>
+            <Button type="button" variant="outline" onClick={onAssignAll}>
+              <Trans>Buat semua</Trans>
+            </Button>
+            <Select value={size} onValueChange={(v) => setSize(v as LabelSize)}>
+              <SelectTrigger className="w-40" aria-label={t`Ukuran label`}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="kecil">{t`Kecil`}</SelectItem>
+                <SelectItem value="sedang">{t`Sedang`}</SelectItem>
+                <SelectItem value="besar">{t`Besar`}</SelectItem>
+              </SelectContent>
+            </Select>
+            <Button type="button" onClick={() => window.print()} disabled={printItems.length === 0}>
+              <Printer />
+              <Trans>Cetak label</Trans>
+            </Button>
+          </>
+        }
+      />
 
-      <ul className="divide-y divide-border rounded-md border border-border">
+      <ul
+        data-app-list
+        className="divide-y divide-border rounded-md border border-border compact:divide-y-0 compact:border-0"
+      >
         {items.map(({ item }) => {
           const sel = selectionFor(item._id);
           return (
-            <li key={item._id} className="flex items-center gap-3 p-3">
+            <li
+              key={item._id}
+              className="flex items-center gap-3 p-3 compact:h-[44px] compact:rounded-[8px] compact:px-[16px] compact:py-0 compact:text-[13px] compact:hover:bg-row"
+            >
               <Checkbox
                 checked={sel.checked}
                 onCheckedChange={(c) => setChecked(item._id, c === true)}
                 aria-label={t`Pilih ${item.name}`}
               />
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 compact:flex compact:items-baseline compact:gap-[12px]">
                 <div className="font-medium truncate">{item.name}</div>
                 <div className="text-sm text-muted-foreground tabular-nums">
                   {formatIDR(item.priceIDR)}
@@ -186,7 +193,7 @@ function LabelsContent() {
                 min={1}
                 value={sel.qty}
                 onChange={(e) => setQty(item._id, Number.parseInt(e.target.value, 10))}
-                className="w-20"
+                className="w-20 compact:w-[64px]"
                 aria-label={t`Jumlah`}
               />
               <div className="w-44 text-right">

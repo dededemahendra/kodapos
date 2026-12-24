@@ -16,7 +16,7 @@ export function StaffPickerCard({ seed, name, role, hasPin, onClick }: StaffPick
     <button
       type="button"
       onClick={onClick}
-      className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border bg-background hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex flex-col items-center gap-2 p-4 rounded-lg border border-border bg-background hover:bg-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
     >
       <img
         src={defaultAvatarUrl(seed)}

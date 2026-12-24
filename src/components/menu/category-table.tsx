@@ -2,7 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { api } from 'convex/_generated/api';
 import type { Doc, Id } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
-import { Archive, Folder, FolderTree, Pencil, Plus } from 'lucide-react';
+import { Archive, Copy, Folder, FolderTree, Pencil, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CategoryFormDialog } from '~/components/menu/category-form-dialog';
 import { Button } from '~/components/ui/button';
@@ -104,12 +104,20 @@ export function CategoryTable() {
               {
                 label: <Trans>Ubah nama</Trans>,
                 icon: <Pencil />,
+                shortcut: 'E',
                 onSelect: () => openRename(c),
+              },
+              {
+                label: <Trans>Salin nama</Trans>,
+                icon: <Copy />,
+                shortcut: 'C',
+                copy: c.name,
               },
               {
                 label: <Trans>Arsipkan</Trans>,
                 icon: <Archive />,
                 destructive: true,
+                shortcut: 'Backspace',
                 separatorBefore: true,
                 onSelect: () => setArchiveTarget(c),
               },
@@ -222,7 +230,7 @@ export function CategoryTable() {
           if (!archiveTarget) return;
           try {
             await archiveCategory({ id: archiveTarget._id });
-            toast.success(t`Kategori diarsipkan.`);
+            toast.success(t`Kategori diarsipkan.`, { description: t`Tidak muncul lagi di menu.` });
           } catch (err) {
             const message = err instanceof Error ? err.message : t`Gagal mengarsipkan kategori.`;
             toast.error(message);

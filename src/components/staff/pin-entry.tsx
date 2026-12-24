@@ -61,7 +61,7 @@ export function PinEntry({ digits = 4, onComplete, errorMessage }: PinEntryProps
             value={v}
             onChange={(e) => handleChange(idx, e.target.value)}
             onKeyDown={(e) => handleKeyDown(idx, e)}
-            className="size-14 text-center text-2xl font-semibold rounded-md border border-border bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="size-14 text-center text-2xl font-semibold rounded-md border border-border bg-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label={t`Digit ${idx + 1}`}
           />
         ))}

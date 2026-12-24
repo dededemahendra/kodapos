@@ -1,6 +1,11 @@
 import { v } from 'convex/values';
 import { mutation, query } from './_generated/server';
-import { requireActiveOutlet, requireOwned, tryActiveOutlet } from './lib/auth';
+import {
+  requireActiveOutlet,
+  requireBusinessOwner,
+  requireOwned,
+  tryActiveOutlet,
+} from './lib/auth';
 import { hashPin, verifyPin as verifyPinHash } from './lib/pin';
 
 const permissionsValidator = v.object({
@@ -31,7 +36,13 @@ const cafeStaffDoc = v.object({
   _creationTime: v.number(),
   cafeId: v.id('cafes'),
   name: v.string(),
-  pinHash: v.optional(v.string()),
+  /** Whether a PIN is set. The hash itself stays on the server. */
+  hasPin: v.boolean(),
+  /**
+   * Only for screens left open across a release, which ask for a PIN when this
+   * is truthy. Always the same marker. Safe to remove in a later release.
+   */
+  pinHash: v.optional(v.literal('set')),
   role: v.union(v.literal('owner'), v.literal('cashier')),
   archived: v.boolean(),
   createdAt: v.number(),
@@ -57,12 +68,19 @@ export const list = query({
   args: { includeArchived: v.optional(v.boolean()) },
   returns: v.array(cafeStaffDoc),
   handler: async (ctx, { includeArchived = false }) => {
-    const { cafeId } = await requireActiveOutlet(ctx);
+    const { cafeId, role } = await requireActiveOutlet(ctx);
     const rows = await ctx.db
       .query('cafeStaff')
       .withIndex('by_cafe_active', (q) => q.eq('cafeId', cafeId))
       .collect();
-    return rows
+    // What someone earns is for the owner's eyes only.
+    const visible = rows.map(({ pinHash, hourlyRateIDR, ...rest }) => ({
+      ...rest,
+      hasPin: pinHash !== undefined,
+      ...(pinHash !== undefined ? { pinHash: 'set' as const } : {}),
+      ...(role === 'owner' && hourlyRateIDR !== undefined ? { hourlyRateIDR } : {}),
+    }));
+    return visible
       .filter((s) => includeArchived || !s.archived)
       .sort((a, b) => {
         if (a.role !== b.role) return a.role === 'owner' ? -1 : 1;
@@ -178,7 +196,7 @@ export const setHourlyRate = mutation({
   args: { id: v.id('cafeStaff'), hourlyRateIDR: v.number() },
   returns: v.null(),
   handler: async (ctx, { id, hourlyRateIDR }) => {
-    const { cafeId } = await requireActiveOutlet(ctx);
+    const { cafeId } = await requireBusinessOwner(ctx);
     await requireOwned(ctx, cafeId, id, 'Kasir');
     if (!Number.isInteger(hourlyRateIDR) || hourlyRateIDR < 0) {
       throw new Error('Tarif tidak valid.');

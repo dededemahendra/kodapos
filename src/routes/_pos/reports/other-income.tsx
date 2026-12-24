@@ -7,6 +7,7 @@ import { useMutation, useQuery } from 'convex/react';
 import { Coins, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { IncomeDialog } from '~/components/income/income-dialog';
+import { ExportButtons, ReportActions, ReportStats } from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
 import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
@@ -18,7 +19,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -55,6 +55,7 @@ function OtherIncomeReport() {
       },
       {
         accessorKey: 'source',
+        meta: { filter: (r) => r.source },
         header: () => <Trans>Sumber</Trans>,
         cell: ({ row }) => <span className="text-sm">{row.original.source}</span>,
       },
@@ -62,16 +63,14 @@ function OtherIncomeReport() {
         accessorKey: 'note',
         header: () => <Trans>Catatan</Trans>,
         cell: ({ row }) => (
-          <span className="text-muted-foreground text-sm">{row.original.note ?? '—'}</span>
+          <span className="text-muted-foreground text-sm">{row.original.note ?? '-'}</span>
         ),
       },
       {
         accessorKey: 'amountIDR',
         header: () => <Trans>Jumlah (Rp)</Trans>,
         cell: ({ row }) => (
-          <div className="text-right">
-            <span className="tabular-nums">{formatIDR(row.original.amountIDR)}</span>
-          </div>
+          <span className="tabular-nums">{formatIDR(row.original.amountIDR)}</span>
         ),
       },
       {
@@ -144,42 +143,29 @@ function OtherIncomeReport() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm">
-          <Trans>Total</Trans>:{' '}
-          <span className="font-semibold tabular-nums">
-            {data ? formatIDR(data.totalIDR) : '—'}
-          </span>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={exportCSV}
-            disabled={!data || data.rows.length === 0}
-          >
-            <Trans>Unduh CSV</Trans>
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={exportPDF}
-            disabled={!data || data.rows.length === 0}
-          >
-            <Trans>Unduh PDF</Trans>
-          </Button>
-          <Button type="button" size="sm" onClick={() => setAddOpen(true)}>
-            <Plus />
-            <Trans>Catat pendapatan</Trans>
-          </Button>
-        </div>
-      </div>
+      <ReportActions>
+        <ExportButtons
+          onCSV={exportCSV}
+          onPDF={exportPDF}
+          disabled={!data || data.rows.length === 0}
+        />
+        <Button type="button" size="sm" onClick={() => setAddOpen(true)}>
+          <Plus />
+          <Trans>Catat pendapatan</Trans>
+        </Button>
+      </ReportActions>
 
-      {data === undefined ? (
-        <ListSkeleton rows={6} />
-      ) : data.rows.length === 0 ? (
+      <ReportStats
+        items={[
+          {
+            key: 'total',
+            label: <Trans>Total</Trans>,
+            value: data && formatIDR(data.totalIDR),
+          },
+        ]}
+      />
+
+      {data?.rows.length === 0 ? (
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -196,7 +182,7 @@ function OtherIncomeReport() {
       ) : (
         <DataTable
           columns={columns}
-          data={data.rows}
+          data={data?.rows}
           emptyState={null}
           initialSort={[{ id: 'at', desc: true }]}
         />
@@ -215,7 +201,7 @@ function OtherIncomeReport() {
           if (!delId) return;
           try {
             await remove({ id: delId });
-            toast.success(t`Pendapatan dihapus.`);
+            toast.success(t`Pendapatan dihapus.`, { description: t`Tidak dihitung di laporan.` });
           } catch (err) {
             toast.error(err instanceof Error ? err.message : t`Gagal menghapus.`);
             throw err;

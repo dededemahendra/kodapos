@@ -2,7 +2,7 @@ import { cn } from '~/lib/utils';
 
 /**
  * The kodapos logomark. Uses `currentColor` so it inherits text color (e.g.
- * `text-primary`) and themes with light/dark. The viewBox keeps the 43:48 aspect
+ * `text-foreground`). The viewBox keeps the 43:48 aspect
  * ratio; pass a height-based class (default `h-6 w-auto`) to size it without
  * distortion.
  */

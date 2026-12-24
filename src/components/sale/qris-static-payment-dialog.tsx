@@ -6,7 +6,9 @@ import { useMutation, useQuery } from 'convex/react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { Reveal } from '~/components/ui/reveal';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { genUUID } from '~/lib/uuid';
 import type { CartState } from './cart-reducer';
@@ -57,7 +59,7 @@ export function QrisStaticPaymentDialog({
   const createQrisStaticSale = useMutation(api.orders.createQrisStaticSale);
   const loyaltyCfg = useQuery(api.loyalty.getConfig) ?? DEFAULT_LOYALTY;
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [customer, setCustomer] = useState<CustomerSelection>({ redeemPoints: 0 });
   const clientIdRef = useRef<string>('');
 
@@ -131,20 +133,22 @@ export function QrisStaticPaymentDialog({
             onChange={setCustomer}
           />
 
-          <div className="rounded-md bg-muted px-3 py-2 space-y-1">
-            {redeemIDR > 0 ? (
-              <div className="flex justify-between text-xs text-emerald-700">
-                <span>
-                  <Trans>Poin ditukar</Trans>
-                </span>
-                <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
-              </div>
-            ) : null}
+          <div className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2">
+            <Reveal open={redeemIDR > 0}>
+              {redeemIDR > 0 ? (
+                <div className="flex justify-between text-xs text-success">
+                  <span>
+                    <Trans>Poin ditukar</Trans>
+                  </span>
+                  <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
+                </div>
+              ) : null}
+            </Reveal>
             <div className="text-center">
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                 <Trans>Total tagihan</Trans>
               </div>
-              <div className="text-2xl font-semibold text-primary tabular-nums">
+              <div className="text-2xl font-semibold text-heading tabular-nums">
                 {formatIDR(totalIDR)}
               </div>
             </div>
@@ -152,7 +156,11 @@ export function QrisStaticPaymentDialog({
 
           <div className="flex flex-col items-center gap-1 rounded-md border border-border px-3 py-3">
             {qrisImageUrl ? (
-              <img src={qrisImageUrl} alt={t`Kode QRIS`} className="size-56 object-contain" />
+              <img
+                src={qrisImageUrl}
+                alt={t`Kode QRIS`}
+                className="size-60 rounded-md bg-white object-contain p-5"
+              />
             ) : (
               <p className="text-sm text-muted-foreground py-8">
                 <Trans>Gambar QRIS belum diunggah.</Trans>
@@ -165,8 +173,6 @@ export function QrisStaticPaymentDialog({
               <div className="text-xs text-muted-foreground">NMID: {qrisNmid}</div>
             ) : null}
           </div>
-
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
           <Button
             type="button"

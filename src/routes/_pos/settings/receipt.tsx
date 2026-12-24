@@ -12,7 +12,6 @@ import {
 import { SaveBar } from '~/components/settings/save-bar';
 import { useEditableState } from '~/components/settings/use-editable-state';
 import { Button } from '~/components/ui/button';
-import { FieldGroup } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import {
   Select,
@@ -23,6 +22,7 @@ import {
 } from '~/components/ui/select';
 import { Switch } from '~/components/ui/switch';
 import { EscPos } from '~/lib/escpos';
+import { useErrorToast } from '~/lib/form-errors';
 import { useBoolPreference, usePreference } from '~/lib/preferences';
 import {
   clearSavedPrinter,
@@ -244,7 +244,7 @@ function SettingsReceipt() {
   const cafe = useQuery(api.cafes.myCafe);
   const updateReceipt = useMutation(api.settings.updateReceipt);
 
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   const initialDraft = useMemo<ReceiptDraft | undefined>(() => {
     if (!s) return undefined;
@@ -348,7 +348,7 @@ function SettingsReceipt() {
         <div className="space-y-6">
           {/* 1. Konten struk */}
           <SettingsSection title={<Trans>Konten struk</Trans>}>
-            <FieldGroup>
+            <div>
               <SettingRow
                 label={<Trans>Teks header</Trans>}
                 control={
@@ -472,12 +472,12 @@ function SettingsReceipt() {
                   />
                 }
               />
-            </FieldGroup>
+            </div>
           </SettingsSection>
 
           {/* 2. Tampilan */}
           <SettingsSection title={<Trans>Tampilan</Trans>}>
-            <FieldGroup>
+            <div>
               <SettingRow
                 label={<Trans>Ukuran kertas</Trans>}
                 control={
@@ -526,11 +526,10 @@ function SettingsReceipt() {
                   </Select>
                 }
               />
-            </FieldGroup>
+            </div>
           </SettingsSection>
 
           {/* Error + SaveBar */}
-          {error && <p className="text-sm text-destructive">{error}</p>}
           <SaveBar dirty={dirty} onReset={reset} onSave={handleSave} />
 
           {/* Device-local thermal printer (saved on this device, not the server) */}
@@ -540,7 +539,7 @@ function SettingsReceipt() {
         {/* ---------------------------------------------------------------- */}
         {/* Right column — live receipt preview                               */}
         {/* ---------------------------------------------------------------- */}
-        <div className="lg:sticky lg:top-4">
+        <div className="lg:sticky lg:top-0 lg:self-start lg:max-h-[calc(100dvh-112px)] lg:overflow-y-auto">
           <p className="text-muted-foreground text-xs mb-2">
             <Trans>Pratinjau</Trans>
           </p>
@@ -608,7 +607,7 @@ function ThermalPrinterSection() {
         .cut()
         .encode();
       await printBytes(bytes);
-      toast.success(t`Tes cetak terkirim.`);
+      toast.success(t`Tes cetak terkirim.`, { description: t`Cek printer Anda.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal mencetak.`);
     } finally {
@@ -618,7 +617,7 @@ function ThermalPrinterSection() {
 
   return (
     <SettingsSection title={<Trans>Pencetak termal (USB)</Trans>}>
-      <FieldGroup>
+      <div>
         <SettingRow
           label={<Trans>Gunakan pencetak termal</Trans>}
           description={
@@ -736,7 +735,7 @@ function ThermalPrinterSection() {
             </Button>
           }
         />
-      </FieldGroup>
+      </div>
     </SettingsSection>
   );
 }

@@ -37,13 +37,13 @@ const ADVANTAGES: { title: ReactNode; desc: ReactNode }[] = [
 export function WhyIndonesia() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="border-y border-border bg-muted/30 py-20">
+      <section className="border-y border-border bg-muted/30 py-12">
         <div className="mx-auto max-w-5xl px-6">
           <div className="flex flex-col items-start gap-4">
             <Badge variant="secondary">
               <Trans>Untuk Indonesia</Trans>
             </Badge>
-            <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+            <h2 className="text-3xl font-medium tracking-tighter md:text-4xl">
               <Trans>Dibuat untuk kafe dan resto di Indonesia</Trans>
             </h2>
             <p className="max-w-xl text-lg text-muted-foreground">
@@ -68,7 +68,7 @@ export function WhyIndonesia() {
                     visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
                   }}
                 >
-                  <Check className="mt-1 size-4 shrink-0 text-primary" />
+                  <Check className="mt-1 size-4 shrink-0 text-foreground" />
                   <div>
                     <p className="font-medium">{item.title}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">{item.desc}</p>

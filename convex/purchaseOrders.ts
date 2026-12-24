@@ -239,7 +239,7 @@ export const get = query({
       const ing = await ctx.db.get(line.ingredientId);
       lines.push({
         ingredientId: line.ingredientId,
-        ingredientName: ing?.name ?? '—',
+        ingredientName: ing?.name ?? '-',
         unit: ing?.canonicalUnit ?? ('piece' as const),
         orderedQty: line.orderedQty,
         receivedQty: line.receivedQty,

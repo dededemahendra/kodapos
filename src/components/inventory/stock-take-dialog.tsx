@@ -9,6 +9,7 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -127,7 +128,9 @@ export function StockTakeDialog({
         counts: payload,
         ...(note.trim() ? { note: note.trim() } : {}),
       });
-      toast.success(t`Stok opname selesai · ${res.adjusted} bahan disesuaikan.`);
+      toast.success(t`Stok opname selesai.`, {
+        description: t`${res.adjusted} bahan disesuaikan.`,
+      });
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan stok opname.`;
@@ -146,6 +149,9 @@ export function StockTakeDialog({
           <DialogTitle>
             <Trans>Stok opname</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Hitung stok fisik.</Trans>
+          </DialogDescription>
         </DialogHeader>
 
         {empty ? (

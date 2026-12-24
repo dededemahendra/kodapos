@@ -7,13 +7,15 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 export function PriceCategoryFormDialog({
@@ -32,7 +34,7 @@ export function PriceCategoryFormDialog({
   const update = useMutation(api.menu.priceCategories.update);
   const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (open) {
@@ -68,6 +70,19 @@ export function PriceCategoryFormDialog({
             <DialogTitle>
               {isEdit ? <Trans>Ubah kategori harga</Trans> : <Trans>Kategori harga baru</Trans>}
             </DialogTitle>
+            {/*
+              The menu board and QR self-order page only know Standard prices, so a
+              cheaper Standard means a guest reads one price and pays another. Said
+              while creating a category, before that mistake is made.
+            */}
+            {isEdit ? null : (
+              <DialogDescription>
+                <Trans>
+                  Layar menu dan pesan mandiri memakai harga standar, jadi jadikan itu yang
+                  tertinggi.
+                </Trans>
+              </DialogDescription>
+            )}
           </DialogHeader>
           <FieldGroup className="py-4">
             <Field>
@@ -81,7 +96,6 @@ export function PriceCategoryFormDialog({
                 placeholder={t`Turis`}
                 autoFocus
               />
-              {error ? <FieldError>{error}</FieldError> : null}
             </Field>
           </FieldGroup>
           <DialogFooter>

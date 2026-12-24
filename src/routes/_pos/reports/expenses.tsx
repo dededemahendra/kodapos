@@ -11,6 +11,7 @@ import {
   type ExpenseCategory,
 } from '~/components/expenses/expense-categories';
 import { ExpenseDialog } from '~/components/expenses/expense-dialog';
+import { ExportButtons, ReportActions, ReportStats } from '~/components/reports/report-ui';
 import { useReportRange } from '~/components/reports/use-report-range';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
@@ -23,7 +24,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { downloadCSV, toCSV } from '~/lib/csv';
 import { formatIDR } from '~/lib/money';
 import { exportTablePdf } from '~/lib/pdf';
@@ -74,6 +74,16 @@ function ExpensesReport() {
       },
       {
         accessorKey: 'category',
+        meta: {
+          filter: (r) =>
+            ({
+              rent: t`Sewa`,
+              utilities: t`Utilitas`,
+              supplies: t`Perlengkapan`,
+              salary: t`Gaji`,
+              other: t`Lainnya`,
+            })[r.category],
+        },
         header: () => <Trans>Kategori</Trans>,
         cell: ({ row }) => <Badge variant="secondary">{catLabel(row.original.category)}</Badge>,
       },
@@ -88,7 +98,7 @@ function ExpensesReport() {
         accessorKey: 'note',
         header: () => <Trans>Catatan</Trans>,
         cell: ({ row }) => (
-          <span className="text-muted-foreground text-sm">{row.original.note ?? '—'}</span>
+          <span className="text-muted-foreground text-sm">{row.original.note ?? '-'}</span>
         ),
       },
       {
@@ -110,7 +120,7 @@ function ExpensesReport() {
         ),
       },
     ],
-    []
+    [t]
   );
 
   function exportCSV() {
@@ -170,52 +180,38 @@ function ExpensesReport() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm">
-          <Trans>Total</Trans>:{' '}
-          <span className="font-semibold tabular-nums">
-            {data ? formatIDR(data.totalIDR) : '—'}
-          </span>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={exportCSV}
-            disabled={!data || data.rows.length === 0}
-          >
-            <Trans>Unduh CSV</Trans>
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={exportPDF}
-            disabled={!data || data.rows.length === 0}
-          >
-            <Trans>Unduh PDF</Trans>
-          </Button>
-          <Button type="button" size="sm" onClick={() => setAddOpen(true)}>
-            <Plus />
-            <Trans>Catat pengeluaran</Trans>
-          </Button>
-        </div>
-      </div>
+      <ReportActions>
+        <ExportButtons
+          onCSV={exportCSV}
+          onPDF={exportPDF}
+          disabled={!data || data.rows.length === 0}
+        />
+        <Button type="button" size="sm" onClick={() => setAddOpen(true)}>
+          <Plus />
+          <Trans>Catat pengeluaran</Trans>
+        </Button>
+      </ReportActions>
 
-      {data && data.byCategory.length > 0 ? (
-        <div className="flex flex-wrap gap-2">
-          {data.byCategory.map((c) => (
-            <div key={c.category} className="rounded-md border border-border px-2 py-1 text-xs">
-              {catLabel(c.category)}: <span className="tabular-nums">{formatIDR(c.amountIDR)}</span>
-            </div>
-          ))}
-        </div>
-      ) : null}
+      <ReportStats
+        items={[
+          {
+            key: 'total',
+            label: <Trans>Total</Trans>,
+            value: data && formatIDR(data.totalIDR),
+          },
+          // Every category holds a box while loading, so the table does not jump.
+          ...(
+            data?.byCategory ??
+            EXPENSE_CATEGORY_OPTIONS.map((o) => ({ category: o.value, amountIDR: undefined }))
+          ).map((c) => ({
+            key: c.category,
+            label: catLabel(c.category),
+            value: c.amountIDR === undefined ? undefined : formatIDR(c.amountIDR),
+          })),
+        ]}
+      />
 
-      {data === undefined ? (
-        <ListSkeleton rows={6} />
-      ) : data.rows.length === 0 ? (
+      {data?.rows.length === 0 ? (
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -232,7 +228,7 @@ function ExpensesReport() {
       ) : (
         <DataTable
           columns={columns}
-          data={data.rows}
+          data={data?.rows}
           emptyState={null}
           initialSort={[{ id: 'at', desc: true }]}
         />
@@ -251,7 +247,7 @@ function ExpensesReport() {
           if (!delId) return;
           try {
             await remove({ id: delId });
-            toast.success(t`Pengeluaran dihapus.`);
+            toast.success(t`Pengeluaran dihapus.`, { description: t`Tidak dihitung di laporan.` });
           } catch (err) {
             toast.error(err instanceof Error ? err.message : t`Gagal menghapus.`);
             throw err;

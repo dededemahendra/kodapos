@@ -55,7 +55,7 @@ const QA = [
 export function Faq() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="faq" className="scroll-mt-16 py-20">
+      <section id="faq" className="scroll-mt-16 py-12">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading>
             <Trans>Pertanyaan umum</Trans>

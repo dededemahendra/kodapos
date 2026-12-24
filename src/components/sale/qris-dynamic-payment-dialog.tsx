@@ -7,7 +7,9 @@ import { QRCodeSVG } from 'qrcode.react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { Reveal } from '~/components/ui/reveal';
 import { Spinner } from '~/components/ui/spinner';
+import { useErrorToast } from '~/lib/form-errors';
 import { formatIDR } from '~/lib/money';
 import { genUUID } from '~/lib/uuid';
 import type { CartState } from './cart-reducer';
@@ -55,7 +57,7 @@ export function QrisDynamicPaymentDialog({
   const [customer, setCustomer] = useState<CustomerSelection>({ redeemPoints: 0 });
   const [orderId, setOrderId] = useState<Id<'orders'> | null>(null);
   const [qrString, setQrString] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
   const [creating, setCreating] = useState(false);
   const clientIdRef = useRef<string>('');
 
@@ -153,26 +155,26 @@ export function QrisDynamicPaymentDialog({
                 onChange={setCustomer}
               />
 
-              <div className="rounded-md bg-muted px-3 py-2 space-y-1">
-                {redeemIDR > 0 ? (
-                  <div className="flex justify-between text-xs text-emerald-700">
-                    <span>
-                      <Trans>Poin ditukar</Trans>
-                    </span>
-                    <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
-                  </div>
-                ) : null}
+              <div className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2">
+                <Reveal open={redeemIDR > 0}>
+                  {redeemIDR > 0 ? (
+                    <div className="flex justify-between text-xs text-success">
+                      <span>
+                        <Trans>Poin ditukar</Trans>
+                      </span>
+                      <span className="tabular-nums">−{formatIDR(redeemIDR)}</span>
+                    </div>
+                  ) : null}
+                </Reveal>
                 <div className="text-center">
                   <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                     <Trans>Total tagihan</Trans>
                   </div>
-                  <div className="text-2xl font-semibold text-primary tabular-nums">
+                  <div className="text-2xl font-semibold text-heading tabular-nums">
                     {formatIDR(totalIDR)}
                   </div>
                 </div>
               </div>
-
-              {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
               <Button
                 type="button"
@@ -188,12 +190,16 @@ export function QrisDynamicPaymentDialog({
           ) : (
             <>
               <div className="rounded-md bg-muted px-3 py-2 text-center">
-                <div className="text-2xl font-semibold text-primary tabular-nums">
+                <div className="text-2xl font-semibold text-heading tabular-nums">
                   {formatIDR(totalIDR)}
                 </div>
               </div>
               <div className="flex flex-col items-center gap-2 rounded-md border border-border px-3 py-4">
-                {qrString ? <QRCodeSVG value={qrString} size={224} marginSize={2} /> : null}
+                {qrString ? (
+                  <div className="rounded-md bg-white p-2">
+                    <QRCodeSVG value={qrString} size={240} marginSize={4} />
+                  </div>
+                ) : null}
                 <p className="text-sm text-muted-foreground">
                   <Trans>Menunggu pembayaran…</Trans>
                 </p>

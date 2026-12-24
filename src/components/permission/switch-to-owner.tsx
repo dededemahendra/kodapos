@@ -5,7 +5,13 @@ import { ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { PinEntry } from '~/components/staff/pin-entry';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '~/components/ui/dialog';
 import { useActiveCashier } from '~/lib/active-cashier';
 
 /**
@@ -51,7 +57,7 @@ export function SwitchToOwner() {
         onClick={() => {
           setError(null);
           // Owner without a PIN set → switch directly (mirrors the /pin flow).
-          if (!owner.pinHash) {
+          if (!owner.hasPin) {
             void activate();
           } else {
             setOpen(true);
@@ -76,6 +82,9 @@ export function SwitchToOwner() {
             <DialogTitle>
               <Trans>PIN pemilik</Trans>
             </DialogTitle>
+            <DialogDescription>
+              <Trans>Masukkan PIN untuk lanjut.</Trans>
+            </DialogDescription>
           </DialogHeader>
           <PinEntry
             onComplete={(pin) => void submit(pin)}

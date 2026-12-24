@@ -1,6 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
-import { Banknote, Ellipsis, PauseCircle, Trash2, X } from 'lucide-react';
+import { Banknote, Ellipsis, PauseCircle, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Button } from '~/components/ui/button';
 import {
   DropdownMenu,
@@ -8,9 +8,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
+import { pillActiveClass, pillClass, pillIdleClass } from '~/components/ui/pill';
 import { formatIDR } from '~/lib/money';
 import { usePermissions } from '~/lib/permissions';
 import { formatPromoValue } from '~/lib/promo';
+import { cn } from '~/lib/utils';
 import { CartLineRow } from './cart-line-row';
 import type { CartAction, CartPromo, CartState, ManualDiscount } from './cart-reducer';
 import { ORDER_TYPE_OPTIONS } from './order-types';
@@ -80,7 +82,7 @@ export function CartPane({
   const empty = cart.lines.length === 0;
 
   return (
-    <aside className="border-l border-border flex flex-col h-full min-h-0 min-w-0">
+    <aside className="border-l border-border flex flex-col h-full min-h-0 min-w-0 [&_a]:rounded-full [&_button]:rounded-full">
       <div className="px-3 py-2 border-b border-border space-y-2">
         <div className="flex flex-wrap items-center gap-1">
           <h2 className="mr-auto text-sm font-semibold">
@@ -143,23 +145,33 @@ export function CartPane({
         </div>
         <div className="flex flex-wrap gap-1">
           {ORDER_TYPE_OPTIONS.map((o) => (
-            <Button
+            <button
               key={o.value}
               type="button"
-              size="sm"
-              variant={cart.orderType === o.value ? 'default' : 'outline'}
+              aria-pressed={cart.orderType === o.value}
               onClick={() => dispatch({ type: 'setOrderType', orderType: o.value })}
+              className={cn(
+                pillClass,
+                'h-[32px] px-3',
+                cart.orderType === o.value ? pillActiveClass : pillIdleClass
+              )}
             >
               {o.label}
-            </Button>
+            </button>
           ))}
         </div>
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto px-3">
         {empty ? (
-          <p className="text-muted-foreground text-sm mt-6 text-center">
-            <Trans>Belum ada item.</Trans>
-          </p>
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+            <ShoppingBag className="size-6 text-muted-foreground" aria-hidden />
+            <p className="text-sm font-medium">
+              <Trans>Belum ada item.</Trans>
+            </p>
+            <p className="text-xs text-muted-foreground">
+              <Trans>Ketuk menu untuk menambah pesanan.</Trans>
+            </p>
+          </div>
         ) : (
           <ul>
             {cart.lines.map((line) => (
@@ -177,7 +189,7 @@ export function CartPane({
       <div className="border-t border-border px-3 py-3 space-y-1 text-sm">
         <Row label={t`Subtotal`} value={formatIDR(subtotalIDR)} />
         {promo && !empty ? (
-          <div className="flex items-center justify-between text-emerald-700">
+          <div className="flex items-center justify-between text-success">
             <span className="flex items-center gap-1">
               <Trans>Diskon</Trans> {promo.name} ({formatPromoValue(promo.type, promo.value)})
               <button
@@ -191,17 +203,9 @@ export function CartPane({
             </span>
             <span className="tabular-nums">−{formatIDR(discountIDR)}</span>
           </div>
-        ) : !empty && can('canDiscount') ? (
-          <button
-            type="button"
-            onClick={onAddPromo}
-            className="text-left text-primary hover:underline"
-          >
-            + <Trans>Tambah promo</Trans>
-          </button>
         ) : null}
         {manualDiscount && !empty ? (
-          <div className="flex items-center justify-between text-emerald-700">
+          <div className="flex items-center justify-between text-success">
             <span className="flex items-center gap-1">
               <Trans>Diskon manual</Trans> (
               {formatPromoValue(manualDiscount.type, manualDiscount.value)})
@@ -215,14 +219,22 @@ export function CartPane({
               </button>
             </span>
           </div>
-        ) : !empty && can('canDiscount') ? (
-          <button
-            type="button"
-            onClick={onAddManualDiscount}
-            className="block text-left text-primary hover:underline"
-          >
-            + <Trans>Diskon manual</Trans>
-          </button>
+        ) : null}
+        {!empty && can('canDiscount') && !(promo && manualDiscount) ? (
+          <div className="flex flex-wrap gap-2 py-1">
+            {promo ? null : (
+              <Button type="button" variant="outline" size="sm" onClick={onAddPromo}>
+                <Plus />
+                <Trans>Tambah promo</Trans>
+              </Button>
+            )}
+            {manualDiscount ? null : (
+              <Button type="button" variant="outline" size="sm" onClick={onAddManualDiscount}>
+                <Plus />
+                <Trans>Diskon manual</Trans>
+              </Button>
+            )}
+          </div>
         ) : null}
         {serviceChargeIDR > 0 ? (
           <Row
@@ -241,10 +253,11 @@ export function CartPane({
           </Button>
         ) : (
           <div className="grid grid-cols-2 gap-2 mt-2">
-            {payMethods.map((m) => (
+            {payMethods.map((m, index) => (
               <Button
                 key={m}
                 type="button"
+                variant={index === 0 ? 'default' : 'outline'}
                 onClick={() => onPay(m)}
                 disabled={empty}
                 className={payMethods.length === 1 ? 'col-span-2' : ''}
@@ -255,29 +268,19 @@ export function CartPane({
             ))}
           </div>
         )}
-        {onSplit ? (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onSplit}
-            disabled={empty}
-            className="w-full mt-2"
-            size="lg"
-          >
-            <Trans>Bagi pembayaran</Trans>
-          </Button>
-        ) : null}
-        {onGiftCard ? (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onGiftCard}
-            disabled={empty}
-            className="w-full mt-2"
-            size="lg"
-          >
-            <Trans>Kartu hadiah</Trans>
-          </Button>
+        {onSplit || onGiftCard ? (
+          <div className="mt-2 grid grid-flow-col auto-cols-fr gap-2">
+            {onSplit ? (
+              <Button type="button" variant="outline" onClick={onSplit} disabled={empty}>
+                <Trans>Bagi pembayaran</Trans>
+              </Button>
+            ) : null}
+            {onGiftCard ? (
+              <Button type="button" variant="outline" onClick={onGiftCard} disabled={empty}>
+                <Trans>Kartu hadiah</Trans>
+              </Button>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </aside>

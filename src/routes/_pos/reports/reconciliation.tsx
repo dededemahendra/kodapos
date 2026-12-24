@@ -3,19 +3,13 @@ import { createFileRoute } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
 import type { Id } from 'convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
-import { CircleCheck, TriangleAlert } from 'lucide-react';
+import { TriangleAlert } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { DetailRowsSkeleton } from '~/components/reports/report-ui';
 import { ReceiptPreview } from '~/components/sale/receipt-preview';
+import { SettingsSection } from '~/components/settings/primitives';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '~/components/ui/empty';
-import { ListSkeleton } from '~/components/ui/loading-skeletons';
 import { formatIDR } from '~/lib/money';
 import { partitionQueued } from '~/lib/offline/queued-sales';
 import { offlineReceiptNumber } from '~/lib/offline/receipt-number';
@@ -92,23 +86,19 @@ function ReconciliationReport() {
   }
 
   return (
-    <div className="space-y-8">
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-lg font-semibold">
-            <Trans>Penjualan gagal terkirim</Trans>
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            <Trans>
-              Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke
-              server dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat —
-              masukkan manual, lalu simpan catatan ini.
-            </Trans>
-          </p>
-        </div>
-
+    <div className="flex flex-col gap-6">
+      <SettingsSection
+        title={<Trans>Penjualan gagal terkirim</Trans>}
+        description={
+          <Trans>
+            Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke server
+            dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat. Masukkan
+            manual, lalu simpan catatan ini.
+          </Trans>
+        }
+      >
         {outbox.error ? (
-          <p role="status" className="text-sm text-red-600">
+          <p role="status" className="py-3 text-destructive">
             <Trans>
               Antrean offline di perangkat ini tidak bisa dibaca. Tutup tab kodapos lain lalu muat
               ulang halaman.
@@ -117,14 +107,14 @@ function ReconciliationReport() {
         ) : null}
 
         {!outbox.loaded ? (
-          <ListSkeleton rows={2} />
+          <DetailRowsSkeleton rows={2} />
         ) : deadLettered.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="py-3 text-muted-foreground">
             <Trans>Tidak ada penjualan yang gagal terkirim di perangkat ini.</Trans>
           </p>
         ) : (
           <>
-            <p className="text-sm font-medium text-red-600">
+            <p className="border-b py-3 font-medium text-destructive">
               <Plural
                 value={deadLettered.length}
                 one="# penjualan belum tercatat di server."
@@ -132,9 +122,9 @@ function ReconciliationReport() {
               />{' '}
               <Trans>Total {deadLetteredTotal}.</Trans>
             </p>
-            <ul className="divide-y divide-border rounded-md border border-red-300">
+            <ul className="divide-y">
               {deadLettered.map((sale) => (
-                <li key={sale.clientId} className="p-3">
+                <li key={sale.clientId} className="py-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-sm">
                       {offlineReceiptNumber(orderPrefix, sale.clientId)}
@@ -163,42 +153,29 @@ function ReconciliationReport() {
             </ul>
           </>
         )}
-      </section>
+      </SettingsSection>
 
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-lg font-semibold">
-            <Trans>Selisih penjualan offline</Trans>
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            <Trans>
-              Penjualan offline yang sudah masuk, tapi kondisinya berubah selama koneksi putus.
-              Pesanannya tercatat persis seperti yang ditagih ke pelanggan; catatan ini hanya untuk
-              ditinjau.
-            </Trans>
-          </p>
-        </div>
-
+      <SettingsSection
+        title={<Trans>Selisih penjualan offline</Trans>}
+        description={
+          <Trans>
+            Penjualan offline yang sudah masuk, tapi kondisinya berubah selama koneksi putus.
+            Pesanannya tercatat persis seperti yang ditagih ke pelanggan; catatan ini hanya untuk
+            ditinjau.
+          </Trans>
+        }
+      >
         {rows === undefined ? (
-          <ListSkeleton rows={3} />
+          <DetailRowsSkeleton rows={3} />
         ) : rows.length === 0 ? (
-          <Empty>
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <CircleCheck />
-              </EmptyMedia>
-              <EmptyTitle>
-                <Trans>Tidak ada selisih yang perlu ditinjau.</Trans>
-              </EmptyTitle>
-              <EmptyDescription>
-                <Trans>Catatan akan muncul di sini saat penjualan offline terkirim.</Trans>
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
+          <p className="py-3 text-muted-foreground">
+            <Trans>Tidak ada selisih yang perlu ditinjau.</Trans>{' '}
+            <Trans>Catatan akan muncul di sini saat penjualan offline terkirim.</Trans>
+          </p>
         ) : (
-          <ul className="divide-y divide-border rounded-md border border-border">
+          <ul className="divide-y">
             {rows.map((row) => (
-              <li key={row._id} className="flex flex-wrap items-start gap-2 p-3">
+              <li key={row._id} className="flex flex-wrap items-start gap-2 py-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={row.kind === 'price_drift' ? 'destructive' : 'secondary'}>
@@ -212,7 +189,7 @@ function ReconciliationReport() {
                       <Trans>Harga sekarang</Trans> {formatIDR(row.currentIDR)} ·{' '}
                       <span
                         className={
-                          row.currentIDR > row.rungIDR ? 'text-red-600' : 'text-emerald-600'
+                          row.currentIDR > row.rungIDR ? 'text-destructive' : 'text-success'
                         }
                       >
                         <Trans>Selisih</Trans> {formatIDR(row.currentIDR - row.rungIDR)}
@@ -247,7 +224,7 @@ function ReconciliationReport() {
             ))}
           </ul>
         )}
-      </section>
+      </SettingsSection>
 
       {rows !== undefined && rows.length > 0 ? (
         <p className="flex items-center gap-2 text-xs text-muted-foreground">

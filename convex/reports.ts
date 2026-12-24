@@ -444,7 +444,7 @@ export const cashiers = query({
       const staff = await ctx.db.get(a.cashierId);
       rows.push({
         cashierId: a.cashierId,
-        name: staff?.name ?? '—',
+        name: staff?.name ?? '-',
         orders: a.orders,
         revenueIDR: a.revenueIDR,
       });

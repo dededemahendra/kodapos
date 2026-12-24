@@ -17,6 +17,7 @@ import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -44,10 +45,15 @@ type TokenRow = {
   lastUsedAt: number | null;
 };
 
-async function copyToClipboard(text: string, copiedMessage: string, failMessage: string) {
+async function copyToClipboard(
+  text: string,
+  copiedMessage: string,
+  copiedDetail: string,
+  failMessage: string
+) {
   try {
     await navigator.clipboard.writeText(text);
-    toast.success(copiedMessage);
+    toast.success(copiedMessage, { description: copiedDetail });
   } catch {
     toast.error(failMessage);
   }
@@ -89,7 +95,7 @@ function CreateTokenDialog({
     try {
       const result = await create({ name: name.trim(), cafeId });
       setIssued({ token: result.token });
-      toast.success(t`Token dibuat.`);
+      toast.success(t`Token dibuat.`, { description: t`Salin sekarang, sebelum ditutup.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal membuat token.`);
     } finally {
@@ -119,6 +125,9 @@ function CreateTokenDialog({
           <DialogTitle>
             <Trans>Buat token MCP</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Akses baca untuk asisten AI.</Trans>
+          </DialogDescription>
         </DialogHeader>
 
         {issued ? (
@@ -141,7 +150,12 @@ function CreateTokenDialog({
                   size="icon"
                   aria-label={t`Salin token`}
                   onClick={() =>
-                    copyToClipboard(issued.token, t`Token disalin.`, t`Gagal menyalin token.`)
+                    copyToClipboard(
+                      issued.token,
+                      t`Token disalin.`,
+                      t`Simpan di tempat yang aman.`,
+                      t`Gagal menyalin token.`
+                    )
                   }
                 >
                   <Copy />
@@ -164,6 +178,7 @@ function CreateTokenDialog({
                     copyToClipboard(
                       configSnippet,
                       t`Konfigurasi disalin.`,
+                      t`Tempel di aplikasi AI Anda.`,
                       t`Gagal menyalin konfigurasi.`
                     )
                   }
@@ -243,7 +258,7 @@ export function McpAccessCard() {
     if (!revokingToken) return;
     try {
       await revoke({ id: revokingToken._id });
-      toast.success(t`Token dicabut.`);
+      toast.success(t`Token dicabut.`, { description: t`Token itu tidak bisa dipakai lagi.` });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal mencabut token.`);
     }
@@ -252,7 +267,7 @@ export function McpAccessCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">
+        <CardTitle className="text-base font-semibold">
           <Trans>Hubungkan asisten AI (MCP)</Trans>
         </CardTitle>
         <CardDescription>

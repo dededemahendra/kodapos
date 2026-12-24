@@ -1,9 +1,9 @@
-'use client';
+import { Reveal } from '~/components/ui/reveal';
+
+('use client');
 
 import { useLingui } from '@lingui/react';
 import { Link, useRouterState } from '@tanstack/react-router';
-import { ChevronRight } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import type { SidebarNavGroup, SidebarNavItem } from '~/components/app-shared';
 import {
@@ -17,6 +17,22 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from '~/components/ui/sidebar';
+import { cn } from '~/lib/utils';
+
+const rowClass =
+  'h-[28px] gap-[6px] rounded-[8px] px-[8px] py-0 text-[13px] font-[500] tracking-normal data-[active=true]:font-[500] [&>svg]:size-[14px]';
+
+function Caret({ open }: { open: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 8 8"
+      className={cn('size-[8px]! shrink-0 transition-transform', !open && '-rotate-90')}
+    >
+      <path d="M1 2.5h6L4 6z" fill="currentColor" />
+    </svg>
+  );
+}
 
 export function NavGroup({ label, items }: SidebarNavGroup) {
   const path = useRouterState({ select: (s) => s.location.pathname });
@@ -32,31 +48,55 @@ export function NavGroup({ label, items }: SidebarNavGroup) {
     if (isMobile) setTimeout(() => setOpenMobile(false), 0);
   };
 
+  const [expanded, setExpanded] = useState(true);
+
   return (
-    <SidebarGroup>
-      {label && <SidebarGroupLabel>{i18n._(label)}</SidebarGroupLabel>}
-      <SidebarMenu>
-        {items.map((item) =>
-          item.subItems?.length ? (
-            <CollapsibleNavItem
-              closeMobile={closeMobile}
-              exact={exact}
-              item={item}
-              key={item.path ?? item.title.id}
-              matches={matches}
-            />
-          ) : (
-            <SidebarMenuItem key={item.path ?? item.title.id}>
-              <SidebarMenuButton asChild isActive={matches(item.path)} tooltip={i18n._(item.title)}>
-                <Link onClick={closeMobile} to={item.path as string}>
-                  {item.icon}
-                  <span>{i18n._(item.title)}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          )
-        )}
-      </SidebarMenu>
+    <SidebarGroup className={cn('px-[12px] py-0', label && 'mt-[17px]')}>
+      {label && (
+        <SidebarGroupLabel asChild>
+          <button
+            type="button"
+            aria-expanded={expanded}
+            className="mb-[2px] h-[28px] gap-[6px] rounded-[8px] px-[9px] text-[12px] [font-weight:500] tracking-normal text-sidebar-foreground hover:bg-sidebar-accent hover:text-heading"
+            onClick={() => setExpanded((v) => !v)}
+          >
+            {i18n._(label)}
+            <Caret open={expanded} />
+          </button>
+        </SidebarGroupLabel>
+      )}
+      <Reveal open={!label || expanded}>
+        <SidebarMenu className="gap-px">
+          {items.map((item) =>
+            item.subItems?.length && !item.opensAt ? (
+              <CollapsibleNavItem
+                closeMobile={closeMobile}
+                exact={exact}
+                item={item}
+                key={item.path ?? item.title.id}
+                matches={matches}
+              />
+            ) : (
+              <SidebarMenuItem key={item.path ?? item.title.id}>
+                <SidebarMenuButton
+                  asChild
+                  className={rowClass}
+                  isActive={
+                    item.opensAt
+                      ? !!item.subItems?.some((sub) => matches(sub.path))
+                      : matches(item.path)
+                  }
+                >
+                  <Link onClick={closeMobile} to={(item.opensAt ?? item.path) as string}>
+                    {item.icon}
+                    <span>{i18n._(item.title)}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )
+          )}
+        </SidebarMenu>
+      </Reveal>
     </SidebarGroup>
   );
 }
@@ -86,44 +126,32 @@ function CollapsibleNavItem({
     <SidebarMenuItem>
       <SidebarMenuButton
         aria-expanded={open}
-        isActive={sectionActive}
+        className={rowClass}
+        isActive={sectionActive && !open}
         onClick={() => setOpen((o) => !o)}
-        tooltip={i18n._(item.title)}
       >
         {item.icon}
-        <span>{i18n._(item.title)}</span>
-        <motion.span
-          animate={{ rotate: open ? 90 : 0 }}
-          className="ml-auto inline-flex shrink-0"
-          transition={{ duration: 0.2, ease: 'easeInOut' }}
-        >
-          <ChevronRight className="size-4" />
-        </motion.span>
+        <span className="truncate">{i18n._(item.title)}</span>
+        <Caret open={open} />
       </SidebarMenuButton>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            animate={{ height: 'auto', opacity: 1 }}
-            className="overflow-hidden"
-            exit={{ height: 0, opacity: 0 }}
-            initial={{ height: 0, opacity: 0 }}
-            key="content"
-            transition={{ duration: 0.22, ease: 'easeInOut' }}
-          >
-            <SidebarMenuSub>
-              {subItems.map((sub) => (
-                <SidebarMenuSubItem key={sub.path ?? sub.title.id}>
-                  <SidebarMenuSubButton asChild isActive={exact(sub.path)}>
-                    <Link onClick={closeMobile} to={sub.path as string}>
-                      <span>{i18n._(sub.title)}</span>
-                    </Link>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-              ))}
-            </SidebarMenuSub>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Reveal open={open}>
+        <SidebarMenuSub className="mx-0 translate-x-0 gap-px border-0 py-0 pt-px pr-0 pl-[18px]">
+          {subItems.map((sub) => (
+            <SidebarMenuSubItem key={sub.path ?? sub.title.id}>
+              <SidebarMenuSubButton
+                asChild
+                className="h-[28px] translate-x-0 gap-[6px] rounded-[8px] px-[8px] text-[13px] font-[500] tracking-normal text-sidebar-foreground [&>svg]:size-[14px] [&>svg]:text-current"
+                isActive={exact(sub.path)}
+              >
+                <Link onClick={closeMobile} to={sub.path as string}>
+                  {sub.icon}
+                  <span>{i18n._(sub.title)}</span>
+                </Link>
+              </SidebarMenuSubButton>
+            </SidebarMenuSubItem>
+          ))}
+        </SidebarMenuSub>
+      </Reveal>
     </SidebarMenuItem>
   );
 }

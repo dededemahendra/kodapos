@@ -33,8 +33,8 @@ export function AiRestockAdvice() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <MessageCircle className="size-4 text-primary" />
+        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+          <MessageCircle className="size-4 text-muted-foreground" />
           <Trans>Saran Restock AI</Trans>
         </CardTitle>
         {connected ? (

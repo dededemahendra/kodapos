@@ -36,7 +36,7 @@ function Block({ block }: { block: AiBlock }) {
           <li className="flex gap-2" key={i}>
             <span
               aria-hidden="true"
-              className="mt-[0.45rem] size-1 shrink-0 rounded-full bg-primary"
+              className="mt-[0.45rem] size-1 shrink-0 rounded-full bg-muted-foreground"
             />
             <span className="min-w-0 flex-1">
               <Runs text={item} />

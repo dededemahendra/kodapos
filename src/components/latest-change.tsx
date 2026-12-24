@@ -9,7 +9,6 @@ import { Button } from '~/components/ui/button';
 import { LATEST_CHANGE, localized } from '~/lib/changelog';
 import type { Locale } from '~/lib/locale';
 import { getDismissedChangelog, storeDismissedChangelog } from '~/lib/preferences';
-import { cn } from '~/lib/utils';
 
 export function LatestChange() {
   const { i18n } = useLingui();
@@ -31,25 +30,17 @@ export function LatestChange() {
   }
 
   return (
-    <div
-      className={cn(
-        'group/latest-change size-full min-h-27 justify-center border-t',
-        'relative flex size-full flex-col gap-1 overflow-hidden px-4 pt-3 pb-1',
-        'transition-opacity group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0'
-      )}
-    >
-      <span className="font-light font-mono text-[10px] text-nowrap text-muted-foreground">
-        <Trans>PEMBARUAN</Trans>
-      </span>
-      <p className="pr-6 font-medium text-xs">{localized(latest.title, locale)}</p>
-      <span className="text-[10px] text-muted-foreground">{localized(latest.summary, locale)}</span>
-      <Button asChild className="w-max px-0 font-light text-xs" size="sm" variant="link">
-        <Link to="/changelog">
-          <Trans>Selengkapnya</Trans>
-        </Link>
-      </Button>
+    <div className="group/latest-change relative m-[10px] rounded-[10px] border bg-card transition-colors hover:bg-accent">
+      <Link to="/changelog" className="flex flex-col gap-[4px] px-[12px] py-[10px]">
+        <span className="text-[11px] leading-[14px] text-muted-foreground">
+          <Trans>Yang baru</Trans>
+        </span>
+        <span className="line-clamp-2 text-[12px] font-[500] leading-[16px] text-heading">
+          {localized(latest.title, locale)}
+        </span>
+      </Link>
       <Button
-        className="absolute top-2 right-2 z-10 size-6 rounded-full opacity-0 transition-opacity group-hover/latest-change:opacity-100"
+        className="absolute top-[5px] right-[5px] z-10 size-6 rounded-full opacity-0 transition-opacity group-hover/latest-change:opacity-100 focus-visible:opacity-100 max-md:opacity-100"
         onClick={dismiss}
         size="icon-sm"
         variant="ghost"

@@ -7,19 +7,14 @@ import { Button } from '~/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '~/components/ui/select';
+import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
 import { toast } from '~/lib/toast';
 import type { CartState } from './cart-reducer';
@@ -101,7 +96,7 @@ export function HoldOrderDialog({
           : {}),
         ...(selectedTableId ? { tableId: selectedTableId } : {}),
       });
-      toast.success(t`Pesanan ditahan.`);
+      toast.success(t`Pesanan ditahan.`, { description: t`Buka lagi lewat Ditahan.` });
       onHeld(); // parent clears the cart + closes
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t`Gagal menahan pesanan.`);
@@ -117,39 +112,40 @@ export function HoldOrderDialog({
           <DialogTitle>
             <Trans>Tahan pesanan</Trans>
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Lanjutkan kapan saja.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
-          <Field>
-            <FieldLabel htmlFor="hold-label">
-              <Trans>Nama / meja</Trans>
-            </FieldLabel>
-            <Input
-              id="hold-label"
-              value={label}
-              onChange={(e) => setLabel(e.target.value)}
-              maxLength={40}
-              autoFocus
-              placeholder={t`Nama / meja`}
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="hold-table">
-              <Trans>Meja</Trans>
-            </FieldLabel>
-            <Select value={tableValue} onValueChange={setTableValue}>
-              <SelectTrigger id="hold-table">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={NO_TABLE}>{t`Tanpa meja`}</SelectItem>
-                {tableOptions.map((tbl) => (
-                  <SelectItem key={tbl._id} value={tbl._id}>
-                    {tbl.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+          <FieldGroup className="gap-4 compact:gap-[14px]">
+            <Field>
+              <FieldLabel htmlFor="hold-label">
+                <Trans>Nama / meja</Trans>
+              </FieldLabel>
+              <Input
+                id="hold-label"
+                value={label}
+                onChange={(e) => setLabel(e.target.value)}
+                maxLength={40}
+                autoFocus
+                placeholder={t`Nama / meja`}
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="hold-table">
+                <Trans>Meja</Trans>
+              </FieldLabel>
+              <SearchSelect
+                id="hold-table"
+                value={tableValue}
+                onValueChange={setTableValue}
+                options={[
+                  { value: NO_TABLE, label: t`Tanpa meja` },
+                  ...tableOptions.map((tbl) => ({ value: tbl._id, label: tbl.name })),
+                ]}
+              />
+            </Field>
+          </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               <Trans>Batal</Trans>

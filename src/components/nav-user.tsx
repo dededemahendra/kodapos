@@ -26,19 +26,31 @@ import { useActiveCashier } from '~/lib/active-cashier';
 import { defaultAvatarUrl } from '~/lib/avatar';
 import { LOCALES, type Locale } from '~/lib/locale';
 
-export function NavUser() {
+/** The cafe's picture, or an illustrated default seeded by its stable id. */
+function useAccount() {
+  const cafe = useQuery(api.cafes.myCafe, {});
+  const name = cafe?.name ?? 'kodapos';
+  const avatarUrl = cafe?.logoUrl ?? (cafe ? defaultAvatarUrl(cafe._id) : undefined);
+  return { name, initial: name.charAt(0).toUpperCase(), avatarUrl };
+}
+
+/** Settings, cashier, language and sign out, for whichever menu holds them. */
+export function AccountMenuItems({
+  onNavigate,
+  hideHelp,
+  subClassName,
+}: {
+  onNavigate?: () => void;
+  /** For menus that already list the help centre. */
+  hideHelp?: boolean;
+  /** Sizes the language submenu to match the menu holding it. */
+  subClassName?: string;
+}) {
   const { signOut } = useAuthActions();
   const navigate = useNavigate();
   const record = useMutation(api.cashierSessions.record);
   const { cashierId, clearCashier } = useActiveCashier();
   const { locale, setLocale } = useLocale();
-  const cafe = useQuery(api.cafes.myCafe, {});
-  const name = cafe?.name ?? 'kodapos';
-  const initial = name.charAt(0).toUpperCase();
-  // Default to an illustrated DiceBear avatar (seeded by the stable cafe id)
-  // when no logo is uploaded, instead of a plain initial.
-  const avatarUrl = cafe?.logoUrl ?? (cafe ? defaultAvatarUrl(cafe._id) : undefined);
-
   async function handleSignOut(): Promise<void> {
     if (cashierId) {
       try {
@@ -51,6 +63,68 @@ export function NavUser() {
     await signOut();
     window.location.replace('/');
   }
+
+  return (
+    <>
+      <DropdownMenuGroup>
+        <DropdownMenuItem asChild>
+          <Link onClick={onNavigate} to="/settings/profile">
+            <Settings />
+            <Trans>Pengaturan</Trans>
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link onClick={onNavigate} to="/settings/staff">
+            <Users />
+            <Trans>Kelola staf</Trans>
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link onClick={onNavigate} to="/reports" search={{ preset: 'today' }}>
+            <LineChart />
+            <Trans>Laporan</Trans>
+          </Link>
+        </DropdownMenuItem>
+        {hideHelp ? null : (
+          <DropdownMenuItem asChild>
+            <Link onClick={onNavigate} to="/help">
+              <LifeBuoy />
+              <Trans>Bantuan</Trans>
+            </Link>
+          </DropdownMenuItem>
+        )}
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem className="cursor-pointer" onClick={() => void navigate({ to: '/pin' })}>
+        <RefreshCw />
+        <Trans>Ganti kasir</Trans>
+      </DropdownMenuItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger>
+          <Languages />
+          <Trans>Bahasa</Trans>
+        </DropdownMenuSubTrigger>
+        <DropdownMenuSubContent className={subClassName}>
+          <DropdownMenuRadioGroup value={locale} onValueChange={(v) => setLocale(v as Locale)}>
+            {LOCALES.map((l) => (
+              <DropdownMenuRadioItem key={l.value} value={l.value}>
+                {l.label}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem className="cursor-pointer" onClick={handleSignOut} variant="destructive">
+        <LogOut />
+        <Trans>Keluar</Trans>
+      </DropdownMenuItem>
+    </>
+  );
+}
+
+export function NavUser() {
+  const { name, initial, avatarUrl } = useAccount();
 
   return (
     <DropdownMenu>
@@ -74,57 +148,7 @@ export function NavUser() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link to="/settings/profile">
-              <Settings />
-              <Trans>Pengaturan</Trans>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link to="/settings/staff">
-              <Users />
-              <Trans>Kelola staf</Trans>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link to="/reports" search={{ preset: 'today' }}>
-              <LineChart />
-              <Trans>Laporan</Trans>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link to="/help">
-              <LifeBuoy />
-              <Trans>Bantuan</Trans>
-            </Link>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem className="cursor-pointer" onClick={() => void navigate({ to: '/pin' })}>
-          <RefreshCw />
-          <Trans>Ganti kasir</Trans>
-        </DropdownMenuItem>
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger>
-            <Languages />
-            <Trans>Bahasa</Trans>
-          </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent>
-            <DropdownMenuRadioGroup value={locale} onValueChange={(v) => setLocale(v as Locale)}>
-              {LOCALES.map((l) => (
-                <DropdownMenuRadioItem key={l.value} value={l.value}>
-                  {l.label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem className="cursor-pointer" onClick={handleSignOut} variant="destructive">
-          <LogOut />
-          <Trans>Keluar</Trans>
-        </DropdownMenuItem>
+        <AccountMenuItems />
       </DropdownMenuContent>
     </DropdownMenu>
   );

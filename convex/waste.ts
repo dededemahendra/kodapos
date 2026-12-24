@@ -80,7 +80,7 @@ export const recent = query({
       let ing = info.get(m.ingredientId);
       if (!ing) {
         const doc = await ctx.db.get(m.ingredientId);
-        ing = { name: doc?.name ?? '—', unit: doc?.canonicalUnit ?? 'piece' };
+        ing = { name: doc?.name ?? '-', unit: doc?.canonicalUnit ?? 'piece' };
         info.set(m.ingredientId, ing);
       }
       const qtyWasted = -m.delta;

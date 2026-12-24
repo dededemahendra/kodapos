@@ -1,6 +1,7 @@
 import type { EmailConfig } from '@convex-dev/auth/server';
 import { internal } from '../_generated/api';
 import type { ActionCtx } from '../_generated/server';
+import { emailCode, emailLayout, emailLogoUrl, emailParagraph } from '../lib/emailLayout';
 import { sendEmail } from '../lib/resend';
 
 /**
@@ -8,7 +9,7 @@ import { sendEmail } from '../lib/resend';
  * English content, off the i18n catalog. A reset only needs the code (no magic
  * link), so this just presents the 8-digit code prominently. No em-dash.
  */
-export function buildResetEmail(code: string): { html: string; text: string } {
+export function buildResetEmail(code: string, logoUrl?: string): { html: string; text: string } {
   const text = [
     'Use this code to reset your kodapos password:',
     '',
@@ -19,16 +20,15 @@ export function buildResetEmail(code: string): { html: string; text: string } {
     'If you did not request a password reset, you can ignore this email.',
   ].join('\n');
 
-  const html = `<!doctype html>
-<html>
-  <body style="font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; line-height: 1.5;">
-    <h2 style="margin: 0 0 12px;">Reset your kodapos password</h2>
-    <p style="margin: 0 0 8px;">Use this code to reset your password:</p>
-    <p style="font-size: 32px; font-weight: 700; letter-spacing: 6px; margin: 0 0 16px;">${code}</p>
-    <p style="margin: 0 0 16px;">This code expires in 15 minutes.</p>
-    <p style="color: #6b7280; font-size: 13px; margin: 0;">If you did not request a password reset, you can ignore this email.</p>
-  </body>
-</html>`;
+  const html = emailLayout({
+    title: 'Reset your kodapos password',
+    logoUrl,
+    body: [
+      emailParagraph('This code is only valid for the next 15 minutes:'),
+      emailCode(code),
+      emailParagraph('<br>If you did not request a password reset, you can ignore this email.'),
+    ].join(''),
+  });
 
   return { html, text };
 }
@@ -81,7 +81,7 @@ export const ResendOTPReset: EmailConfig = {
     await sendEmail({
       to: email,
       subject: 'Reset your kodapos password',
-      ...buildResetEmail(token),
+      ...buildResetEmail(token, emailLogoUrl(process.env.SITE_URL)),
     });
   },
 } as unknown as EmailConfig;

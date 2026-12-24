@@ -27,7 +27,7 @@ const FREE_FEATURES = [
 export function Pricing() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="pricing" className="scroll-mt-16 border-y border-border bg-muted/30 py-20">
+      <section id="pricing" className="scroll-mt-16 border-y border-border bg-muted/30 py-12">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -40,7 +40,7 @@ export function Pricing() {
                 <Badge variant="outline" className="mb-4">
                   <Trans>Gratis</Trans>
                 </Badge>
-                <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                <h2 className="text-3xl font-medium tracking-tighter sm:text-4xl">
                   <Trans>Gratis sepenuhnya</Trans>
                 </h2>
                 <p className="mt-3 text-lg text-muted-foreground">
@@ -51,7 +51,7 @@ export function Pricing() {
                   {FREE_FEATURES.map((item, i) => (
                     // biome-ignore lint/suspicious/noArrayIndexKey: static list
                     <li key={i} className="flex items-start gap-2.5 text-sm">
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -59,7 +59,7 @@ export function Pricing() {
 
                 <Button asChild size="lg" className="mt-10">
                   <Link
-                    to="/signin"
+                    to="/signup"
                     onClick={() =>
                       track('marketing_cta_clicked', { location: 'pricing', label: 'start_free' })
                     }

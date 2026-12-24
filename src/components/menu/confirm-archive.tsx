@@ -42,7 +42,7 @@ export function ConfirmArchive({ noun, name, trigger, onConfirm }: ConfirmArchiv
           <AlertDialogCancel>
             <Trans>Batal</Trans>
           </AlertDialogCancel>
-          <AlertDialogAction onClick={() => void onConfirm()}>
+          <AlertDialogAction variant="destructive" onClick={() => void onConfirm()}>
             <Trans>Arsipkan</Trans>
           </AlertDialogAction>
         </AlertDialogFooter>

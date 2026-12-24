@@ -35,23 +35,25 @@ export function ScanBar({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`flex items-center gap-2 ${className ?? ''}`}>
-      <ScanLine className="size-4 shrink-0 text-muted-foreground" />
-      <Input
-        ref={ref}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        placeholder={placeholder ?? t`Scan / ketik barcode…`}
-        inputMode="numeric"
-        autoFocus={autoFocus}
-        className={`h-9 transition-colors ${
-          flash === 'hit'
-            ? 'border-emerald-500 ring-1 ring-emerald-500'
-            : flash === 'miss'
-              ? 'border-destructive ring-1 ring-destructive'
-              : ''
-        }`}
-      />
+    <form onSubmit={handleSubmit} className={className}>
+      <div className="relative">
+        <ScanLine className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          ref={ref}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder={placeholder ?? t`Scan / ketik barcode…`}
+          inputMode="numeric"
+          autoFocus={autoFocus}
+          className={`h-9 pl-8 transition-colors compact:pl-8 ${
+            flash === 'hit'
+              ? 'border-success ring-1 ring-success'
+              : flash === 'miss'
+                ? 'border-destructive ring-1 ring-destructive'
+                : ''
+          }`}
+        />
+      </div>
     </form>
   );
 }

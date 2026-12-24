@@ -5,23 +5,21 @@ import { useMutation, useQuery } from 'convex/react';
 import type { FunctionReturnType } from 'convex/server';
 import { type FormEvent, useEffect, useState } from 'react';
 import { Button } from '~/components/ui/button';
+import { DateField } from '~/components/ui/date-field';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '~/components/ui/dialog';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '~/components/ui/select';
+import { SearchSelect } from '~/components/ui/search-select';
 import { Spinner } from '~/components/ui/spinner';
+import { TimePicker } from '~/components/ui/time-picker';
+import { useErrorToast } from '~/lib/form-errors';
 import { toast } from '~/lib/toast';
 
 /** A shift row from `api.schedule.list`. */
@@ -50,7 +48,7 @@ export function ShiftFormDialog({
   const [endTime, setEndTime] = useState('');
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const setError = useErrorToast();
 
   useEffect(() => {
     if (!open) return;
@@ -105,7 +103,7 @@ export function ShiftFormDialog({
           endTime,
           note,
         });
-        toast.success(t`Jadwal diperbarui.`);
+        toast.success(t`Jadwal diperbarui.`, { description: t`Tampil di jadwal staf.` });
       } else {
         await create({
           staffId: staffId as Id<'cafeStaff'>,
@@ -114,13 +112,12 @@ export function ShiftFormDialog({
           endTime,
           ...(note.trim() ? { note } : {}),
         });
-        toast.success(t`Jadwal dibuat.`);
+        toast.success(t`Jadwal dibuat.`, { description: t`Tampil di jadwal staf.` });
       }
       onOpenChange(false);
     } catch (err) {
       const message = err instanceof Error ? err.message : t`Gagal menyimpan jadwal.`;
       setError(message);
-      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -133,6 +130,9 @@ export function ShiftFormDialog({
           <DialogTitle>
             {isEdit ? <Trans>Ubah jadwal</Trans> : <Trans>Tambah jadwal</Trans>}
           </DialogTitle>
+          <DialogDescription>
+            <Trans>Atur jam kerja staf.</Trans>
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <FieldGroup>
@@ -140,51 +140,35 @@ export function ShiftFormDialog({
               <FieldLabel htmlFor="shift-staff">
                 <Trans>Staf</Trans>
               </FieldLabel>
-              <Select value={staffId} onValueChange={setStaffId}>
-                <SelectTrigger id="shift-staff">
-                  <SelectValue placeholder={t`Pilih staf`} />
-                </SelectTrigger>
-                <SelectContent>
-                  {activeStaff.map((s) => (
-                    <SelectItem key={s._id} value={s._id}>
-                      {s.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="shift-staff"
+                value={staffId}
+                onValueChange={setStaffId}
+                placeholder={t`Pilih staf`}
+                options={activeStaff.map((s) => ({ value: s._id, label: s.name }))}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="shift-date">
                 <Trans>Tanggal</Trans>
               </FieldLabel>
-              <Input
-                id="shift-date"
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-              />
+              <DateField id="shift-date" value={date} onChange={(value) => setDate(value)} />
             </Field>
             <Field>
               <FieldLabel htmlFor="shift-start">
                 <Trans>Mulai</Trans>
               </FieldLabel>
-              <Input
+              <TimePicker
                 id="shift-start"
-                type="time"
                 value={startTime}
-                onChange={(e) => setStartTime(e.target.value)}
+                onChange={(value) => setStartTime(value)}
               />
             </Field>
             <Field>
               <FieldLabel htmlFor="shift-end">
                 <Trans context="shift end time">Selesai</Trans>
               </FieldLabel>
-              <Input
-                id="shift-end"
-                type="time"
-                value={endTime}
-                onChange={(e) => setEndTime(e.target.value)}
-              />
+              <TimePicker id="shift-end" value={endTime} onChange={(value) => setEndTime(value)} />
             </Field>
             <Field>
               <FieldLabel htmlFor="shift-note">
@@ -197,7 +181,6 @@ export function ShiftFormDialog({
                 maxLength={200}
               />
             </Field>
-            {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
           <DialogFooter className="mt-4">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
