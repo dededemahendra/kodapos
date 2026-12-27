@@ -15,7 +15,10 @@ describe('workspace menu', () => {
   it('replaces the strip under the panel', () => {
     expect(existsSync('src/components/app-status-bar.tsx')).toBe(false);
     const layout = read('routes/_pos.tsx');
-    expect(layout).toContain('md:mb-[8px] md:h-[calc(100svh-16px)]');
+    expect(layout).toContain('APP_PANEL_CLASS');
+    expect(read('components/app-loading-shell.tsx')).toContain(
+      'md:mb-[8px] md:h-[calc(100svh-16px)]'
+    );
     expect(layout).not.toContain('AppStatusBar');
   });
 

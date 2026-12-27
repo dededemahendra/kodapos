@@ -41,8 +41,8 @@ describe('theme tokens', () => {
       muted: '#161616',
       secondary: '#232325',
       accent: '#232325',
-      border: '#1e1e1e',
-      input: '#383b3f',
+      border: 'rgb(255 255 255 / 0.035)',
+      input: 'rgb(255 255 255 / 0.07)',
       foreground: '#d0d6e0',
       heading: '#ffffff',
       'muted-foreground': '#8a8f98',
@@ -50,7 +50,7 @@ describe('theme tokens', () => {
       'primary-foreground': '#ffffff',
       selected: '#e5e5e6',
       'selected-foreground': '#08090a',
-      ring: '#6e79d6',
+      ring: '#6570c4',
       destructive: '#eb5757',
       'destructive-foreground': '#08090a',
       success: '#27a644',
@@ -300,7 +300,9 @@ describe('source uses theme tokens', () => {
   });
 
   it('draws a thin indigo focus ring, inside sidebar rows so it is never clipped', () => {
-    expect(screen.ring).toBe('#6e79d6');
+    for (const surface of ['background', 'card', 'popover', 'panel']) {
+      expect(contrast(screen, 'ring', surface), surface).toBeGreaterThanOrEqual(3);
+    }
     expect(screen['sidebar-ring']).toBe('var(--ring)');
     const ui = ['badge', 'button', 'calendar', 'checkbox', 'dialog', 'sheet', 'sidebar', 'switch'];
     for (const name of ui) {

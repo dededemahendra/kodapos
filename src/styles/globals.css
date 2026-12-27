@@ -32,15 +32,15 @@
   background: var(--background);
   color: var(--foreground);
 
-  /* Surfaces step up in lightness; borders, not shadows, separate them. */
+  /* Surfaces step up in lightness. Lines are faint white, so one value suits every surface. */
   --background: #090909;
   --card: #0d0d0d;
   --popover: #161616;
   --muted: #161616;
   --secondary: #232325;
   --accent: #232325;
-  --border: #1e1e1e;
-  --input: #383b3f;
+  --border: rgb(255 255 255 / 0.035);
+  --input: rgb(255 255 255 / 0.07);
 
   --foreground: #d0d6e0;
   --heading: #ffffff;
@@ -58,7 +58,8 @@
   --selected-foreground: #08090a;
   /* A switch that is on. Its own token, so indigo fills stay deliberate. */
   --toggle: var(--primary);
-  --ring: #6e79d6;
+  /* Soft, but still 3:1 on every surface, or keyboard users lose their place. */
+  --ring: #6570c4;
 
   /* Status colours carry meaning (void, refund, low stock). Warning is orange
      rather than yellow so it cannot be mistaken for the main action. */
@@ -83,20 +84,20 @@
   --sidebar-primary-foreground: #08090a;
   --sidebar-accent: #232325;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #1e1e1e;
+  --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
   /* List rows and pill tabs, sampled from the reference. */
   --row: #1a1a1a;
   --pill: #1c1c1c;
   --pill-active: #29292b;
-  --pill-border: #262626;
+  --pill-border: rgb(255 255 255 / 0.025);
   --pill-foreground: #ababab;
   /* The side panel sits a step above the page, with its own pills. */
   --panel: #1b1b1b;
-  --panel-border: #262626;
+  --panel-border: var(--border);
   --panel-pill: #222223;
   --panel-pill-active: #303032;
-  --panel-pill-border: #4a4a4c;
+  --panel-pill-border: rgb(255 255 255 / 0.06);
 
   --radius: 12px;
   --spacing: 0.25rem;
@@ -322,6 +323,26 @@ html[data-density="comfortable"] {
 @keyframes accordion-up { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
 @utility animate-accordion-down { animation: accordion-down 0.2s ease-out; }
 @utility animate-accordion-up { animation: accordion-up 0.2s ease-out; }
+
+/* Changing language: the page fades over. The switch itself stays live, so its thumb is seen to slide. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: ease;
+}
+.language-toggle { view-transition-name: language-toggle; }
+::view-transition-group(language-toggle) { animation-duration: 0.28s; }
+::view-transition-old(language-toggle) { display: none; }
+::view-transition-new(language-toggle) { animation: none; }
+
+/* The wait before the app (AppLoadingShell). */
+@keyframes app-loading-fade { from { opacity: 0 } }
+@keyframes app-loading-open { from { width: 0 } }
+.app-loading-mark { animation: app-loading-fade 0.3s ease-out both; }
+.app-loading-text { animation: app-loading-fade 0.3s ease-out 1.6s both; }
+@media (prefers-reduced-motion: no-preference) {
+  .app-loading-sidebar { animation: app-loading-open 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
 
 /* Receipt + label printing. Hides everything except the print-area root. */
 @media print {

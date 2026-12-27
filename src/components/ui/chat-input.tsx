@@ -57,7 +57,7 @@ export function ChatInput({
   const hasText = value.trim().length > 0;
 
   return (
-    <div className="relative rounded-lg border bg-card transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring/40">
+    <div className="relative rounded-lg border bg-card transition-colors focus-within:border-ring">
       <textarea
         ref={ref}
         value={value}
