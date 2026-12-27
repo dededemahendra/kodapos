@@ -1,5 +1,26 @@
 import type { Localized } from '~/lib/localized';
-import type { ShotId } from '~/lib/shots';
+
+/** Drawings a feature page can show; feature-page.tsx maps each to a component. */
+export type SceneId =
+  | 'split'
+  | 'receipt'
+  | 'shift'
+  | 'order-public'
+  | 'self-orders'
+  | 'kitchen'
+  | 'reservations'
+  | 'recipe'
+  | 'purchase'
+  | 'low-stock'
+  | 'profit'
+  | 'forecast'
+  | 'outlet-sales'
+  | 'restock'
+  | 'loyalty'
+  | 'promo'
+  | 'gift-card'
+  | 'hours'
+  | 'outlets';
 
 /**
  * Marketing page copy lives here as { id, en } documents rather than in the
@@ -10,13 +31,23 @@ import type { ShotId } from '~/lib/shots';
  * The template's own chrome (buttons, nav labels) still uses <Trans> — those are
  * UI strings and belong in the catalog.
  */
+/** Screens of the app itself, for the top of a page; see live-screens.ts. */
+export type HeroScene =
+  | 'register'
+  | 'kitchen'
+  | 'stock'
+  | 'reports'
+  | 'customers'
+  | 'schedule'
+  | 'assistant';
+
 export interface HeroBlock {
   kind: 'hero';
-  eyebrow: Localized;
   title: Localized;
   lede: Localized;
-  shot?: ShotId;
-  shotAlt?: Localized;
+  scene: HeroScene;
+  /** Says what the drawing shows, for screen readers. */
+  sceneAlt: Localized;
 }
 
 export interface CapabilityBlock {
@@ -25,9 +56,10 @@ export interface CapabilityBlock {
   heading: Localized;
   body: Localized;
   bullets: Localized[];
-  shot?: ShotId;
-  shotAlt?: Localized;
-  /** Screenshot side on desktop. Alternate down the page. */
+  scene: SceneId;
+  /** Says what the drawing shows, for screen readers. */
+  sceneAlt: Localized;
+  /** Drawing side on desktop. Alternate down the page. */
   side: 'left' | 'right';
 }
 

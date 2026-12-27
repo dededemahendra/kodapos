@@ -1,0 +1,372 @@
+/* Public pages. Sizes and colours are measured from the reference; see
+   docs/superpowers/specs/2026-12-26-marketing-home-linear-design.md. */
+
+/* Public surfaces sit a shade darker than the app, with translucent hairlines. */
+[data-marketing] {
+  --background: #08090a;
+  --card: #0f1011;
+  --popover: #131415;
+  --heading: #f7f8f8;
+  --border: rgb(255 255 255 / 0.03);
+  --input: rgb(255 255 255 / 0.07);
+  /* The app's curve, which globals.css sets only for its charts. */
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Delays need a unit: the build shortens a `0ms` fallback to 0, which cannot be added. */
+  --lead: 1ms;
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.mk-pill-dark {
+  background: rgb(255 255 255 / 0.05);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.03),
+    0 4px 4px 0 rgb(0 0 0 / 0.08);
+}
+.mk-pill-dark:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* Inside a drawing of the app, use the app's colours, not the page's. */
+[data-app-scene] {
+  --background: #090909;
+  --card: #0d0d0d;
+  --popover: #161616;
+  --heading: #ffffff;
+  --border: #131313;
+  --input: #242424;
+  color: var(--foreground);
+}
+
+/* Large shapes use the calm indigo of the buttons, not the brighter chart one. */
+[data-marketing] {
+  --chart-1: var(--primary);
+}
+
+/* The plain surfaces, lit from above, that the app screens sit on. */
+.mk-counter {
+  background: radial-gradient(90% 80% at 50% 0%, #26272a, #131415 75%);
+}
+.mk-lit {
+  background: radial-gradient(70% 60% at 50% 45%, rgb(255 255 255 / 0.05), transparent);
+}
+:is(.mk-counter, .mk-lit) [data-app-scene] {
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.4);
+}
+/* Behind the app at the top: a painted late afternoon that sinks into the page. */
+.mk-dusk {
+  background:
+    linear-gradient(to bottom, rgb(8 9 10 / 0.2), rgb(8 9 10 / 0.35) 40%, var(--background) 88%),
+    url("/marketing/dusk.webp") center top / cover;
+}
+/* The window sinks with it: always at its lowest edge, and slightly aslant until someone clicks in the app. */
+.mk-dusk::before,
+.mk-dusk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.mk-dusk::before {
+  background: linear-gradient(to top, var(--background) 16px, transparent 72px);
+}
+.mk-dusk::after {
+  background: linear-gradient(-4deg, var(--background) 16%, transparent 56%);
+  transition: opacity 300ms ease;
+}
+/* In a card, a screen starts at the top left and runs off the right and the bottom. */
+:is(.mk-lit, .mk-counter) :is(.mk-panel, .mk-screen) {
+  top: 24px;
+  right: 0;
+  /* Past the edge, so none of it shows while the picture drifts. */
+  bottom: -40px;
+  left: 24px;
+  max-width: none;
+  border-width: 1px 0 0 1px;
+  border-radius: 12px 0 0;
+}
+@media (min-width: 48rem) {
+  :is(.mk-lit, .mk-counter) :is(.mk-panel, .mk-screen) {
+    top: 32px;
+    left: 40px;
+    width: auto;
+  }
+  .mk-counter :is(.mk-panel, .mk-screen) {
+    top: 56px;
+    left: 56px;
+  }
+}
+/* It sinks into the dark there. */
+.mk-lit::after,
+.mk-counter::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 200px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--background) 75%, transparent) 60%,
+    var(--background)
+  );
+  pointer-events: none;
+}
+/* A dialog is small and shown whole, so the dark stays below it. */
+:is(.mk-lit, .mk-counter):has(.mk-focus)::after {
+  height: 72px;
+}
+
+/* Dialogs are small and sit in the middle; wide surfaces enlarge them. */
+@media (min-width: 80rem) {
+  .mk-counter .mk-focus > * {
+    zoom: 1.2;
+  }
+}
+.mk-fade-br {
+  mask-image:
+    linear-gradient(to bottom, #000 35%, transparent 96%),
+    linear-gradient(to right, #000 45%, transparent 98%);
+  mask-composite: intersect;
+}
+.mk-fade-radial {
+  mask-image: radial-gradient(ellipse 62% 60% at 50% 52%, #000 25%, transparent 100%);
+}
+/* Sheets and keys in the drawings, with a little light from above. */
+.mk-pane {
+  background: radial-gradient(300px at 0 0, rgb(255 255 255 / 0.03), transparent), var(--card);
+}
+.mk-key {
+  background: linear-gradient(to bottom, #17181a, #0d0e0f);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05),
+    inset 0 0 0 1px rgb(255 255 255 / 0.025),
+    0 6px 12px 0 rgb(0 0 0 / 0.5);
+}
+.mk-fade-corner {
+  mask-image: linear-gradient(120deg, #000 0%, transparent 45%);
+}
+
+/*
+ * Motion. `data-wait` is hidden and `data-seen` plays once; see motion.ts.
+ *   mk-rise   one thing rises into place
+ *   mk-list   its children do, one after another
+ *   mk-bars   chart bars grow from the axis
+ *   mk-print  paper comes out from the top
+ *   mk-draw   lines are drawn
+ * A product drawing rises on its own. `--at` is the start, `--step` the gap.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) {
+    & [data-wait].mk-rise,
+    & [data-wait] .mk-rise,
+    & [data-wait] [data-app-scene],
+    & [data-wait].mk-list > *,
+    & [data-wait] .mk-list > *,
+    & [data-wait] .mk-draw {
+      opacity: 0;
+    }
+
+    /* The large menu and its picture; quick, since it opens many times. */
+    & .mk-menu,
+    & .mk-swap {
+      animation: mk-fade 140ms ease;
+    }
+
+    & [data-seen].mk-rise,
+    & [data-seen] .mk-rise,
+    & [data-seen] [data-app-scene] {
+      animation: mk-rise 700ms var(--ease-standard) calc(var(--lead) + var(--at, 1ms)) backwards;
+    }
+    & [data-seen].mk-list > *,
+    & [data-seen] .mk-list > * {
+      animation: mk-rise 500ms var(--ease-standard)
+        calc(var(--lead) + var(--at, 250ms) + var(--n, 0) * var(--step, 60ms)) backwards;
+    }
+    & [data-seen] .mk-bars > * {
+      transform-origin: bottom;
+      animation: mk-grow 700ms var(--ease-standard) calc(300ms + var(--n, 0) * 20ms) backwards;
+    }
+    & [data-seen] .mk-print {
+      animation: mk-print 900ms var(--ease-move) calc(var(--at, 1ms) + 150ms) backwards;
+    }
+    & [data-seen] .mk-draw path {
+      animation: mk-draw 1100ms var(--ease-move) 400ms backwards;
+    }
+    & [data-seen] .mk-draw-ends {
+      animation: mk-fade 300ms ease 1300ms backwards;
+    }
+  }
+}
+/*
+ * Depth. Inside a picture, layers drift past each other as the page scrolls:
+ * `--depth` is how far one travels each way, and it is in place mid-screen. The
+ * picture at the top of a page stands still. The browser ties this to
+ * the scroll by itself; one that cannot, or that
+ * cannot divide a length by a length, or a phone, shows the picture still.
+ */
+@supports (animation-timeline: view()) and (width: calc(1px * (1px / 1px))) {
+  @media screen and (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="reduced"]) {
+      & :is(.mk-counter, .mk-lit) {
+        view-timeline: --picture block;
+      }
+      & .mk-layer {
+        animation: mk-drift linear both;
+        animation-timeline: --picture;
+      }
+
+      /*
+       * The app at the top grows to the whole screen. It is laid out at full size and
+       * only scaled down at first, so growing never lays the app out again.
+       */
+      & .mk-expand {
+        --bar: 73px;
+        --full: calc(100dvh - var(--bar));
+        --side: calc((100cqw - min(100cqw, 1440px)) / 2 + 48px);
+        /* Safari gets the older tan(atan2()) way of dividing two lengths wrong. */
+        --rest: calc((100cqw - 2 * var(--side) - 96px) / 100cqw);
+        container-type: inline-size;
+        max-width: none;
+        height: calc(var(--full) + 80dvh);
+        padding: 0;
+        view-timeline: --expand block;
+        view-timeline-inset: var(--bar) 0px;
+      }
+      & .mk-expand .mk-dusk {
+        position: sticky;
+        top: var(--bar);
+        height: var(--full);
+        border-radius: 0;
+        animation: mk-open linear both;
+      }
+      & .mk-expand [data-hero-app] {
+        inset: 0;
+        border: 0;
+        transform-origin: 50% 0;
+        animation: mk-fill linear both;
+      }
+      & .mk-expand .mk-app-fit {
+        bottom: 0;
+      }
+      & .mk-expand .mk-dusk::before,
+      & .mk-expand .mk-dusk:not(:has([data-used]))::after {
+        animation: mk-clear linear both;
+        animation-timeline: --expand;
+        animation-range: contain 0% contain 75%;
+      }
+      /* The shade starts where the small window ends, whatever the screen's shape. */
+      & .mk-expand .mk-dusk::after {
+        --foot: calc(var(--full) * (1 - var(--rest)) - 56px);
+        background: linear-gradient(
+          -4deg,
+          var(--background) calc(var(--foot) + 110px),
+          transparent calc(var(--foot) + 110px + var(--full) * 0.42)
+        );
+      }
+      & .mk-expand :is(.mk-dusk, [data-hero-app]) {
+        animation-timeline: --expand;
+        animation-range: contain 0% contain 75%;
+      }
+    }
+  }
+}
+.mk-list > :nth-child(2) {
+  --n: 1;
+}
+.mk-list > :nth-child(3) {
+  --n: 2;
+}
+.mk-list > :nth-child(4) {
+  --n: 3;
+}
+.mk-list > :nth-child(5) {
+  --n: 4;
+}
+.mk-list > :nth-child(6) {
+  --n: 5;
+}
+.mk-list > :nth-child(7) {
+  --n: 6;
+}
+.mk-list > :nth-child(n + 8) {
+  --n: 7;
+}
+.mk-panels > :nth-child(even) {
+  --lead: 90ms;
+}
+.mk-panels > :nth-child(3) {
+  --lead: 180ms;
+}
+
+@keyframes mk-open {
+  from {
+    clip-path: inset(0 var(--side) round 12px);
+  }
+  to {
+    clip-path: inset(0 0 round 0px);
+  }
+}
+@keyframes mk-fill {
+  from {
+    border-radius: 14px;
+    transform: translateY(56px) scale(var(--rest));
+  }
+  to {
+    border-radius: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes mk-clear {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mk-drift {
+  from {
+    translate: 0 var(--depth, 20px);
+  }
+  to {
+    translate: 0 calc(var(--depth, 20px) * -1);
+  }
+}
+@keyframes mk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes mk-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mk-print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes mk-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The tall shade lifts once someone clicks in the app. */
+.mk-dusk:has([data-used])::after {
+  opacity: 0;
+}

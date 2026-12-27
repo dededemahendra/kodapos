@@ -5,6 +5,7 @@
    slide-in-from-*) that the shadcn dropdown/select/popover/dialog components
    reference for their open/close reveal. Without this they are dead classes. */
 @import "tw-animate-css";
+@import "./marketing.css";
 
 /* The app is dark only: __root.tsx renders <html class="dark">, so `dark:`
    variants always apply. Kept as a class so a light theme can return later. */
@@ -16,6 +17,10 @@
     &:where([data-app-panel] *, body:has([data-app-panel]) [role='dialog'] *, body:has([data-app-panel]) [role='alertdialog'] *, body:has([data-app-panel]) [role='menu'] *, body:has([data-app-panel]) [role='listbox'] *) {
       @slot;
     }
+  }
+  /* Product drawings on the public pages keep the desktop look on phones. */
+  &:where([data-app-scene] [data-app-panel] *, [data-app-scene][data-app-panel] *) {
+    @slot;
   }
 }
 

@@ -53,7 +53,15 @@ describe('shouldTrackPath', () => {
       '/privacy',
       '/terms',
       '/fitur',
+      '/fitur/kasir',
       '/fitur/pesanan',
+      '/fitur/stok',
+      '/fitur/laporan',
+      '/fitur/ai',
+      '/fitur/pelanggan',
+      '/fitur/tim',
+      '/harga',
+      '/kontak',
     ]) {
       expect(shouldTrackPath(path)).toBe(true);
     }

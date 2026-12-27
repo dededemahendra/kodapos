@@ -41,7 +41,13 @@ export function RegisterTopBar() {
       <header className="[&_a]:rounded-full [&_button]:rounded-full sticky top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-2 border-b bg-background px-2 md:px-4 max-md:[&_a]:px-2 max-md:[&_button]:px-2">
         <div className="flex min-w-0 items-center gap-1 overflow-x-auto md:gap-2">
           {cafe?.name && (
-            <span className="hidden text-sm font-semibold sm:inline">{cafe.name}</span>
+            <Link
+              to="/dashboard"
+              title={t`Buka dasbor`}
+              className="hidden text-sm font-semibold sm:inline hover:text-heading"
+            >
+              {cafe.name}
+            </Link>
           )}
           <Button asChild size="sm" variant={isActive('/tables') ? 'secondary' : 'ghost'}>
             <Link to="/tables">

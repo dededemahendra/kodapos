@@ -77,7 +77,7 @@ export function ChatInput({
         // disabled — it is the only way out of a long generation.
         disabled={streaming ? false : disabled || !hasText}
         aria-label={streaming ? stopLabel : sendLabel}
-        className="absolute bottom-2.5 right-2.5 size-9 rounded-md"
+        className="absolute bottom-2.5 right-2.5 size-9 rounded-full"
       >
         {streaming ? <Square className="size-3.5 fill-current" /> : <ArrowUp className="size-4" />}
       </Button>

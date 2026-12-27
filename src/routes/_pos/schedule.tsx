@@ -145,7 +145,9 @@ function SchedulePage() {
           <Trans>Minggu ini</Trans>
         </Button>
         <span className="text-sm text-muted-foreground">
-          {dateFmt.format(days[0]!)} s/d {dateFmt.format(days[6]!)}
+          <Trans>
+            {dateFmt.format(days[0]!)} s/d {dateFmt.format(days[6]!)}
+          </Trans>
         </span>
       </div>
 
@@ -204,7 +206,9 @@ function SchedulePage() {
                         <div className="min-w-0">
                           <span className="font-medium">{shift.staffName}</span>
                           <span className="ml-2 text-sm tabular-nums text-muted-foreground">
-                            {shift.startTime} s/d {shift.endTime}
+                            <Trans>
+                              {shift.startTime} s/d {shift.endTime}
+                            </Trans>
                           </span>
                           {shift.note && (
                             <p className="truncate text-xs text-muted-foreground">{shift.note}</p>

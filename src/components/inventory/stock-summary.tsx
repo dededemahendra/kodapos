@@ -1,4 +1,5 @@
 import { Trans } from '@lingui/react/macro';
+import { TriangleAlert } from 'lucide-react';
 import { DashboardCard } from '~/components/dashboard-card';
 import { CardContent, CardHeader, CardTitle } from '~/components/ui/card';
 import { formatIDR } from '~/lib/money';
@@ -23,9 +24,7 @@ export function StockSummary({
         <CardContent className="flex flex-row items-center gap-2">
           <p className={cn('font-semibold text-2xl tabular-nums', low && 'text-destructive')}>
             {low ? (
-              <span aria-hidden="true" className="mr-1">
-                ⚠
-              </span>
+              <TriangleAlert aria-hidden="true" className="mr-1.5 inline size-5 align-[-2px]" />
             ) : null}
             {lowCount}
           </p>

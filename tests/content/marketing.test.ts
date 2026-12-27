@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PESANAN } from '../../src/content/marketing/pesanan';
-import { SHOTS } from '../../src/lib/shots';
+import { FEATURES } from '../../src/content/marketing/features';
 
-const PAGES = [PESANAN];
-const SHOT_IDS = new Set(SHOTS.map((s) => s.id));
+const PAGES = FEATURES;
 
 function localizedStrings(node: unknown, out: { id: string; en: string }[] = []) {
   if (node && typeof node === 'object') {
@@ -37,17 +35,11 @@ describe('marketing content', () => {
       expect(suspicious).toEqual([]);
     });
 
-    it(`${page.slug}: every referenced shot exists in the manifest`, () => {
+    it(`${page.slug}: describes every drawing`, () => {
       for (const section of page.sections) {
-        if ('shot' in section && section.shot) expect(SHOT_IDS.has(section.shot)).toBe(true);
-      }
-    });
-
-    it(`${page.slug}: every shot carries alt text`, () => {
-      for (const section of page.sections) {
-        if ('shot' in section && section.shot) {
-          expect(section.shotAlt?.id.trim()).toBeTruthy();
-          expect(section.shotAlt?.en.trim()).toBeTruthy();
+        if ('scene' in section) {
+          expect(section.sceneAlt.id.trim()).toBeTruthy();
+          expect(section.sceneAlt.en.trim()).toBeTruthy();
         }
       }
     });
@@ -56,4 +48,15 @@ describe('marketing content', () => {
       expect(page.sections.some((s) => s.kind === 'truth')).toBe(true);
     });
   }
+
+  it('says that unpaid orders stay off the kitchen display', () => {
+    // convex/kitchen.ts filters on paymentStatus === 'paid'.
+    const page = FEATURES.find((p) => p.slug === 'pesanan');
+    const truth = page?.sections.find((s) => s.kind === 'truth');
+    expect(JSON.stringify(truth)).toContain('not paid yet do not show on the kitchen display');
+  });
+
+  it('gives every page its own address', () => {
+    expect(new Set(FEATURES.map((p) => p.slug)).size).toBe(FEATURES.length);
+  });
 });

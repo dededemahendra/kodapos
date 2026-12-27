@@ -20,6 +20,8 @@ import { Route as PublicTermsRouteImport } from './routes/_public/terms'
 import { Route as PublicSignupRouteImport } from './routes/_public/signup'
 import { Route as PublicSigninRouteImport } from './routes/_public/signin'
 import { Route as PublicPrivacyRouteImport } from './routes/_public/privacy'
+import { Route as PublicKontakRouteImport } from './routes/_public/kontak'
+import { Route as PublicHargaRouteImport } from './routes/_public/harga'
 import { Route as PublicChangelogRouteImport } from './routes/_public/changelog'
 import { Route as PosTimeClockRouteImport } from './routes/_pos/time-clock'
 import { Route as PosTablesRouteImport } from './routes/_pos/tables'
@@ -61,7 +63,7 @@ import { Route as PosReportsIndexRouteImport } from './routes/_pos/reports/index
 import { Route as PosMenuIndexRouteImport } from './routes/_pos/menu/index'
 import { Route as PosInventoryIndexRouteImport } from './routes/_pos/inventory/index'
 import { Route as PublicOrderTokenRouteImport } from './routes/_public/order.$token'
-import { Route as PublicFiturPesananRouteImport } from './routes/_public/fitur/pesanan'
+import { Route as PublicFiturSlugRouteImport } from './routes/_public/fitur/$slug'
 import { Route as PosShiftOpenRouteImport } from './routes/_pos/shift/open'
 import { Route as PosShiftCloseRouteImport } from './routes/_pos/shift/close'
 import { Route as PosSettingsTaxRouteImport } from './routes/_pos/settings/tax'
@@ -149,6 +151,16 @@ const PublicSigninRoute = PublicSigninRouteImport.update({
 const PublicPrivacyRoute = PublicPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicKontakRoute = PublicKontakRouteImport.update({
+  id: '/kontak',
+  path: '/kontak',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicHargaRoute = PublicHargaRouteImport.update({
+  id: '/harga',
+  path: '/harga',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicChangelogRoute = PublicChangelogRouteImport.update({
@@ -356,9 +368,9 @@ const PublicOrderTokenRoute = PublicOrderTokenRouteImport.update({
   path: '/order/$token',
   getParentRoute: () => PublicRoute,
 } as any)
-const PublicFiturPesananRoute = PublicFiturPesananRouteImport.update({
-  id: '/pesanan',
-  path: '/pesanan',
+const PublicFiturSlugRoute = PublicFiturSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
   getParentRoute: () => PublicFiturRouteRoute,
 } as any)
 const PosShiftOpenRoute = PosShiftOpenRouteImport.update({
@@ -585,6 +597,8 @@ export interface FileRoutesByFullPath {
   '/tables': typeof PosTablesRoute
   '/time-clock': typeof PosTimeClockRoute
   '/changelog': typeof PublicChangelogRoute
+  '/harga': typeof PublicHargaRoute
+  '/kontak': typeof PublicKontakRoute
   '/privacy': typeof PublicPrivacyRoute
   '/signin': typeof PublicSigninRoute
   '/signup': typeof PublicSignupRoute
@@ -621,7 +635,7 @@ export interface FileRoutesByFullPath {
   '/settings/tax': typeof PosSettingsTaxRoute
   '/shift/close': typeof PosShiftCloseRoute
   '/shift/open': typeof PosShiftOpenRoute
-  '/fitur/pesanan': typeof PublicFiturPesananRoute
+  '/fitur/$slug': typeof PublicFiturSlugRoute
   '/order/$token': typeof PublicOrderTokenRoute
   '/inventory/': typeof PosInventoryIndexRoute
   '/menu/': typeof PosMenuIndexRoute
@@ -668,6 +682,8 @@ export interface FileRoutesByTo {
   '/tables': typeof PosTablesRoute
   '/time-clock': typeof PosTimeClockRoute
   '/changelog': typeof PublicChangelogRoute
+  '/harga': typeof PublicHargaRoute
+  '/kontak': typeof PublicKontakRoute
   '/privacy': typeof PublicPrivacyRoute
   '/signin': typeof PublicSigninRoute
   '/signup': typeof PublicSignupRoute
@@ -702,7 +718,7 @@ export interface FileRoutesByTo {
   '/settings/tax': typeof PosSettingsTaxRoute
   '/shift/close': typeof PosShiftCloseRoute
   '/shift/open': typeof PosShiftOpenRoute
-  '/fitur/pesanan': typeof PublicFiturPesananRoute
+  '/fitur/$slug': typeof PublicFiturSlugRoute
   '/order/$token': typeof PublicOrderTokenRoute
   '/inventory': typeof PosInventoryIndexRoute
   '/menu': typeof PosMenuIndexRoute
@@ -757,6 +773,8 @@ export interface FileRoutesById {
   '/_pos/tables': typeof PosTablesRoute
   '/_pos/time-clock': typeof PosTimeClockRoute
   '/_public/changelog': typeof PublicChangelogRoute
+  '/_public/harga': typeof PublicHargaRoute
+  '/_public/kontak': typeof PublicKontakRoute
   '/_public/privacy': typeof PublicPrivacyRoute
   '/_public/signin': typeof PublicSigninRoute
   '/_public/signup': typeof PublicSignupRoute
@@ -794,7 +812,7 @@ export interface FileRoutesById {
   '/_pos/settings/tax': typeof PosSettingsTaxRoute
   '/_pos/shift/close': typeof PosShiftCloseRoute
   '/_pos/shift/open': typeof PosShiftOpenRoute
-  '/_public/fitur/pesanan': typeof PublicFiturPesananRoute
+  '/_public/fitur/$slug': typeof PublicFiturSlugRoute
   '/_public/order/$token': typeof PublicOrderTokenRoute
   '/_pos/inventory/': typeof PosInventoryIndexRoute
   '/_pos/menu/': typeof PosMenuIndexRoute
@@ -848,6 +866,8 @@ export interface FileRouteTypes {
     | '/tables'
     | '/time-clock'
     | '/changelog'
+    | '/harga'
+    | '/kontak'
     | '/privacy'
     | '/signin'
     | '/signup'
@@ -884,7 +904,7 @@ export interface FileRouteTypes {
     | '/settings/tax'
     | '/shift/close'
     | '/shift/open'
-    | '/fitur/pesanan'
+    | '/fitur/$slug'
     | '/order/$token'
     | '/inventory/'
     | '/menu/'
@@ -931,6 +951,8 @@ export interface FileRouteTypes {
     | '/tables'
     | '/time-clock'
     | '/changelog'
+    | '/harga'
+    | '/kontak'
     | '/privacy'
     | '/signin'
     | '/signup'
@@ -965,7 +987,7 @@ export interface FileRouteTypes {
     | '/settings/tax'
     | '/shift/close'
     | '/shift/open'
-    | '/fitur/pesanan'
+    | '/fitur/$slug'
     | '/order/$token'
     | '/inventory'
     | '/menu'
@@ -1019,6 +1041,8 @@ export interface FileRouteTypes {
     | '/_pos/tables'
     | '/_pos/time-clock'
     | '/_public/changelog'
+    | '/_public/harga'
+    | '/_public/kontak'
     | '/_public/privacy'
     | '/_public/signin'
     | '/_public/signup'
@@ -1056,7 +1080,7 @@ export interface FileRouteTypes {
     | '/_pos/settings/tax'
     | '/_pos/shift/close'
     | '/_pos/shift/open'
-    | '/_public/fitur/pesanan'
+    | '/_public/fitur/$slug'
     | '/_public/order/$token'
     | '/_pos/inventory/'
     | '/_pos/menu/'
@@ -1156,6 +1180,20 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PublicPrivacyRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/kontak': {
+      id: '/_public/kontak'
+      path: '/kontak'
+      fullPath: '/kontak'
+      preLoaderRoute: typeof PublicKontakRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/harga': {
+      id: '/_public/harga'
+      path: '/harga'
+      fullPath: '/harga'
+      preLoaderRoute: typeof PublicHargaRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/changelog': {
@@ -1445,11 +1483,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicOrderTokenRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/_public/fitur/pesanan': {
-      id: '/_public/fitur/pesanan'
-      path: '/pesanan'
-      fullPath: '/fitur/pesanan'
-      preLoaderRoute: typeof PublicFiturPesananRouteImport
+    '/_public/fitur/$slug': {
+      id: '/_public/fitur/$slug'
+      path: '/$slug'
+      fullPath: '/fitur/$slug'
+      preLoaderRoute: typeof PublicFiturSlugRouteImport
       parentRoute: typeof PublicFiturRouteRoute
     }
     '/_pos/shift/open': {
@@ -1959,12 +1997,12 @@ const PosRouteChildren: PosRouteChildren = {
 const PosRouteWithChildren = PosRoute._addFileChildren(PosRouteChildren)
 
 interface PublicFiturRouteRouteChildren {
-  PublicFiturPesananRoute: typeof PublicFiturPesananRoute
+  PublicFiturSlugRoute: typeof PublicFiturSlugRoute
   PublicFiturIndexRoute: typeof PublicFiturIndexRoute
 }
 
 const PublicFiturRouteRouteChildren: PublicFiturRouteRouteChildren = {
-  PublicFiturPesananRoute: PublicFiturPesananRoute,
+  PublicFiturSlugRoute: PublicFiturSlugRoute,
   PublicFiturIndexRoute: PublicFiturIndexRoute,
 }
 
@@ -1974,6 +2012,8 @@ const PublicFiturRouteRouteWithChildren =
 interface PublicRouteChildren {
   PublicFiturRouteRoute: typeof PublicFiturRouteRouteWithChildren
   PublicChangelogRoute: typeof PublicChangelogRoute
+  PublicHargaRoute: typeof PublicHargaRoute
+  PublicKontakRoute: typeof PublicKontakRoute
   PublicPrivacyRoute: typeof PublicPrivacyRoute
   PublicSigninRoute: typeof PublicSigninRoute
   PublicSignupRoute: typeof PublicSignupRoute
@@ -1985,6 +2025,8 @@ interface PublicRouteChildren {
 const PublicRouteChildren: PublicRouteChildren = {
   PublicFiturRouteRoute: PublicFiturRouteRouteWithChildren,
   PublicChangelogRoute: PublicChangelogRoute,
+  PublicHargaRoute: PublicHargaRoute,
+  PublicKontakRoute: PublicKontakRoute,
   PublicPrivacyRoute: PublicPrivacyRoute,
   PublicSigninRoute: PublicSigninRoute,
   PublicSignupRoute: PublicSignupRoute,

@@ -3,16 +3,17 @@ import { msg } from '@lingui/core/macro';
 import { createFileRoute } from '@tanstack/react-router';
 import { RedirectWhenAuthenticated } from '~/components/auth/redirect-when-authenticated';
 import { AiSpotlight } from '~/components/marketing/ai-spotlight';
+import { Automation } from '~/components/marketing/automation';
 import { CtaBand } from '~/components/marketing/cta-band';
 import { Faq } from '~/components/marketing/faq';
-import { FeatureSection } from '~/components/marketing/feature-section';
+import { Foundation } from '~/components/marketing/foundation';
 import { Hero } from '~/components/marketing/hero';
-import { HowItWorks } from '~/components/marketing/how-it-works';
 import { MarketingFooter } from '~/components/marketing/marketing-footer';
 import { MarketingHeader } from '~/components/marketing/marketing-header';
+import { Platform } from '~/components/marketing/platform';
 import { Pricing } from '~/components/marketing/pricing';
-import { Testimonials } from '~/components/marketing/testimonials';
-import { WhyIndonesia } from '~/components/marketing/why-indonesia';
+import { Service } from '~/components/marketing/service';
+import { Updates } from '~/components/marketing/updates';
 import { HOMEPAGE_JSON_LD, seo } from '~/lib/seo';
 import { headTitle, usePageTitle } from '~/lib/use-page-title';
 
@@ -30,7 +31,7 @@ function PublicHome() {
       {/* Signed-in visitors skip the marketing page and land on the dashboard.
           Rendered here (not wrapping the markup) so the page still SSRs for SEO. */}
       <RedirectWhenAuthenticated />
-      <div id="top" className="min-h-screen bg-background text-foreground">
+      <div id="top" data-marketing className="min-h-screen">
         {/* Structured data: Organization + WebSite + SoftwareApplication. */}
         <script
           type="application/ld+json"
@@ -39,11 +40,12 @@ function PublicHome() {
         <MarketingHeader />
         <main>
           <Hero />
-          <FeatureSection />
+          <Foundation />
           <AiSpotlight />
-          <HowItWorks />
-          <WhyIndonesia />
-          <Testimonials />
+          <Service />
+          <Automation />
+          <Platform />
+          <Updates />
           <Pricing />
           <Faq />
           <CtaBand />

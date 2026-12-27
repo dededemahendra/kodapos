@@ -14,7 +14,9 @@
  * Vite inlines it into every build made from that environment, and the key
  * alone can no longer be the switch. See isTrackedHost in policy.ts.
  */
+
 import type { CaptureResult, PostHog } from 'posthog-js';
+import { isDemoFrame } from '~/lib/demo/frame';
 import { isCustomerSurface, isTrackedHost, scrubExceptionProperties } from './policy';
 
 let client: PostHog | null = null;
@@ -66,7 +68,10 @@ function host(): string {
  */
 export function isAnalyticsEnabled(): boolean {
   return (
-    typeof window !== 'undefined' && key().length > 0 && isTrackedHost(window.location.hostname)
+    typeof window !== 'undefined' &&
+    !isDemoFrame() &&
+    key().length > 0 &&
+    isTrackedHost(window.location.hostname)
   );
 }
 

@@ -13,8 +13,10 @@ import { captureError } from '~/lib/analytics/client';
 import { isCustomerSurface } from '~/lib/analytics/policy';
 import { authStorage } from '~/lib/auth-storage';
 import { convex } from '~/lib/convex';
-import { i18n } from '~/lib/i18n';
+import { DEMO_SCRIPT } from '~/lib/demo/frame';
+import { firstLocale, i18nFor } from '~/lib/i18n';
 import { applyInterfacePreferences } from '~/lib/interface-preferences';
+import { LOCALE_SCRIPT, type Locale } from '~/lib/locale';
 import { applyDensity, getDensity } from '~/lib/preferences';
 import { usePageTitle } from '~/lib/use-page-title';
 import globalsCss from '~/styles/globals.css?url';
@@ -82,7 +84,7 @@ function RootErrorBoundary({ error, reset }: { error: unknown; reset: () => void
     typeof window !== 'undefined' && !isCustomerSurface(window.location.pathname);
 
   return (
-    <I18nProvider i18n={i18n}>
+    <I18nProvider i18n={i18nFor(firstLocale())}>
       <main className="min-h-screen flex flex-col items-center justify-center gap-3 text-center p-6">
         <h1 className="text-2xl font-bold">
           <Trans>Terjadi kesalahan</Trans>
@@ -114,7 +116,7 @@ function NotFound() {
   // I18nProvider, so it needs its own. The body is a separate component because
   // usePageTitle reads that provider, and a hook called here would sit outside it.
   return (
-    <I18nProvider i18n={i18n}>
+    <I18nProvider i18n={i18nFor(firstLocale())}>
       <NotFoundBody />
     </I18nProvider>
   );
@@ -141,15 +143,16 @@ function NotFoundBody() {
 }
 
 function RootComponent() {
+  const locale = firstLocale();
   useEffect(() => {
     applyDensity(getDensity());
     applyInterfacePreferences();
   }, []);
 
   return (
-    <RootDocument>
-      <I18nProvider i18n={i18n}>
-        <LocaleProvider>
+    <RootDocument locale={locale}>
+      <I18nProvider i18n={i18nFor(firstLocale())}>
+        <LocaleProvider first={locale}>
           <ConvexAuthProvider client={convex} storage={authStorage}>
             <AnalyticsProvider />
             <Outlet />
@@ -161,13 +164,17 @@ function RootComponent() {
   );
 }
 
-function RootDocument({ children }: { children: ReactNode }) {
+function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang="id" className="dark">
+    <html lang={locale} className="dark">
       <head>
+        {/* Seals off the sample app on the marketing pages. Nothing may run before it. */}
+        <script dangerouslySetInnerHTML={{ __html: DEMO_SCRIPT }} />
         {/* Auth redirect runs first: a signed-in visitor to `/` is sent to the
             dashboard before the marketing page renders. */}
         <script dangerouslySetInnerHTML={{ __html: AUTH_REDIRECT_SCRIPT }} />
+        {/* A returning visitor's language, before anything is shown. */}
+        <script dangerouslySetInnerHTML={{ __html: LOCALE_SCRIPT }} />
         <HeadContent />
       </head>
       <body translate="no">

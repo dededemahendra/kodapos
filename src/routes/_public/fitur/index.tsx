@@ -1,10 +1,15 @@
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { CtaBand } from '~/components/marketing/cta-band';
+import { Panel, PanelGrid, pill, Section } from '~/components/marketing/layout';
 import { MarketingFooter } from '~/components/marketing/marketing-footer';
 import { MarketingHeader } from '~/components/marketing/marketing-header';
-import { Reveal } from '~/components/marketing/motion';
-import { Card, CardContent } from '~/components/ui/card';
+import { StockPanel } from '~/components/marketing/scene-catalog';
+import { AssistantPanel, ProfitReport } from '~/components/marketing/scene-insights';
+import { GuestPhone } from '~/components/marketing/scene-operations';
+import { GiftCardPanel, TeamPanel } from '~/components/marketing/scene-people';
+import { SplitPay } from '~/components/marketing/scene-register';
 import { seo } from '~/lib/seo';
 import { headTitle, usePageTitle } from '~/lib/use-page-title';
 
@@ -17,83 +22,84 @@ export const Route = createFileRoute('/_public/fitur/')({
       description:
         'Kasir, pesanan, stok, laporan, pelanggan, dan tim. Lihat apa saja yang bisa kodapos lakukan untuk kafe dan resto Anda.',
       path: '/fitur',
-      // Unpublished until public/shots/ is captured: the page's screenshots
-      // do not exist yet. Drop `noindex` when they land.
-      noindex: true,
     }),
   component: FiturIndex,
 });
 
-// Only pesanan has a page so far. The rest render as plain cards rather than
-// dead links — a link that goes nowhere is worse than no link.
-const AREAS = [
-  {
-    to: '/fitur/pesanan' as const,
-    title: <Trans>Pesanan, meja, dan dapur</Trans>,
-    body: <Trans>Meja, pesan mandiri lewat QR, reservasi, dan layar dapur.</Trans>,
-  },
-  {
-    to: null,
-    title: <Trans>Kasir dan pembayaran</Trans>,
-    body: <Trans>Kasir cepat, QRIS, struk, printer, dan shift kas.</Trans>,
-  },
-  {
-    to: null,
-    title: <Trans>Stok dan resep</Trans>,
-    body: <Trans>Inventaris, resep dan HPP, limbah, pembelian, dan pemasok.</Trans>,
-  },
-  {
-    to: null,
-    title: <Trans>Laporan dan AI</Trans>,
-    body: <Trans>Laporan waktu nyata, asisten AI, dan prakiraan permintaan.</Trans>,
-  },
-  {
-    to: null,
-    title: <Trans>Pelanggan dan loyalitas</Trans>,
-    body: <Trans>Pelanggan, poin dan hadiah, promo, dan kartu hadiah.</Trans>,
-  },
-  {
-    to: null,
-    title: <Trans>Tim dan outlet</Trans>,
-    body: <Trans>Staf, peran, jam kerja, shift, dan banyak outlet.</Trans>,
-  },
-];
-
 function FiturIndex() {
   usePageTitle(TITLE);
   return (
-    <div id="top" className="min-h-screen bg-background text-foreground">
+    <div id="top" data-marketing className="min-h-screen">
       <MarketingHeader />
-      <main className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h1 className="text-4xl font-medium tracking-tighter sm:text-5xl">
+      <main>
+        <Section className="md:pt-[128px]">
+          <h1 className="mb-[48px] max-w-[320px] px-[23px] text-[24px]/[32px] font-semibold tracking-[-0.012em] text-balance md:mb-[64px] md:max-w-[700px] md:px-[12px] md:text-[44px]/[44px] md:tracking-[-0.01em]">
             <Trans>Semua yang dibutuhkan kafe Anda</Trans>
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            <Trans>Dari pesanan pertama sampai laporan akhir bulan.</Trans>
-          </p>
-        </Reveal>
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {AREAS.map((area, i) => {
-            const body = (
-              <CardContent className="p-6">
-                <h2 className="font-semibold">{area.title}</h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{area.body}</p>
-              </CardContent>
-            );
-            return (
-              <Reveal key={i} delay={i * 0.05}>
-                {area.to ? (
-                  <Link to={area.to} className="block h-full transition-colors hover:border-input">
-                    <Card className="h-full">{body}</Card>
-                  </Link>
-                ) : (
-                  <Card className="h-full">{body}</Card>
-                )}
-              </Reveal>
-            );
-          })}
-        </div>
+          <PanelGrid columns="halves">
+            <Panel
+              height="medium"
+              feature="pesanan"
+              scene={<GuestPhone />}
+              name={<Trans>Pesanan.</Trans>}
+              caption={<Trans>Meja, pesan mandiri lewat QR, reservasi, dan layar dapur.</Trans>}
+            />
+            <Panel
+              feature="kasir"
+              height="medium"
+              scene={<SplitPay />}
+              name={<Trans>Pembayaran.</Trans>}
+              caption={<Trans>Kasir cepat, QRIS, struk, printer, dan shift kas.</Trans>}
+            />
+            <Panel
+              feature="stok"
+              height="medium"
+              scene={<StockPanel />}
+              name={<Trans>Stok.</Trans>}
+              caption={<Trans>Inventaris, resep dan HPP, limbah, pembelian, dan pemasok.</Trans>}
+            />
+            <Panel
+              feature="laporan"
+              height="medium"
+              scene={<ProfitReport />}
+              name={<Trans>Laporan.</Trans>}
+              caption={<Trans>Penjualan, margin, laba rugi, dan prakiraan.</Trans>}
+            />
+            <Panel
+              feature="pelanggan"
+              height="medium"
+              scene={<GiftCardPanel />}
+              name={<Trans>Pelanggan.</Trans>}
+              caption={<Trans>Pelanggan, poin dan hadiah, promo, dan kartu hadiah.</Trans>}
+            />
+            <Panel
+              feature="tim"
+              height="medium"
+              scene={<TeamPanel />}
+              name={<Trans>Tim.</Trans>}
+              caption={<Trans>Staf, peran, jam kerja, shift, dan banyak outlet.</Trans>}
+            />
+            <Panel
+              feature="ai"
+              height="medium"
+              scene={<AssistantPanel />}
+              name={<Trans>Asisten AI.</Trans>}
+              caption={<Trans>Tanya soal penjualan, menu terlaris, atau belanja bahan.</Trans>}
+            />
+            <div className="flex h-[280px] flex-col items-start rounded-[10px] bg-card p-[24px] md:p-[32px] lg:h-auto">
+              <h2 className="max-w-[420px] text-[20px]/[28px] font-semibold tracking-[-0.012em] text-balance md:text-[32px]/[40px]">
+                <Trans>Semuanya gratis.</Trans>{' '}
+                <span className="text-muted-foreground">
+                  <Trans>Tidak ada fitur yang dikunci.</Trans>
+                </span>
+              </h2>
+              <Link to="/harga" className={`${pill('dark')} mt-auto`}>
+                <Trans>Lihat harga</Trans>
+              </Link>
+            </div>
+          </PanelGrid>
+        </Section>
+        <CtaBand />
       </main>
       <MarketingFooter />
     </div>

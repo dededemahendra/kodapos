@@ -99,10 +99,11 @@ export function formatDayKey(key: string): string {
  * Localized long weekday name for a day index where 0=Mon..6=Sun (matching
  * convex/lib/forecast.ts), e.g. 4 → "Jumat" / "Friday". Anchored to a known
  * Monday (2024-01-01 UTC) so it's a pure name lookup, timezone-independent.
+ * Pass the locale where the server renders too; it has no single active one.
  */
-export function formatWeekday(dow: number): string {
+export function formatWeekday(dow: number, locale = activeLocale()): string {
   const date = new Date(Date.UTC(2024, 0, 1 + dow));
-  return new Intl.DateTimeFormat(activeLocale(), {
+  return new Intl.DateTimeFormat(locale, {
     weekday: 'long',
     timeZone: 'UTC',
   }).format(date);
