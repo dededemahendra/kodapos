@@ -52,16 +52,16 @@ describe('shouldTrackPath', () => {
       '/changelog',
       '/privacy',
       '/terms',
-      '/fitur',
-      '/fitur/kasir',
-      '/fitur/pesanan',
-      '/fitur/stok',
-      '/fitur/laporan',
-      '/fitur/ai',
-      '/fitur/pelanggan',
-      '/fitur/tim',
-      '/harga',
-      '/kontak',
+      '/features',
+      '/features/register',
+      '/features/orders',
+      '/features/stock',
+      '/features/reports',
+      '/features/ai',
+      '/features/customers',
+      '/features/team',
+      '/pricing',
+      '/contact',
     ]) {
       expect(shouldTrackPath(path)).toBe(true);
     }
@@ -94,9 +94,9 @@ describe('shouldTrackPath', () => {
   });
 
   it('tracks the feature pages', () => {
-    expect(shouldTrackPath('/fitur')).toBe(true);
-    expect(shouldTrackPath('/fitur/pesanan')).toBe(true);
-    expect(shouldTrackPath('/fitur/pesanan/')).toBe(true); // trailing slash normalised
+    expect(shouldTrackPath('/features')).toBe(true);
+    expect(shouldTrackPath('/features/orders')).toBe(true);
+    expect(shouldTrackPath('/features/orders/')).toBe(true); // trailing slash normalised
   });
 });
 

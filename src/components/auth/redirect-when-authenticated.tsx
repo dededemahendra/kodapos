@@ -1,7 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
 import { Authenticated } from 'convex/react';
 import { useEffect } from 'react';
-import { LoadingScreen } from '~/components/ui/loading-screen';
 
 /**
  * Client-side guard for PUBLIC pages: once the Convex Auth token resolves and
@@ -21,15 +20,9 @@ function Redirect() {
     // page doesn't linger in history behind the dashboard.
     void navigate({ to: '/dashboard', replace: true });
   }, [navigate]);
-  // A plain `fixed inset-0` block (NOT a flex container): `LoadingScreen` is a
-  // full-width, `min-h-screen` block, so it fills the cover. Nesting it inside a
-  // centering flexbox would shrink it to its text width (a thin vertical strip).
-  // `z-[60]` sits above the marketing header's `z-50`.
-  return (
-    <div className="fixed inset-0 z-[60]">
-      <LoadingScreen />
-    </div>
-  );
+  // Plain, in the colour the app's loading shell opens on, so the shell can follow
+  // without a second logo first. `z-[60]` sits above the marketing header's `z-50`.
+  return <div className="fixed inset-0 z-[60] bg-sidebar" />;
 }
 
 export function RedirectWhenAuthenticated() {

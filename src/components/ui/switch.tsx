@@ -12,7 +12,7 @@ const Switch = React.forwardRef<
   <SwitchPrimitives.Root
     className={cn(
       // The extra pseudo-element keeps the small track easy to hit.
-      "peer relative inline-flex h-[16px] w-[28px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors duration-150 after:absolute after:-inset-[6px] after:content-[''] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-toggle data-[state=unchecked]:bg-input",
+      "peer relative inline-flex h-[16px] w-[28px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors duration-150 after:absolute after:-inset-[6px] after:content-[''] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-toggle data-[state=unchecked]:bg-foreground/20",
       className
     )}
     {...props}

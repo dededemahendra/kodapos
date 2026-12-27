@@ -20,8 +20,10 @@ import { Route as PublicTermsRouteImport } from './routes/_public/terms'
 import { Route as PublicSignupRouteImport } from './routes/_public/signup'
 import { Route as PublicSigninRouteImport } from './routes/_public/signin'
 import { Route as PublicPrivacyRouteImport } from './routes/_public/privacy'
+import { Route as PublicPricingRouteImport } from './routes/_public/pricing'
 import { Route as PublicKontakRouteImport } from './routes/_public/kontak'
 import { Route as PublicHargaRouteImport } from './routes/_public/harga'
+import { Route as PublicContactRouteImport } from './routes/_public/contact'
 import { Route as PublicChangelogRouteImport } from './routes/_public/changelog'
 import { Route as PosTimeClockRouteImport } from './routes/_pos/time-clock'
 import { Route as PosTablesRouteImport } from './routes/_pos/tables'
@@ -49,7 +51,7 @@ import { Route as AdminOverviewRouteImport } from './routes/_admin/overview'
 import { Route as AdminLoginRouteImport } from './routes/_admin/login'
 import { Route as AdminBusinessesRouteImport } from './routes/_admin/businesses'
 import { Route as AdminAuditRouteImport } from './routes/_admin/audit'
-import { Route as PublicFiturRouteRouteImport } from './routes/_public/fitur/route'
+import { Route as PublicFeaturesRouteRouteImport } from './routes/_public/features/route'
 import { Route as PosShiftRouteRouteImport } from './routes/_pos/shift/route'
 import { Route as PosSettingsRouteRouteImport } from './routes/_pos/settings/route'
 import { Route as PosSaleRouteRouteImport } from './routes/_pos/sale/route'
@@ -58,12 +60,14 @@ import { Route as PosOnboardingRouteRouteImport } from './routes/_pos/onboarding
 import { Route as PosMenuRouteRouteImport } from './routes/_pos/menu/route'
 import { Route as PosInventoryRouteRouteImport } from './routes/_pos/inventory/route'
 import { Route as PublicFiturIndexRouteImport } from './routes/_public/fitur/index'
+import { Route as PublicFeaturesIndexRouteImport } from './routes/_public/features/index'
 import { Route as PosSaleIndexRouteImport } from './routes/_pos/sale/index'
 import { Route as PosReportsIndexRouteImport } from './routes/_pos/reports/index'
 import { Route as PosMenuIndexRouteImport } from './routes/_pos/menu/index'
 import { Route as PosInventoryIndexRouteImport } from './routes/_pos/inventory/index'
 import { Route as PublicOrderTokenRouteImport } from './routes/_public/order.$token'
 import { Route as PublicFiturSlugRouteImport } from './routes/_public/fitur/$slug'
+import { Route as PublicFeaturesSlugRouteImport } from './routes/_public/features/$slug'
 import { Route as PosShiftOpenRouteImport } from './routes/_pos/shift/open'
 import { Route as PosShiftCloseRouteImport } from './routes/_pos/shift/close'
 import { Route as PosSettingsTaxRouteImport } from './routes/_pos/settings/tax'
@@ -153,6 +157,11 @@ const PublicPrivacyRoute = PublicPrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => PublicRoute,
 } as any)
+const PublicPricingRoute = PublicPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => PublicRoute,
+} as any)
 const PublicKontakRoute = PublicKontakRouteImport.update({
   id: '/kontak',
   path: '/kontak',
@@ -161,6 +170,11 @@ const PublicKontakRoute = PublicKontakRouteImport.update({
 const PublicHargaRoute = PublicHargaRouteImport.update({
   id: '/harga',
   path: '/harga',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicContactRoute = PublicContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicChangelogRoute = PublicChangelogRouteImport.update({
@@ -298,9 +312,9 @@ const AdminAuditRoute = AdminAuditRouteImport.update({
   path: '/audit',
   getParentRoute: () => AdminRoute,
 } as any)
-const PublicFiturRouteRoute = PublicFiturRouteRouteImport.update({
-  id: '/fitur',
-  path: '/fitur',
+const PublicFeaturesRouteRoute = PublicFeaturesRouteRouteImport.update({
+  id: '/features',
+  path: '/features',
   getParentRoute: () => PublicRoute,
 } as any)
 const PosShiftRouteRoute = PosShiftRouteRouteImport.update({
@@ -339,9 +353,14 @@ const PosInventoryRouteRoute = PosInventoryRouteRouteImport.update({
   getParentRoute: () => PosRoute,
 } as any)
 const PublicFiturIndexRoute = PublicFiturIndexRouteImport.update({
+  id: '/fitur/',
+  path: '/fitur/',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicFeaturesIndexRoute = PublicFeaturesIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => PublicFiturRouteRoute,
+  getParentRoute: () => PublicFeaturesRouteRoute,
 } as any)
 const PosSaleIndexRoute = PosSaleIndexRouteImport.update({
   id: '/',
@@ -369,9 +388,14 @@ const PublicOrderTokenRoute = PublicOrderTokenRouteImport.update({
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicFiturSlugRoute = PublicFiturSlugRouteImport.update({
+  id: '/fitur/$slug',
+  path: '/fitur/$slug',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicFeaturesSlugRoute = PublicFeaturesSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
-  getParentRoute: () => PublicFiturRouteRoute,
+  getParentRoute: () => PublicFeaturesRouteRoute,
 } as any)
 const PosShiftOpenRoute = PosShiftOpenRouteImport.update({
   id: '/open',
@@ -569,7 +593,7 @@ export interface FileRoutesByFullPath {
   '/sale': typeof PosSaleRouteRouteWithChildren
   '/settings': typeof PosSettingsRouteRouteWithChildren
   '/shift': typeof PosShiftRouteRouteWithChildren
-  '/fitur': typeof PublicFiturRouteRouteWithChildren
+  '/features': typeof PublicFeaturesRouteRouteWithChildren
   '/audit': typeof AdminAuditRoute
   '/businesses': typeof AdminBusinessesRoute
   '/login': typeof AdminLoginRoute
@@ -597,8 +621,10 @@ export interface FileRoutesByFullPath {
   '/tables': typeof PosTablesRoute
   '/time-clock': typeof PosTimeClockRoute
   '/changelog': typeof PublicChangelogRoute
+  '/contact': typeof PublicContactRoute
   '/harga': typeof PublicHargaRoute
   '/kontak': typeof PublicKontakRoute
+  '/pricing': typeof PublicPricingRoute
   '/privacy': typeof PublicPrivacyRoute
   '/signin': typeof PublicSigninRoute
   '/signup': typeof PublicSignupRoute
@@ -635,12 +661,14 @@ export interface FileRoutesByFullPath {
   '/settings/tax': typeof PosSettingsTaxRoute
   '/shift/close': typeof PosShiftCloseRoute
   '/shift/open': typeof PosShiftOpenRoute
+  '/features/$slug': typeof PublicFeaturesSlugRoute
   '/fitur/$slug': typeof PublicFiturSlugRoute
   '/order/$token': typeof PublicOrderTokenRoute
   '/inventory/': typeof PosInventoryIndexRoute
   '/menu/': typeof PosMenuIndexRoute
   '/reports/': typeof PosReportsIndexRoute
   '/sale/': typeof PosSaleIndexRoute
+  '/features/': typeof PublicFeaturesIndexRoute
   '/fitur/': typeof PublicFiturIndexRoute
   '/menu/items/$itemId': typeof PosMenuItemsItemIdRoute
   '/menu/modifiers/$groupId': typeof PosMenuModifiersGroupIdRoute
@@ -682,8 +710,10 @@ export interface FileRoutesByTo {
   '/tables': typeof PosTablesRoute
   '/time-clock': typeof PosTimeClockRoute
   '/changelog': typeof PublicChangelogRoute
+  '/contact': typeof PublicContactRoute
   '/harga': typeof PublicHargaRoute
   '/kontak': typeof PublicKontakRoute
+  '/pricing': typeof PublicPricingRoute
   '/privacy': typeof PublicPrivacyRoute
   '/signin': typeof PublicSigninRoute
   '/signup': typeof PublicSignupRoute
@@ -718,12 +748,14 @@ export interface FileRoutesByTo {
   '/settings/tax': typeof PosSettingsTaxRoute
   '/shift/close': typeof PosShiftCloseRoute
   '/shift/open': typeof PosShiftOpenRoute
+  '/features/$slug': typeof PublicFeaturesSlugRoute
   '/fitur/$slug': typeof PublicFiturSlugRoute
   '/order/$token': typeof PublicOrderTokenRoute
   '/inventory': typeof PosInventoryIndexRoute
   '/menu': typeof PosMenuIndexRoute
   '/reports': typeof PosReportsIndexRoute
   '/sale': typeof PosSaleIndexRoute
+  '/features': typeof PublicFeaturesIndexRoute
   '/fitur': typeof PublicFiturIndexRoute
   '/menu/items/$itemId': typeof PosMenuItemsItemIdRoute
   '/menu/modifiers/$groupId': typeof PosMenuModifiersGroupIdRoute
@@ -745,7 +777,7 @@ export interface FileRoutesById {
   '/_pos/sale': typeof PosSaleRouteRouteWithChildren
   '/_pos/settings': typeof PosSettingsRouteRouteWithChildren
   '/_pos/shift': typeof PosShiftRouteRouteWithChildren
-  '/_public/fitur': typeof PublicFiturRouteRouteWithChildren
+  '/_public/features': typeof PublicFeaturesRouteRouteWithChildren
   '/_admin/audit': typeof AdminAuditRoute
   '/_admin/businesses': typeof AdminBusinessesRoute
   '/_admin/login': typeof AdminLoginRoute
@@ -773,8 +805,10 @@ export interface FileRoutesById {
   '/_pos/tables': typeof PosTablesRoute
   '/_pos/time-clock': typeof PosTimeClockRoute
   '/_public/changelog': typeof PublicChangelogRoute
+  '/_public/contact': typeof PublicContactRoute
   '/_public/harga': typeof PublicHargaRoute
   '/_public/kontak': typeof PublicKontakRoute
+  '/_public/pricing': typeof PublicPricingRoute
   '/_public/privacy': typeof PublicPrivacyRoute
   '/_public/signin': typeof PublicSigninRoute
   '/_public/signup': typeof PublicSignupRoute
@@ -812,12 +846,14 @@ export interface FileRoutesById {
   '/_pos/settings/tax': typeof PosSettingsTaxRoute
   '/_pos/shift/close': typeof PosShiftCloseRoute
   '/_pos/shift/open': typeof PosShiftOpenRoute
+  '/_public/features/$slug': typeof PublicFeaturesSlugRoute
   '/_public/fitur/$slug': typeof PublicFiturSlugRoute
   '/_public/order/$token': typeof PublicOrderTokenRoute
   '/_pos/inventory/': typeof PosInventoryIndexRoute
   '/_pos/menu/': typeof PosMenuIndexRoute
   '/_pos/reports/': typeof PosReportsIndexRoute
   '/_pos/sale/': typeof PosSaleIndexRoute
+  '/_public/features/': typeof PublicFeaturesIndexRoute
   '/_public/fitur/': typeof PublicFiturIndexRoute
   '/_pos/menu/items/$itemId': typeof PosMenuItemsItemIdRoute
   '/_pos/menu/modifiers/$groupId': typeof PosMenuModifiersGroupIdRoute
@@ -838,7 +874,7 @@ export interface FileRouteTypes {
     | '/sale'
     | '/settings'
     | '/shift'
-    | '/fitur'
+    | '/features'
     | '/audit'
     | '/businesses'
     | '/login'
@@ -866,8 +902,10 @@ export interface FileRouteTypes {
     | '/tables'
     | '/time-clock'
     | '/changelog'
+    | '/contact'
     | '/harga'
     | '/kontak'
+    | '/pricing'
     | '/privacy'
     | '/signin'
     | '/signup'
@@ -904,12 +942,14 @@ export interface FileRouteTypes {
     | '/settings/tax'
     | '/shift/close'
     | '/shift/open'
+    | '/features/$slug'
     | '/fitur/$slug'
     | '/order/$token'
     | '/inventory/'
     | '/menu/'
     | '/reports/'
     | '/sale/'
+    | '/features/'
     | '/fitur/'
     | '/menu/items/$itemId'
     | '/menu/modifiers/$groupId'
@@ -951,8 +991,10 @@ export interface FileRouteTypes {
     | '/tables'
     | '/time-clock'
     | '/changelog'
+    | '/contact'
     | '/harga'
     | '/kontak'
+    | '/pricing'
     | '/privacy'
     | '/signin'
     | '/signup'
@@ -987,12 +1029,14 @@ export interface FileRouteTypes {
     | '/settings/tax'
     | '/shift/close'
     | '/shift/open'
+    | '/features/$slug'
     | '/fitur/$slug'
     | '/order/$token'
     | '/inventory'
     | '/menu'
     | '/reports'
     | '/sale'
+    | '/features'
     | '/fitur'
     | '/menu/items/$itemId'
     | '/menu/modifiers/$groupId'
@@ -1013,7 +1057,7 @@ export interface FileRouteTypes {
     | '/_pos/sale'
     | '/_pos/settings'
     | '/_pos/shift'
-    | '/_public/fitur'
+    | '/_public/features'
     | '/_admin/audit'
     | '/_admin/businesses'
     | '/_admin/login'
@@ -1041,8 +1085,10 @@ export interface FileRouteTypes {
     | '/_pos/tables'
     | '/_pos/time-clock'
     | '/_public/changelog'
+    | '/_public/contact'
     | '/_public/harga'
     | '/_public/kontak'
+    | '/_public/pricing'
     | '/_public/privacy'
     | '/_public/signin'
     | '/_public/signup'
@@ -1080,12 +1126,14 @@ export interface FileRouteTypes {
     | '/_pos/settings/tax'
     | '/_pos/shift/close'
     | '/_pos/shift/open'
+    | '/_public/features/$slug'
     | '/_public/fitur/$slug'
     | '/_public/order/$token'
     | '/_pos/inventory/'
     | '/_pos/menu/'
     | '/_pos/reports/'
     | '/_pos/sale/'
+    | '/_public/features/'
     | '/_public/fitur/'
     | '/_pos/menu/items/$itemId'
     | '/_pos/menu/modifiers/$groupId'
@@ -1182,6 +1230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicPrivacyRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/_public/pricing': {
+      id: '/_public/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PublicPricingRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/kontak': {
       id: '/_public/kontak'
       path: '/kontak'
@@ -1194,6 +1249,13 @@ declare module '@tanstack/react-router' {
       path: '/harga'
       fullPath: '/harga'
       preLoaderRoute: typeof PublicHargaRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/contact': {
+      id: '/_public/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof PublicContactRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/changelog': {
@@ -1385,11 +1447,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAuditRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/_public/fitur': {
-      id: '/_public/fitur'
-      path: '/fitur'
-      fullPath: '/fitur'
-      preLoaderRoute: typeof PublicFiturRouteRouteImport
+    '/_public/features': {
+      id: '/_public/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof PublicFeaturesRouteRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_pos/shift': {
@@ -1443,10 +1505,17 @@ declare module '@tanstack/react-router' {
     }
     '/_public/fitur/': {
       id: '/_public/fitur/'
-      path: '/'
+      path: '/fitur'
       fullPath: '/fitur/'
       preLoaderRoute: typeof PublicFiturIndexRouteImport
-      parentRoute: typeof PublicFiturRouteRoute
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/features/': {
+      id: '/_public/features/'
+      path: '/'
+      fullPath: '/features/'
+      preLoaderRoute: typeof PublicFeaturesIndexRouteImport
+      parentRoute: typeof PublicFeaturesRouteRoute
     }
     '/_pos/sale/': {
       id: '/_pos/sale/'
@@ -1485,10 +1554,17 @@ declare module '@tanstack/react-router' {
     }
     '/_public/fitur/$slug': {
       id: '/_public/fitur/$slug'
-      path: '/$slug'
+      path: '/fitur/$slug'
       fullPath: '/fitur/$slug'
       preLoaderRoute: typeof PublicFiturSlugRouteImport
-      parentRoute: typeof PublicFiturRouteRoute
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/features/$slug': {
+      id: '/_public/features/$slug'
+      path: '/$slug'
+      fullPath: '/features/$slug'
+      preLoaderRoute: typeof PublicFeaturesSlugRouteImport
+      parentRoute: typeof PublicFeaturesRouteRoute
     }
     '/_pos/shift/open': {
       id: '/_pos/shift/open'
@@ -1996,43 +2072,51 @@ const PosRouteChildren: PosRouteChildren = {
 
 const PosRouteWithChildren = PosRoute._addFileChildren(PosRouteChildren)
 
-interface PublicFiturRouteRouteChildren {
-  PublicFiturSlugRoute: typeof PublicFiturSlugRoute
-  PublicFiturIndexRoute: typeof PublicFiturIndexRoute
+interface PublicFeaturesRouteRouteChildren {
+  PublicFeaturesSlugRoute: typeof PublicFeaturesSlugRoute
+  PublicFeaturesIndexRoute: typeof PublicFeaturesIndexRoute
 }
 
-const PublicFiturRouteRouteChildren: PublicFiturRouteRouteChildren = {
-  PublicFiturSlugRoute: PublicFiturSlugRoute,
-  PublicFiturIndexRoute: PublicFiturIndexRoute,
+const PublicFeaturesRouteRouteChildren: PublicFeaturesRouteRouteChildren = {
+  PublicFeaturesSlugRoute: PublicFeaturesSlugRoute,
+  PublicFeaturesIndexRoute: PublicFeaturesIndexRoute,
 }
 
-const PublicFiturRouteRouteWithChildren =
-  PublicFiturRouteRoute._addFileChildren(PublicFiturRouteRouteChildren)
+const PublicFeaturesRouteRouteWithChildren =
+  PublicFeaturesRouteRoute._addFileChildren(PublicFeaturesRouteRouteChildren)
 
 interface PublicRouteChildren {
-  PublicFiturRouteRoute: typeof PublicFiturRouteRouteWithChildren
+  PublicFeaturesRouteRoute: typeof PublicFeaturesRouteRouteWithChildren
   PublicChangelogRoute: typeof PublicChangelogRoute
+  PublicContactRoute: typeof PublicContactRoute
   PublicHargaRoute: typeof PublicHargaRoute
   PublicKontakRoute: typeof PublicKontakRoute
+  PublicPricingRoute: typeof PublicPricingRoute
   PublicPrivacyRoute: typeof PublicPrivacyRoute
   PublicSigninRoute: typeof PublicSigninRoute
   PublicSignupRoute: typeof PublicSignupRoute
   PublicTermsRoute: typeof PublicTermsRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicFiturSlugRoute: typeof PublicFiturSlugRoute
   PublicOrderTokenRoute: typeof PublicOrderTokenRoute
+  PublicFiturIndexRoute: typeof PublicFiturIndexRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
-  PublicFiturRouteRoute: PublicFiturRouteRouteWithChildren,
+  PublicFeaturesRouteRoute: PublicFeaturesRouteRouteWithChildren,
   PublicChangelogRoute: PublicChangelogRoute,
+  PublicContactRoute: PublicContactRoute,
   PublicHargaRoute: PublicHargaRoute,
   PublicKontakRoute: PublicKontakRoute,
+  PublicPricingRoute: PublicPricingRoute,
   PublicPrivacyRoute: PublicPrivacyRoute,
   PublicSigninRoute: PublicSigninRoute,
   PublicSignupRoute: PublicSignupRoute,
   PublicTermsRoute: PublicTermsRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicFiturSlugRoute: PublicFiturSlugRoute,
   PublicOrderTokenRoute: PublicOrderTokenRoute,
+  PublicFiturIndexRoute: PublicFiturIndexRoute,
 }
 
 const PublicRouteWithChildren =

@@ -99,7 +99,7 @@ export type FeatureSectionBlock =
   | CtaBlock;
 
 export interface FeaturePageContent {
-  /** URL segment under /fitur. */
+  /** URL segment under /features. */
   slug: string;
   /** Page name alone — `seo()` appends the brand. */
   seoTitle: Localized;

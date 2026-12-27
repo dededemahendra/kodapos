@@ -27,8 +27,7 @@ export function WizardStepper({ steps, currentIndex, className }: WizardStepperP
                 className={cn(
                   'inline-flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors',
                   isDone && 'border-selected bg-selected text-selected-foreground',
-                  isCurrent &&
-                    'border-selected bg-selected text-selected-foreground ring-4 ring-selected/10',
+                  isCurrent && 'border-selected bg-selected text-selected-foreground',
                   !isCurrent &&
                     !isDone &&
                     isEnabled &&

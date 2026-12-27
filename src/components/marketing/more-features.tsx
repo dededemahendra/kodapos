@@ -19,7 +19,7 @@ export function MoreFeatures({ except }: { except?: string }) {
         {FEATURES.filter((page) => page.slug !== except).map((page) => (
           <li key={page.slug} className="border-b">
             <Link
-              to="/fitur/$slug"
+              to="/features/$slug"
               params={{ slug: page.slug }}
               className="group flex min-h-[64px] items-center gap-[24px] px-[24px] py-[16px] text-[15px]/[24px] md:px-0"
             >

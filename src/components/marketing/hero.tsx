@@ -26,7 +26,7 @@ export function Hero() {
             >
               <Trans>Mulai gratis</Trans>
             </Link>
-            <Link to="/fitur" className={pill('dark', 'hero')}>
+            <Link to="/features" className={pill('dark', 'hero')}>
               <Trans>Lihat fitur</Trans>
             </Link>
             <p className="w-full text-[14px]/[24px] text-muted-foreground md:ml-auto md:w-auto">

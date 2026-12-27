@@ -133,7 +133,7 @@ export function Panel({
       <p className="absolute top-[24px] right-[72px] left-[24px] max-w-[420px] text-[17px]/[24px] tracking-[-0.01em] text-muted-foreground">
         {feature ? (
           <Link
-            to="/fitur/$slug"
+            to="/features/$slug"
             params={{ slug: feature }}
             className="font-medium text-foreground after:absolute after:-inset-[600px] after:z-10"
           >
@@ -229,7 +229,7 @@ export function FeatureRow({
           {children}
           {feature ? (
             <Link
-              to="/fitur/$slug"
+              to="/features/$slug"
               params={{ slug: feature }}
               className="group mt-[20px] inline-flex items-center gap-[6px] self-start text-[15px]/[24px] font-medium text-foreground transition-colors duration-150 hover:text-heading"
             >

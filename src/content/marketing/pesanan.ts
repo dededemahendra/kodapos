@@ -1,14 +1,14 @@
 import type { FeaturePageContent } from './types';
 
 /**
- * Copy for /fitur/pesanan — tables, QR self-ordering, reservations, kitchen
+ * Copy for /features/orders — tables, QR self-ordering, reservations, kitchen
  * display. Every factual claim below traces to a row in the "May be claimed"
  * table of docs/superpowers/specs/2026-08-23-marketing-feature-pages-design.md
  * (each row itself backed by a convex/ file:line citation). Nothing here
  * describes a feature from that spec's "Must NOT be claimed" list.
  */
 export const PESANAN: FeaturePageContent = {
-  slug: 'pesanan',
+  slug: 'orders',
   seoTitle: {
     id: 'Pesanan: meja, QR, dan dapur',
     en: 'Orders: tables, QR, and kitchen',

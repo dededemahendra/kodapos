@@ -21,7 +21,7 @@ const buttonVariants = cva(
           'inset-ring inset-ring-input focus-visible:ring-0 focus-visible:inset-ring-ring bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground',
         // The chosen option in a row of toggles, paired with `outline`.
         selected: 'bg-selected text-selected-foreground hover:bg-selected/90',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-input',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-foreground/20',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'active:scale-100 text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground',
       },

@@ -42,7 +42,7 @@ export function SearchSelect({
           id={id}
           aria-label={ariaLabel}
           aria-haspopup="listbox"
-          className="flex h-10 w-full items-center justify-between gap-2 rounded-[8px] border border-input bg-background px-3 text-left text-sm focus:outline-none focus-visible:border-ring compact:h-[28px] compact:px-[10px] compact:text-[13px]"
+          className="flex h-10 w-full items-center justify-between gap-2 rounded-[8px] border border-input bg-foreground/[0.04] px-3 text-left text-sm focus:outline-none focus-visible:border-ring compact:h-[28px] compact:px-[10px] compact:text-[13px]"
         >
           <span className={cn('truncate', !selected && 'text-muted-foreground')}>
             {selected?.label ?? placeholder}

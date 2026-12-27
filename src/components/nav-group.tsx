@@ -20,7 +20,7 @@ import {
 import { cn } from '~/lib/utils';
 
 const rowClass =
-  'h-[28px] gap-[6px] rounded-[8px] px-[8px] py-0 text-[13px] font-[500] tracking-normal data-[active=true]:font-[500] [&>svg]:size-[14px]';
+  'h-[32px] gap-[8px] rounded-[8px] px-[8px] py-0 text-[14px] font-[400] tracking-normal data-[active=true]:font-[400] [&>svg]:size-[16px]';
 
 function Caret({ open }: { open: boolean }) {
   return (
@@ -57,7 +57,7 @@ export function NavGroup({ label, items }: SidebarNavGroup) {
           <button
             type="button"
             aria-expanded={expanded}
-            className="mb-[2px] h-[28px] gap-[6px] rounded-[8px] px-[9px] text-[12px] [font-weight:500] tracking-normal text-sidebar-foreground hover:bg-sidebar-accent hover:text-heading"
+            className="mb-[2px] h-[28px] gap-[6px] rounded-[8px] px-[9px] text-[13px] [font-weight:400] tracking-normal text-sidebar-foreground hover:bg-sidebar-accent hover:text-heading"
             onClick={() => setExpanded((v) => !v)}
           >
             {i18n._(label)}
@@ -140,7 +140,7 @@ function CollapsibleNavItem({
             <SidebarMenuSubItem key={sub.path ?? sub.title.id}>
               <SidebarMenuSubButton
                 asChild
-                className="h-[28px] translate-x-0 gap-[6px] rounded-[8px] px-[8px] text-[13px] font-[500] tracking-normal text-sidebar-foreground [&>svg]:size-[14px] [&>svg]:text-current"
+                className="h-[32px] translate-x-0 gap-[8px] rounded-[8px] px-[8px] text-[14px] font-[400] tracking-normal text-sidebar-foreground [&>svg]:size-[16px] [&>svg]:text-current"
                 isActive={exact(sub.path)}
               >
                 <Link onClick={closeMobile} to={sub.path as string}>

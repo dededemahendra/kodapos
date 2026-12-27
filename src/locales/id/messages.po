@@ -569,7 +569,7 @@ msgstr "Accurate"
 msgid "Ada"
 msgstr "Ada"
 
-#: src/routes/_public/kontak.tsx
+#: src/routes/_public/contact.tsx
 msgid "Ada yang ingin ditanyakan?"
 msgstr "Ada yang ingin ditanyakan?"
 
@@ -760,7 +760,7 @@ msgstr "Ambil di tempat"
 msgid "Anda cukup membuat menu dan stok awal. Tim kami siap membantu proses perpindahan lewat WhatsApp."
 msgstr "Anda cukup membuat menu dan stok awal. Tim kami siap membantu proses perpindahan lewat WhatsApp."
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Anda memakai kunci API sendiri, jadi pemakaiannya ditagih oleh penyedia AI itu."
 msgstr "Anda memakai kunci API sendiri, jadi pemakaiannya ditagih oleh penyedia AI itu."
 
@@ -924,7 +924,7 @@ msgstr "Arus Masuk"
 #: src/components/app-shared.tsx
 #: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/settings/integrations.tsx
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Asisten AI"
 msgstr "Asisten AI"
 
@@ -940,7 +940,7 @@ msgstr "Asisten AI"
 #~ msgid "Asisten AI kodapos menjawab dari data kafe Anda sendiri. Tahu penjualan, stok, dan menu terlaris tanpa membuka laporan."
 #~ msgstr "Asisten AI kodapos menjawab dari data kafe Anda sendiri. Tahu penjualan, stok, dan menu terlaris tanpa membuka laporan."
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Asisten AI."
 msgstr "Asisten AI."
 
@@ -1109,6 +1109,7 @@ msgstr "Bahan yang perlu diisi ulang."
 msgid "Bahan yang terbuang."
 msgstr "Bahan yang terbuang."
 
+#: src/components/language-toggle.tsx
 #: src/components/nav-user.tsx
 #: src/routes/_pos/settings/general.tsx
 msgid "Bahasa"
@@ -1687,7 +1688,7 @@ msgstr "Biaya (Rp)"
 msgid "Biaya / satuan"
 msgstr "Biaya / satuan"
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Biaya dari pihak lain."
 msgstr "Biaya dari pihak lain."
 
@@ -2073,7 +2074,7 @@ msgstr "Cari grup…"
 msgid "Cari item…"
 msgstr "Cari item…"
 
-#: src/routes/_public/kontak.tsx
+#: src/routes/_public/contact.tsx
 msgid "Cari jawabannya dulu"
 msgstr "Cari jawabannya dulu"
 
@@ -2540,7 +2541,7 @@ msgstr "Digit {0}"
 #~ msgid "Dihitung"
 #~ msgstr "Dihitung"
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Dikirim lewat penyedia WhatsApp pilihan Anda, dengan tarif mereka."
 msgstr "Dikirim lewat penyedia WhatsApp pilihan Anda, dengan tarif mereka."
 
@@ -2732,9 +2733,13 @@ msgstr "Ekspor Akuntansi"
 #: src/routes/_pos/settings/members.tsx
 #: src/routes/_pos/settings/profile.tsx
 #: src/routes/_pos/settings/staff.tsx
-#: src/routes/_public/kontak.tsx
+#: src/routes/_public/contact.tsx
 msgid "Email"
 msgstr "Email"
+
+#: src/components/marketing/subscribe-form.tsx
+msgid "Email Anda belum tersimpan. Coba lagi sebentar lagi."
+msgstr "Email Anda belum tersimpan. Coba lagi sebentar lagi."
 
 #: src/components/auth/auth-flow.tsx
 msgid "Email atau password salah."
@@ -3442,7 +3447,7 @@ msgstr "Halaman terakhir"
 msgid "Halaman tidak ditemukan"
 msgstr "Halaman tidak ditemukan"
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Hanya kalau Anda memakainya, dan dibayar langsung ke penyedianya."
 msgstr "Hanya kalau Anda memakainya, dan dibayar langsung ke penyedianya."
 
@@ -3532,7 +3537,7 @@ msgstr "Hapus varian"
 #: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/menu/index.tsx
 #: src/routes/_pos/recipes.tsx
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Harga"
 msgstr "Harga"
 
@@ -3790,7 +3795,7 @@ msgid "Inventaris"
 msgstr "Inventaris"
 
 #: src/components/marketing/feature-menu.tsx
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Inventaris, resep dan HPP, limbah, pembelian, dan pemasok."
 msgstr "Inventaris, resep dan HPP, limbah, pembelian, dan pemasok."
 
@@ -4114,6 +4119,10 @@ msgstr "Jumlah transaksi per metode, {days} hari terakhir."
 #~ msgid "Jumlah transaksi per metode, 7 hari terakhir."
 #~ msgstr "Jumlah transaksi per metode, 7 hari terakhir."
 
+#: src/components/marketing/subscribe-form.tsx
+msgid "Kabar fitur baru lewat email"
+msgstr "Kabar fitur baru lewat email"
+
 #: src/routes/_pos/settings/profile.tsx
 msgid "Kafe"
 msgstr "Kafe"
@@ -4122,7 +4131,7 @@ msgstr "Kafe"
 msgid "Kafe tidak ditemukan."
 msgstr "Kafe tidak ditemukan."
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Kalau Anda menghubungkan akun Xendit, biaya transaksinya mengikuti tarif Xendit."
 msgstr "Kalau Anda menghubungkan akun Xendit, biaya transaksinya mengikuti tarif Xendit."
 
@@ -4249,7 +4258,7 @@ msgstr "Kasir"
 #~ msgstr "Kasir cepat"
 
 #: src/components/marketing/feature-menu.tsx
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Kasir cepat, QRIS, struk, printer, dan shift kas."
 msgstr "Kasir cepat, QRIS, struk, printer, dan shift kas."
 
@@ -4286,6 +4295,7 @@ msgstr "Kasir tidak dikenal."
 #~ msgstr "Kasir, dapur, dan stok kafe dalam satu aplikasi"
 
 #: src/components/marketing/hero.tsx
+#: src/components/marketing/marketing-footer.tsx
 msgid "Kasir, dapur, dan stok kafe dalam satu aplikasi."
 msgstr "Kasir, dapur, dan stok kafe dalam satu aplikasi."
 
@@ -4488,7 +4498,10 @@ msgstr "Kembali"
 #~ msgid "Kembali ke /sale"
 #~ msgstr "Kembali ke /sale"
 
-#: src/components/legal/legal-page.tsx
+#: src/components/marketing/marketing-footer.tsx
+msgid "Kembali ke atas"
+msgstr "Kembali ke atas"
+
 #: src/routes/__root.tsx
 msgid "Kembali ke beranda"
 msgstr "Kembali ke beranda"
@@ -4604,7 +4617,7 @@ msgstr "Kirim akses lewat email."
 msgid "Kirim email"
 msgstr "Kirim email"
 
-#: src/routes/_public/kontak.tsx
+#: src/routes/_public/contact.tsx
 msgid "Kirim email, dan ceritakan sedikit tentang kafe Anda."
 msgstr "Kirim email, dan ceritakan sedikit tentang kafe Anda."
 
@@ -4757,7 +4770,7 @@ msgstr "Konfirmasi sebelum kosongkan keranjang"
 #: src/components/marketing/marketing-header.tsx
 #: src/components/marketing/mobile-menu.tsx
 #: src/routes/_pos/settings/profile.tsx
-#: src/routes/_public/kontak.tsx
+#: src/routes/_public/contact.tsx
 msgid "Kontak"
 msgstr "Kontak"
 
@@ -4891,6 +4904,10 @@ msgstr "Label Barcode"
 msgid "Lainnya"
 msgstr "Lainnya"
 
+#: src/components/marketing/subscribe-form.tsx
+msgid "Langganan"
+msgstr "Langganan"
+
 #: src/components/onboarding/steps/menu-step.tsx
 msgid "Langkah singkat"
 msgstr "Langkah singkat"
@@ -4982,7 +4999,7 @@ msgstr "Laporan"
 #~ msgid "Laporan waktu nyata, asisten AI, dan prakiraan permintaan."
 #~ msgstr "Laporan waktu nyata, asisten AI, dan prakiraan permintaan."
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Laporan."
 msgstr "Laporan."
 
@@ -5062,7 +5079,7 @@ msgid "Libur {label}: perkiraan turun {0}%"
 msgstr "Libur {label}: perkiraan turun {0}%"
 
 #: src/components/marketing/hero.tsx
-#: src/routes/_public/kontak.tsx
+#: src/routes/_public/contact.tsx
 msgid "Lihat fitur"
 msgstr "Lihat fitur"
 
@@ -5070,7 +5087,7 @@ msgstr "Lihat fitur"
 msgid "Lihat fitur lainnya"
 msgstr "Lihat fitur lainnya"
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Lihat harga"
 msgstr "Lihat harga"
 
@@ -5417,7 +5434,7 @@ msgid "Meja disimpan."
 msgstr "Meja disimpan."
 
 #: src/components/marketing/feature-menu.tsx
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Meja, pesan mandiri lewat QR, reservasi, dan layar dapur."
 msgstr "Meja, pesan mandiri lewat QR, reservasi, dan layar dapur."
 
@@ -5605,6 +5622,10 @@ msgstr "Menunggu sinkron"
 #: src/routes/_pos/shift/close.tsx
 msgid "Menutup…"
 msgstr "Menutup…"
+
+#: src/components/app-loading-shell.tsx
+msgid "Menyiapkan ruang kerja Anda…"
+msgstr "Menyiapkan ruang kerja Anda…"
 
 #: src/components/customer/customer-detail-sheet.tsx
 #: src/components/customer/customer-form-dialog.tsx
@@ -5986,6 +6007,10 @@ msgstr "nama@contoh.com"
 #~ msgid "nama@email.com"
 #~ msgstr "nama@email.com"
 
+#: src/components/marketing/subscribe-form.tsx
+msgid "nama@kafe.com"
+msgstr "nama@kafe.com"
+
 #: src/components/latest-change.tsx
 #~ msgid "Navigasi sidebar & dasbor."
 #~ msgstr "Navigasi sidebar & dasbor."
@@ -6292,11 +6317,11 @@ msgid "Pelanggan tidak ditemukan."
 msgstr "Pelanggan tidak ditemukan."
 
 #: src/components/marketing/feature-menu.tsx
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Pelanggan, poin dan hadiah, promo, dan kartu hadiah."
 msgstr "Pelanggan, poin dan hadiah, promo, dan kartu hadiah."
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Pelanggan."
 msgstr "Pelanggan."
 
@@ -6381,7 +6406,7 @@ msgstr "Pembayaran Tunai"
 msgid "Pembayaran Tunai (Offline)"
 msgstr "Pembayaran Tunai (Offline)"
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Pembayaran."
 msgstr "Pembayaran."
 
@@ -6642,7 +6667,7 @@ msgid "Penjualan, HPP, dan pengeluaran dalam satu laporan."
 msgstr "Penjualan, HPP, dan pengeluaran dalam satu laporan."
 
 #: src/components/marketing/feature-menu.tsx
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Penjualan, margin, laba rugi, dan prakiraan."
 msgstr "Penjualan, margin, laba rugi, dan prakiraan."
 
@@ -6966,7 +6991,7 @@ msgstr "Pesanan yang sudah dibayar langsung muncul, lengkap dengan tambahannya."
 #~ msgid "Pesanan, meja, dan dapur"
 #~ msgstr "Pesanan, meja, dan dapur"
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Pesanan."
 msgstr "Pesanan."
 
@@ -7424,7 +7449,7 @@ msgstr "QRIS (Midtrans/Xendit)"
 #: src/components/sale/refund-dialog.tsx
 #: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/settings/tax.tsx
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "QRIS dinamis"
 msgstr "QRIS dinamis"
 
@@ -7854,7 +7879,7 @@ msgstr "Saran untuk {0}"
 #~ msgid "Satu aplikasi untuk kasir, stok, dan laporan. Jual lebih cepat, jaga margin, dan ambil keputusan dengan bantuan AI."
 #~ msgstr "Satu aplikasi untuk kasir, stok, dan laporan. Jual lebih cepat, jaga margin, dan ambil keputusan dengan bantuan AI."
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Satu harga: gratis"
 msgstr "Satu harga: gratis"
 
@@ -8082,7 +8107,7 @@ msgstr "Semua fitur gratis. Tanpa kartu kredit."
 #~ msgid "Semua fitur terbuka"
 #~ msgstr "Semua fitur terbuka"
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Semua fitur untuk kafe dan resto"
 msgstr "Semua fitur untuk kafe dan resto"
 
@@ -8135,7 +8160,7 @@ msgstr "Semua tipe pesanan"
 msgid "Semua transaksi dalam Rupiah."
 msgstr "Semua transaksi dalam Rupiah."
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Semua yang dibutuhkan kafe Anda"
 msgstr "Semua yang dibutuhkan kafe Anda"
 
@@ -8147,7 +8172,7 @@ msgstr "Semua yang dibutuhkan kafe Anda"
 #~ msgid "Semua yang dipakai kafe setiap hari"
 #~ msgstr "Semua yang dipakai kafe setiap hari"
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Semuanya gratis."
 msgstr "Semuanya gratis."
 
@@ -8197,7 +8222,7 @@ msgstr "Sesuatu yang tidak terduga terjadi."
 msgid "Set PIN"
 msgstr "Set PIN"
 
-#: src/routes/_public/kontak.tsx
+#: src/routes/_public/contact.tsx
 msgid "Setiap halaman fitur menjelaskan apa yang bisa dan belum bisa dilakukan."
 msgstr "Setiap halaman fitur menjelaskan apa yang bisa dan belum bisa dilakukan."
 
@@ -8373,7 +8398,7 @@ msgid "Staf"
 msgstr "Staf"
 
 #: src/components/marketing/feature-menu.tsx
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Staf, peran, jam kerja, shift, dan banyak outlet."
 msgstr "Staf, peran, jam kerja, shift, dan banyak outlet."
 
@@ -8535,7 +8560,7 @@ msgstr "Stok sudah dikurangi."
 #~ msgstr "Stok susu cukup untuk 2 hari. Mau saya buatkan daftar belanja?"
 
 #: src/components/marketing/foundation.tsx
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Stok."
 msgstr "Stok."
 
@@ -8569,7 +8594,7 @@ msgstr "Struk dikirim via WhatsApp."
 msgid "struk printer cetak kertas laci"
 msgstr "struk printer cetak kertas laci"
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Struk WhatsApp"
 msgstr "Struk WhatsApp"
 
@@ -9054,7 +9079,7 @@ msgstr "Tanya apa saja tentang kafe Anda."
 #~ msgstr "Tanya data Anda dan dapatkan saran stok dengan kunci API sendiri."
 
 #: src/components/marketing/feature-menu.tsx
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Tanya soal penjualan, menu terlaris, atau belanja bahan."
 msgstr "Tanya soal penjualan, menu terlaris, atau belanja bahan."
 
@@ -9243,6 +9268,10 @@ msgstr "Terima {0}"
 #~ msgid "Terima kasih 🙏"
 #~ msgstr "Terima kasih 🙏"
 
+#: src/components/marketing/subscribe-form.tsx
+msgid "Terima kasih, email Anda sudah tercatat."
+msgstr "Terima kasih, email Anda sudah tercatat."
+
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Terima pembayaran QRIS dinamis lewat penyedia."
 msgstr "Terima pembayaran QRIS dinamis lewat penyedia."
@@ -9356,7 +9385,7 @@ msgstr "Tidak ada bahan diarsipkan."
 msgid "Tidak ada baris untuk diimpor."
 msgstr "Tidak ada baris untuk diimpor."
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Tidak ada fitur yang dikunci."
 msgstr "Tidak ada fitur yang dikunci."
 
@@ -9416,7 +9445,7 @@ msgstr "Tidak ada notifikasi baru."
 msgid "Tidak ada outlet tersedia."
 msgstr "Tidak ada outlet tersedia."
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Tidak ada paket untuk dibandingkan. Semua kafe mendapat semua fitur."
 msgstr "Tidak ada paket untuk dibandingkan. Semua kafe mendapat semua fitur."
 
@@ -9576,7 +9605,7 @@ msgstr "Tim"
 #~ msgid "Tim dan outlet"
 #~ msgstr "Tim dan outlet"
 
-#: src/routes/_public/fitur/index.tsx
+#: src/routes/_public/features/index.tsx
 msgid "Tim."
 msgstr "Tim."
 
@@ -10025,7 +10054,7 @@ msgstr "Unggah QR statis dari penyedia Anda."
 #~ msgid "Untuk mulai berjualan."
 #~ msgstr "Untuk mulai berjualan."
 
-#: src/routes/_public/kontak.tsx
+#: src/routes/_public/contact.tsx
 msgid "Untuk pertanyaan, bantuan pindah dari sistem lama, atau laporan masalah."
 msgstr "Untuk pertanyaan, bantuan pindah dari sistem lama, atau laporan masalah."
 
@@ -10227,7 +10256,7 @@ msgstr "Yang belum"
 msgid "Yang sudah bisa"
 msgstr "Yang sudah bisa"
 
-#: src/routes/_public/harga.tsx
+#: src/routes/_public/pricing.tsx
 msgid "Yang sudah termasuk"
 msgstr "Yang sudah termasuk"
 

@@ -20,7 +20,7 @@ function show(entries: IntersectionObserverEntry[]) {
   }
 }
 
-function motionIsReduced() {
+export function motionIsReduced() {
   return (
     document.documentElement.dataset.motion === 'reduced' ||
     window.matchMedia('(prefers-reduced-motion: reduce)').matches

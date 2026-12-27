@@ -6,12 +6,12 @@ import { LoyaltyPanel, TeamPanel } from './scene-people';
 import { MenuTiles } from './scene-register';
 
 const PICTURES: Record<string, ReactNode> = {
-  kasir: <MenuTiles />,
-  pesanan: <OrderQueue />,
-  stok: <StockPanel />,
-  laporan: <ProfitReport />,
-  pelanggan: <LoyaltyPanel />,
-  tim: <TeamPanel />,
+  register: <MenuTiles />,
+  orders: <OrderQueue />,
+  stock: <StockPanel />,
+  reports: <ProfitReport />,
+  customers: <LoyaltyPanel />,
+  team: <TeamPanel />,
   ai: <AssistantPanel />,
 };
 

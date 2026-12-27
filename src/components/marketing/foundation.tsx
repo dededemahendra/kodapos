@@ -39,7 +39,7 @@ function Source({
       </div>
       <p className="absolute right-[76px] bottom-[32px] left-[24px] text-[15px]/[24px] text-muted-foreground md:right-[84px] md:left-[32px] md:text-[18px]/[28px]">
         <Link
-          to="/fitur/$slug"
+          to="/features/$slug"
           params={{ slug: feature }}
           className="font-medium text-foreground after:absolute after:-inset-[600px] after:z-10"
         >
@@ -115,19 +115,19 @@ export function Foundation() {
 
       <div className="grid gap-px overflow-clip border-y bg-border bg-clip-padding md:rounded-[8px] md:border-x lg:grid-cols-3">
         <Source
-          feature="kasir"
+          feature="register"
           scene={<MenuKeys />}
           name={<Trans>Menu.</Trans>}
           caption={<Trans>Harga, varian, dan foto tiap item, diatur dari satu tempat.</Trans>}
         />
         <Source
-          feature="stok"
+          feature="stock"
           scene={<RecipeStack />}
           name={<Trans>Resep.</Trans>}
           caption={<Trans>HPP dan margin dihitung dari bahan yang terpakai.</Trans>}
         />
         <Source
-          feature="stok"
+          feature="stock"
           scene={<StockTree />}
           name={<Trans>Stok.</Trans>}
           caption={<Trans>Berkurang sendiri setiap kali pesanan dibayar.</Trans>}

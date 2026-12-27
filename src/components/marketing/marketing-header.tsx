@@ -23,13 +23,13 @@ export function MarketingHeader() {
         </a>
         <nav aria-label={t`Menu utama`} className="ml-auto hidden items-center md:flex">
           <FeatureMenu className={NAV_LINK} />
-          <Link to="/harga" className={NAV_LINK}>
+          <Link to="/pricing" className={NAV_LINK}>
             <Trans>Harga</Trans>
           </Link>
           <Link to="/changelog" className={NAV_LINK}>
             <Trans>Pembaruan</Trans>
           </Link>
-          <Link to="/kontak" className={NAV_LINK}>
+          <Link to="/contact" className={NAV_LINK}>
             <Trans>Kontak</Trans>
           </Link>
           <span aria-hidden="true" className="mx-[17px] h-[16px] w-px bg-border" />

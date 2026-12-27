@@ -316,7 +316,7 @@ export function CashPaymentDialog({
           </div>
 
           <div
-            className={`rounded-md border-2 px-3 py-2 text-right font-mono text-2xl tabular-nums ${
+            className={`rounded-md border px-3 py-2 text-right font-mono text-2xl tabular-nums ${
               tenderedNum >= totalIDR && tenderedNum > 0
                 ? 'border-ring bg-accent text-accent-foreground'
                 : 'border-border text-foreground'

@@ -15,10 +15,10 @@ const REQUIRED = [
   '/terms',
   '/privacy',
   '/changelog',
-  '/fitur',
-  '/harga',
-  '/kontak',
-  ...FEATURES.map((page) => `/fitur/${page.slug}`),
+  '/features',
+  '/pricing',
+  '/contact',
+  ...FEATURES.map((page) => `/features/${page.slug}`),
 ];
 
 describe('sitemap.xml', () => {

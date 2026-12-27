@@ -13,7 +13,7 @@
 
 /**
  * The six marketing components that actually link to /signin, plus
- * `feature_page`, shared by all `/fitur/*` feature pages rather than minting
+ * `feature_page`, shared by all `/features/*` feature pages rather than minting
  * a permanent per-page literal for each — pageview events already carry the
  * pathname, so that's what separates them in analytics.
  *

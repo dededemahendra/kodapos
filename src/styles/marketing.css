@@ -113,8 +113,9 @@
   );
   pointer-events: none;
 }
-/* A dialog is small and shown whole, so the dark stays below it. */
-:is(.mk-lit, .mk-counter):has(.mk-focus)::after {
+/* A dialog is small and shown whole, and the menu's picture is short, so the dark stays low. */
+:is(.mk-lit, .mk-counter):has(.mk-focus)::after,
+.mk-lit-small::after {
   height: 72px;
 }
 
@@ -143,6 +144,39 @@
     inset 0 1px 0 0 rgb(255 255 255 / 0.05),
     inset 0 0 0 1px rgb(255 255 255 / 0.025),
     0 6px 12px 0 rgb(0 0 0 / 0.5);
+}
+/* The closing card: a glow until its slats of light run, and the dark that keeps the words readable. */
+.mk-glow {
+  background: radial-gradient(
+    60% 90% at 78% 40%,
+    color-mix(in srgb, var(--primary) 55%, #0b0d16),
+    #0b0d16
+  );
+}
+.mk-glow-shade {
+  background:
+    linear-gradient(to top, rgb(11 13 22 / 0.7), transparent 70%),
+    linear-gradient(100deg, rgb(11 13 22 / 0.8), rgb(11 13 22 / 0.35) 50%, transparent 80%);
+}
+/* The solid name sinks into the page, as the flat one does. */
+.mk-solid {
+  mask-image: linear-gradient(to bottom, #000 35%, rgb(0 0 0 / 0.25));
+}
+/* The large name at the foot of the page, and the light that follows the pointer over it. */
+.mk-ink {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--foreground) 14%, transparent),
+    color-mix(in oklab, var(--foreground) 3%, transparent) 85%
+  );
+}
+.mk-ink-lit {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--foreground) 55%, transparent),
+    color-mix(in oklab, var(--primary) 45%, transparent) 90%
+  );
+  mask-image: radial-gradient(240px circle at var(--wx) var(--wy), #000, transparent 70%);
 }
 .mk-fade-corner {
   mask-image: linear-gradient(120deg, #000 0%, transparent 45%);

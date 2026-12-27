@@ -67,7 +67,7 @@ export function OutletSwitcher() {
                 <span className="absolute -top-px -right-px size-[7px] rounded-full bg-destructive ring-2 ring-sidebar" />
               ) : null}
             </div>
-            <span className="truncate text-[13px] font-[500] tracking-normal text-heading!">
+            <span className="truncate text-[14px] font-[500] tracking-normal text-heading!">
               {activeName}
             </span>
             <ChevronDown className="size-[12px]! shrink-0 text-muted-foreground" />

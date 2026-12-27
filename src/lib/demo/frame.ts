@@ -29,8 +29,7 @@ export function isDemoFrame(): boolean {
  * or sales waiting to be sent.
  *
  * It does not take the keyboard from the page around it until someone uses it.
- * Until someone clicks in it, the wheel scrolls that page too. It shows no scrollbars,
- * and its lines are a little fainter than in the app.
+ * Until someone clicks in it, the wheel scrolls that page too. It shows no scrollbars.
  * When it is locked to one screen, links to the others do nothing.
  * The clock starts at 14.35 in Jakarta, when the recording was made, so that the
  * sample day is always half way through.
@@ -62,7 +61,7 @@ var focus=HTMLElement.prototype.focus,used=false;
 HTMLElement.prototype.focus=function(o){if(used||!framed)focus.call(this,o)};
 ['pointerdown','keydown','focusin'].forEach(function(n){w.addEventListener(n,function(e){if(e.isTrusted)used=true},true)});
 if(framed){
-try{var css=new CSSStyleSheet(),only=w.frameElement.getAttribute('data-only');css.replaceSync((only?'a[href^="/"]:not([href="'+only.replace(/\\/$/,'')+'"],[href^="'+only.replace(/\\/$/,'')+'?"],[href^="'+(only.slice(-1)==='/'?only:only+'?')+'"]){pointer-events:none}':'')+'html{--border:#131313!important;--input:#242424!important}*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}');document.adoptedStyleSheets=[css]}catch(e){}
+try{var css=new CSSStyleSheet(),only=w.frameElement.getAttribute('data-only');css.replaceSync((only?'a[href^="/"]:not([href="'+only.replace(/\\/$/,'')+'"],[href^="'+only.replace(/\\/$/,'')+'?"],[href^="'+(only.slice(-1)==='/'?only:only+'?')+'"]){pointer-events:none}':'')+'*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}');document.adoptedStyleSheets=[css]}catch(e){}
 var clicked=false;
 w.addEventListener('pointerdown',function(e){if(e.isTrusted)clicked=true},true);
 w.addEventListener('wheel',function(e){

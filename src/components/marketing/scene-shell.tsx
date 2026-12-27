@@ -146,7 +146,7 @@ export function SidePanel({ title, children }: { title: ReactNode; children: Rea
     <div
       data-app-scene
       data-app-panel
-      className="w-[380px] max-w-full overflow-hidden rounded-[10px] border border-panel-border bg-panel! bg-none! text-[13px] [--border:var(--panel-pill-active)]"
+      className="w-[380px] max-w-full overflow-hidden rounded-[10px] border border-panel-border bg-panel! bg-none! text-[13px]"
     >
       <p className="px-4 pt-3 pb-2 text-sm font-semibold">{title}</p>
       <div className="px-4 pb-4">{children}</div>

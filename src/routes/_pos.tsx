@@ -1,20 +1,26 @@
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router';
 import { api } from 'convex/_generated/api';
-import { Authenticated, AuthLoading, Unauthenticated, useMutation, useQuery } from 'convex/react';
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
+import { Authenticated, Unauthenticated, useConvexAuth, useMutation, useQuery } from 'convex/react';
+import { useEffect, useState } from 'react';
 import { AppHeader } from '~/components/app-header';
+import {
+  APP_PANEL_CLASS,
+  APP_SIDEBAR_STYLE,
+  AppLoadingShell,
+} from '~/components/app-loading-shell';
 import { AppSidebar } from '~/components/app-sidebar';
 import { CommandPalette } from '~/components/command-palette';
 import { RegisterTopBar } from '~/components/sale/register-top-bar';
 import { Button } from '~/components/ui/button';
 import { DetailPanelSlot } from '~/components/ui/detail-panel';
-import { LoadingScreen } from '~/components/ui/loading-screen';
 import { SidebarInset, SidebarProvider } from '~/components/ui/sidebar';
 import { currentHostApp } from '~/lib/host';
 import { useReplayOnReconnect } from '~/lib/offline/replay';
+import { firstSidebarOpen } from '~/lib/sidebar-state';
 import { useAutoLock } from '~/lib/use-auto-lock';
 import { useAppDocumentTitle } from '~/lib/use-document-title';
+import { cn } from '~/lib/utils';
 
 export const Route = createFileRoute('/_pos')({
   component: PosLayout,
@@ -38,6 +44,8 @@ function PosLayout() {
   }, []);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const cafe = useQuery(api.cafes.myCafe, {});
+  const { isLoading, isAuthenticated } = useConvexAuth();
+  const gate = useOnboardingGate(isAuthenticated && currentHostApp() !== 'admin');
   if (currentHostApp() === 'admin') return null;
 
   // While the owner is still mid-onboarding (cafe exists but no
@@ -47,12 +55,13 @@ function PosLayout() {
   const isWizard = needsOnboarding || matchesPrefix(path, WIZARD_PREFIXES);
   const isOperational = !isWizard && matchesPrefix(path, OPERATIONAL_PREFIXES);
   const showNav = !isWizard && !isOperational;
+  // One wait for both checks, so the shell below is mounted once and its
+  // sequence is not restarted between them.
+  const waiting = isLoading || (isAuthenticated && gate.status === 'waiting');
 
   return (
     <div className="min-h-screen bg-muted">
-      <AuthLoading>
-        <LoadingScreen />
-      </AuthLoading>
+      {waiting ? <AppLoadingShell sidebar={showNav} sidebarOpen={firstSidebarOpen()} /> : null}
       <Unauthenticated>
         <SignedOutRedirect />
       </Unauthenticated>
@@ -60,16 +69,21 @@ function PosLayout() {
         <AutoLock />
         <ReplayOnReconnect />
         <CommandPalette />
-        <OnboardingGate>
-          {showNav ? (
+        {gate.status === 'failed' ? <AccessCheckFailed onRetry={gate.retry} /> : null}
+        {gate.status === 'ready' ? (
+          showNav ? (
             <SidebarProvider
               className="bg-sidebar"
-              style={{ '--sidebar-width': '244px' } as CSSProperties}
+              defaultOpen={firstSidebarOpen()}
+              style={APP_SIDEBAR_STYLE}
             >
               <AppSidebar />
               <SidebarInset
                 data-app-panel
-                className="min-w-0 md:peer-data-[state=collapsed]:ml-[8px] md:transition-[margin] md:duration-200 md:ease-linear motion-reduce:transition-none md:mt-[8px] md:mr-[8px] md:mb-[8px] md:h-[calc(100svh-16px)] md:overflow-hidden md:rounded-[12px] md:border"
+                className={cn(
+                  APP_PANEL_CLASS,
+                  'md:transition-[margin] md:duration-200 md:ease-linear motion-reduce:transition-none'
+                )}
               >
                 <AppHeader />
                 <div className="flex min-h-0 flex-1">
@@ -93,8 +107,8 @@ function PosLayout() {
             </div>
           ) : (
             <Outlet />
-          )}
-        </OnboardingGate>
+          )
+        ) : null}
       </Authenticated>
     </div>
   );
@@ -121,7 +135,10 @@ function SignedOutRedirect() {
   return null;
 }
 
-function OnboardingGate({ children }: { children: ReactNode }) {
+type Gate = { status: 'waiting' | 'failed' | 'redirecting' | 'ready'; retry: () => void };
+
+/** What stands between a signed-in user and the app. Idle until `enabled`. */
+function useOnboardingGate(enabled: boolean): Gate {
   const cafe = useQuery(api.cafes.myCafe, {});
   const path = useRouterState({ select: (s) => s.location.pathname });
   const acceptInvites = useMutation(api.invites.acceptPendingInvites);
@@ -137,6 +154,7 @@ function OnboardingGate({ children }: { children: ReactNode }) {
   // and surface a retry (`acceptFailed`) instead of a silent infinite spinner.
   // `retryNonce` re-runs this effect when the user taps retry.
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
     setAcceptFailed(false);
     setAccepting(true);
@@ -151,7 +169,7 @@ function OnboardingGate({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [acceptInvites, retryNonce]);
+  }, [enabled, acceptInvites, retryNonce]);
 
   const alreadyOnOnboarding = path.startsWith('/onboarding');
   const noCafe = cafe === null;
@@ -164,38 +182,36 @@ function OnboardingGate({ children }: { children: ReactNode }) {
   // invited manager still reads cafe === null, and redirecting would strand
   // their invite (see the accept effect above).
   useEffect(() => {
-    if (shouldOnboard && !accepting && typeof window !== 'undefined') {
+    if (enabled && shouldOnboard && !accepting && typeof window !== 'undefined') {
       window.location.replace('/onboarding/profile');
     }
-  }, [shouldOnboard, accepting]);
+  }, [enabled, shouldOnboard, accepting]);
 
-  // acceptPendingInvites failed (rare, transient): offer an explicit retry
-  // rather than trapping the user on a silent spinner. `accepting` stays true,
-  // so the onboarding redirect remains blocked while this shows.
-  if (acceptFailed) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
-        <p className="max-w-sm text-sm text-muted-foreground">
-          <Trans>Terjadi kesalahan saat memverifikasi akses Anda.</Trans>
-        </p>
-        <Button
-          onClick={() => {
-            setAcceptFailed(false);
-            setRetryNonce((n) => n + 1);
-          }}
-        >
-          <Trans>Coba lagi</Trans>
-        </Button>
-      </div>
-    );
-  }
+  const retry = () => {
+    setAcceptFailed(false);
+    setRetryNonce((n) => n + 1);
+  };
+
+  // `accepting` stays true after a failure, so the onboarding redirect remains
+  // blocked while the retry shows.
+  if (acceptFailed) return { status: 'failed', retry };
   // Still resolving cafe state or still accepting invites: don't flash content
   // (an invited manager's cafe becomes non-null once accept commits).
-  if (cafe === undefined || accepting) {
-    return <LoadingScreen />;
-  }
-  if (shouldOnboard) {
-    return null; // redirecting to /onboarding/profile
-  }
-  return <>{children}</>;
+  if (cafe === undefined || accepting) return { status: 'waiting', retry };
+  return { status: shouldOnboard ? 'redirecting' : 'ready', retry };
+}
+
+// acceptPendingInvites failed (rare, transient): offer an explicit retry rather
+// than trapping the user on a silent wait.
+function AccessCheckFailed({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
+      <p className="max-w-sm text-sm text-muted-foreground">
+        <Trans>Terjadi kesalahan saat memverifikasi akses Anda.</Trans>
+      </p>
+      <Button onClick={onRetry}>
+        <Trans>Coba lagi</Trans>
+      </Button>
+    </div>
+  );
 }

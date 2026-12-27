@@ -32,6 +32,7 @@ export const PRIVACY: LegalContent = {
             type: 'list',
             items: [
               'Data akun: nama, email, dan nomor telepon yang Anda berikan saat mendaftar.',
+              'Email langganan: alamat email dan pilihan bahasa Anda jika Anda berlangganan kabar fitur baru di halaman pemasaran kami.',
               'Profil usaha: nama usaha, alamat, kontak, jam operasional, dan logo.',
               'Data staf: nama, nomor telepon, email, peran, tarif per jam, serta catatan kehadiran (jam masuk dan keluar), jadwal, dan sesi kasir untuk staf yang Anda undang ke akun usaha Anda.',
               'Data transaksi: penjualan, item, harga, metode pembayaran, dan catatan terkait.',
@@ -56,6 +57,7 @@ export const PRIVACY: LegalContent = {
               'Memproses pembayaran serta mengirim struk atau konfirmasi pesanan kepada pelanggan.',
               'Menampilkan laporan dan menyediakan fitur AI atas permintaan Anda.',
               'Mengirim pemberitahuan layanan dan, jika relevan, ringkasan operasional yang Anda aktifkan.',
+              'Mengirim kabar fitur baru jika Anda berlangganan. Anda dapat berhenti kapan saja dengan menghubungi kami.',
               'Meningkatkan kualitas dan keandalan layanan.',
             ],
           },
@@ -250,6 +252,7 @@ export const PRIVACY: LegalContent = {
             type: 'list',
             items: [
               'Account data: the name, email, and phone number you provide at sign up.',
+              'Subscription email: your email address and language choice if you subscribe to product news on our marketing pages.',
               'Business profile: business name, address, contacts, operating hours, and logo.',
               'Staff data: name, phone, email, role, hourly rate, and attendance records (clock in and out), schedules, and cashier sessions for staff you invite into your business account.',
               'Transaction data: sales, items, prices, payment methods, and related notes.',
@@ -274,6 +277,7 @@ export const PRIVACY: LegalContent = {
               'Process payments and send receipts or order confirmations to customers.',
               'Show reports and provide AI features at your request.',
               'Send service notifications and, where relevant, operational summaries you enable.',
+              'Send product news if you subscribe. You can stop at any time by contacting us.',
               'Improve the quality and reliability of the service.',
             ],
           },

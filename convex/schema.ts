@@ -41,6 +41,12 @@ export default defineSchema({
     .index('by_identifier', ['identifier'])
     .index('by_window', ['windowStart']),
 
+  // Product news sign-ups from the public pages. Not tied to any cafe or user.
+  newsletterSubscribers: defineTable({
+    email: v.string(),
+    locale: v.union(v.literal('id'), v.literal('en')),
+  }).index('by_email', ['email']),
+
   cafes: defineTable({
     name: v.string(),
     ownerUserId: v.id('users'),
