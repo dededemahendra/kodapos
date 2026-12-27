@@ -27,7 +27,15 @@ const MARKETING_PATHS: ReadonlySet<string> = new Set([
   '/privacy',
   '/terms',
   '/fitur',
+  '/fitur/kasir',
   '/fitur/pesanan',
+  '/fitur/stok',
+  '/fitur/laporan',
+  '/fitur/ai',
+  '/fitur/pelanggan',
+  '/fitur/tim',
+  '/harga',
+  '/kontak',
 ]);
 
 export function shouldTrackPath(pathname: string): boolean {

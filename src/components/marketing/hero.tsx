@@ -1,98 +1,50 @@
-'use client';
-
 import { Trans } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
-import { ArrowRight } from 'lucide-react';
-import type { Variants } from 'motion/react';
-import { Button } from '~/components/ui/button';
 import { track } from '~/lib/analytics/track';
-import { AnimatedGroup } from './animated-group';
-import { RegisterPreview } from './register-preview';
-
-const transitionVariants: { item: Variants } = {
-  item: {
-    hidden: { opacity: 0, filter: 'blur(12px)', y: 12 },
-    visible: {
-      opacity: 1,
-      filter: 'blur(0px)',
-      y: 0,
-      transition: { type: 'spring', bounce: 0.3, duration: 1.5 },
-    },
-  },
-};
-
-const delayedGroup: { container: Variants; item: Variants } = {
-  container: {
-    visible: { transition: { staggerChildren: 0.05, delayChildren: 0.75 } },
-  },
-  ...transitionVariants,
-};
+import { HeroApp } from './hero-app';
+import { pill } from './layout';
+import { timing } from './motion';
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-20 text-center md:pt-28">
-        <AnimatedGroup variants={transitionVariants}>
-          <a
-            href="#features"
-            className="group mx-auto flex w-fit items-center gap-3 rounded-full border border-border bg-muted/60 p-1 pl-4 text-sm transition-colors hover:bg-muted"
-          >
-            <span className="text-foreground">
-              <Trans>Asisten AI kini hadir di kodapos</Trans>
+    <section className="overflow-clip">
+      <div className="mx-auto max-w-[1440px] pt-[96px] md:px-[48px] md:pt-[128px]">
+        <div data-seen className="mk-list px-[23px] md:px-[12px]" style={timing(0, 90)}>
+          <h1 className="max-w-[340px] text-[24px]/[32px] font-semibold tracking-[-0.016em] text-balance md:max-w-[860px] md:text-[44px]/[52px] md:tracking-[-0.02em]">
+            <Trans>Kasir, dapur, dan stok kafe dalam satu aplikasi.</Trans>{' '}
+            <span className="text-muted-foreground">
+              <Trans>Catat pesanan, terima QRIS, dan lihat untungnya hari itu juga.</Trans>
             </span>
-            <span className="block h-4 w-px bg-border" />
-            <span className="flex size-6 items-center justify-center rounded-full bg-background">
-              <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </a>
-
-          <h1 className="mx-auto mt-8 max-w-3xl text-balance text-5xl font-medium tracking-tighter md:text-6xl xl:text-7xl">
-            <Trans>Jalankan kafe Anda, bukan kasirnya.</Trans>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-            <Trans>
-              Satu aplikasi untuk kasir, stok, dan laporan. Jual lebih cepat, jaga margin, dan ambil
-              keputusan dengan bantuan AI.
-            </Trans>
-          </p>
-        </AnimatedGroup>
-
-        <AnimatedGroup
-          variants={delayedGroup}
-          className="mt-10 flex flex-col items-center justify-center gap-2 sm:flex-row"
-        >
-          <Button asChild size="lg">
+          <div className="mt-[24px] flex flex-wrap items-center gap-x-[12px] gap-y-[24px] md:mt-[40px]">
             <Link
               to="/signup"
+              className={pill('light', 'hero')}
               onClick={() =>
                 track('marketing_cta_clicked', { location: 'hero', label: 'start_free' })
               }
             >
               <Trans>Mulai gratis</Trans>
             </Link>
-          </Button>
-          <Button asChild size="lg" variant="ghost">
-            <a href="#features">
+            <Link to="/fitur" className={pill('dark', 'hero')}>
               <Trans>Lihat fitur</Trans>
-            </a>
-          </Button>
-        </AnimatedGroup>
-
-        <AnimatedGroup variants={delayedGroup} className="mt-5">
-          <p className="text-sm text-muted-foreground">
-            <Trans>Gratis selama akses awal. Tanpa kartu kredit.</Trans>
-          </p>
-        </AnimatedGroup>
-      </div>
-
-      <AnimatedGroup variants={delayedGroup}>
-        <div className="relative z-10 mx-auto mt-12 max-w-5xl px-6 sm:mt-16">
-          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-transparent from-55% to-background" />
-          <div className="relative overflow-hidden rounded-2xl border border-border bg-background p-2">
-            <RegisterPreview />
+            </Link>
+            <p className="w-full text-[14px]/[24px] text-muted-foreground md:ml-auto md:w-auto">
+              <Trans>Semua fitur gratis. Tanpa kartu kredit.</Trans>
+            </p>
           </div>
         </div>
-      </AnimatedGroup>
+      </div>
+
+      <HeroApp path="/dashboard" />
+      <div className="mx-auto max-w-[1440px] md:px-[48px]">
+        <p className="mt-[16px] px-[23px] text-[14px]/[24px] text-muted-foreground md:px-[12px]">
+          <Trans>
+            Ini aplikasinya langsung, dengan data kafe contoh. Klik menu mana saja, atau buka Kasir
+            untuk mencoba mencatat pesanan.
+          </Trans>
+        </p>
+      </div>
     </section>
   );
 }

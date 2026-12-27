@@ -1,14 +1,24 @@
 import { createRouter } from '@tanstack/react-router';
+import { demoOnly } from './lib/demo/frame';
 import { routeTree } from './routeTree.gen';
 
 export function getRouter() {
-  return createRouter({
+  const router = createRouter({
     routeTree,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
     scrollRestoration: true,
     scrollToTopSelectors: ['[data-app-scroll]'],
   });
+  // On a feature page the app shows only the screen that page is about.
+  const only = demoOnly();
+  if (only) {
+    router.history.block({
+      blockerFn: ({ nextLocation }) => nextLocation.pathname !== only,
+      enableBeforeUnload: false,
+    });
+  }
+  return router;
 }
 
 declare module '@tanstack/react-start' {

@@ -1,151 +1,125 @@
-'use client';
-
 import { Trans } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
-import { Globe, Heart, Mail, MessageCircle } from 'lucide-react';
-import { MotionConfig, motion } from 'motion/react';
+import { Heart } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { BrandMark } from '~/components/brand-mark';
 import { LanguageToggle } from '~/components/language-toggle';
+import { useLocale } from '~/components/locale-provider';
+import { FEATURES } from '~/content/marketing/features';
 import { track } from '~/lib/analytics/track';
+import { localized } from '~/lib/localized';
 
-const VP = { once: true, margin: '-80px' } as const;
+const LINK =
+  'flex h-[28px] w-fit items-center text-[13px] text-muted-foreground transition-colors duration-150 hover:text-heading';
 
-const SOCIALS = [
-  { Icon: MessageCircle, label: 'WhatsApp' },
-  { Icon: Mail, label: 'Email' },
-  { Icon: Globe, label: 'Website' },
-];
+function Column({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div>
+      <h3 className="mb-[12px] text-[13px]/[22px] font-medium">{title}</h3>
+      <ul className="space-y-[4px]">{children}</ul>
+    </div>
+  );
+}
 
 export function MarketingFooter() {
+  const { locale } = useLocale();
   return (
-    <footer className="border-t border-border">
-      <MotionConfig reducedMotion="user">
-        <motion.div
-          className="mx-auto max-w-6xl px-6 py-16"
-          initial="hidden"
-          whileInView="visible"
-          viewport={VP}
-          variants={{
-            hidden: { opacity: 0, y: 16 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-          }}
-        >
-          <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
-            {/* Brand */}
-            <div className="max-w-sm">
-              <div className="flex items-center gap-2">
-                <BrandMark className="h-5 w-auto text-foreground" />
-                <span className="font-semibold">kodapos</span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                <Trans>
-                  POS pintar untuk kafe dan resto di Indonesia. Satu aplikasi untuk kasir, stok, dan
-                  laporan, dengan bantuan AI.
-                </Trans>
-              </p>
-              <ul className="mt-5 flex items-center gap-4 text-muted-foreground">
-                {SOCIALS.map(({ Icon, label }) => (
-                  <li key={label}>
-                    <a
-                      href="#"
-                      aria-label={label}
-                      className="transition-colors hover:text-foreground"
-                    >
-                      <Icon className="size-5" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+    <footer data-marketing className="border-t">
+      <div className="mx-auto max-w-[1440px] px-[24px] pt-[64px] pb-[48px] md:px-[60px]">
+        <div className="grid grid-cols-2 gap-x-[32px] gap-y-[40px] md:grid-cols-4 lg:grid-cols-5 lg:gap-x-[64px]">
+          <a
+            href="/#top"
+            aria-label="kodapos"
+            className="col-span-2 h-fit w-fit md:col-span-4 lg:col-span-1"
+          >
+            <BrandMark className="h-[22px] w-auto text-heading" />
+          </a>
+          <Column title={<Trans>Fitur</Trans>}>
+            {FEATURES.map((page) => (
+              <li key={page.slug}>
+                <Link to="/fitur/$slug" params={{ slug: page.slug }} className={LINK}>
+                  {localized(page.navLabel, locale)}
+                </Link>
+              </li>
+            ))}
+          </Column>
+          <Column title={<Trans>Produk</Trans>}>
+            <li>
+              <Link to="/fitur" className={LINK}>
+                <Trans>Semua fitur</Trans>
+              </Link>
+            </li>
+            <li>
+              <Link to="/harga" className={LINK}>
+                <Trans>Harga</Trans>
+              </Link>
+            </li>
+            <li>
+              <a href="/#faq" className={LINK}>
+                FAQ
+              </a>
+            </li>
+            <li>
+              <Link to="/changelog" className={LINK}>
+                <Trans>Pembaruan</Trans>
+              </Link>
+            </li>
+            <li>
+              <Link to="/kontak" className={LINK}>
+                <Trans>Kontak</Trans>
+              </Link>
+            </li>
+          </Column>
+          <Column title={<Trans>Akun</Trans>}>
+            <li>
+              <Link
+                to="/signin"
+                className={LINK}
+                onClick={() =>
+                  track('marketing_cta_clicked', { location: 'footer', label: 'sign_in' })
+                }
+              >
+                <Trans>Masuk</Trans>
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/signup"
+                className={LINK}
+                onClick={() =>
+                  track('marketing_cta_clicked', { location: 'footer', label: 'start_free' })
+                }
+              >
+                <Trans>Daftar</Trans>
+              </Link>
+            </li>
+          </Column>
+          <Column title={<Trans>Legal</Trans>}>
+            <li>
+              <Link to="/privacy" className={LINK}>
+                <Trans>Privasi</Trans>
+              </Link>
+            </li>
+            <li>
+              <Link to="/terms" className={LINK}>
+                <Trans>Ketentuan</Trans>
+              </Link>
+            </li>
+          </Column>
+        </div>
 
-            {/* Link columns */}
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:gap-16">
-              <div>
-                <h4 className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <Trans>Produk</Trans>
-                </h4>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  {/* /fitur is built but unpublished until public/shots/ is captured — see public/robots.txt */}
-                  <li>
-                    <a href="/#pricing" className="hover:text-foreground">
-                      <Trans>Gratis</Trans>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/#faq" className="hover:text-foreground">
-                      FAQ
-                    </a>
-                  </li>
-                  <li>
-                    <Link to="/changelog" className="hover:text-foreground">
-                      <Trans>Pembaruan</Trans>
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <Trans>Akun</Trans>
-                </h4>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li>
-                    <Link
-                      to="/signin"
-                      className="hover:text-foreground"
-                      onClick={() =>
-                        track('marketing_cta_clicked', { location: 'footer', label: 'sign_in' })
-                      }
-                    >
-                      <Trans>Masuk</Trans>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      to="/signup"
-                      className="hover:text-foreground"
-                      onClick={() =>
-                        track('marketing_cta_clicked', { location: 'footer', label: 'start_free' })
-                      }
-                    >
-                      <Trans>Daftar</Trans>
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Legal
-                </h4>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li>
-                    <Link to="/privacy" className="hover:text-foreground">
-                      <Trans>Privasi</Trans>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/terms" className="hover:text-foreground">
-                      <Trans>Ketentuan</Trans>
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
+        <div className="mt-[72px] flex flex-col gap-[16px] text-[13px] text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <span>© 2026 kodapos. All rights reserved.</span>
+          <div className="flex items-center gap-[16px]">
+            <span className="inline-flex items-center gap-[6px]">
+              Made with
+              <Heart className="size-[14px] fill-destructive text-destructive" aria-hidden="true" />
+              by Dede Mahendra
+            </span>
+            <LanguageToggle />
           </div>
-
-          {/* Bottom bar */}
-          <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
-            <span>© 2026 kodapos. All rights reserved.</span>
-            <div className="flex items-center gap-4">
-              <span className="inline-flex items-center gap-1.5">
-                Made with
-                <Heart className="size-3.5 fill-destructive text-destructive" aria-hidden="true" />
-                by Dede Mahendra
-              </span>
-              <LanguageToggle />
-            </div>
-          </div>
-        </motion.div>
-      </MotionConfig>
+        </div>
+      </div>
     </footer>
   );
 }

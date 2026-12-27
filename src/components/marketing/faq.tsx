@@ -1,14 +1,11 @@
 import { Trans } from '@lingui/react/macro';
-import { MotionConfig, motion } from 'motion/react';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '~/components/ui/accordion';
-import { SectionHeading } from './section-heading';
-
-const VP = { once: true, margin: '-80px' } as const;
+import { Section } from './layout';
 
 const QA = [
   {
@@ -54,31 +51,24 @@ const QA = [
 
 export function Faq() {
   return (
-    <MotionConfig reducedMotion="user">
-      <section id="faq" className="scroll-mt-16 py-12">
-        <div className="mx-auto max-w-6xl px-6">
-          <SectionHeading>
-            <Trans>Pertanyaan umum</Trans>
-          </SectionHeading>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VP}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-          >
-            <Accordion type="single" collapsible className="mx-auto max-w-2xl">
-              {QA.map((item) => (
-                <AccordionItem key={item.value} value={item.value}>
-                  <AccordionTrigger>{item.q}</AccordionTrigger>
-                  <AccordionContent>
-                    <span className="text-muted-foreground">{item.a}</span>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </motion.div>
-        </div>
-      </section>
-    </MotionConfig>
+    <Section id="faq" className="md:pb-0">
+      <div className="grid gap-[24px] lg:grid-cols-3 lg:gap-0">
+        <h2 className="px-[23px] text-[20px]/[28px] font-semibold tracking-[-0.005em] md:px-[12px] md:text-[32px]/[40px]">
+          <Trans>Pertanyaan umum</Trans>
+        </h2>
+        <Accordion type="single" collapsible className="px-[24px] md:px-[32px] lg:col-span-2">
+          {QA.map((item) => (
+            <AccordionItem key={item.value} value={item.value}>
+              <AccordionTrigger className="py-[18px] text-left text-[15px]/[24px] text-foreground hover:text-heading hover:no-underline">
+                {item.q}
+              </AccordionTrigger>
+              <AccordionContent className="max-w-[640px] pb-[20px] text-[15px]/[24px] text-muted-foreground">
+                {item.a}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </Section>
   );
 }

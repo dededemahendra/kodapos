@@ -88,11 +88,13 @@ msgstr "\"{0}\" will no longer appear in the supplier picker."
 msgid "\"{name}\" akan disembunyikan dari daftar aktif. Bisa dipulihkan dari tampilan arsip."
 msgstr "\"{name}\" will be hidden from the active list. It can be restored from the archive view."
 
+#: src/components/marketing/scene-register.tsx
 #: src/routes/_pos/shift/close.tsx
 #: src/routes/_pos/shifts.tsx
 msgid "(Kurang)"
 msgstr "(Short)"
 
+#: src/components/marketing/scene-register.tsx
 #: src/routes/_pos/shift/close.tsx
 #: src/routes/_pos/shifts.tsx
 msgid "(Lebih)"
@@ -250,9 +252,17 @@ msgstr "{assigned} barcodes generated."
 msgid "{changedCount} bahan akan disesuaikan"
 msgstr "{changedCount} items will be adjusted"
 
+#: src/components/marketing/scene-people.tsx
+#~ msgid "{hours} jam"
+#~ msgstr "{hours} hours"
+
 #: src/components/sale/held-orders-dialog.tsx
 msgid "{itemCount} item"
 msgstr "{itemCount} items"
+
+#: src/components/marketing/scene-operations.tsx
+msgid "{items} item"
+msgstr "{items} items"
 
 #: src/components/notifications-menu.tsx
 #~ msgid "{lowStockCount} bahan perlu diisi ulang"
@@ -266,10 +276,19 @@ msgstr "{n} items selected"
 msgid "{n} kategori dipilih"
 msgstr "{n} categories selected"
 
+#: src/components/marketing/scene-orders.tsx
+#~ msgid "{party} tamu"
+#~ msgstr "{party} guests"
+
 #: src/components/sale/offline-banner.tsx
 msgid "{pending, plural, one {# penjualan menunggu sinkron} other {# penjualan menunggu sinkron}}"
 msgstr "{pending, plural, one {# sale waiting to sync} other {# sales waiting to sync}}"
 
+#: src/components/marketing/scene-operations.tsx
+#~ msgid "{people} orang, meja {table}"
+#~ msgstr "{people} people, table {table}"
+
+#: src/components/marketing/scene-people.tsx
 #: src/components/sale/customer-section.tsx
 msgid "{points} poin"
 msgstr "{points} points"
@@ -277,6 +296,10 @@ msgstr "{points} points"
 #: src/components/notifications-menu.tsx
 #~ msgid "{selfOrderCount} pesanan masuk menunggu"
 #~ msgstr "{selfOrderCount} incoming orders waiting"
+
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "{visits} kunjungan"
+#~ msgstr "{visits} visits"
 
 #: src/routes/_pos/time-clock.tsx
 msgid "{working} dari {total} sedang bekerja"
@@ -315,6 +338,7 @@ msgstr "+ Option"
 msgid "+ Pasang grup…"
 msgstr "+ Attach group…"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "+ Pendapatan lain"
 msgstr "+ Other income"
@@ -353,18 +377,22 @@ msgstr "+{0} more"
 msgid "+{0}%, biasanya ramai di hari {day}"
 msgstr "+{0}%, usually busy on {day}"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "= Laba bersih"
 msgstr "= Net profit"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "= Laba kotor"
 msgstr "= Gross profit"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "− HPP"
 msgstr "− COGS"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "− Pengeluaran"
 msgstr "− Expenses"
@@ -388,6 +416,15 @@ msgstr "− Refunds"
 #: src/components/menu/cafe-profile-form.tsx
 msgid "08xx-xxxx-xxxx"
 msgstr "08xx-xxxx-xxxx"
+
+#: src/components/marketing/scene-orders.tsx
+#: src/components/marketing/scene-service.tsx
+#~ msgid "1 menit"
+#~ msgstr "1 min"
+
+#: src/components/marketing/scene-operations.tsx
+msgid "1 menit lalu"
+msgstr "1 minute ago"
 
 #: src/routes/_pos/loyalty.tsx
 msgid "1 poin / Rp"
@@ -414,6 +451,23 @@ msgstr "15 minutes"
 msgid "24 jam"
 msgstr "24-hour"
 
+#: src/components/marketing/scene-hub.tsx
+#~ msgid "24 kunjungan"
+#~ msgstr "24 visits"
+
+#: src/components/marketing/scene-hub.tsx
+#~ msgid "240 poin"
+#~ msgstr "240 points"
+
+#: src/components/marketing/scene-operations.tsx
+msgid "3 menit lalu"
+msgstr "3 minutes ago"
+
+#: src/components/marketing/scene-service.tsx
+#~ msgid "3 pesanan"
+#~ msgstr "3 orders"
+
+#: src/components/marketing/scene-insights.tsx
 #: src/components/reports/range-picker.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "30 hari"
@@ -427,6 +481,27 @@ msgstr "Last 30 days"
 msgid "30 menit"
 msgstr "30 minutes"
 
+#: src/components/marketing/scene-hub.tsx
+#~ msgid "300 poin"
+#~ msgstr "300 points"
+
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "38 jam"
+#~ msgstr "38 h"
+
+#: src/components/marketing/scene-import.tsx
+msgid "4 item"
+msgstr "4 items"
+
+#: src/components/marketing/scene-orders.tsx
+#: src/components/marketing/scene-service.tsx
+#~ msgid "4 menit"
+#~ msgstr "4 min"
+
+#: src/components/marketing/scene-automation.tsx
+#~ msgid "46 porsi"
+#~ msgstr "46 servings"
+
 #: src/routes/_pos/settings/general.tsx
 msgid "5 menit"
 msgstr "5 minutes"
@@ -435,6 +510,7 @@ msgstr "5 minutes"
 msgid "58 mm"
 msgstr "58 mm"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/components/reports/range-picker.tsx
 #: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/time-clock.tsx
@@ -449,9 +525,17 @@ msgstr "Last 7 days"
 msgid "80 mm"
 msgstr "80 mm"
 
+#: src/components/marketing/scene-service.tsx
+#~ msgid "9 menit"
+#~ msgstr "9 min"
+
 #: src/components/dashboard.tsx
 msgid "90 hari terakhir"
 msgstr "Last 90 days"
+
+#: src/components/marketing/scene-insights.tsx
+msgid "965 transaksi"
+msgstr "965 orders"
 
 #: src/components/dashboard-activity.tsx
 #~ msgid "About 2 hours ago"
@@ -477,6 +561,11 @@ msgstr "Accurate"
 msgid "Ada"
 msgstr "Set"
 
+#: src/routes/_public/kontak.tsx
+msgid "Ada yang ingin ditanyakan?"
+msgstr "Have a question?"
+
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/register-top-bar.tsx
 msgid "Admin"
 msgstr "Admin"
@@ -489,18 +578,17 @@ msgstr "AI"
 msgid "AI belum terhubung. Hubungkan kunci API di Pengaturan, Integrasi."
 msgstr "AI is not connected. Add your API key in Settings, Integrations."
 
-#: src/components/marketing/ai-spotlight.tsx
 #: src/routes/_pos/ai.tsx
 msgid "AI bisa keliru. Periksa informasi penting."
 msgstr "AI can make mistakes. Check important information."
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "AI membaca pola cuaca lokal untuk memperkirakan permintaan harian."
-msgstr "AI reads local weather patterns to estimate daily demand."
+#~ msgid "AI membaca pola cuaca lokal untuk memperkirakan permintaan harian."
+#~ msgstr "AI reads local weather patterns to estimate daily demand."
 
 #: src/components/marketing/feature-section.tsx
-msgid "AI memperkirakan permintaan harian dari pola penjualan dan cuaca lokal."
-msgstr "AI estimates daily demand from your sales patterns and local weather."
+#~ msgid "AI memperkirakan permintaan harian dari pola penjualan dan cuaca lokal."
+#~ msgstr "AI estimates daily demand from your sales patterns and local weather."
 
 #: src/lib/ai-error.ts
 msgid "AI tidak memberi jawaban. Coba lagi."
@@ -513,6 +601,10 @@ msgstr "The AI gave no answer. Please try again."
 #: src/components/sale/sale-screen.tsx
 msgid "Akan dikirim saat online."
 msgstr "It will be sent when you are online."
+
+#: src/components/marketing/scene-automation.tsx
+#~ msgid "Akhir pekan"
+#~ msgstr "Weekend"
 
 #: src/components/settings/settings-modal.tsx
 msgid "Akses"
@@ -553,6 +645,8 @@ msgstr "Access changes right away."
 msgid "Aksi baris"
 msgstr "Row actions"
 
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/menu/category-table.tsx
 #: src/routes/_pos/customers.tsx
 #: src/routes/_pos/gift-cards.tsx
@@ -620,6 +714,7 @@ msgstr "Address (optional)"
 
 #: src/components/inventory/stock-adjust-dialog.tsx
 #: src/components/inventory/waste-dialog.tsx
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/waste.tsx
@@ -632,10 +727,11 @@ msgid "Alasan (opsional)"
 msgstr "Reason (optional)"
 
 #: src/components/marketing/feature-section.tsx
-msgid "Aman secara bawaan"
-msgstr "Secure by default"
+#~ msgid "Aman secara bawaan"
+#~ msgstr "Secure by default"
 
 #: src/components/import/csv-import-dialog.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Ambang"
 msgstr "Threshold"
@@ -656,6 +752,14 @@ msgstr "Pickup"
 msgid "Anda cukup membuat menu dan stok awal. Tim kami siap membantu proses perpindahan lewat WhatsApp."
 msgstr "You just set up your initial menu and stock. Our team can help you move over WhatsApp."
 
+#: src/routes/_public/harga.tsx
+msgid "Anda memakai kunci API sendiri, jadi pemakaiannya ditagih oleh penyedia AI itu."
+msgstr "You use your own API key, so usage is billed by that AI provider."
+
+#: src/components/marketing/service.tsx
+msgid "Anda tahu berapa untungnya."
+msgstr "You know what you earned."
+
 #: src/components/permission/require-permission.tsx
 #~ msgid "Anda tidak punya akses ke halaman ini."
 #~ msgstr "You do not have access to this page."
@@ -668,14 +772,15 @@ msgstr "You just set up your initial menu and stock. Our team can help you move 
 msgid "Anda tidak punya akses ke halaman ini. Masuk sebagai pemilik untuk membukanya."
 msgstr "You do not have access to this page. Switch to the owner to open it."
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/loyalty.tsx
 #: src/routes/_pos/settings/members.tsx
 msgid "Anggota"
 msgstr "Members"
 
 #: src/components/marketing/loyalty-avatars.tsx
-msgid "Anggota emas"
-msgstr "Gold member"
+#~ msgid "Anggota emas"
+#~ msgstr "Gold member"
 
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Antarmuka ringan yang siap dipakai di tablet, HP, atau laptop."
@@ -717,6 +822,12 @@ msgstr "Do I need special hardware?"
 msgid "API key"
 msgstr "API key"
 
+#: src/components/marketing/live-app.tsx
+msgid "Aplikasi kasir dengan data kafe contoh"
+msgstr "The point of sale app with a sample cafe"
+
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/menu/category-table.tsx
 #: src/routes/_pos/customers.tsx
 #: src/routes/_pos/gift-cards.tsx
@@ -803,22 +914,27 @@ msgid "Arus Masuk"
 msgstr "Inflow"
 
 #: src/components/app-shared.tsx
-#: src/components/marketing/ai-spotlight.tsx
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/settings/integrations.tsx
+#: src/routes/_public/harga.tsx
 msgid "Asisten AI"
 msgstr "AI Assistant"
 
 #: src/components/marketing/pricing.tsx
-msgid "Asisten AI dan prakiraan permintaan"
-msgstr "AI assistant and demand forecast"
+#~ msgid "Asisten AI dan prakiraan permintaan"
+#~ msgstr "AI assistant and demand forecast"
 
 #: src/components/marketing/hero.tsx
-msgid "Asisten AI kini hadir di kodapos"
-msgstr "AI assistant is now in kodapos"
+#~ msgid "Asisten AI kini hadir di kodapos"
+#~ msgstr "AI assistant is now in kodapos"
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Asisten AI kodapos menjawab dari data kafe Anda sendiri. Tahu penjualan, stok, dan menu terlaris tanpa membuka laporan."
-msgstr "kodapos AI answers from your own cafe data. Know your sales, stock, and best sellers without opening a report."
+#~ msgid "Asisten AI kodapos menjawab dari data kafe Anda sendiri. Tahu penjualan, stok, dan menu terlaris tanpa membuka laporan."
+#~ msgstr "kodapos AI answers from your own cafe data. Know your sales, stock, and best sellers without opening a report."
+
+#: src/routes/_public/fitur/index.tsx
+msgid "Asisten AI."
+msgstr "AI assistant."
 
 #: src/components/auth/or-divider.tsx
 msgid "atau"
@@ -908,10 +1024,17 @@ msgstr "Order number prefix"
 msgid "Bagaimana cara pindah dari sistem lama?"
 msgstr "How do I move from my old system?"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/ai.tsx
 msgid "Bagaimana penjualan 30 hari terakhir?"
 msgstr "How were sales the last 30 days?"
 
+#: src/components/marketing/scene-register.tsx
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Bagi bayar"
+#~ msgstr "Split"
+
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/split-payment-dialog.tsx
 #: src/routes/_pos/reports/export.tsx
@@ -927,6 +1050,8 @@ msgstr "ingredient"
 #: src/components/inventory/recipe-editor.tsx
 #: src/components/inventory/stock-take-dialog.tsx
 #: src/components/inventory/waste-dialog.tsx
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-foundation.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/index.tsx
 #: src/routes/_pos/inventory/waste.tsx
@@ -935,9 +1060,10 @@ msgid "Bahan"
 msgstr "Ingredient"
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Bahan apa yang perlu distok?"
-msgstr "What ingredients should I restock?"
+#~ msgid "Bahan apa yang perlu distok?"
+#~ msgstr "What ingredients should I restock?"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/ai.tsx
 msgid "Bahan apa yang perlu segera diisi ulang?"
 msgstr "Which ingredients need restocking soon?"
@@ -963,6 +1089,10 @@ msgstr "Ingredient added."
 msgid "Bahan yang diarsipkan akan muncul di sini."
 msgstr "Archived ingredients will appear here."
 
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Bahan yang hampir habis"
+#~ msgstr "Ingredients running low"
+
 #: src/components/billing-health.tsx
 msgid "Bahan yang perlu diisi ulang."
 msgstr "Ingredients to restock."
@@ -981,8 +1111,8 @@ msgid "Bahasa & Wilayah"
 msgstr "Language & Region"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Bahasa Indonesia"
-msgstr "Bahasa Indonesia"
+#~ msgid "Bahasa Indonesia"
+#~ msgstr "Bahasa Indonesia"
 
 #: src/routes/_pos/settings/general.tsx
 msgid "Bahasa tampilan aplikasi."
@@ -1017,8 +1147,12 @@ msgid "Bantuan"
 msgstr "Help"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Bantuan langsung lewat WhatsApp saat Anda membutuhkannya."
-msgstr "Direct help over WhatsApp when you need it."
+#~ msgid "Bantuan langsung lewat WhatsApp saat Anda membutuhkannya."
+#~ msgstr "Direct help over WhatsApp when you need it."
+
+#: src/components/marketing/platform.tsx
+msgid "Banyak outlet"
+msgstr "Multiple outlets"
 
 #: src/components/marketing/pricing.tsx
 #~ msgid "Banyak outlet skala besar"
@@ -1141,6 +1275,7 @@ msgid "Batalkan pesanan ini?"
 msgstr "Void this order?"
 
 #: src/components/inventory/purchase-order-detail.tsx
+#: src/components/marketing/scene-catalog.tsx
 msgid "Batalkan PO"
 msgstr "Cancel PO"
 
@@ -1156,19 +1291,30 @@ msgstr "Cancel invitation"
 msgid "Batalkan undangan?"
 msgstr "Cancel invitation?"
 
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Batas {0}"
+#~ msgstr "Reorder at {0}"
+
 #: src/lib/ai-error.ts
 msgid "Batas penggunaan AI tercapai. Coba lagi sebentar."
 msgstr "AI usage limit reached. Try again in a moment."
 
+#: src/components/marketing/scene-operations.tsx
 #: src/components/sale/order-types.tsx
 msgid "Bawa pulang"
 msgstr "Takeaway"
 
 #: src/components/giftcard/gift-card-payment-dialog.tsx
+#: src/components/marketing/foundation.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/sale/split-payment-dialog.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Bayar"
 msgstr "Pay"
+
+#: src/components/marketing/scene-home.tsx
+#~ msgid "Bayar dengan QRIS"
+#~ msgstr "Pay with QRIS"
 
 #: src/components/giftcard/gift-card-payment-dialog.tsx
 msgid "Bayar dengan saldo kartu."
@@ -1348,6 +1494,7 @@ msgstr "No purchase orders yet."
 msgid "Belum ada pesanan di shift ini."
 msgstr "No orders in this shift."
 
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/self-orders.tsx
 msgid "Belum ada pesanan masuk."
 msgstr "No incoming orders yet."
@@ -1409,6 +1556,10 @@ msgstr "No variants yet. Add one to offer size/price options."
 msgid "Belum bisa diproses"
 msgstr "Couldn't continue"
 
+#: src/components/marketing/scene-people.tsx
+#~ msgid "Belum cukup untuk ditukar"
+#~ msgstr "Not enough to redeem yet"
+
 #: src/routes/_pos/settings/receipt.tsx
 msgid "Belum dipasangkan"
 msgstr "Not paired"
@@ -1442,12 +1593,12 @@ msgid "Belum terkirim saat tutup"
 msgstr "Still unsent at close"
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Berapa penjualan hari ini?"
-msgstr "What are today's sales?"
+#~ msgid "Berapa penjualan hari ini?"
+#~ msgstr "What are today's sales?"
 
 #: src/components/marketing/feature-section.tsx
-msgid "Berbasis web"
-msgstr "Web based"
+#~ msgid "Berbasis web"
+#~ msgstr "Web based"
 
 #: src/routes/_pos/time-clock.tsx
 msgid "Berhasil clock in."
@@ -1465,6 +1616,14 @@ msgstr "Give discount"
 #: src/routes/_pos/docs.tsx
 msgid "Berikutnya"
 msgstr "Next"
+
+#: src/components/marketing/platform.tsx
+msgid "Berjalan di browser tablet, HP, atau laptop yang sudah Anda punya. Tidak perlu mesin kasir khusus."
+msgstr "Runs in the browser on the tablet, phone, or laptop you already own. No special register needed."
+
+#: src/components/marketing/foundation.tsx
+msgid "Berkurang sendiri setiap kali pesanan dibayar."
+msgstr "Updates itself with every paid order."
 
 #. placeholder {0}: formatCountdown(expiresAt - now)
 #: src/components/public/qr-payment-view.tsx
@@ -1493,9 +1652,18 @@ msgstr "Clear"
 msgid "Besar"
 msgstr "Large"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 msgid "Besok"
 msgstr "Tomorrow"
+
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Besok Sabtu dan biasanya lebih ramai. Ini yang sebaiknya dibeli hari ini."
+#~ msgstr "Tomorrow is Saturday, usually busier. Here is what to buy today."
+
+#: src/components/marketing/scene-automation.tsx
+#~ msgid "Besok, Sabtu"
+#~ msgstr "Tomorrow, Saturday"
 
 #: src/components/import/csv-import-dialog.tsx
 #: src/routes/_pos/reports/margin.tsx
@@ -1506,9 +1674,14 @@ msgstr "Cost"
 msgid "Biaya (Rp)"
 msgstr "Cost (Rp)"
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Biaya / satuan"
 msgstr "Cost / unit"
+
+#: src/routes/_public/harga.tsx
+msgid "Biaya dari pihak lain."
+msgstr "Costs from other companies."
 
 #: src/routes/_pos/settings/tax.tsx
 msgid "Biaya layanan"
@@ -1522,6 +1695,15 @@ msgstr "Cost per unit (Rp)"
 #: src/components/inventory/purchase-order-form-dialog.tsx
 msgid "Biaya/satuan"
 msgstr "Cost/unit"
+
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-foundation.tsx
+msgid "Biji kopi"
+msgstr "Coffee beans"
+
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Biji kopi masih cukup."
+#~ msgstr "You have enough coffee beans."
 
 #: src/components/billing-health.tsx
 #~ msgid "Billing health"
@@ -1548,6 +1730,10 @@ msgstr "It can be picked when making a PO."
 msgid "Bisa ditukar di kasir."
 msgstr "It can be redeemed at the register."
 
+#: src/components/marketing/scene-people.tsx
+#~ msgid "Bisa ditukar potongan {0}"
+#~ msgstr "Good for {0} off"
+
 #: src/components/onboarding/steps/profile-step.tsx
 msgid "Bisa diubah kapan saja di Pengaturan."
 msgstr "Can be changed anytime in Settings."
@@ -1560,7 +1746,7 @@ msgstr "Yes. Set up staff, roles, and shifts, then track each cashier activity."
 msgid "Bisakah dipakai banyak kasir?"
 msgstr "Can multiple cashiers use it?"
 
-#: src/components/marketing/pricing.tsx
+#: src/components/marketing/scene-register.tsx
 #~ msgid "Bisnis"
 #~ msgstr "Business"
 
@@ -1600,9 +1786,13 @@ msgstr "Create 2-3 categories (Coffee, Non-Coffee, Food)."
 msgid "Buat akun kodapos"
 msgstr "Create your kodapos account"
 
+#: src/components/marketing/pricing.tsx
+msgid "Buat akun, isi menu, lalu terima pesanan pertama."
+msgstr "Create an account, add your menu, take your first order."
+
 #: src/components/marketing/how-it-works.tsx
-msgid "Buat akun, lalu tambahkan menu, harga, dan stok dalam hitungan menit."
-msgstr "Create an account, then add your menu, prices, and stock in minutes."
+#~ msgid "Buat akun, lalu tambahkan menu, harga, dan stok dalam hitungan menit."
+#~ msgstr "Create an account, then add your menu, prices, and stock in minutes."
 
 #: src/components/inventory/ingredient-picker.tsx
 msgid "Buat bahan baru:"
@@ -1661,6 +1851,7 @@ msgstr "Create a promo to give discounts at the cashier."
 msgid "Buat QRIS"
 msgstr "Generate QRIS"
 
+#: src/components/marketing/scene-operations.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
 #: src/routes/_pos/reservations.tsx
 msgid "Buat reservasi"
@@ -1714,9 +1905,17 @@ msgstr "Generate insights"
 msgid "Buat wawasan atau ajukan pertanyaan tentang penjualan dan stok Anda."
 msgstr "Generate insights or ask a question about your sales and stock."
 
+#: src/components/marketing/scene-automation.tsx
+#~ msgid "Bubuk matcha"
+#~ msgstr "Matcha powder"
+
 #: src/routes/_pos/tables.tsx
 msgid "Buka \"Kelola meja\" untuk menambah meja."
 msgstr "Open \"Manage tables\" to add a table."
+
+#: src/components/sale/register-top-bar.tsx
+msgid "Buka dasbor"
+msgstr "Open the dashboard"
 
 #: src/routes/_pos/settings/staff.tsx
 msgid "Buka detail"
@@ -1736,6 +1935,10 @@ msgstr "Open Integrations"
 msgid "Buka kasir"
 msgstr "Open cashier"
 
+#: src/components/marketing/cta-band.tsx
+msgid "Buka kasir hari ini."
+msgstr "Open your register today."
+
 #: src/routes/_pos/settings/receipt.tsx
 #~ msgid "Buka laci kas"
 #~ msgstr "Open cash drawer"
@@ -1751,6 +1954,10 @@ msgstr "Reopen it from Held."
 #: src/routes/_pos/menu/index.tsx
 msgid "Buka layar menu"
 msgstr "Open menu display"
+
+#: src/components/marketing/mobile-menu.tsx
+msgid "Buka menu"
+msgstr "Open menu"
 
 #: src/components/command-palette.tsx
 #: src/lib/document-title.ts
@@ -1786,8 +1993,12 @@ msgid "Bukan bisnis Anda? Keluar"
 msgstr "Not your business? Sign out"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Bukan sekadar terjemahan. kodapos paham cara kerja usaha lokal."
-msgstr "Not just a translation. kodapos understands how local businesses work."
+#~ msgid "Bukan sekadar terjemahan. kodapos paham cara kerja usaha lokal."
+#~ msgstr "Not just a translation. kodapos understands how local businesses work."
+
+#: src/components/marketing/scene-service.tsx
+#~ msgid "Bulan ini"
+#~ msgstr "This month"
 
 #: src/routes/_pos/settings/general.tsx
 #~ msgid "Bulatkan total transaksi ke satuan terdekat."
@@ -1813,9 +2024,13 @@ msgstr "Scope"
 msgid "Callback Token"
 msgstr "Callback Token"
 
+#: src/components/marketing/scene-insights.tsx
+msgid "Cappuccino, 131 terjual"
+msgstr "Cappuccino, 131 sold"
+
 #: src/components/marketing/marketing-header.tsx
-msgid "Cara kerja"
-msgstr "How it works"
+#~ msgid "Cara kerja"
+#~ msgstr "How it works"
 
 #: src/routes/_pos/settings/general.tsx
 msgid "Cara tanggal ditampilkan di struk dan laporan."
@@ -1826,6 +2041,7 @@ msgstr "How dates are displayed on receipts and reports."
 msgid "Cari"
 msgstr "Search"
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Cari bahan…"
 msgstr "Search ingredients…"
@@ -1842,16 +2058,22 @@ msgstr "Search help, e.g. QRIS, shift, stock"
 msgid "Cari grup…"
 msgstr "Search groups…"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/menu/index.tsx
 #: src/routes/_pos/recipes.tsx
 msgid "Cari item…"
 msgstr "Search items…"
 
+#: src/routes/_public/kontak.tsx
+msgid "Cari jawabannya dulu"
+msgstr "Look it up first"
+
 #: src/components/menu/price-grid.tsx
 msgid "Cari menu, varian atau tambahan"
 msgstr "Search menu, variants or add-ons"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Cari nama atau telepon…"
 msgstr "Search name or phone…"
@@ -1924,6 +2146,10 @@ msgstr "Record Adjustment"
 msgid "Catat penyesuaian stok untuk mulai melacak koreksi dan pengiriman."
 msgstr "Record stock adjustments to start tracking corrections and deliveries."
 
+#: src/components/marketing/hero.tsx
+msgid "Catat pesanan, terima QRIS, dan lihat untungnya hari itu juga."
+msgstr "Take orders, accept QRIS, and see your profit the same day."
+
 #: src/routes/_pos/inventory/index.tsx
 #~ msgid "Catat Stok"
 #~ msgstr "Record Stock"
@@ -1985,11 +2211,13 @@ msgstr "Check the recipient's inbox."
 msgid "Cek printer Anda."
 msgstr "Check your printer."
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/offline-receipt-dialog.tsx
 #: src/components/sale/receipt-preview.tsx
 msgid "Cetak"
 msgstr "Print"
 
+#: src/components/marketing/scene-operations.tsx
 #: src/components/sale/qr-print-dialog.tsx
 msgid "Cetak dan tempel di meja. Tamu pindai untuk memesan sendiri."
 msgstr "Print and stick it on the table. Guests scan to order themselves."
@@ -1997,6 +2225,10 @@ msgstr "Print and stick it on the table. Guests scan to order themselves."
 #: src/routes/_pos/menu/labels.tsx
 msgid "Cetak label"
 msgstr "Print labels"
+
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Cetak lagi"
+#~ msgstr "Print again"
 
 #: src/routes/_pos/settings/general.tsx
 #~ msgid "Cetak logo kafe di bagian atas struk."
@@ -2043,6 +2275,10 @@ msgstr "Clock in"
 msgid "Clock out"
 msgstr "Clock out"
 
+#: src/components/marketing/live-app.tsx
+msgid "Coba aplikasinya"
+msgstr "Try the app"
+
 #: src/components/menu/price-grid.tsx
 msgid "Coba kata kunci lain atau kosongkan kolom pencarian."
 msgstr "Try a different keyword or clear the search field."
@@ -2051,9 +2287,13 @@ msgstr "Try a different keyword or clear the search field."
 msgid "Coba kata kunci lain atau pilih kategori berbeda."
 msgstr "Try another keyword or pick a different category."
 
+#: src/components/marketing/hero.tsx
+#~ msgid "Coba ketuk minumannya. Pesanan langsung tercetak di struk."
+#~ msgstr "Try tapping a drink. It goes straight onto the receipt."
+
 #: src/components/marketing/cta-band.tsx
-msgid "Coba kodapos gratis hari ini. Tanpa kartu kredit."
-msgstr "Try kodapos free today. No credit card."
+#~ msgid "Coba kodapos gratis hari ini. Tanpa kartu kredit."
+#~ msgstr "Try kodapos free today. No credit card."
 
 #: src/routes/__root.tsx
 #: src/routes/_pos.tsx
@@ -2086,6 +2326,19 @@ msgstr "Try changing the date range above."
 #~ msgid "Conversion Rate"
 #~ msgstr "Conversion Rate"
 
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-insights.tsx
+msgid "Croissant beku"
+msgstr "Frozen croissants"
+
+#: src/components/marketing/scene-insights.tsx
+msgid "Croissant beku, sisa 6 dari batas 12"
+msgstr "Frozen croissants, 6 left of a limit of 12"
+
+#: src/components/marketing/scene-hub.tsx
+#~ msgid "Croissant gratis"
+#~ msgstr "Free croissant"
+
 #: src/components/forecast/render-driver.tsx
 #~ msgid "Cuaca — perkiraan naik {0}%"
 #~ msgstr "Weather — expected up {0}%"
@@ -2105,8 +2358,8 @@ msgid "Cuaca: perkiraan turun {0}%"
 msgstr "Weather: expected down {0}%"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Cukup tablet, HP, atau laptop yang sudah Anda punya."
-msgstr "Just the tablet, phone, or laptop you already own."
+#~ msgid "Cukup tablet, HP, atau laptop yang sudah Anda punya."
+#~ msgstr "Just the tablet, phone, or laptop you already own."
 
 #: src/components/dashboard-invoices.tsx
 #~ msgid "Customer"
@@ -2118,6 +2371,7 @@ msgstr "Just the tablet, phone, or laptop you already own."
 msgid "Daftar"
 msgstr "Sign up"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 msgid "Daftar Belanja"
 msgstr "Shopping List"
@@ -2127,8 +2381,8 @@ msgid "Daftar belanja akan muncul setelah perkiraan aktif."
 msgstr "The shopping list appears once the forecast is active."
 
 #: src/components/marketing/how-it-works.tsx
-msgid "Daftar dan atur menu"
-msgstr "Sign up and set your menu"
+#~ msgid "Daftar dan atur menu"
+#~ msgstr "Sign up and set your menu"
 
 #: src/components/legal/legal-page.tsx
 msgid "Daftar isi"
@@ -2155,20 +2409,25 @@ msgid "DANA"
 msgstr "DANA"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-operations.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/register-top-bar.tsx
 #: src/routes/_pos/kitchen.tsx
 msgid "Dapur"
 msgstr "Kitchen"
+
+#: src/components/marketing/service.tsx
+msgid "Dapur tahu apa yang dibuat."
+msgstr "The kitchen knows what to make."
 
 #. placeholder {0}: formatIDR(Math.min(...variants.map((v) => v.priceIDR)))
 #: src/components/sale/item-card.tsx
 msgid "dari {0}"
 msgstr "from {0}"
 
-#: src/components/marketing/feature-section.tsx
 #: src/routes/_public/fitur/index.tsx
-msgid "Dari pesanan pertama sampai laporan akhir bulan."
-msgstr "From the first order to the month-end report."
+#~ msgid "Dari pesanan pertama sampai laporan akhir bulan."
+#~ msgstr "From the first order to the month-end report."
 
 #: src/components/menu/item-edit-form.tsx
 msgid "Dasar"
@@ -2200,8 +2459,8 @@ msgid "Data cuaca tidak tersedia."
 msgstr "Weather data unavailable."
 
 #: src/components/marketing/feature-section.tsx
-msgid "Data kafe tersimpan aman di cloud dan hanya bisa diakses oleh akun Anda."
-msgstr "Your cafe data is stored securely in the cloud and only your account can access it."
+#~ msgid "Data kafe tersimpan aman di cloud dan hanya bisa diakses oleh akun Anda."
+#~ msgstr "Your cafe data is stored securely in the cloud and only your account can access it."
 
 #: src/components/sale/cash-payment-dialog.tsx
 msgid "Data menu tersimpan sudah terlalu lama untuk dipakai. Sambungkan internet dulu, atau tulis struk manual."
@@ -2245,14 +2504,19 @@ msgstr "Cancelled"
 msgid "Dibuat"
 msgstr "Created"
 
+#: src/components/marketing/platform.tsx
+msgid "Dibuat untuk cara kerja kafe di Indonesia"
+msgstr "Made for how cafes in Indonesia work"
+
 #: src/components/marketing/why-indonesia.tsx
-msgid "Dibuat untuk kafe dan resto di Indonesia"
-msgstr "Built for cafes and restaurants in Indonesia"
+#~ msgid "Dibuat untuk kafe dan resto di Indonesia"
+#~ msgstr "Built for cafes and restaurants in Indonesia"
 
 #: src/components/marketing/marketing-footer.tsx
 #~ msgid "Dibuat untuk kafe Indonesia"
 #~ msgstr "Built for Indonesian cafes"
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/shift/shift-summary-panel.tsx
 msgid "Dibuka oleh"
 msgstr "Opened by"
@@ -2266,6 +2530,15 @@ msgstr "Opened at"
 msgid "Digit {0}"
 msgstr "Digit {0}"
 
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Dihitung"
+#~ msgstr "Counted"
+
+#: src/routes/_public/harga.tsx
+msgid "Dikirim lewat penyedia WhatsApp pilihan Anda, dengan tarif mereka."
+msgstr "Sent through the WhatsApp provider you choose, at their rates."
+
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/kitchen.tsx
 msgid "Dimasak"
 msgstr "Cooking"
@@ -2275,8 +2548,8 @@ msgid "Dipakai di pemilih tanggal."
 msgstr "Used in date pickers."
 
 #: src/components/marketing/testimonials.tsx
-msgid "Dipakai pemilik kafe seperti Anda"
-msgstr "Used by cafe owners like you"
+#~ msgid "Dipakai pemilik kafe seperti Anda"
+#~ msgstr "Used by cafe owners like you"
 
 #: src/routes/_pos/menu/modifiers.tsx
 #~ msgid "Dipakai ulang di banyak item — ubah di satu tempat."
@@ -2286,11 +2559,17 @@ msgstr "Used by cafe owners like you"
 msgid "Dipakai ulang di banyak item, ubah di satu tempat."
 msgstr "Reused across many items, change in one place."
 
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Dipakai untuk bayar"
+#~ msgstr "Used to pay"
+
 #: src/components/inventory/purchase-order-detail.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/purchase-orders.tsx
 msgid "Dipesan"
 msgstr "Ordered"
 
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/reservations.tsx
 msgctxt "reservation status"
 msgid "Dipesan"
@@ -2306,6 +2585,7 @@ msgid "Disalin"
 msgstr "Copied"
 
 #: src/components/loyalty/reward-form-dialog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/manual-discount-dialog.tsx
 #: src/components/sale/offline-receipt-dialog.tsx
@@ -2318,6 +2598,10 @@ msgstr "Discount"
 #: src/components/loyalty/reward-form-dialog.tsx
 msgid "Diskon harus lebih dari 0."
 msgstr "Discount must be greater than 0."
+
+#: src/components/marketing/scene-people.tsx
+msgid "Diskon karyawan"
+msgstr "Staff discount"
 
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/manual-discount-dialog.tsx
@@ -2354,10 +2638,19 @@ msgstr "Held ({0})"
 msgid "Ditandai tidak datang."
 msgstr "Marked as no-show."
 
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Diterbitkan"
+#~ msgstr "Issued"
+
 #: src/components/inventory/purchase-order-detail.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/purchase-orders.tsx
 msgid "Diterima"
 msgstr "Received"
+
+#: src/components/marketing/scene-stock.tsx
+#~ msgid "Diterima sebagian"
+#~ msgstr "Partly received"
 
 #: src/components/shift/shift-summary-panel.tsx
 msgid "Ditutup pada"
@@ -2372,21 +2665,30 @@ msgstr "This document is a draft template and has not been reviewed by legal cou
 msgid "Dokumentasi"
 msgstr "Documentation"
 
+#: src/components/marketing/scene-insights.tsx
+#~ msgid "Dua bahan sudah di bawah batas:"
+#~ msgstr "Two ingredients are below their limit:"
+
+#: src/components/marketing/scene-insights.tsx
+msgid "Dua bahan sudah di bawah batas."
+msgstr "Two ingredients are below their limit."
+
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/reservations.tsx
 msgid "Duduk"
 msgstr "Seated"
 
 #: src/components/marketing/pricing.tsx
-msgid "Dukungan lewat WhatsApp"
-msgstr "Support over WhatsApp"
+#~ msgid "Dukungan lewat WhatsApp"
+#~ msgstr "Support over WhatsApp"
 
 #: src/components/marketing/pricing.tsx
 #~ msgid "Dukungan prioritas"
 #~ msgstr "Priority support"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Dukungan WhatsApp"
-msgstr "WhatsApp support"
+#~ msgid "Dukungan WhatsApp"
+#~ msgstr "WhatsApp support"
 
 #: src/routes/_pos/promos.tsx
 msgid "Duplikat"
@@ -2424,6 +2726,7 @@ msgstr "Accounting export"
 #: src/routes/_pos/settings/members.tsx
 #: src/routes/_pos/settings/profile.tsx
 #: src/routes/_pos/settings/staff.tsx
+#: src/routes/_public/kontak.tsx
 msgid "Email"
 msgstr "Email"
 
@@ -2444,6 +2747,10 @@ msgstr "Daily low-stock email alert"
 msgid "Email ringkasan"
 msgstr "Email summary"
 
+#: src/components/marketing/automation.tsx
+msgid "Email setiap pagi berisi bahan yang hampir habis."
+msgstr "An email each morning with the ingredients running low."
+
 #: src/components/sale/receipt-preview.tsx
 msgid "Email struk"
 msgstr "Email receipt"
@@ -2451,6 +2758,26 @@ msgstr "Email receipt"
 #: src/lib/auth-validation.ts
 msgid "Email wajib diisi."
 msgstr "Email is required."
+
+#: src/components/marketing/scene-insights.tsx
+msgid "Es Kopi Susu paling laku minggu ini."
+msgstr "Es Kopi Susu is the best seller this week."
+
+#: src/components/marketing/scene-insights.tsx
+msgid "Es Kopi Susu, 214 terjual"
+msgstr "Es Kopi Susu, 214 sold"
+
+#: src/components/marketing/scene-home.tsx
+#~ msgid "Es Kopi Susu, 214 terjual minggu ini."
+#~ msgstr "Es Kopi Susu, 214 sold this week."
+
+#: src/components/marketing/scene-insights.tsx
+#~ msgid "Es Kopi Susu, 214 terjual minggu ini. Cappuccino di posisi kedua dengan 131."
+#~ msgstr "Es Kopi Susu, 214 sold this week. Cappuccino is second with 131."
+
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Es Kopi Susu, 214 terjual. Cappuccino di posisi kedua dengan 131."
+#~ msgstr "Es Kopi Susu, with 214 sold. Cappuccino is second with 131."
 
 #: src/components/import/csv-import-dialog.tsx
 msgid "File kosong atau hanya berisi baris header. Periksa lalu coba lagi."
@@ -2460,10 +2787,10 @@ msgstr "File is empty or only contains a header row. Check it and try again."
 msgid "Filter"
 msgstr "Filter"
 
+#: src/components/marketing/feature-menu.tsx
 #: src/components/marketing/marketing-footer.tsx
-#: src/components/marketing/marketing-header.tsx
-#~ msgid "Fitur"
-#~ msgstr "Features"
+msgid "Fitur"
+msgstr "Features"
 
 #: src/lib/ai-error.ts
 msgid "Fitur AI sedang tidak tersedia. Periksa pengaturan AI Anda atau coba lagi nanti."
@@ -2493,6 +2820,7 @@ msgstr "Date format"
 msgid "Format Waktu"
 msgstr "Time format"
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/split-payment-dialog.tsx
 msgid "Gabungkan beberapa cara bayar."
 msgstr "Combine payment methods."
@@ -2961,6 +3289,10 @@ msgstr "Change PIN for {staffName}"
 #~ msgid "Gelap"
 #~ msgstr "Dark"
 
+#: src/components/marketing/scene-catalog.tsx
+msgid "Gelas 16 oz"
+msgstr "16 oz cups"
+
 #: src/routes/_pos/settings/integrations.tsx
 msgid "GoFood"
 msgstr "GoFood"
@@ -2979,17 +3311,20 @@ msgstr "Gram (g)"
 
 #: src/components/marketing/marketing-footer.tsx
 #: src/components/marketing/marketing-header.tsx
-#: src/components/marketing/pricing.tsx
-msgid "Gratis"
-msgstr "Free"
+#~ msgid "Gratis"
+#~ msgstr "Free"
 
 #: src/components/marketing/hero.tsx
-msgid "Gratis selama akses awal. Tanpa kartu kredit."
-msgstr "Free during early access. No credit card."
+#~ msgid "Gratis selama akses awal. Tanpa kartu kredit."
+#~ msgstr "Free during early access. No credit card."
 
 #: src/components/marketing/pricing.tsx
-msgid "Gratis sepenuhnya"
-msgstr "Completely free"
+#~ msgid "Gratis sepenuhnya"
+#~ msgstr "Completely free"
+
+#: src/components/marketing/pricing.tsx
+msgid "Gratis. Semua fitur, tanpa kartu kredit."
+msgstr "Free. Every feature, no credit card."
 
 #: src/routes/_pos/menu/modifiers.index.tsx
 msgid "Grup baru"
@@ -3021,6 +3356,21 @@ msgstr "Archived modifier groups will appear here."
 msgid "Grup tidak ditemukan."
 msgstr "Group not found."
 
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Gula"
+#~ msgstr "Sugar"
+
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-foundation.tsx
+#: src/components/marketing/scene-insights.tsx
+msgid "Gula aren"
+msgstr "Palm sugar"
+
+#: src/components/marketing/scene-orders.tsx
+#: src/components/marketing/scene-service.tsx
+#~ msgid "Gula sedikit"
+#~ msgstr "Less sugar"
+
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Gunakan {{phone}} dan {{message}} sebagai placeholder. Token disimpan aman di server dan tidak pernah ditampilkan kembali."
 msgstr "Use {{phone}} and {{message}} as placeholders. The token is stored securely on the server and never shown again."
@@ -3037,6 +3387,7 @@ msgstr "Use the city above for weather in demand predictions."
 msgid "Gunakan pencetak termal"
 msgstr "Use thermal printer"
 
+#: src/components/marketing/scene-operations.tsx
 #: src/components/menu-board/menu-board.tsx
 #: src/components/public/public-menu.tsx
 #: src/components/sale/item-card.tsx
@@ -3085,6 +3436,11 @@ msgstr "Last page"
 msgid "Halaman tidak ditemukan"
 msgstr "Page not found"
 
+#: src/routes/_public/harga.tsx
+msgid "Hanya kalau Anda memakainya, dan dibayar langsung ke penyedianya."
+msgstr "Only if you use them, and paid straight to the provider."
+
+#: src/components/marketing/scene-people.tsx
 #: src/components/menu/modifier-group-form.tsx
 #: src/components/public/cart-review-sheet.tsx
 #: src/components/sale/customer-section.tsx
@@ -3165,8 +3521,13 @@ msgid "Hapus varian"
 msgstr "Delete variant"
 
 #: src/components/import/csv-import-dialog.tsx
+#: src/components/marketing/marketing-footer.tsx
+#: src/components/marketing/marketing-header.tsx
+#: src/components/marketing/mobile-menu.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/menu/index.tsx
 #: src/routes/_pos/recipes.tsx
+#: src/routes/_public/harga.tsx
 msgid "Harga"
 msgstr "Price"
 
@@ -3234,11 +3595,19 @@ msgstr "Variant price (Rp)"
 msgid "Harga varian menggantikan harga dasar item saat dipilih di kasir."
 msgstr "A variant's price replaces the item's base price when selected at the register."
 
+#: src/components/marketing/foundation.tsx
+msgid "Harga, varian, dan foto tiap item, diatur dari satu tempat."
+msgstr "Prices, variants, and photos for every item, set in one place."
+
 #: src/components/dashboard.tsx
 #: src/components/reports/range-picker.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Hari ini"
 msgstr "Today"
+
+#: src/components/marketing/scene-insights.tsx
+#~ msgid "Hari ke-{nth}"
+#~ msgstr "Day {nth}"
 
 #: src/routes/_pos/settings/general.tsx
 msgid "Hari pertama dalam minggu"
@@ -3265,13 +3634,27 @@ msgstr "Counted {0}"
 msgid "Hitung stok fisik."
 msgstr "Count physical stock."
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "HPP"
 msgstr "COGS"
 
+#: src/components/marketing/scene-service.tsx
+#~ msgctxt "marketing"
+#~ msgid "HPP"
+#~ msgstr "Cost of goods"
+
+#: src/components/marketing/foundation.tsx
+msgid "HPP dan margin dihitung dari bahan yang terpakai."
+msgstr "Cost and margin worked out from the ingredients used."
+
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "HPP memakai biaya bahan terkini; pengeluaran di luar inventaris."
 msgstr "COGS uses current ingredient cost; expenses exclude inventory."
+
+#: src/components/marketing/scene-foundation.tsx
+msgid "HPP Rp 8.900, margin 63%"
+msgstr "Cost Rp 8.900, margin 63%"
 
 #: src/routes/_pos/recipes.tsx
 msgid "HPP/cup"
@@ -3321,6 +3704,10 @@ msgstr "Connect an outside service."
 msgid "Hubungkan penyedia di halaman Integrasi."
 msgstr "Connect a provider on the Integrations page."
 
+#: src/components/marketing/scene-automation.tsx
+#~ msgid "Hujan"
+#~ msgstr "Rain"
+
 #: src/components/forecast/render-driver.tsx
 #~ msgid "Hujan — perkiraan turun {0}%"
 #~ msgstr "Rain — expected down {0}%"
@@ -3342,6 +3729,7 @@ msgstr "Import"
 msgid "Impor bahan"
 msgstr "Import ingredients"
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/index.tsx
 #: src/routes/_pos/menu/index.tsx
 msgid "Impor CSV"
@@ -3350,6 +3738,10 @@ msgstr "Import CSV"
 #: src/components/import/csv-import-dialog.tsx
 msgid "Impor item menu"
 msgstr "Import menu items"
+
+#: src/components/marketing/pricing.tsx
+msgid "Impor sekaligus dari file CSV"
+msgstr "Import it all from a CSV file"
 
 #: src/components/import/csv-import-dialog.tsx
 msgid "Impor selesai."
@@ -3362,6 +3754,18 @@ msgstr "Import finished."
 #: src/routes/_public/signin.tsx
 #~ msgid "Ingat saya di perangkat ini"
 #~ msgstr "Remember me on this device"
+
+#: src/components/marketing/hero.tsx
+#~ msgid "Ini aplikasinya langsung, dengan data kafe contoh. Coba catat pesanan, atau klik nama kafe untuk membuka dasbor dan semua menunya."
+#~ msgstr "This is the app itself, with a sample cafe. Try taking an order, or click the cafe name to open the dashboard and its full menu."
+
+#: src/components/marketing/hero.tsx
+msgid "Ini aplikasinya langsung, dengan data kafe contoh. Klik menu mana saja, atau buka Kasir untuk mencoba mencatat pesanan."
+msgstr "This is the app itself, with a sample cafe. Click any menu, or open Cashier to try taking an order."
+
+#: src/lib/demo/client.ts
+msgid "Ini kafe contoh, jadi perubahan ini tidak disimpan. Daftar gratis untuk mulai."
+msgstr "This is a sample cafe, so this change is not saved. Sign up free to start."
 
 #: src/routes/_pos/settings/profile.tsx
 msgid "Instagram"
@@ -3381,6 +3785,7 @@ msgstr "Integrations"
 msgid "Inventaris"
 msgstr "Inventory"
 
+#: src/components/marketing/feature-menu.tsx
 #: src/routes/_public/fitur/index.tsx
 msgid "Inventaris, resep dan HPP, limbah, pembelian, dan pemasok."
 msgstr "Inventory, recipes and COGS, waste, purchasing, and suppliers."
@@ -3402,7 +3807,12 @@ msgstr "Enter your name and accept the terms to continue or skip."
 msgid "Isi saldo"
 msgstr "Top up"
 
+#: src/components/marketing/scene-stock.tsx
+#~ msgid "Isi ulang"
+#~ msgstr "Restock"
+
 #: src/components/all-outlets/outlets-table.tsx
+#: src/components/marketing/scene-insights.tsx
 #: src/components/menu/category-table.tsx
 #: src/components/shift/shift-order-list.tsx
 #: src/routes/_pos/forecast.tsx
@@ -3417,6 +3827,7 @@ msgctxt "promo scope badge"
 msgid "Item"
 msgstr "Item"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/ai.tsx
 msgid "Item apa yang paling laku?"
 msgstr "Which items sell best?"
@@ -3495,6 +3906,7 @@ msgstr "Access permissions"
 #~ msgid "Jadikan harga standar sebagai harga tertinggi, lalu buat kategori yang lebih murah (misalnya Lokal). Layar menu dan halaman pesan mandiri selalu menampilkan harga standar, jadi kalau harga standar lebih murah, tamu membaca satu harga dan membayar harga lain."
 #~ msgstr "Make the standard price your highest price, then create a cheaper category (for example Local). The menu board and the self order page always show standard prices, so if the standard price is the cheaper one, a guest reads one price and pays another."
 
+#: src/components/marketing/scene-people.tsx
 #: src/lib/document-title.ts
 #: src/routes/_pos/schedule.tsx
 msgid "Jadwal"
@@ -3521,13 +3933,14 @@ msgstr "This shift will be permanently deleted."
 #~ msgstr "Protect your margins"
 
 #: src/components/marketing/feature-section.tsx
-msgid "Jalan di tablet, HP, atau laptop."
-msgstr "Runs on a tablet, phone, or laptop."
+#~ msgid "Jalan di tablet, HP, atau laptop."
+#~ msgstr "Runs on a tablet, phone, or laptop."
 
 #: src/components/marketing/hero.tsx
-msgid "Jalankan kafe Anda, bukan kasirnya."
-msgstr "Run your cafe, not the register."
+#~ msgid "Jalankan kafe Anda, bukan kasirnya."
+#~ msgstr "Run your cafe, not the register."
 
+#: src/components/marketing/scene-people.tsx
 #: src/components/ui/time-picker.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Jam"
@@ -3538,6 +3951,7 @@ msgid "Jam kerja"
 msgstr "Hours"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Jam Kerja"
 msgstr "Work hours"
@@ -3563,8 +3977,16 @@ msgstr "Your end time is recorded."
 #~ msgstr "Answers are based on the last 30 days of sales & stock data."
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Jawaban instan dari data Anda"
-msgstr "Instant answers from your data"
+#~ msgid "Jawaban instan dari data Anda"
+#~ msgstr "Instant answers from your data"
+
+#: src/components/marketing/ai-spotlight.tsx
+#~ msgid "Jawabannya dari data Anda sendiri."
+#~ msgstr "Answers come from your own data."
+
+#: src/components/marketing/ai-spotlight.tsx
+msgid "Jawabannya dari data penjualan dan stok Anda sendiri. Pakai kunci API dari penyedia pilihan Anda."
+msgstr "Answers come from your own sales and stock. Use an API key from the provider you choose."
 
 #: src/routes/_pos/settings/receipt.tsx
 #~ msgid "Jenis printer"
@@ -3586,6 +4008,10 @@ msgstr "When off, customers don't earn points."
 #~ msgid "Jordan joined the team"
 #~ msgstr "Jordan joined the team"
 
+#: src/components/marketing/scene-stock.tsx
+#~ msgid "Jual {CUPS} Es Kopi Susu"
+#~ msgstr "Sell {CUPS} Es Kopi Susu"
+
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Jual dan tukarkan saldo kartu hadiah."
 #~ msgstr "Sell and redeem gift card balances."
@@ -3594,11 +4020,18 @@ msgstr "When off, customers don't earn points."
 #~ msgid "Jual lebih cepat"
 #~ msgstr "Sell faster"
 
+#: src/components/marketing/scene-automation.tsx
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Jum"
+#~ msgstr "Fri"
+
 #: src/routes/_pos/settings/profile.tsx
 msgid "Jumat"
 msgstr "Friday"
 
 #: src/components/inventory/recipe-editor.tsx
+#: src/components/marketing/scene-insights.tsx
+#: src/components/marketing/scene-operations.tsx
 #: src/components/public/item-picker-sheet.tsx
 #: src/components/sale/modifier-picker-dialog.tsx
 #: src/components/sale/refund-dialog.tsx
@@ -3686,6 +4119,15 @@ msgstr "Cafe"
 msgid "Kafe tidak ditemukan."
 msgstr "Cafe not found."
 
+#: src/routes/_public/harga.tsx
+msgid "Kalau Anda menghubungkan akun Xendit, biaya transaksinya mengikuti tarif Xendit."
+msgstr "If you connect a Xendit account, transaction fees follow Xendit's rates."
+
+#: src/components/marketing/scene-automation.tsx
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Kam"
+#~ msgstr "Thu"
+
 #: src/components/auth/auth-flow.tsx
 msgid "Kami mengirim email ke <0>{sentTo}</0>. Buka tautannya, atau masukkan kodenya di sini."
 msgstr "We sent an email to <0>{sentTo}</0>. Open the link in it, or enter the code here."
@@ -3703,6 +4145,10 @@ msgstr "Thursday"
 msgid "Kartu"
 msgstr "Card"
 
+#: src/components/marketing/scene-people.tsx
+#~ msgid "Kartu berikutnya"
+#~ msgstr "Next card"
+
 #: src/routes/_pos/settings/tax.tsx
 msgid "Kartu debit/kredit"
 msgstr "Debit/credit card"
@@ -3716,6 +4162,7 @@ msgid "Kartu hadiah"
 msgstr "Gift card"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/gift-cards.tsx
 msgid "Kartu Hadiah"
 msgstr "Gift cards"
@@ -3758,6 +4205,7 @@ msgstr "Cash"
 msgid "Kas dihitung"
 msgstr "Counted cash"
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/shift/cash-movement-dialog.tsx
 #: src/components/shift/shift-summary-panel.tsx
 msgid "Kas keluar"
@@ -3784,6 +4232,11 @@ msgstr "Cash in / out"
 msgid "Kasir"
 msgstr "Cashier"
 
+#: src/components/marketing/hero.tsx
+#~ msgctxt "marketing"
+#~ msgid "Kasir"
+#~ msgstr "Register"
+
 #: src/components/command-palette.tsx
 #~ msgid "Kasir baru"
 #~ msgstr "New cashier session"
@@ -3792,13 +4245,18 @@ msgstr "Cashier"
 #~ msgid "Kasir cepat"
 #~ msgstr "Fast register"
 
+#: src/components/marketing/feature-menu.tsx
 #: src/routes/_public/fitur/index.tsx
 msgid "Kasir cepat, QRIS, struk, printer, dan shift kas."
 msgstr "Fast register, QRIS, receipts, printer, and cash shifts."
 
 #: src/routes/_public/fitur/index.tsx
-msgid "Kasir dan pembayaran"
-msgstr "Cashier and payments"
+#~ msgid "Kasir dan pembayaran"
+#~ msgstr "Cashier and payments"
+
+#: src/components/marketing/hero.tsx
+#~ msgid "Kasir di atas bisa dicoba. Ketuk item untuk menambah pesanan."
+#~ msgstr "The register above works. Tap an item to add it to the order."
 
 #: src/routes/_pos/settings/general.tsx
 msgid "Kasir harus memasukkan PIN pemilik untuk membatalkan transaksi."
@@ -3820,6 +4278,18 @@ msgstr "Cashier has been archived"
 msgid "Kasir tidak dikenal."
 msgstr "Unknown cashier."
 
+#: src/components/marketing/hero.tsx
+#~ msgid "Kasir, dapur, dan stok kafe dalam satu aplikasi"
+#~ msgstr "Your cafe's register, kitchen, and stock in one app"
+
+#: src/components/marketing/hero.tsx
+msgid "Kasir, dapur, dan stok kafe dalam satu aplikasi."
+msgstr "Your cafe’s register, kitchen, and stock in one app."
+
+#: src/components/marketing/pricing.tsx
+msgid "Kasir, meja, dapur, stok, laporan, asisten AI, dan banyak outlet sudah termasuk."
+msgstr "Register, tables, kitchen, stock, reports, AI assistant, and multiple outlets are included."
+
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Kasir, meja, layar dapur, dan pesan mandiri lewat QR. Terima QRIS, tunai, atau split tanpa ribet."
 #~ msgstr "Register, tables, kitchen display, and QR self-order. Take QRIS, cash, or split with no hassle."
@@ -3829,8 +4299,8 @@ msgstr "Unknown cashier."
 #~ msgstr "Register, stock, and reports"
 
 #: src/components/marketing/pricing.tsx
-msgid "Kasir, stok, dan laporan lengkap"
-msgstr "Full register, stock, and reports"
+#~ msgid "Kasir, stok, dan laporan lengkap"
+#~ msgstr "Full register, stock, and reports"
 
 #. placeholder {0}: order.cashierName
 #. placeholder {0}: receipt.cashierName
@@ -3838,6 +4308,10 @@ msgstr "Full register, stock, and reports"
 #: src/components/sale/receipt-preview.tsx
 msgid "Kasir: {0}"
 msgstr "Cashier: {0}"
+
+#: src/components/marketing/scene-register.tsx
+msgid "Kasir: Sinta"
+msgstr "Cashier: Sinta"
 
 #: src/components/marketing/testimonials.tsx
 #~ msgid "Kasirnya ringan dan cepat, antrian jam sibuk jauh lebih lancar."
@@ -3850,6 +4324,7 @@ msgstr "Catalog"
 #: src/components/app-shared.tsx
 #: src/components/expenses/expense-dialog.tsx
 #: src/components/import/csv-import-dialog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/menu/category-table.tsx
 #: src/components/menu/item-edit-form.tsx
 #: src/lib/document-title.test.ts
@@ -3942,8 +4417,8 @@ msgstr "Coffee shop"
 #~ msgstr "Manage multiple branches"
 
 #: src/components/marketing/pricing.tsx
-msgid "Kelola banyak outlet"
-msgstr "Manage multiple outlets"
+#~ msgid "Kelola banyak outlet"
+#~ msgstr "Manage multiple outlets"
 
 #: src/routes/_pos/settings/profile.tsx
 msgid "Kelola identitas, kontak, dan jam operasional kafe Anda."
@@ -3957,6 +4432,7 @@ msgstr "Manage cashiers, contact info, access permissions, and PINs."
 msgid "Kelola manajer outlet dan undangan yang tertunda."
 msgstr "Manage outlet managers and pending invitations."
 
+#: src/components/marketing/scene-operations.tsx
 #: src/components/tables/table-manage-dialog.tsx
 #: src/routes/_pos/tables.tsx
 msgid "Kelola meja"
@@ -3977,6 +4453,10 @@ msgstr "Manage customers"
 #: src/routes/_admin/overview.tsx
 #~ msgid "Kelola pengguna platform dan akses lintas outlet."
 #~ msgstr "Manage platform users and cross-outlet access."
+
+#: src/components/marketing/platform.tsx
+msgid "Kelola semua cabang dari satu akun, dan beri tiap manajer akses ke outletnya sendiri."
+msgstr "Run every branch from one account, and give each manager access to their own outlet."
 
 #: src/components/nav-user.tsx
 msgid "Kelola staf"
@@ -4096,10 +4576,15 @@ msgstr "Type the last 4 characters printed on the receipt."
 msgid "Ketuk menu untuk menambah pesanan."
 msgstr "Tap a menu item to add it."
 
+#: src/components/marketing/scene-home.tsx
+#~ msgid "Ketuk menu untuk mulai."
+#~ msgstr "Tap an item to start."
+
 #: src/components/reports/report-picker.tsx
 msgid "Keuangan"
 msgstr "Finance"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 msgid "Keyakinan"
 msgstr "Confidence"
@@ -4117,6 +4602,11 @@ msgstr "Send access by email."
 msgid "Kirim email"
 msgstr "Send email"
 
+#: src/routes/_public/kontak.tsx
+msgid "Kirim email, dan ceritakan sedikit tentang kafe Anda."
+msgstr "Send an email and tell us a little about your cafe."
+
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 msgid "Kirim ke WhatsApp"
 msgstr "Send to WhatsApp"
@@ -4146,8 +4636,8 @@ msgid "Kirim struk & notifikasi via WhatsApp."
 msgstr "Send receipts & notifications via WhatsApp."
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Kirim struk lewat email atau WhatsApp ke pelanggan Anda."
-msgstr "Send receipts by email or WhatsApp to your customers."
+#~ msgid "Kirim struk lewat email atau WhatsApp ke pelanggan Anda."
+#~ msgstr "Send receipts by email or WhatsApp to your customers."
 
 #: src/components/auth/auth-flow.tsx
 msgid "Kirim ulang kode"
@@ -4167,6 +4657,7 @@ msgstr "Send WhatsApp"
 
 #: src/components/auth/code-field.tsx
 #: src/components/auth/otp-input.tsx
+#: src/components/marketing/scene-people.tsx
 msgid "Kode"
 msgstr "Code"
 
@@ -4184,6 +4675,7 @@ msgstr "Code resent."
 
 #: src/components/giftcard/gift-card-form-dialog.tsx
 #: src/components/giftcard/gift-card-payment-dialog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/sale/split-payment-dialog.tsx
 #: src/routes/_pos/gift-cards.tsx
 msgid "Kode kartu"
@@ -4259,7 +4751,11 @@ msgstr "Confirm before clearing cart"
 #~ msgid "Konsol operator"
 #~ msgstr "Operator console"
 
+#: src/components/marketing/marketing-footer.tsx
+#: src/components/marketing/marketing-header.tsx
+#: src/components/marketing/mobile-menu.tsx
 #: src/routes/_pos/settings/profile.tsx
+#: src/routes/_public/kontak.tsx
 msgid "Kontak"
 msgstr "Contact"
 
@@ -4267,11 +4763,16 @@ msgstr "Contact"
 msgid "Konten struk"
 msgstr "Receipt content"
 
+#: src/components/marketing/scene-operations.tsx
+msgid "Kopi"
+msgstr "Coffee"
+
 #: src/components/inventory/stock-adjust-dialog.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 msgid "Koreksi"
 msgstr "Correction"
 
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/tables.tsx
 msgid "kosong"
 msgstr "empty"
@@ -4306,8 +4807,8 @@ msgstr "Strong"
 #~ msgstr "Grow your customer base and reward them with points."
 
 #: src/components/marketing/feature-section.tsx
-msgid "Kumpulkan pelanggan, beri poin dan hadiah, lalu buat mereka kembali."
-msgstr "Grow your customer base, reward them with points, and bring them back."
+#~ msgid "Kumpulkan pelanggan, beri poin dan hadiah, lalu buat mereka kembali."
+#~ msgstr "Grow your customer base, reward them with points, and bring them back."
 
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Kunci API"
@@ -4321,9 +4822,14 @@ msgstr "The key is used from your server and never shown again. Token cost is bi
 msgid "Kunci otomatis saat tidak aktif"
 msgstr "Auto-lock when idle"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Kunjungan"
 msgstr "Visits"
+
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Kurang {0}"
+#~ msgstr "{0} short"
 
 #: src/components/public/cart-review-sheet.tsx
 #: src/components/public/item-picker-sheet.tsx
@@ -4350,6 +4856,15 @@ msgstr "Net profit"
 msgid "Laba kotor"
 msgstr "Gross profit"
 
+#: src/components/marketing/scene-service.tsx
+#~ msgid "Laba rugi"
+#~ msgstr "Profit and loss"
+
+#: src/components/marketing/service.tsx
+#~ msgid "Laba rugi."
+#~ msgstr "Profit and loss."
+
+#: src/components/marketing/scene-insights.tsx
 #: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
 msgid "Laba/Rugi"
@@ -4417,22 +4932,23 @@ msgid "Lanjutkan kapan saja."
 msgstr "Resume any time."
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/foundation.tsx
 #: src/components/nav-user.tsx
 #: src/routes/_pos/reports/route.tsx
 msgid "Laporan"
 msgstr "Reports"
 
 #: src/routes/_public/fitur/index.tsx
-msgid "Laporan dan AI"
-msgstr "Reports and AI"
+#~ msgid "Laporan dan AI"
+#~ msgstr "Reports and AI"
 
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Laporan dan laba rugi"
 #~ msgstr "Reports and profit and loss"
 
 #: src/components/marketing/testimonials.tsx
-msgid "Laporan harian bikin saya tahu menu mana yang harus didorong dan mana yang merugi. Sekarang keputusan berdasarkan angka, bukan sekadar tebakan."
-msgstr "The daily reports show me which items to push and which ones lose money. Now decisions are based on numbers, not guesswork."
+#~ msgid "Laporan harian bikin saya tahu menu mana yang harus didorong dan mana yang merugi. Sekarang keputusan berdasarkan angka, bukan sekadar tebakan."
+#~ msgstr "The daily reports show me which items to push and which ones lose money. Now decisions are based on numbers, not guesswork."
 
 #: src/components/marketing/testimonials.tsx
 #~ msgid "Laporan harian bikin saya tahu menu mana yang harus didorong."
@@ -4459,12 +4975,16 @@ msgstr "The daily reports show me which items to push and which ones lose money.
 #~ msgstr "Product Report"
 
 #: src/components/marketing/feature-section.tsx
-msgid "Laporan waktu nyata"
-msgstr "Real time reports"
+#~ msgid "Laporan waktu nyata"
+#~ msgstr "Real time reports"
 
 #: src/routes/_public/fitur/index.tsx
-msgid "Laporan waktu nyata, asisten AI, dan prakiraan permintaan."
-msgstr "Real time reports, AI assistant, and demand forecast."
+#~ msgid "Laporan waktu nyata, asisten AI, dan prakiraan permintaan."
+#~ msgstr "Real time reports, AI assistant, and demand forecast."
+
+#: src/routes/_public/fitur/index.tsx
+msgid "Laporan."
+msgstr "Reports."
 
 #: src/components/dashboard-activity.tsx
 #~ msgid "Latest updates in your workspace."
@@ -4478,10 +4998,15 @@ msgstr "Service"
 #~ msgid "Layar dapur"
 #~ msgstr "Kitchen display"
 
+#: src/components/marketing/service.tsx
+#~ msgid "Layar dapur."
+#~ msgstr "Kitchen display."
+
 #: src/components/menu/price-category-form-dialog.tsx
 msgid "Layar menu dan pesan mandiri memakai harga standar, jadi jadikan itu yang tertinggi."
 msgstr "The menu screen and self-order use the standard price, so make it the highest."
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/register-top-bar.tsx
 msgid "Layar pelanggan"
 msgstr "Customer display"
@@ -4493,6 +5018,14 @@ msgstr "Customer Display"
 #: src/routes/_pos/settings/receipt.tsx
 msgid "Lebar kertas"
 msgstr "Paper width"
+
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Lebih {0}"
+#~ msgstr "{0} over"
+
+#: src/components/marketing/marketing-footer.tsx
+msgid "Legal"
+msgstr "Legal"
 
 #: src/lib/auth-validation.ts
 msgid "Lemah"
@@ -4528,22 +5061,39 @@ msgstr "{label} holiday: expected up {pct}%"
 msgid "Libur {label}: perkiraan turun {0}%"
 msgstr "{label} holiday: expected down {0}%"
 
-#: src/components/marketing/cta-band.tsx
 #: src/components/marketing/hero.tsx
+#: src/routes/_public/kontak.tsx
 msgid "Lihat fitur"
 msgstr "See features"
+
+#: src/components/marketing/more-features.tsx
+msgid "Lihat fitur lainnya"
+msgstr "See the other features"
+
+#: src/routes/_public/fitur/index.tsx
+msgid "Lihat harga"
+msgstr "See pricing"
+
+#. placeholder {0}: cart.count
+#: src/components/marketing/scene-operations.tsx
+msgid "Lihat keranjang ({0})"
+msgstr "View cart ({0})"
 
 #: src/components/public/public-menu.tsx
 msgid "Lihat keranjang ({cartCount})"
 msgstr "View cart ({cartCount})"
+
+#: src/components/marketing/scene-orders.tsx
+#~ msgid "Lihat keranjang (3)"
+#~ msgstr "View cart (3)"
 
 #: src/routes/_pos/settings/staff.tsx
 msgid "Lihat laporan"
 msgstr "View reports"
 
 #: src/components/marketing/how-it-works.tsx
-msgid "Lihat laporan harian dan biarkan AI menyarankan stok serta menu terlaris."
-msgstr "See daily reports and let AI suggest restock and your best sellers."
+#~ msgid "Lihat laporan harian dan biarkan AI menyarankan stok serta menu terlaris."
+#~ msgstr "See daily reports and let AI suggest restock and your best sellers."
 
 #: src/routes/_pos/reports/reconciliation.tsx
 msgid "Lihat pesanan"
@@ -4564,6 +5114,10 @@ msgstr "View all"
 #: src/components/notifications-menu.tsx
 msgid "Lihat semua {moreLowStock} bahan stok rendah lainnya"
 msgstr "See {moreLowStock} more low-stock ingredients"
+
+#: src/components/marketing/updates.tsx
+msgid "Lihat semua pembaruan"
+msgstr "See all updates"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/movement-history-sheet.tsx
@@ -4592,6 +5146,7 @@ msgid "Lokasi cuaca diperbarui."
 msgstr "Weather location updated."
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/loyalty.tsx
 msgid "Loyalitas"
 msgstr "Loyalty"
@@ -4601,17 +5156,31 @@ msgstr "Loyalty"
 #~ msgstr "Loyalty and points"
 
 #: src/components/marketing/feature-section.tsx
-msgid "Loyalitas pelanggan"
-msgstr "Customer loyalty"
+#~ msgid "Loyalitas pelanggan"
+#~ msgstr "Customer loyalty"
 
 #: src/components/dashboard-invoices.tsx
 #: src/routes/_pos/reports/orders.tsx
 msgid "Lunas"
 msgstr "Paid"
 
+#: src/components/marketing/scene-hub.tsx
+#~ msgctxt "marketing"
+#~ msgid "Lunas"
+#~ msgstr "Paid"
+
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/self-orders.tsx
 msgid "Lunas (QRIS)"
 msgstr "Paid (QRIS)"
+
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Lunas, pesanan masuk ke dapur"
+#~ msgstr "Paid, order sent to the kitchen"
+
+#: src/components/marketing/scene-home.tsx
+#~ msgid "Lunas. Pesanan baru?"
+#~ msgstr "Paid. New order?"
 
 #: src/components/auth/auth-flow.tsx
 msgid "Lupa sandi?"
@@ -4620,6 +5189,11 @@ msgstr "Forgot password?"
 #: src/components/sale/order-types.tsx
 msgid "Makan di tempat"
 msgstr "Dine-in"
+
+#: src/components/marketing/scene-foundation.tsx
+#: src/components/marketing/scene-operations.tsx
+msgid "Makanan"
+msgstr "Food"
 
 #: src/components/sale/customer-section.tsx
 msgid "Maks"
@@ -4633,6 +5207,7 @@ msgstr "Max ({maxPoints})"
 #~ msgid "Manajemen meja"
 #~ msgstr "Table management"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/settings/members.tsx
 msgid "Manajer"
 msgstr "Manager"
@@ -4641,6 +5216,7 @@ msgstr "Manager"
 #~ msgid "Manajer akun khusus"
 #~ msgstr "Dedicated account manager"
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
 #: src/routes/_pos/recipes.tsx
@@ -4648,10 +5224,12 @@ msgstr "Manager"
 msgid "Margin"
 msgstr "Margin"
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/reports/margin.tsx
 msgid "Margin (Rp)"
 msgstr "Margin (Rp)"
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/reports/margin.tsx
 msgid "Margin %"
 msgstr "Margin %"
@@ -4668,7 +5246,12 @@ msgstr "Margin uses current ingredient cost."
 msgid "Margin muncul setelah ada item terjual pada rentang ini."
 msgstr "Margin appears once items are sold in this range."
 
+#: src/components/marketing/foundation.tsx
+msgid "Masak"
+msgstr "Cook"
+
 #: src/components/auth/auth-flow.tsx
+#: src/components/marketing/cta-band.tsx
 #: src/components/marketing/marketing-footer.tsx
 #: src/components/marketing/marketing-header.tsx
 #: src/components/shift/cash-movement-dialog.tsx
@@ -4787,6 +5370,8 @@ msgid "Max"
 msgstr "Max"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-operations.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
 #: src/components/sale/hold-order-dialog.tsx
 #: src/components/sale/register-top-bar.tsx
@@ -4795,22 +5380,50 @@ msgstr "Max"
 msgid "Meja"
 msgstr "Table"
 
-#. placeholder {0}: menu.table.name
+#. placeholder {0}: 2
+#. placeholder {0}: 4
+#. placeholder {0}: 6
+#: src/components/marketing/scene-operations.tsx
 #: src/components/public/public-menu.tsx
 msgid "Meja {0}"
 msgstr "Table {0}"
+
+#: src/components/marketing/scene-operations.tsx
+msgid "Meja {no}"
+msgstr "Table {no}"
+
+#: src/components/marketing/scene-operations.tsx
+msgid "Meja {open}"
+msgstr "Table {open}"
+
+#: src/components/marketing/scene-operations.tsx
+msgid "Meja {table}"
+msgstr "Table {table}"
+
+#: src/components/marketing/scene-orders.tsx
+#: src/components/marketing/scene-service.tsx
+#~ msgid "Meja 2"
+#~ msgstr "Table 2"
+
+#: src/components/marketing/scene-hub.tsx
+#: src/components/marketing/scene-orders.tsx
+#: src/components/marketing/scene-register.tsx
+#: src/components/marketing/scene-service.tsx
+#~ msgid "Meja 4"
+#~ msgstr "Table 4"
 
 #: src/components/tables/table-manage-dialog.tsx
 msgid "Meja disimpan."
 msgstr "Table saved."
 
+#: src/components/marketing/feature-menu.tsx
 #: src/routes/_public/fitur/index.tsx
 msgid "Meja, pesan mandiri lewat QR, reservasi, dan layar dapur."
 msgstr "Tables, QR self-order, reservations, and kitchen display."
 
 #: src/components/marketing/pricing.tsx
-msgid "Meja, reservasi, dan pesan mandiri (QR)"
-msgstr "Tables, reservations, and self-order (QR)"
+#~ msgid "Meja, reservasi, dan pesan mandiri (QR)"
+#~ msgstr "Tables, reservations, and self-order (QR)"
 
 #: src/routes/_pos/settings/integrations.tsx
 msgid "Mekari Jurnal"
@@ -4819,6 +5432,10 @@ msgstr "Mekari Jurnal"
 #: src/routes/_pos/settings/general.tsx
 msgid "Memakai email penerima yang sama."
 msgstr "Uses the same recipient email."
+
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Membaca prakiraan besok"
+#~ msgstr "Read tomorrow's forecast"
 
 #: src/components/sale/qris-dynamic-payment-dialog.tsx
 msgid "Membuat tagihan…"
@@ -4915,6 +5532,7 @@ msgstr "Searching…"
 
 #: src/components/ai-insights.tsx
 #: src/components/ai-restock-advice.tsx
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/ai.tsx
 msgid "Menganalisis…"
 msgstr "Analyzing…"
@@ -4939,14 +5557,30 @@ msgstr "Minute"
 msgid "Menu"
 msgstr "Menu"
 
-#: src/components/marketing/how-it-works.tsx
-msgid "Menu apa yang paling laris minggu ini?"
-msgstr "Which items sold best this week?"
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Menu apa yang paling laris minggu ini?"
+#~ msgstr "Which items sold best this week?"
 
 #: src/components/menu-board/menu-board.tsx
 #: src/routes/menu-board.tsx
 msgid "Menu segera hadir"
 msgstr "Menu coming soon"
+
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Menu terlaris minggu ini"
+#~ msgstr "Best sellers this week"
+
+#: src/components/marketing/marketing-header.tsx
+msgid "Menu utama"
+msgstr "Main menu"
+
+#: src/components/marketing/foundation.tsx
+msgid "Menu, resep, dan stok selalu sejalan."
+msgstr "Menu, recipes, and stock stay in step."
+
+#: src/components/marketing/foundation.tsx
+msgid "Menu."
+msgstr "Menu."
 
 #: src/components/dashboard-invoices.tsx
 msgid "Menunggu"
@@ -4955,6 +5589,10 @@ msgstr "Pending"
 #: src/routes/_public/order.$token.tsx
 msgid "Menunggu konfirmasi…"
 msgstr "Awaiting confirmation…"
+
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Menunggu pembayaran"
+#~ msgstr "Waiting for payment"
 
 #: src/components/sale/qris-dynamic-payment-dialog.tsx
 msgid "Menunggu pembayaran…"
@@ -5033,6 +5671,7 @@ msgstr "Sunday"
 msgid "Minggu berikutnya"
 msgstr "Next week"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/schedule.tsx
 msgid "Minggu ini"
 msgstr "This week"
@@ -5056,6 +5695,10 @@ msgstr "Ask the customer to check their inbox."
 #: src/components/sale/receipt-preview.tsx
 msgid "Minta pelanggan cek WhatsApp."
 msgstr "Ask the customer to check WhatsApp."
+
+#: src/components/marketing/scene-foundation.tsx
+msgid "Minuman"
+msgstr "Drinks"
 
 #: src/components/onboarding/steps/cashier-step.tsx
 #: src/routes/_pos/settings/staff.tsx
@@ -5098,6 +5741,7 @@ msgstr "e.g. Warren"
 msgid "Misalnya: Kopi Senja Cabang 2"
 msgstr "For example: Kopi Senja Branch 2"
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/shift/shift-summary-panel.tsx
 msgid "Modal awal"
 msgstr "Opening cash"
@@ -5137,22 +5781,21 @@ msgid "Mulai"
 msgstr "Start"
 
 #: src/components/marketing/how-it-works.tsx
-msgid "Mulai berjualan"
-msgstr "Start selling"
+#~ msgid "Mulai berjualan"
+#~ msgstr "Start selling"
 
 #: src/routes/_pos/help.tsx
 msgid "Mulai cepat"
 msgstr "Quick start"
 
 #: src/components/marketing/how-it-works.tsx
-msgid "Mulai dalam tiga langkah"
-msgstr "Get started in three steps"
+#~ msgid "Mulai dalam tiga langkah"
+#~ msgstr "Get started in three steps"
 
 #: src/components/onboarding/steps/menu-step.tsx
 msgid "Mulai dengan kategori →"
 msgstr "Start with categories →"
 
-#: src/components/marketing/ai-spotlight.tsx
 #: src/components/marketing/cta-band.tsx
 #: src/components/marketing/feature-page.tsx
 #: src/components/marketing/hero.tsx
@@ -5180,6 +5823,7 @@ msgstr "Move up"
 #: src/components/import/csv-import-dialog.tsx
 #: src/components/inventory/ingredient-form.tsx
 #: src/components/loyalty/reward-form-dialog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/menu/category-table.tsx
 #: src/components/menu/item-edit-form.tsx
 #: src/components/menu/price-category-form-dialog.tsx
@@ -5198,6 +5842,7 @@ msgstr "Move up"
 msgid "Nama"
 msgstr "Name"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/settings/members.tsx
 msgid "Nama / Email"
 msgstr "Name / Email"
@@ -5354,6 +5999,7 @@ msgstr "name@example.com"
 #~ msgid "New signups"
 #~ msgstr "New signups"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/promos.tsx
 msgid "Nilai"
 msgstr "Value"
@@ -5386,6 +6032,7 @@ msgstr "NMID"
 msgid "No. HP pelanggan"
 msgstr "Customer phone no."
 
+#: src/components/marketing/scene-people.tsx
 #: src/components/promo/promo-form-dialog.tsx
 #: src/routes/_pos/promos.tsx
 msgid "Nominal"
@@ -5399,6 +6046,11 @@ msgstr "Phone number"
 #: src/components/sale/receipt-preview.tsx
 msgid "Nomor WhatsApp"
 msgstr "WhatsApp number"
+
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Non kopi"
+#~ msgstr "Non coffee"
 
 #: src/routes/_pos/menu/index.tsx
 msgid "Nonaktif"
@@ -5475,6 +6127,7 @@ msgstr "Optional"
 msgid "Opsional (maks {0})"
 msgstr "Optional (max {0})"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/promos.tsx
 msgid "Order"
 msgstr "Order"
@@ -5514,6 +6167,11 @@ msgstr "Tax"
 msgid "Pajak & Pembayaran"
 msgstr "Tax & Payment"
 
+#: src/components/marketing/scene-hub.tsx
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Pajak 10%"
+#~ msgstr "Tax 10%"
+
 #: src/components/settings/settings-modal.tsx
 msgid "pajak biaya layanan qris tunai metode"
 msgstr "tax service charge qris cash method"
@@ -5523,8 +6181,12 @@ msgid "Pakai"
 msgstr "Apply"
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Pakai kunci API Anda sendiri"
-msgstr "Use your own API key"
+#~ msgid "Pakai kunci API Anda sendiri"
+#~ msgstr "Use your own API key"
+
+#: src/components/marketing/platform.tsx
+msgid "Pakai QRIS toko yang sudah ada, atau hubungkan akun Xendit supaya pembayaran terkonfirmasi sendiri."
+msgstr "Use the QRIS code your shop already has, or connect a Xendit account so payments confirm themselves."
 
 #: src/routes/_public/signin.tsx
 #~ msgid "Pakai sandi"
@@ -5539,8 +6201,8 @@ msgid "Panel samping"
 msgstr "Side panel"
 
 #: src/components/marketing/how-it-works.tsx
-msgid "Pantau dan kembangkan"
-msgstr "Track and grow"
+#~ msgid "Pantau dan kembangkan"
+#~ msgstr "Track and grow"
 
 #: src/routes/menu-board.tsx
 msgid "Papan Menu"
@@ -5566,6 +6228,14 @@ msgstr "Password is required."
 msgid "Payroll"
 msgstr "Payroll"
 
+#: src/components/marketing/scene-operations.tsx
+msgid "Pedas"
+msgstr "Spicy"
+
+#: src/components/marketing/layout.tsx
+msgid "Pelajari lebih lanjut"
+msgstr "Learn more"
+
 #: src/routes/_pos/help.tsx
 msgid "Pelajari selengkapnya"
 msgstr "Learn more"
@@ -5573,18 +6243,19 @@ msgstr "Learn more"
 #: src/components/app-shared.tsx
 #: src/components/command-palette.tsx
 #: src/components/customer/customer-detail-sheet.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Pelanggan"
 msgstr "Customers"
 
 #: src/components/marketing/loyalty-avatars.tsx
-msgid "Pelanggan baru"
-msgstr "New customer"
+#~ msgid "Pelanggan baru"
+#~ msgstr "New customer"
 
 #: src/routes/_public/fitur/index.tsx
-msgid "Pelanggan dan loyalitas"
-msgstr "Customers and loyalty"
+#~ msgid "Pelanggan dan loyalitas"
+#~ msgstr "Customers and loyalty"
 
 #: src/routes/_pos/loyalty.tsx
 msgid "Pelanggan dengan belanja lebih tinggi memperoleh pengali poin."
@@ -5611,8 +6282,8 @@ msgstr "Customer added."
 #~ msgstr "Customers order from the table with a QR code."
 
 #: src/components/marketing/loyalty-avatars.tsx
-msgid "Pelanggan setia"
-msgstr "Loyal customer"
+#~ msgid "Pelanggan setia"
+#~ msgstr "Loyal customer"
 
 #: src/routes/_pos/loyalty.tsx
 msgid "Pelanggan teratas"
@@ -5622,9 +6293,14 @@ msgstr "Top customers"
 msgid "Pelanggan tidak ditemukan."
 msgstr "Customer not found."
 
+#: src/components/marketing/feature-menu.tsx
 #: src/routes/_public/fitur/index.tsx
 msgid "Pelanggan, poin dan hadiah, promo, dan kartu hadiah."
 msgstr "Customers, points and rewards, promotions, and gift cards."
+
+#: src/routes/_public/fitur/index.tsx
+msgid "Pelanggan."
+msgstr "Customers."
 
 #: src/components/app-shared.tsx
 #: src/routes/_pos/inventory/purchase-orders.tsx
@@ -5655,6 +6331,8 @@ msgstr "Supplier added."
 #~ msgstr "Inflow"
 
 #: src/components/marketing/marketing-footer.tsx
+#: src/components/marketing/marketing-header.tsx
+#: src/components/marketing/mobile-menu.tsx
 #: src/routes/_public/changelog.tsx
 msgid "Pembaruan"
 msgstr "What's new"
@@ -5705,6 +6383,10 @@ msgstr "Cash Payment"
 msgid "Pembayaran Tunai (Offline)"
 msgstr "Cash Payment (Offline)"
 
+#: src/routes/_public/fitur/index.tsx
+msgid "Pembayaran."
+msgstr "Payments."
+
 #: src/components/app-shared.tsx
 #: src/components/inventory/movement-history-sheet.tsx
 #: src/routes/_pos/inventory/purchases.tsx
@@ -5724,6 +6406,7 @@ msgstr "Purchase not found."
 msgid "Pembulatan"
 msgstr "Rounding"
 
+#: src/components/marketing/scene-people.tsx
 #: src/components/nav-user.tsx
 #: src/components/staff/staff-picker-card.tsx
 #: src/routes/_pos/settings/members.tsx
@@ -5732,20 +6415,24 @@ msgid "Pemilik"
 msgstr "Owner"
 
 #: src/components/marketing/testimonials.tsx
-msgid "Pemilik kafe"
-msgstr "Cafe owner"
+#~ msgid "Pemilik kafe"
+#~ msgstr "Cafe owner"
 
 #: src/components/marketing/testimonials.tsx
-msgid "Pemilik kedai"
-msgstr "Shop owner"
+#~ msgid "Pemilik kedai"
+#~ msgstr "Shop owner"
 
 #: src/routes/_pos/settings/staff.tsx
 msgid "Pemilik memiliki semua izin."
 msgstr "Owner has all permissions."
 
 #: src/components/marketing/testimonials.tsx
-msgid "Pemilik resto"
-msgstr "Restaurant owner"
+#~ msgid "Pemilik resto"
+#~ msgstr "Restaurant owner"
+
+#: src/components/marketing/scene-people.tsx
+#~ msgid "Pemilik, semua outlet"
+#~ msgstr "Owner, all outlets"
 
 #: src/routes/_pos/reports/orders.tsx
 msgid "Pencarian dihentikan sebelum selesai."
@@ -5757,6 +6444,7 @@ msgstr "Thermal printer (USB)"
 
 #: src/components/all-outlets/outlets-revenue-chart.tsx
 #: src/components/all-outlets/outlets-table.tsx
+#: src/components/marketing/scene-insights.tsx
 #: src/components/net-revenue-chart.tsx
 #: src/components/stats.tsx
 #: src/routes/_pos/all-outlets.tsx
@@ -5863,6 +6551,7 @@ msgstr "Incoming delivery"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/marketing/scene-insights.tsx
 #: src/components/reports/report-picker.tsx
 #: src/components/reports/report-tabs.ts
 #: src/lib/document-title.test.ts
@@ -5870,6 +6559,16 @@ msgstr "Incoming delivery"
 #: src/routes/_pos/shifts.tsx
 msgid "Penjualan"
 msgstr "Sales"
+
+#. placeholder {0}: names(best)
+#. placeholder {1}: names(low)
+#: src/lib/demo/client.ts
+msgid "Penjualan 30 hari terakhir {money}. Yang paling laku: {0}. Bahan yang perlu segera diisi ulang: {1}. Jawaban ini contoh, dari data kafe contoh."
+msgstr "Sales in the last 30 days: {money}. Best sellers: {0}. Ingredients to restock soon: {1}. This is a sample answer, from the sample cafe."
+
+#: src/components/marketing/scene-insights.tsx
+msgid "Penjualan 30 hari terakhir Rp 48.250.000."
+msgstr "Sales over the last 30 days came to Rp 48.250.000."
 
 #: src/components/app-sidebar.tsx
 msgid "Penjualan baru"
@@ -5895,9 +6594,13 @@ msgstr "The sale could not be saved on this device. No receipt was printed, plea
 msgid "Penjualan gagal terkirim"
 msgstr "Sales that never reached the server"
 
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Penjualan hari ini"
+#~ msgstr "Sales today"
+
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Penjualan hari ini Rp 2.450.000, naik 12% dari kemarin. Menu terlaris: Es Kopi Susu."
-msgstr "Today's sales are Rp 2,450,000, up 12% from yesterday. Best seller: Es Kopi Susu."
+#~ msgid "Penjualan hari ini Rp 2.450.000, naik 12% dari kemarin. Menu terlaris: Es Kopi Susu."
+#~ msgstr "Today's sales are Rp 2,450,000, up 12% from yesterday. Best seller: Es Kopi Susu."
 
 #: src/components/sale/offline-receipt-dialog.tsx
 msgid "Penjualan ini belum terkirim ke server. Struk sudah sah untuk pelanggan, dan penjualan akan otomatis dikirim saat koneksi kembali."
@@ -5916,6 +6619,7 @@ msgstr "Offline sales pending sync"
 msgid "Penjualan offline yang sudah masuk, tapi kondisinya berubah selama koneksi putus. Pesanannya tercatat persis seperti yang ditagih ke pelanggan; catatan ini hanya untuk ditinjau."
 msgstr "Offline sales that did come through, but whose conditions moved while the connection was down. Each order is recorded exactly as the customer was charged; these notes are for review only."
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/shift/shift-summary-panel.tsx
 msgid "Penjualan tunai"
 msgstr "Cash sales"
@@ -5936,9 +6640,18 @@ msgstr "Offline cash sales are turned off. New transactions cannot be processed 
 msgid "Penjualan tunai yang sudah dibayar pelanggan tapi tidak pernah berhasil masuk ke server dari perangkat ini. Uangnya ada di laci, tapi transaksinya belum tercatat. Masukkan manual, lalu simpan catatan ini."
 msgstr "Cash sales the customer paid for that never reached the server from this device. The money is in the drawer, but the transaction is not recorded. Enter it by hand, then keep this note."
 
+#: src/components/marketing/service.tsx
+msgid "Penjualan, HPP, dan pengeluaran dalam satu laporan."
+msgstr "Sales, cost of goods, and expenses in one report."
+
+#: src/components/marketing/feature-menu.tsx
+#: src/routes/_public/fitur/index.tsx
+msgid "Penjualan, margin, laba rugi, dan prakiraan."
+msgstr "Sales, margin, profit and loss, and forecasts."
+
 #: src/components/marketing/feature-section.tsx
-msgid "Penjualan, produk, dan laba rugi yang diperbarui setiap transaksi."
-msgstr "Sales, products, and profit and loss updated on every transaction."
+#~ msgid "Penjualan, produk, dan laba rugi yang diperbarui setiap transaksi."
+#~ msgstr "Sales, products, and profit and loss updated on every transaction."
 
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Penjualan, produk, kasir, dan laba rugi harian."
@@ -5970,6 +6683,7 @@ msgstr "Stock Adjustments"
 msgid "Penyiapan"
 msgstr "Setup"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/settings/members.tsx
 #: src/routes/_pos/settings/staff.tsx
 msgid "Peran"
@@ -5979,6 +6693,10 @@ msgstr "Role"
 msgid "Perangkat"
 msgstr "Device"
 
+#: src/components/marketing/platform.tsx
+msgid "Perangkat apa saja"
+msgstr "Any device"
+
 #: src/routes/_pos/settings/profile.tsx
 msgid "Perbarui lokasi cuaca"
 msgstr "Update weather location"
@@ -5987,13 +6705,22 @@ msgstr "Update weather location"
 msgid "Peringatan stok rendah"
 msgstr "Low-stock alerts"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 msgid "Perkiraan"
 msgstr "Forecast"
 
+#: src/components/marketing/scene-people.tsx
+#~ msgid "Perkiraan gaji"
+#~ msgstr "Estimated pay"
+
 #: src/components/inventory/waste-dialog.tsx
 msgid "Perkiraan kerugian:"
 msgstr "Estimated loss:"
+
+#: src/components/marketing/automation.tsx
+msgid "Perkiraan penjualan dari pola hari, hari libur, dan cuaca. Aktif setelah 14 hari data."
+msgstr "Expected sales from weekday patterns, holidays, and weather. Starts after 14 days of data."
 
 #: src/components/public/cart-review-sheet.tsx
 msgid "Perkiraan total"
@@ -6017,6 +6744,7 @@ msgstr "Earning"
 msgid "Perolehan poin"
 msgstr "Point earning"
 
+#: src/components/marketing/scene-people.tsx
 #: src/components/promo/promo-form-dialog.tsx
 #: src/components/sale/manual-discount-dialog.tsx
 #: src/routes/_pos/promos.tsx
@@ -6069,6 +6797,10 @@ msgstr "Message"
 msgid "Pesan lagi"
 msgstr "Order again"
 
+#: src/components/marketing/hero.tsx
+#~ msgid "Pesan mandiri"
+#~ msgstr "Self-order"
+
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Pesan mandiri QR"
 #~ msgstr "QR self-order"
@@ -6077,6 +6809,7 @@ msgstr "Order again"
 msgid "Pesan-antar"
 msgstr "Delivery"
 
+#: src/components/marketing/foundation.tsx
 #: src/components/reports/report-tabs.ts
 #: src/lib/document-title.ts
 #: src/routes/_pos/settings/general.tsx
@@ -6090,6 +6823,10 @@ msgstr "Orders"
 msgid "Pesanan ({0})"
 msgstr "Order ({0})"
 
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Pesanan ({count})"
+#~ msgstr "Order ({count})"
+
 #: src/routes/_public/order.$token.tsx
 msgid "Pesanan Anda"
 msgstr "Your Order"
@@ -6101,6 +6838,10 @@ msgstr "Your order will appear here."
 #: src/routes/_pos/kitchen.tsx
 msgid "Pesanan baru akan muncul di sini saat dibayar."
 msgstr "New orders will appear here once paid."
+
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Pesanan beli"
+#~ msgstr "Purchase order"
 
 #: src/components/app-shared.tsx
 #: src/routes/_pos/inventory/purchase-orders.tsx
@@ -6181,6 +6922,8 @@ msgid "Pesanan masuk"
 msgstr "Incoming order"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-operations.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/register-top-bar.tsx
 #: src/routes/_pos/self-orders.tsx
 msgid "Pesanan Masuk"
@@ -6218,9 +6961,17 @@ msgstr "Orders you create will appear here."
 msgid "Pesanan yang diselesaikan selama shift ini akan muncul di sini."
 msgstr "Orders completed during this shift will appear here."
 
+#: src/components/marketing/service.tsx
+msgid "Pesanan yang sudah dibayar langsung muncul, lengkap dengan tambahannya."
+msgstr "Paid orders show up right away, with every extra listed."
+
 #: src/routes/_public/fitur/index.tsx
-msgid "Pesanan, meja, dan dapur"
-msgstr "Orders, tables, and kitchen"
+#~ msgid "Pesanan, meja, dan dapur"
+#~ msgstr "Orders, tables, and kitchen"
+
+#: src/routes/_public/fitur/index.tsx
+msgid "Pesanan."
+msgstr "Orders."
 
 #: src/routes/_pos/settings/profile.tsx
 msgid "Pilih"
@@ -6385,16 +7136,21 @@ msgstr "Scan or type the ingredient barcode"
 msgid "Pindai atau ketik barcode produk."
 msgstr "Scan or type the product barcode."
 
+#: src/components/marketing/scene-operations.tsx
+#~ msgid "Pindai untuk pesan"
+#~ msgstr "Scan to order"
+
 #: src/components/marketing/testimonials.tsx
 #~ msgid "Placeholder. Akan diganti dengan testimoni pelanggan asli."
 #~ msgstr "Placeholder. To be replaced with real customer testimonials."
 
 #: src/components/marketing/testimonials.tsx
-msgid "Placeholder. Ganti dengan testimoni pelanggan asli."
-msgstr "Placeholder. Replace with real customer testimonials."
+#~ msgid "Placeholder. Ganti dengan testimoni pelanggan asli."
+#~ msgstr "Placeholder. Replace with real customer testimonials."
 
 #: src/components/customer/customer-detail-sheet.tsx
 #: src/components/loyalty/reward-form-dialog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 #: src/routes/_pos/loyalty.tsx
 msgid "Poin"
@@ -6408,6 +7164,7 @@ msgstr "Points (may be negative)"
 msgid "poin = Rp"
 msgstr "points = Rp"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/loyalty.tsx
 msgid "Poin beredar"
 msgstr "Points outstanding"
@@ -6446,6 +7203,7 @@ msgstr "Points earned or redeemed will be recorded here."
 #~ msgstr "Popular"
 
 #: src/components/inventory/recipe-editor.tsx
+#: src/components/marketing/scene-catalog.tsx
 msgid "porsi"
 msgstr "serving"
 
@@ -6466,12 +7224,32 @@ msgstr "Smart POS for cafes and restaurants"
 #~ msgstr "Smart POS for cafes and restaurants in Indonesia."
 
 #: src/components/marketing/marketing-footer.tsx
-msgid "POS pintar untuk kafe dan resto di Indonesia. Satu aplikasi untuk kasir, stok, dan laporan, dengan bantuan AI."
-msgstr "Smart POS for cafes and restaurants in Indonesia. One app for the register, stock, and reports, with help from AI."
+#~ msgid "POS pintar untuk kafe dan resto di Indonesia. Satu aplikasi untuk kasir, stok, dan laporan, dengan bantuan AI."
+#~ msgstr "Smart POS for cafes and restaurants in Indonesia. One app for the register, stock, and reports, with help from AI."
 
 #: src/components/marketing/hero.tsx
 #~ msgid "POS untuk kafe dan resto"
 #~ msgstr "POS for cafes and restaurants"
+
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Potongan"
+#~ msgstr "Discount"
+
+#: src/components/marketing/scene-people.tsx
+msgid "Potongan makan siang"
+msgstr "Lunch discount"
+
+#: src/components/marketing/scene-people.tsx
+msgid "Potongan Rp 10.000"
+msgstr "Rp 10.000 off"
+
+#: src/components/marketing/scene-people.tsx
+msgid "Potongan Rp 25.000"
+msgstr "Rp 25.000 off"
+
+#: src/components/marketing/scene-people.tsx
+msgid "Potongan Rp 50.000"
+msgstr "Rp 50.000 off"
 
 #: src/components/sale/manual-discount-dialog.tsx
 msgid "Potongan untuk pesanan ini."
@@ -6493,18 +7271,23 @@ msgid "Prakiraan memakai lokasi ini."
 msgstr "The forecast uses this location."
 
 #: src/components/marketing/feature-section.tsx
-msgid "Prakiraan permintaan"
-msgstr "Demand forecast"
+#~ msgid "Prakiraan permintaan"
+#~ msgstr "Demand forecast"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Prakiraan sadar cuaca"
-msgstr "Weather-aware forecast"
+#~ msgid "Prakiraan sadar cuaca"
+#~ msgstr "Weather-aware forecast"
+
+#: src/components/marketing/automation.tsx
+msgid "Prakiraan."
+msgstr "Forecast."
 
 #: src/routes/_pos/settings/receipt.tsx
 msgid "Pratinjau"
 msgstr "Preview"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-insights.tsx
 msgid "Prediksi"
 msgstr "Forecast"
 
@@ -6566,6 +7349,7 @@ msgid "Program poin"
 msgstr "Points program"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-people.tsx
 msgid "Promo"
 msgstr "Promotions"
 
@@ -6592,6 +7376,10 @@ msgstr "Promo updated."
 #: src/components/promo/promo-form-dialog.tsx
 msgid "Promo ditambahkan."
 msgstr "Promo added."
+
+#: src/components/marketing/scene-people.tsx
+msgid "Promo pagi"
+msgstr "Morning promo"
 
 #: src/routes/_pos/reports/reconciliation.tsx
 msgid "Promo sudah diarsipkan"
@@ -6623,6 +7411,7 @@ msgid "QR tidak valid"
 msgstr "Invalid QR"
 
 #: src/components/channel-sales-chart.tsx
+#: src/components/marketing/platform.tsx
 #: src/components/sale/payment-methods.tsx
 msgid "QRIS"
 msgstr "QRIS"
@@ -6632,15 +7421,17 @@ msgid "QRIS (Midtrans/Xendit)"
 msgstr "QRIS (Midtrans/Xendit)"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "QRIS bawaan"
-msgstr "QRIS built in"
+#~ msgid "QRIS bawaan"
+#~ msgstr "QRIS built in"
 
 #: src/components/sale/refund-dialog.tsx
 #: src/routes/_pos/reports/export.tsx
 #: src/routes/_pos/settings/tax.tsx
+#: src/routes/_public/harga.tsx
 msgid "QRIS dinamis"
 msgstr "Dynamic QRIS"
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/refund-dialog.tsx
 #: src/components/sale/split-payment-dialog.tsx
 #: src/routes/_pos/reports/export.tsx
@@ -6662,23 +7453,44 @@ msgstr "Qty"
 msgid "Qty ({unit})"
 msgstr "Qty ({unit})"
 
+#: src/components/marketing/scene-automation.tsx
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Rab"
+#~ msgstr "Wed"
+
 #: src/routes/_pos/settings/profile.tsx
 msgid "Rabu"
 msgstr "Wednesday"
 
+#: src/components/marketing/scene-people.tsx
+msgid "Rabu, 23 Des"
+msgstr "Wednesday, 23 Dec"
+
 #: src/components/all-outlets/outlets-table.tsx
+#: src/components/marketing/scene-insights.tsx
 msgid "Rata-rata"
 msgstr "Average"
+
+#: src/components/marketing/scene-assistant.tsx
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Rata-rata nilai pesanan"
+#~ msgstr "Average order value"
 
 #: src/routes/_pos/reports/export.tsx
 msgid "Rata-rata penjualan"
 msgstr "Average sale"
 
+#: src/components/marketing/scene-insights.tsx
+msgid "Rata-rata Rp 50.000 per transaksi"
+msgstr "Rp 50.000 per order on average"
+
+#: src/components/marketing/scene-insights.tsx
 #: src/components/stats.tsx
 #: src/routes/_pos/all-outlets.tsx
 msgid "Rata-rata transaksi"
 msgstr "Average transaction"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/reports/index.tsx
 msgid "Rata-rata/transaksi"
 msgstr "Avg / transaction"
@@ -6691,6 +7503,7 @@ msgstr "Avg / transaction"
 #~ msgid "Recent invoices with customer, amount, and status."
 #~ msgstr "Recent invoices with customer, amount, and status."
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/receipt-preview.tsx
 msgid "Refund"
 msgstr "Refund"
@@ -6716,6 +7529,7 @@ msgstr "Refund order"
 msgid "Rekonsiliasi"
 msgstr "Reconciliation"
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Rendah"
@@ -6727,12 +7541,18 @@ msgstr "Date range"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/recipe-editor.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/menu/index.tsx
 #: src/routes/_pos/recipes.tsx
 msgid "Resep"
 msgstr "Recipes"
 
+#: src/components/marketing/foundation.tsx
+msgid "Resep."
+msgstr "Recipes."
+
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/reservations.tsx
 msgid "Reservasi"
 msgstr "Reservations"
@@ -6747,6 +7567,10 @@ msgstr "Reservation \"{0}\" will be permanently deleted."
 #: src/routes/_pos/tables.tsx
 msgid "Reservasi {0} · {1}"
 msgstr "Reservation {0} · {1}"
+
+#: src/components/marketing/scene-operations.tsx
+msgid "Reservasi {booked}"
+msgstr "Reserved {booked}"
 
 #: src/routes/_pos/reservations.tsx
 msgid "Reservasi dibatalkan."
@@ -6784,6 +7608,7 @@ msgstr "Restaurant"
 #~ msgid "Review open invoices"
 #~ msgstr "Review open invoices"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/loyalty.tsx
 msgid "Reward"
 msgstr "Reward"
@@ -6827,6 +7652,7 @@ msgstr "Summary sent."
 msgid "Ringkasan email"
 msgstr "Email summary"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
 msgid "Ringkasan laba rugi"
 msgstr "Profit and loss summary"
@@ -6837,6 +7663,7 @@ msgstr "Profit and loss summary"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/register-top-bar.tsx
 msgid "Riwayat"
 msgstr "History"
@@ -6867,6 +7694,10 @@ msgstr "This shift's history"
 msgid "Rp {0} lagi ke {1}"
 msgstr "Rp {0} to {1}"
 
+#: src/components/marketing/scene-home.tsx
+#~ msgid "Rp 48.250.000 dari 965 transaksi."
+#~ msgstr "Rp 48.250.000 from 965 orders."
+
 #: src/routes/_pos/settings/tax.tsx
 msgid "Rp1.000 terdekat"
 msgstr "Nearest Rp1,000"
@@ -6889,6 +7720,11 @@ msgstr "Rupiah"
 msgid "Rusak"
 msgstr "Damaged"
 
+#: src/components/marketing/scene-automation.tsx
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Sab"
+#~ msgstr "Sat"
+
 #: src/routes/_pos/settings/profile.tsx
 msgid "Sabtu"
 msgstr "Saturday"
@@ -6901,6 +7737,7 @@ msgstr "Mis-cooked"
 
 #: src/components/giftcard/gift-card-payment-dialog.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/sale/split-payment-dialog.tsx
 #: src/routes/_pos/gift-cards.tsx
 msgid "Saldo"
@@ -7000,13 +7837,17 @@ msgstr "New password"
 #~ msgid "Saran"
 #~ msgstr "Suggested"
 
+#: src/components/marketing/ai-spotlight.tsx
+#~ msgid "Saran belanja."
+#~ msgstr "Shopping advice."
+
 #: src/components/ai-restock-advice.tsx
 msgid "Saran Restock AI"
 msgstr "AI Restock Advice"
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Saran stok otomatis"
-msgstr "Automatic restock advice"
+#~ msgid "Saran stok otomatis"
+#~ msgstr "Automatic restock advice"
 
 #. placeholder {0}: line.name
 #: src/routes/_pos/forecast.tsx
@@ -7014,8 +7855,12 @@ msgid "Saran untuk {0}"
 msgstr "Suggestion for {0}"
 
 #: src/components/marketing/hero.tsx
-msgid "Satu aplikasi untuk kasir, stok, dan laporan. Jual lebih cepat, jaga margin, dan ambil keputusan dengan bantuan AI."
-msgstr "One app for the register, stock, and reports. Sell faster, protect your margins, and decide with help from AI."
+#~ msgid "Satu aplikasi untuk kasir, stok, dan laporan. Jual lebih cepat, jaga margin, dan ambil keputusan dengan bantuan AI."
+#~ msgstr "One app for the register, stock, and reports. Sell faster, protect your margins, and decide with help from AI."
+
+#: src/routes/_public/harga.tsx
+msgid "Satu harga: gratis"
+msgstr "One price: free"
 
 #: src/components/import/csv-import-dialog.tsx
 #: src/components/inventory/ingredient-form.tsx
@@ -7030,12 +7875,17 @@ msgstr "I agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgid "Scan / ketik barcode…"
 msgstr "Scan / type barcode…"
 
+#: src/components/marketing/scene-register.tsx
+#~ msgid "scan untuk membayar"
+#~ msgstr "scan to pay"
+
 #. placeholder {0}: me.name
 #: src/routes/_pos/shift/open.tsx
 msgid "Sebagai: {0}"
 msgstr "As: {0}"
 
 #: src/components/inventory/purchase-order-detail.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/purchase-orders.tsx
 msgid "Sebagian"
 msgstr "Partial"
@@ -7053,6 +7903,7 @@ msgstr "Previous"
 msgid "Secret API Key"
 msgstr "Secret API Key"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/lib/auth-validation.ts
 #: src/routes/_pos/forecast.tsx
 #: src/routes/_pos/menu/labels.tsx
@@ -7063,6 +7914,10 @@ msgstr "Medium"
 msgid "Sedang berjalan"
 msgstr "In progress"
 
+#: src/components/marketing/scene-operations.tsx
+msgid "Sedikit"
+msgstr "Less"
+
 #: src/components/marketing/pricing.tsx
 #~ msgid "Segera"
 #~ msgstr "Soon"
@@ -7071,9 +7926,18 @@ msgstr "In progress"
 msgid "Segera hadir."
 msgstr "Coming soon."
 
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Seharusnya"
+#~ msgstr "Expected"
+
 #: src/components/marketing/testimonials.tsx
-msgid "Sejak pakai kodapos, antrian saat jam sibuk jauh lebih lancar. Kasirnya ringan, staf baru langsung paham, dan saya tidak lagi begadang menutup laporan tiap malam."
-msgstr "Since we started using kodapos, rush-hour queues move much smoother. The register is light, new staff pick it up right away, and I no longer stay up closing reports every night."
+#~ msgid "Sejak pakai kodapos, antrian saat jam sibuk jauh lebih lancar. Kasirnya ringan, staf baru langsung paham, dan saya tidak lagi begadang menutup laporan tiap malam."
+#~ msgstr "Since we started using kodapos, rush-hour queues move much smoother. The register is light, new staff pick it up right away, and I no longer stay up closing reports every night."
+
+#: src/components/marketing/scene-automation.tsx
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Sel"
+#~ msgstr "Tue"
 
 #: src/components/marketing/pricing.tsx
 #~ msgid "selama akses awal"
@@ -7103,11 +7967,16 @@ msgstr "Good evening"
 msgid "Selasa"
 msgstr "Tuesday"
 
+#: src/components/marketing/scene-people.tsx
+msgid "Selasa, 22 Des"
+msgstr "Tuesday, 22 Dec"
+
 #: src/components/latest-change.tsx
 #~ msgid "Selengkapnya"
 #~ msgstr "Learn more"
 
 #: src/components/import/csv-import-dialog.tsx
+#: src/components/marketing/scene-operations.tsx
 #: src/components/onboarding/steps/cashier-step.tsx
 #: src/components/sale/offline-receipt-dialog.tsx
 #: src/components/sale/receipt-preview.tsx
@@ -7122,10 +7991,15 @@ msgctxt "shift end time"
 msgid "Selesai"
 msgstr "End"
 
+#: src/components/marketing/scene-register.tsx
+msgid "Selesaikan"
+msgstr "Complete"
+
 #: src/components/onboarding/steps/menu-step.tsx
 msgid "Selesaikan nanti"
 msgstr "Finish later"
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/shift/shift-summary-panel.tsx
 #: src/routes/_pos/reports/reconciliation.tsx
 #: src/routes/_pos/shift/close.tsx
@@ -7142,8 +8016,8 @@ msgid "Selisih penjualan offline"
 msgstr "Offline sale discrepancies"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Seluruh aplikasi dalam Bahasa Indonesia, mudah dipakai semua staf."
-msgstr "The whole app in Bahasa Indonesia, easy for every staff member."
+#~ msgid "Seluruh aplikasi dalam Bahasa Indonesia, mudah dipakai semua staf."
+#~ msgstr "The whole app in Bahasa Indonesia, easy for every staff member."
 
 #: src/components/promo/promo-form-dialog.tsx
 msgid "Seluruh order"
@@ -7157,6 +8031,8 @@ msgstr "All remaining"
 msgid "Sembunyikan password"
 msgstr "Hide password"
 
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-operations.tsx
 #: src/components/sale/menu-pane.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/index.tsx
@@ -7169,9 +8045,17 @@ msgstr "All"
 #~ msgid "Semua ({0})"
 #~ msgstr "All ({0})"
 
+#: src/components/marketing/scene-foundation.tsx
+msgid "Semua bahan"
+msgstr "All ingredients"
+
 #: src/routes/_pos/inventory/index.tsx
 msgid "Semua bahan masih di atas ambang pemesanan ulang."
 msgstr "All ingredients are above their reorder threshold."
+
+#: src/components/marketing/foundation.tsx
+msgid "Semua berangkat dari satu data."
+msgstr "Everything runs on the same data."
 
 #: src/components/notifications-menu.tsx
 msgid "Semua beres"
@@ -7184,6 +8068,15 @@ msgstr "All caught up"
 #: src/components/marketing/pricing.tsx
 #~ msgid "Semua di paket Pro"
 #~ msgstr "Everything in Pro"
+
+#: src/components/marketing/feature-menu.tsx
+#: src/components/marketing/marketing-footer.tsx
+msgid "Semua fitur"
+msgstr "All features"
+
+#: src/components/marketing/hero.tsx
+msgid "Semua fitur gratis. Tanpa kartu kredit."
+msgstr "Every feature is free. No credit card."
 
 #: src/components/marketing/pricing.tsx
 #~ msgid "Semua fitur inti"
@@ -7198,8 +8091,8 @@ msgid "Semua fitur untuk kafe dan resto"
 msgstr "Every feature for cafes and restaurants"
 
 #: src/components/marketing/pricing.tsx
-msgid "Semua fitur, tanpa biaya, tanpa kartu kredit."
-msgstr "All features, no cost, no credit card."
+#~ msgid "Semua fitur, tanpa biaya, tanpa kartu kredit."
+#~ msgstr "All features, no cost, no credit card."
 
 #: src/components/sale/sale-screen.tsx
 msgid "Semua item akan dihapus dari pesanan ini."
@@ -7217,6 +8110,8 @@ msgstr "All categories"
 msgid "Semua metode"
 msgstr "All methods"
 
+#: src/components/marketing/scene-insights.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/outlet-switcher.tsx
 #: src/lib/document-title.ts
 #: src/routes/_pos/all-outlets.tsx
@@ -7224,9 +8119,17 @@ msgstr "All methods"
 msgid "Semua outlet"
 msgstr "All outlets"
 
+#: src/components/marketing/scene-operations.tsx
+msgid "Semua pesanan sudah selesai."
+msgstr "Every order is done."
+
 #: src/routes/_pos/reports/orders.tsx
 msgid "Semua status"
 msgstr "All statuses"
+
+#: src/components/marketing/scene-stock.tsx
+#~ msgid "Semua sudah diterima"
+#~ msgstr "Everything received"
 
 #: src/routes/_pos/reports/orders.tsx
 msgid "Semua tipe pesanan"
@@ -7241,21 +8144,38 @@ msgid "Semua yang dibutuhkan kafe Anda"
 msgstr "Everything your cafe needs"
 
 #: src/components/marketing/feature-section.tsx
-msgid "Semua yang dibutuhkan kafe Anda, dalam satu tempat"
-msgstr "Everything your cafe needs, in one place"
+#~ msgid "Semua yang dibutuhkan kafe Anda, dalam satu tempat"
+#~ msgstr "Everything your cafe needs, in one place"
+
+#: src/components/marketing/hero.tsx
+#~ msgid "Semua yang dipakai kafe setiap hari"
+#~ msgstr "Everything a cafe uses every day"
+
+#: src/routes/_public/fitur/index.tsx
+msgid "Semuanya gratis."
+msgstr "All of it is free."
+
+#: src/components/marketing/scene-automation.tsx
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Sen"
+#~ msgstr "Mon"
 
 #: src/routes/_pos/settings/general.tsx
 #: src/routes/_pos/settings/profile.tsx
 msgid "Senin"
 msgstr "Monday"
 
+#: src/components/marketing/scene-people.tsx
+msgid "Senin, 21 Des"
+msgstr "Monday, 21 Dec"
+
 #: src/components/menu/category-table.tsx
 msgid "Seret untuk menata ulang"
 msgstr "Drag to reorder"
 
 #: src/components/marketing/loyalty-avatars.tsx
-msgid "Sering berkunjung"
-msgstr "Frequent visitor"
+#~ msgid "Sering berkunjung"
+#~ msgstr "Frequent visitor"
 
 #: src/routes/_pos/time-clock.tsx
 msgid "Sesi"
@@ -7281,6 +8201,14 @@ msgstr "Something unexpected happened."
 msgid "Set PIN"
 msgstr "Set PIN"
 
+#: src/routes/_public/kontak.tsx
+msgid "Setiap halaman fitur menjelaskan apa yang bisa dan belum bisa dilakukan."
+msgstr "Every feature page says what it does and what it does not do yet."
+
+#: src/components/marketing/scene-automation.tsx
+#~ msgid "Setiap hari"
+#~ msgstr "Every day"
+
 #: src/components/expenses/expense-categories.tsx
 #: src/routes/_pos/reports/expenses.tsx
 #: src/routes/_pos/reports/profit-loss.tsx
@@ -7288,6 +8216,7 @@ msgid "Sewa"
 msgstr "Rent"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/register-top-bar.tsx
 msgid "Shift"
 msgstr "Shift"
@@ -7295,6 +8224,10 @@ msgstr "Shift"
 #: src/routes/_pos/shifts.tsx
 msgid "Shift akan muncul di sini setelah ditutup."
 msgstr "Shifts will appear here after they're closed."
+
+#: src/components/marketing/scene-register.tsx
+#~ msgid "Shift buka"
+#~ msgstr "Shift open"
 
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Shift dan absensi"
@@ -7313,6 +8246,7 @@ msgstr "Shift closed"
 msgid "ShopeeFood"
 msgstr "ShopeeFood"
 
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/kitchen.tsx
 msgid "Siap"
 msgstr "Ready"
@@ -7327,8 +8261,12 @@ msgid "Siap diproses."
 msgstr "Ready to be prepared."
 
 #: src/components/marketing/cta-band.tsx
-msgid "Siap mempercepat kafe Anda?"
-msgstr "Ready to speed up your cafe?"
+#~ msgid "Siap mempercepat kafe Anda?"
+#~ msgstr "Ready to speed up your cafe?"
+
+#: src/components/marketing/automation.tsx
+msgid "Siap sebelum toko buka."
+msgstr "Ready before you open."
 
 #: src/routes/_pos/pin.tsx
 msgid "Siapa yang bertugas?"
@@ -7380,6 +8318,7 @@ msgid "Simpan perubahan"
 msgstr "Save changes"
 
 #: src/components/inventory/recipe-editor.tsx
+#: src/components/marketing/scene-catalog.tsx
 msgid "Simpan resep"
 msgstr "Save recipe"
 
@@ -7391,7 +8330,12 @@ msgstr "Sync sales to Accurate."
 msgid "Sinkronkan penjualan ke Mekari Jurnal."
 msgstr "Sync sales to Mekari Jurnal."
 
+#: src/components/marketing/scene-catalog.tsx
+msgid "Sirup vanila"
+msgstr "Vanilla syrup"
+
 #: src/components/inventory/purchase-order-detail.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/components/sale/split-payment-dialog.tsx
 msgid "Sisa"
 msgstr "Remaining"
@@ -7408,9 +8352,17 @@ msgstr "remaining {0}"
 msgid "Sisa {0} {1}, ambang {2}"
 msgstr "{0} {1} left, threshold {2}"
 
+#: src/components/marketing/scene-home.tsx
+#~ msgid "Sisa 1800 ml, batas 5000 ml"
+#~ msgstr "1800 ml left, reorder at 5000 ml"
+
 #: src/components/inventory/purchase-order-detail.tsx
 msgid "Sisa pesanan tidak akan diterima."
 msgstr "The rest of the order will not arrive."
+
+#: src/components/marketing/scene-windows.tsx
+#~ msgid "Sisa tagihan"
+#~ msgstr "Left to pay"
 
 #: src/components/inventory/stock-take-dialog.tsx
 msgid "Sistem"
@@ -7424,6 +8376,7 @@ msgstr "System"
 msgid "Staf"
 msgstr "Staff"
 
+#: src/components/marketing/feature-menu.tsx
 #: src/routes/_public/fitur/index.tsx
 msgid "Staf, peran, jam kerja, shift, dan banyak outlet."
 msgstr "Staff, roles, work hours, shifts, and multiple outlets."
@@ -7439,9 +8392,12 @@ msgid "Standar"
 msgstr "Standard"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Statis dan dinamis, langsung dari kasir tanpa alat tambahan."
-msgstr "Static and dynamic, straight from the register with no extra device."
+#~ msgid "Statis dan dinamis, langsung dari kasir tanpa alat tambahan."
+#~ msgstr "Static and dynamic, straight from the register with no extra device."
 
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-operations.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/menu/category-table.tsx
 #: src/routes/_pos/gift-cards.tsx
 #: src/routes/_pos/inventory/index.tsx
@@ -7461,6 +8417,7 @@ msgid "Status reservasi berubah."
 msgstr "The reservation status changed."
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Stok"
 msgstr "Stock"
@@ -7486,8 +8443,8 @@ msgstr "Stock"
 #~ msgstr "Ingredient stock stays tracked, so we rarely run out when it is busy."
 
 #: src/components/marketing/testimonials.tsx
-msgid "Stok bahan selalu terpantau, jadi jarang kehabisan saat ramai. Pelanggan pun lebih puas karena pesanan keluar lebih cepat dan jarang salah."
-msgstr "Ingredient stock is always tracked, so we rarely run out when it is busy. Customers are happier too because orders come out faster and with fewer mistakes."
+#~ msgid "Stok bahan selalu terpantau, jadi jarang kehabisan saat ramai. Pelanggan pun lebih puas karena pesanan keluar lebih cepat dan jarang salah."
+#~ msgstr "Ingredient stock is always tracked, so we rarely run out when it is busy. Customers are happier too because orders come out faster and with fewer mistakes."
 
 #: src/components/inventory/stock-adjust-dialog.tsx
 msgid "Stok baru"
@@ -7505,9 +8462,13 @@ msgstr "Stock is added when goods arrive."
 msgid "Stok cukup untuk minggu ini."
 msgstr "Stock is sufficient for this week."
 
+#: src/components/marketing/automation.tsx
+msgid "Stok dan permintaan besok, sudah dihitung."
+msgstr "Stock and tomorrow's demand, worked out."
+
 #: src/routes/_public/fitur/index.tsx
-msgid "Stok dan resep"
-msgstr "Stock and recipes"
+#~ msgid "Stok dan resep"
+#~ msgstr "Stock and recipes"
 
 #: src/components/inventory/stock-adjust-dialog.tsx
 msgid "Stok dicatat."
@@ -7517,12 +8478,22 @@ msgstr "Stock recorded."
 msgid "Stok jadi minus"
 msgstr "Stock went negative"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 msgid "Stok kini"
 msgstr "Current stock"
 
+#: src/components/marketing/scene-automation.tsx
+#~ msgid "Stok menipis"
+#~ msgstr "Low stock"
+
+#: src/components/marketing/automation.tsx
+msgid "Stok menipis."
+msgstr "Low stock."
+
 #: src/components/inventory/stock-adjust-dialog.tsx
 #: src/components/inventory/stock-take-dialog.tsx
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Stok opname"
@@ -7537,6 +8508,8 @@ msgid "Stok opname selesai."
 msgstr "Stock count finished."
 
 #: src/components/inventory/stock-summary.tsx
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/item-card.tsx
 #: src/components/sale/register-top-bar.tsx
 #: src/routes/_pos/inventory/index.tsx
@@ -7563,8 +8536,13 @@ msgid "Stok sudah dikurangi."
 msgstr "Stock has been taken off."
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Stok susu cukup untuk 2 hari. Mau saya buatkan daftar belanja?"
-msgstr "Milk stock lasts about 2 days. Want me to make a shopping list?"
+#~ msgid "Stok susu cukup untuk 2 hari. Mau saya buatkan daftar belanja?"
+#~ msgstr "Milk stock lasts about 2 days. Want me to make a shopping list?"
+
+#: src/components/marketing/foundation.tsx
+#: src/routes/_public/fitur/index.tsx
+msgid "Stok."
+msgstr "Stock."
 
 #: src/routes/_pos/reports/orders.tsx
 msgid "Struk {code} tidak ditemukan pada rentang ini."
@@ -7581,8 +8559,8 @@ msgid "Struk & Printer"
 msgstr "Receipt & Printer"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Struk digital"
-msgstr "Digital receipts"
+#~ msgid "Struk digital"
+#~ msgstr "Digital receipts"
 
 #: src/components/sale/receipt-preview.tsx
 msgid "Struk dikirim ke email."
@@ -7596,10 +8574,15 @@ msgstr "Receipt sent via WhatsApp."
 msgid "struk printer cetak kertas laci"
 msgstr "receipt printer print paper drawer"
 
+#: src/routes/_public/harga.tsx
+msgid "Struk WhatsApp"
+msgstr "WhatsApp receipts"
+
 #: src/routes/_pos/settings/general.tsx
 msgid "Suara saat transaksi berhasil"
 msgstr "Sound on successful sale"
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/public/cart-review-sheet.tsx
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/offline-receipt-dialog.tsx
@@ -7628,6 +8611,10 @@ msgstr "Already refunded"
 msgid "Sudah punya akun? <0>Masuk</0>"
 msgstr "Already have an account? <0>Log in</0>"
 
+#: src/components/marketing/pricing.tsx
+msgid "Sudah punya daftar menu?"
+msgstr "Already have a menu list?"
+
 #: src/components/menu/category-form-dialog.tsx
 msgid "Sudah tersimpan di menu."
 msgstr "Saved to the menu."
@@ -7640,6 +8627,33 @@ msgstr "Source"
 #: src/routes/_pos/recipes.tsx
 msgid "Sunting bahan dan jumlah untuk resep item ini."
 msgstr "Edit ingredients and quantities for this item's recipe."
+
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-operations.tsx
+msgid "Susu oat"
+msgstr "Oat milk"
+
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-foundation.tsx
+#: src/components/marketing/scene-insights.tsx
+msgid "Susu segar"
+msgstr "Fresh milk"
+
+#: src/components/marketing/scene-home.tsx
+#~ msgid "Susu segar hampir habis"
+#~ msgstr "Fresh milk is almost out"
+
+#: src/components/marketing/scene-insights.tsx
+#~ msgid "Susu segar tersisa 1.800 ml, di bawah batas 5.000 ml. Croissant beku tinggal 6 dari batas 12."
+#~ msgstr "Fresh milk is down to 1.800 ml, below its 5.000 ml level. Frozen croissants are at 6, against a level of 12."
+
+#: src/components/marketing/scene-insights.tsx
+msgid "Susu segar, sisa 1.800 ml dari batas 5.000 ml"
+msgstr "Fresh milk, 1.800 ml left of a 5.000 ml limit"
+
+#: src/components/marketing/scene-home.tsx
+#~ msgid "Susu segar. Sisa 1.800 ml dari batas 5.000 ml."
+#~ msgstr "Fresh milk. 1.800 ml left, below the 5.000 ml limit."
 
 #: src/components/onboarding/steps/menu-step.tsx
 msgid "Susun menu kafe"
@@ -7662,6 +8676,10 @@ msgstr "Hold"
 msgid "Tahan pesanan"
 msgstr "Hold order"
 
+#: src/components/marketing/ai-spotlight.tsx
+#~ msgid "Tahu apa yang perlu dibeli dan berapa banyak."
+#~ msgstr "Know what to buy, and how much."
+
 #: src/components/onboarding/steps/cashier-step.tsx
 #: src/components/public/cart-review-sheet.tsx
 #: src/components/public/item-picker-sheet.tsx
@@ -7675,9 +8693,11 @@ msgstr "Add or correct stock."
 
 #: src/components/inventory/ingredient-form.tsx
 #: src/components/inventory/recipe-editor.tsx
+#: src/components/marketing/scene-catalog.tsx
 msgid "Tambah bahan"
 msgstr "Add ingredient"
 
+#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Tambah Bahan"
 msgstr "Add Ingredient"
@@ -7714,6 +8734,7 @@ msgstr "Add your first item to start selling."
 msgid "Tambah item, varian, atau modifier di menu terlebih dahulu untuk memberinya harga di kategori ini."
 msgstr "Add items, variants, or modifiers to the menu first so they can be priced in this category."
 
+#: src/components/marketing/scene-people.tsx
 #: src/components/schedule/shift-form-dialog.tsx
 #: src/routes/_pos/schedule.tsx
 msgid "Tambah jadwal"
@@ -7735,6 +8756,7 @@ msgstr "Add category"
 msgid "Tambah Kategori"
 msgstr "Add Category"
 
+#: src/components/marketing/scene-operations.tsx
 #: src/components/public/item-picker-sheet.tsx
 msgid "Tambah ke keranjang"
 msgstr "Add to cart"
@@ -7753,6 +8775,7 @@ msgid "Tambah outlet"
 msgstr "Add outlet"
 
 #: src/components/customer/customer-form-dialog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Tambah pelanggan"
 msgstr "Add customer"
@@ -7782,11 +8805,13 @@ msgstr "Add a supplier to send shopping lists."
 msgid "Tambah promo"
 msgstr "Add promo"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/promos.tsx
 msgid "Tambah Promo"
 msgstr "Add Promo"
 
 #: src/components/loyalty/reward-form-dialog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/loyalty.tsx
 msgid "Tambah reward"
 msgstr "Add reward"
@@ -7918,6 +8943,7 @@ msgstr "Show a hand over buttons and links."
 #~ msgid "Tampilkan tombol nominal saat pembayaran tunai."
 #~ msgstr "Show quick-amount buttons during cash payment."
 
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/reservations.tsx
 msgid "Tamu"
 msgstr "Guest"
@@ -7968,8 +8994,8 @@ msgstr "Date is required."
 #~ msgstr "No setup fee"
 
 #: src/components/marketing/pricing.tsx
-msgid "Tanpa kartu kredit"
-msgstr "No credit card"
+#~ msgid "Tanpa kartu kredit"
+#~ msgstr "No credit card"
 
 #: src/components/reservations/reservation-form-dialog.tsx
 #: src/components/sale/hold-order-dialog.tsx
@@ -7986,8 +9012,8 @@ msgid "Tanpa pelanggan"
 msgstr "No customer"
 
 #: src/components/marketing/how-it-works.tsx
-msgid "Tanpa pelatihan panjang, tanpa pemasangan rumit."
-msgstr "No long training, no complex install."
+#~ msgid "Tanpa pelatihan panjang, tanpa pemasangan rumit."
+#~ msgstr "No long training, no complex install."
 
 #: src/components/inventory/purchase-order-detail.tsx
 #: src/components/inventory/purchase-order-form-dialog.tsx
@@ -8000,8 +9026,8 @@ msgid "Tanpa pembulatan"
 msgstr "No rounding"
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Tanpa perangkat khusus"
-msgstr "No special hardware"
+#~ msgid "Tanpa perangkat khusus"
+#~ msgstr "No special hardware"
 
 #: src/components/sale/customer-section.tsx
 msgid "Tanpa reward"
@@ -8016,8 +9042,8 @@ msgid "Tanya AI"
 msgstr "Ask AI"
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Tanya apa saja tentang bisnis Anda"
-msgstr "Ask anything about your business"
+#~ msgid "Tanya apa saja tentang bisnis Anda"
+#~ msgstr "Ask anything about your business"
 
 #: src/routes/_pos/ai.tsx
 msgid "Tanya apa saja tentang data kafe Anda."
@@ -8027,21 +9053,39 @@ msgstr "Ask anything about your cafe data."
 #~ msgid "Tanya apa saja tentang kafe Anda"
 #~ msgstr "Ask anything about your cafe"
 
+#: src/components/marketing/ai-spotlight.tsx
+msgid "Tanya apa saja tentang kafe Anda."
+msgstr "Ask anything about your cafe."
+
 #: src/components/marketing/feature-section.tsx
 #~ msgid "Tanya data Anda dan dapatkan saran stok dengan kunci API sendiri."
 #~ msgstr "Ask your data and get restock advice with your own API key."
+
+#: src/components/marketing/feature-menu.tsx
+#: src/routes/_public/fitur/index.tsx
+msgid "Tanya soal penjualan, menu terlaris, atau belanja bahan."
+msgstr "Ask about sales, best sellers, or what to buy."
+
+#: src/components/marketing/ai-spotlight.tsx
+#~ msgid "Tanya soal penjualan, menu terlaris, atau stok. Pakai kunci API dari penyedia pilihan Anda."
+#~ msgstr "Ask about sales, best sellers, or stock. Uses an API key from the provider you choose."
 
 #: src/components/ai-insights.tsx
 msgid "Tanya tentang data Anda, mis. hari terbaik bulan ini"
 msgstr "Ask about your data, e.g. best day this month"
 
 #: src/components/marketing/ai-spotlight.tsx
-msgid "Tanya tentang penjualan, stok, pelanggan..."
-msgstr "Ask about sales, stock, customers..."
+#~ msgid "Tanya tentang penjualan, stok, pelanggan..."
+#~ msgstr "Ask about sales, stock, customers..."
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/ai.tsx
 msgid "Tanya tentang penjualan, stok, pelanggan…"
 msgstr "Ask about sales, stock, customers…"
+
+#: src/components/marketing/scene-assistant.tsx
+#~ msgid "Tanya tentang stok..."
+#~ msgstr "Ask about stock..."
 
 #: src/routes/_pos/settings/staff.tsx
 msgid "Tarif per jam"
@@ -8051,6 +9095,7 @@ msgstr "Hourly rate"
 msgid "Tarif per jam (Rp)"
 msgstr "Hourly rate (Rp)"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Tarif/jam"
 msgstr "Rate/hour"
@@ -8079,9 +9124,15 @@ msgstr "Header text"
 msgid "Telepon"
 msgstr "Phone"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Telp"
 msgstr "Phone"
+
+#: src/components/marketing/scene-catalog.tsx
+#: src/components/marketing/scene-foundation.tsx
+msgid "Telur"
+msgstr "Eggs"
 
 #: src/routes/_pos/help.tsx
 msgid "Telusuri berdasarkan topik"
@@ -8136,6 +9187,7 @@ msgid "Terapkan"
 msgstr "Apply"
 
 #: src/components/all-outlets/outlets-table.tsx
+#: src/components/marketing/scene-insights.tsx
 msgid "Teratas"
 msgstr "Top"
 
@@ -8148,6 +9200,7 @@ msgid "Terbitkan"
 msgstr "Issue"
 
 #: src/components/giftcard/gift-card-form-dialog.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/gift-cards.tsx
 msgid "Terbitkan kartu"
 msgstr "Issue card"
@@ -8175,9 +9228,11 @@ msgid "Terhubung lewat integrasi penyedia."
 msgstr "Connected via the provider integration."
 
 #: src/components/inventory/purchase-order-detail.tsx
+#: src/components/marketing/scene-catalog.tsx
 msgid "Terima"
 msgstr "Receive"
 
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/self-orders.tsx
 msgctxt "self-order action"
 msgid "Terima"
@@ -8218,8 +9273,12 @@ msgid "Terima pesanan dari ShopeeFood."
 msgstr "Receive orders from ShopeeFood."
 
 #: src/components/marketing/how-it-works.tsx
-msgid "Terima pesanan di kasir, meja, atau lewat QR. Bayar dengan QRIS atau tunai."
-msgstr "Take orders at the register, at tables, or by QR. Pay with QRIS or cash."
+#~ msgid "Terima pesanan di kasir, meja, atau lewat QR. Bayar dengan QRIS atau tunai."
+#~ msgstr "Take orders at the register, at tables, or by QR. Pay with QRIS or cash."
+
+#: src/components/marketing/scene-stock.tsx
+#~ msgid "Terima sisanya"
+#~ msgstr "Receive the rest"
 
 #: src/routes/__root.tsx
 msgid "Terjadi kesalahan"
@@ -8306,6 +9365,10 @@ msgstr "No archived ingredients."
 msgid "Tidak ada baris untuk diimpor."
 msgstr "No rows to import."
 
+#: src/routes/_public/fitur/index.tsx
+msgid "Tidak ada fitur yang dikunci."
+msgstr "No feature is locked."
+
 #: src/routes/_pos/menu/modifiers.index.tsx
 msgid "Tidak ada grup diarsipkan."
 msgstr "No archived groups."
@@ -8361,6 +9424,10 @@ msgstr "No new notifications."
 #: src/routes/_pos/settings/members.tsx
 msgid "Tidak ada outlet tersedia."
 msgstr "No outlets available."
+
+#: src/routes/_public/harga.tsx
+msgid "Tidak ada paket untuk dibandingkan. Semua kafe mendapat semua fitur."
+msgstr "There are no plans to compare. Every cafe gets every feature."
 
 #: src/routes/_pos/customers.tsx
 msgid "Tidak ada pelanggan cocok."
@@ -8508,19 +9575,25 @@ msgid "Tier"
 msgstr "Tier"
 
 #: src/components/app-shared.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/members.tsx
 msgid "Tim"
 msgstr "Team"
 
 #: src/routes/_public/fitur/index.tsx
-msgid "Tim dan outlet"
-msgstr "Team and outlets"
+#~ msgid "Tim dan outlet"
+#~ msgstr "Team and outlets"
+
+#: src/routes/_public/fitur/index.tsx
+msgid "Tim."
+msgstr "Team."
 
 #: src/components/command-palette.tsx
 msgid "Tindakan Cepat"
 msgstr "Quick Actions"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/forecast.tsx
 msgid "Tinggi"
 msgstr "High"
@@ -8531,6 +9604,7 @@ msgstr "Review inventory"
 
 #: src/components/customer/customer-detail-sheet.tsx
 #: src/components/inventory/movement-history-sheet.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/promo/promo-form-dialog.tsx
 #: src/routes/_pos/menu/modifiers.index.tsx
 #: src/routes/_pos/promos.tsx
@@ -8562,6 +9636,7 @@ msgstr "Token copied."
 msgid "Token itu tidak bisa dipakai lagi."
 msgstr "That token no longer works."
 
+#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/self-orders.tsx
 msgid "Tolak"
 msgstr "Reject"
@@ -8581,6 +9656,8 @@ msgstr "Quick cash buttons"
 #: src/components/dashboard-invoices.tsx
 #: src/components/inventory/purchase-form.tsx
 #: src/components/inventory/purchase-order-form-dialog.tsx
+#: src/components/marketing/scene-people.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/cart-pane.tsx
 #: src/components/sale/offline-receipt-dialog.tsx
 #: src/components/sale/receipt-preview.tsx
@@ -8608,11 +9685,16 @@ msgstr "{deadLetteredTotal} in total."
 msgid "Total <0>{0}</0>"
 msgstr "Total <0>{0}</0>"
 
+#: src/components/marketing/scene-people.tsx
+#~ msgid "Total belanja"
+#~ msgstr "Total spent"
+
 #: src/routes/_pos/reports/reconciliation.tsx
 msgid "Total pesanan"
 msgstr "Order total"
 
 #: src/components/giftcard/gift-card-payment-dialog.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/cash-payment-dialog.tsx
 #: src/components/sale/qris-dynamic-payment-dialog.tsx
 #: src/components/sale/qris-static-payment-dialog.tsx
@@ -8621,6 +9703,7 @@ msgid "Total tagihan"
 msgstr "Total bill"
 
 #: src/components/all-outlets/outlets-table.tsx
+#: src/components/marketing/scene-insights.tsx
 #: src/components/stats.tsx
 #: src/routes/_pos/all-outlets.tsx
 #: src/routes/_pos/reports/cashiers.tsx
@@ -8666,6 +9749,7 @@ msgid "Tumpah"
 msgstr "Spilled"
 
 #: src/components/channel-sales-chart.tsx
+#: src/components/marketing/scene-register.tsx
 #: src/components/sale/offline-receipt-dialog.tsx
 #: src/components/sale/payment-methods.tsx
 #: src/components/sale/receipt-preview.tsx
@@ -8690,9 +9774,17 @@ msgstr "Tourist"
 msgid "Turunkan urutan"
 msgstr "Move down"
 
+#: src/components/marketing/scene-shell.tsx
+msgid "Tutup"
+msgstr "Close"
+
 #: src/routes/_pos/settings/staff.tsx
 msgid "Tutup detail"
 msgstr "Close details"
+
+#: src/components/marketing/mobile-menu.tsx
+msgid "Tutup menu"
+msgstr "Close menu"
 
 #: src/components/notifications-menu.tsx
 msgid "Tutup notifikasi"
@@ -8702,6 +9794,7 @@ msgstr "Dismiss notification"
 msgid "Tutup shift"
 msgstr "Close shift"
 
+#: src/components/marketing/scene-register.tsx
 #: src/routes/_pos/shift/close.tsx
 msgid "Tutup Shift"
 msgstr "Close Shift"
@@ -8722,6 +9815,7 @@ msgstr "Money in"
 msgid "Uang masuk di luar penjualan."
 msgstr "Money in, outside sales."
 
+#: src/components/marketing/scene-register.tsx
 #: src/components/shift/shift-summary-panel.tsx
 msgid "Uang seharusnya"
 msgstr "Expected cash"
@@ -8730,6 +9824,7 @@ msgstr "Expected cash"
 msgid "Uang terhitung"
 msgstr "Counted cash"
 
+#: src/components/marketing/scene-register.tsx
 #: src/routes/_pos/shift/close.tsx
 msgid "Uang terhitung (Rp)"
 msgstr "Counted cash (Rp)"
@@ -8751,6 +9846,7 @@ msgid "Uangnya sudah ada di laci, jadi {queuedCashText} sudah ditambahkan ke uan
 msgstr "That cash is already in the drawer, so {queuedCashText} has been added to the expected cash below."
 
 #: src/components/customer/customer-detail-sheet.tsx
+#: src/components/marketing/scene-people.tsx
 #: src/components/menu/price-category-table.tsx
 #: src/components/tables/table-manage-dialog.tsx
 #: src/routes/_pos/customers.tsx
@@ -8841,12 +9937,17 @@ msgstr "Label size"
 #~ msgid "Ukuran teks"
 #~ msgstr "Text size"
 
+#: src/components/marketing/scene-operations.tsx
+msgid "Ulangi"
+msgstr "Start over"
+
 #: src/components/app-shared.tsx
 #: src/components/settings/settings-modal.tsx
 #: src/routes/_pos/settings/general.tsx
 msgid "Umum"
 msgstr "General"
 
+#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/settings/members.tsx
 msgid "Undang manajer"
 msgstr "Invite manager"
@@ -8880,12 +9981,14 @@ msgstr "Sent invitations will appear here until accepted."
 msgid "Unduh Buku Besar (CSV)"
 msgstr "Download ledger (CSV)"
 
+#: src/components/marketing/scene-insights.tsx
 #: src/components/reports/report-ui.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Unduh CSV"
 msgstr "Download CSV"
 
 #: src/components/inventory/purchase-order-detail.tsx
+#: src/components/marketing/scene-insights.tsx
 #: src/components/reports/report-ui.tsx
 #: src/routes/_pos/time-clock.tsx
 msgid "Unduh PDF"
@@ -8921,8 +10024,8 @@ msgstr "Upload the static QR from your provider."
 #~ msgstr "For multiple outlets."
 
 #: src/components/marketing/why-indonesia.tsx
-msgid "Untuk Indonesia"
-msgstr "For Indonesia"
+#~ msgid "Untuk Indonesia"
+#~ msgstr "For Indonesia"
 
 #: src/components/marketing/pricing.tsx
 #~ msgid "Untuk kafe yang berkembang."
@@ -8931,6 +10034,10 @@ msgstr "For Indonesia"
 #: src/components/marketing/pricing.tsx
 #~ msgid "Untuk mulai berjualan."
 #~ msgstr "To start selling."
+
+#: src/routes/_public/kontak.tsx
+msgid "Untuk pertanyaan, bantuan pindah dari sistem lama, atau laporan masalah."
+msgstr "For questions, help moving from an old system, or reporting a problem."
 
 #: src/components/sale/promo-picker-dialog.tsx
 msgid "Untuk pesanan ini."
@@ -9049,6 +10156,7 @@ msgid "Wajib?"
 msgstr "Required?"
 
 #: src/components/dashboard-invoices.tsx
+#: src/components/marketing/scene-operations.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
 #: src/components/shift/shift-order-list.tsx
 #: src/routes/_pos/reservations.tsx
@@ -9118,6 +10226,7 @@ msgid "Ya. kodapos mendukung QRIS statis dan dinamis, plus tunai, split, dan kar
 msgstr "Yes. kodapos supports static and dynamic QRIS, plus cash, split, and gift cards."
 
 #: src/components/latest-change.tsx
+#: src/components/marketing/updates.tsx
 msgid "Yang baru"
 msgstr "What's new"
 
@@ -9128,6 +10237,10 @@ msgstr "What it can't do yet"
 #: src/components/marketing/feature-page.tsx
 msgid "Yang sudah bisa"
 msgstr "What it can do"
+
+#: src/routes/_public/harga.tsx
+msgid "Yang sudah termasuk"
+msgstr "What is included"
 
 #: src/components/dashboard-activity.tsx
 #~ msgid "Yesterday"

@@ -13,6 +13,7 @@ import { captureError } from '~/lib/analytics/client';
 import { isCustomerSurface } from '~/lib/analytics/policy';
 import { authStorage } from '~/lib/auth-storage';
 import { convex } from '~/lib/convex';
+import { DEMO_SCRIPT } from '~/lib/demo/frame';
 import { i18n } from '~/lib/i18n';
 import { applyInterfacePreferences } from '~/lib/interface-preferences';
 import { applyDensity, getDensity } from '~/lib/preferences';
@@ -165,6 +166,8 @@ function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html lang="id" className="dark">
       <head>
+        {/* Seals off the sample app on the marketing pages. Nothing may run before it. */}
+        <script dangerouslySetInnerHTML={{ __html: DEMO_SCRIPT }} />
         {/* Auth redirect runs first: a signed-in visitor to `/` is sent to the
             dashboard before the marketing page renders. */}
         <script dangerouslySetInnerHTML={{ __html: AUTH_REDIRECT_SCRIPT }} />
