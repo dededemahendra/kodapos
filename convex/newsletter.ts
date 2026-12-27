@@ -9,7 +9,8 @@ const MAX_EMAIL_LENGTH = 254;
 /**
  * Adds an address to the product news list, from the foot of the public pages.
  * Anyone can call this, so it answers the same whether or not the address was
- * already there, and one shared limit bounds how fast the list can grow.
+ * already there. One limit per address stops a repeated address from using up
+ * the shared limit, which bounds how fast the list can grow.
  */
 export const subscribe = mutation({
   args: { email: v.string(), locale: v.union(v.literal('id'), v.literal('en')) },
@@ -19,6 +20,12 @@ export const subscribe = mutation({
     if (email.length > MAX_EMAIL_LENGTH || !EMAIL_REGEX.test(email)) {
       throw new Error('Format email tidak valid.');
     }
+    await enforceRateLimit(ctx, {
+      identifier: `newsletter:${email}`,
+      windowMs: 10 * 60_000,
+      max: 5,
+      message: 'Terlalu banyak pendaftaran. Coba lagi nanti.',
+    });
     await enforceRateLimit(ctx, {
       identifier: 'newsletter',
       windowMs: 10 * 60_000,

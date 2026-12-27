@@ -2,11 +2,14 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** The longest address mail servers accept. */
+const MAX_EMAIL_LENGTH = 254;
 
 export function validateEmail(value: string): MessageDescriptor | null {
   const trimmed = value.trim();
   if (trimmed.length === 0) return msg`Email wajib diisi.`;
-  if (!EMAIL_REGEX.test(trimmed)) return msg`Format email tidak valid.`;
+  if (trimmed.length > MAX_EMAIL_LENGTH || !EMAIL_REGEX.test(trimmed))
+    return msg`Format email tidak valid.`;
   return null;
 }
 

@@ -30,6 +30,14 @@ describe('newsletter.subscribe', () => {
     }
   });
 
+  it('does not let one repeated address shut others out', async () => {
+    const t = convexTest(schema, modules);
+    const send = (email: string) => t.mutation(api.newsletter.subscribe, { email, locale: 'id' });
+    for (let i = 0; i < 5; i++) await send('ani@kafe.id');
+    for (let i = 0; i < 100; i++) await expect(send('Ani@kafe.id')).rejects.toThrow(/Terlalu/);
+    await expect(send('budi@kafe.id')).resolves.toBeNull();
+  });
+
   it('stops a flood', async () => {
     const t = convexTest(schema, modules);
     for (let i = 0; i < 100; i++) {

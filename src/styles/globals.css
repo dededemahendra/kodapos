@@ -59,7 +59,7 @@
   /* A switch that is on. Its own token, so indigo fills stay deliberate. */
   --toggle: var(--primary);
   /* Soft, but still 3:1 on every surface, or keyboard users lose their place. */
-  --ring: #6570c4;
+  --ring: #6873c8;
 
   /* Status colours carry meaning (void, refund, low stock). Warning is orange
      rather than yellow so it cannot be mistaken for the main action. */

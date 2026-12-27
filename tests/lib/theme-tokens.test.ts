@@ -50,7 +50,7 @@ describe('theme tokens', () => {
       'primary-foreground': '#ffffff',
       selected: '#e5e5e6',
       'selected-foreground': '#08090a',
-      ring: '#6570c4',
+      ring: '#6873c8',
       destructive: '#eb5757',
       'destructive-foreground': '#08090a',
       success: '#27a644',
@@ -300,7 +300,14 @@ describe('source uses theme tokens', () => {
   });
 
   it('draws a thin indigo focus ring, inside sidebar rows so it is never clipped', () => {
-    for (const surface of ['background', 'card', 'popover', 'panel']) {
+    for (const surface of [
+      'background',
+      'card',
+      'popover',
+      'panel',
+      'pill-active',
+      'panel-pill-active',
+    ]) {
       expect(contrast(screen, 'ring', surface), surface).toBeGreaterThanOrEqual(3);
     }
     expect(screen['sidebar-ring']).toBe('var(--ring)');

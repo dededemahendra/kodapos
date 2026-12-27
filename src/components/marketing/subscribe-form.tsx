@@ -62,6 +62,8 @@ export function SubscribeForm() {
               autoComplete="email"
               placeholder={t`nama@kafe.com`}
               value={email}
+              // What is typed while sending would be lost when the form goes away.
+              readOnly={state === 'sending'}
               onChange={(event) => setEmail(event.target.value)}
               // 16px on phones, or iOS zooms the page in when it is tapped.
               className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-heading outline-none placeholder:text-muted-foreground md:text-[14px]"
