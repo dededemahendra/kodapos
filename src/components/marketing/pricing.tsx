@@ -6,17 +6,22 @@
 import { Trans } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import { track } from '~/lib/analytics/track';
+import { cn } from '~/lib/utils';
 import { pill } from './layout';
 import { reveal } from './motion';
 import { ImportSheet } from './scene-import';
 
 const LEAD = 'text-[26px]/[32px] tracking-[-0.022em] text-balance md:text-[32px]/[36px]';
 
-export function Pricing() {
+/** `lead` when it comes straight after a page title, which brings its own space below. */
+export function Pricing({ lead = false }: { lead?: boolean }) {
   return (
     <section
       id="pricing"
-      className="mx-auto w-full max-w-[1440px] scroll-mt-[96px] px-[16px] pt-[96px] md:px-[48px] md:pt-[128px]"
+      className={cn(
+        'mx-auto w-full max-w-[1440px] scroll-mt-[96px] px-[16px] md:px-[48px]',
+        !lead && 'pt-[96px] md:pt-[128px]'
+      )}
     >
       <div ref={reveal} className="mk-rise relative md:p-[12px]">
         <div

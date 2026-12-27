@@ -6,52 +6,52 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/fitur</loc>
+    <loc>https://kodapos.app/features</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/fitur/kasir</loc>
+    <loc>https://kodapos.app/features/register</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/fitur/pesanan</loc>
+    <loc>https://kodapos.app/features/orders</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/fitur/stok</loc>
+    <loc>https://kodapos.app/features/stock</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/fitur/laporan</loc>
+    <loc>https://kodapos.app/features/reports</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/fitur/ai</loc>
+    <loc>https://kodapos.app/features/ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/fitur/pelanggan</loc>
+    <loc>https://kodapos.app/features/customers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/fitur/tim</loc>
+    <loc>https://kodapos.app/features/team</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/harga</loc>
+    <loc>https://kodapos.app/pricing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kodapos.app/kontak</loc>
+    <loc>https://kodapos.app/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

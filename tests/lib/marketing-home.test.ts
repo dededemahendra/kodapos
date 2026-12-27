@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SCREENS } from '~/components/marketing/live-screens';
+import { FEATURES } from '~/content/marketing/features';
 
 const DIR = 'src/components/marketing';
 const read = (path: string) => readFileSync(path, 'utf8');
@@ -43,6 +44,15 @@ describe('marketing home page', () => {
         buttons.filter((tag) => !tag.split(/<\/(?:button|Press)>/)[0]?.includes('onClick')),
         file
       ).toEqual([]);
+    }
+  });
+
+  it('has a picture in the large menu for every feature page', () => {
+    const pictures = read(`${DIR}/menu-picture.tsx`);
+    const menu = read(`${DIR}/feature-menu.tsx`);
+    for (const { slug } of FEATURES) {
+      expect(pictures, slug).toContain(`  ${slug}: <`);
+      expect(menu, slug).toContain(`slug: '${slug}'`);
     }
   });
 

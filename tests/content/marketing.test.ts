@@ -51,7 +51,7 @@ describe('marketing content', () => {
 
   it('says that unpaid orders stay off the kitchen display', () => {
     // convex/kitchen.ts filters on paymentStatus === 'paid'.
-    const page = FEATURES.find((p) => p.slug === 'pesanan');
+    const page = FEATURES.find((p) => p.slug === 'orders');
     const truth = page?.sections.find((s) => s.kind === 'truth');
     expect(JSON.stringify(truth)).toContain('not paid yet do not show on the kitchen display');
   });

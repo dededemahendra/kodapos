@@ -1,6 +1,8 @@
 'use client';
 
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { motionIsReduced } from '~/components/marketing/motion';
 import { i18n } from '~/lib/i18n';
 import { getStoredLocale, type Locale, storeLocale } from '~/lib/locale';
 
@@ -25,9 +27,15 @@ export function LocaleProvider({ first, children }: { first: Locale; children: R
   }, [locale]);
 
   function setLocale(next: Locale) {
-    i18n.activate(next); // <I18nProvider> re-renders <Trans>/useLingui consumers
-    storeLocale(next);
-    setLocaleState(next);
+    if (next === locale) return;
+    const change = () => {
+      i18n.activate(next); // <I18nProvider> re-renders <Trans>/useLingui consumers
+      storeLocale(next);
+      setLocaleState(next);
+    };
+    // The words fade over to the new language, where the browser can do that.
+    if (!('startViewTransition' in document) || motionIsReduced()) change();
+    else document.startViewTransition(() => flushSync(change));
   }
 
   return <LocaleContext.Provider value={{ locale, setLocale }}>{children}</LocaleContext.Provider>;

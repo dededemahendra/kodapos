@@ -24,7 +24,7 @@ test('sign-in and sign-up each offer a method and link to the other', async ({ p
 });
 
 test('feature page renders and offers a sign-up path', async ({ page }) => {
-  await gotoHydrated(page, '/fitur/pesanan');
+  await gotoHydrated(page, '/features/orders');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   // DEFAULT_LOCALE is 'id' (src/lib/locale.ts), so a fresh browser context
   // renders Indonesian; match both locales rather than assume one.
@@ -34,10 +34,10 @@ test('feature page renders and offers a sign-up path', async ({ page }) => {
 });
 
 test('feature hub links to the pesanan page', async ({ page }) => {
-  await gotoHydrated(page, '/fitur');
+  await gotoHydrated(page, '/features');
   await page
     .getByRole('link', { name: /Pesanan/ })
     .first()
     .click();
-  await expect(page).toHaveURL(/\/fitur\/pesanan$/);
+  await expect(page).toHaveURL(/\/features\/orders$/);
 });

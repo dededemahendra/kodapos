@@ -12,13 +12,13 @@ const SITE = process.argv[2] ?? 'http://localhost:5173';
 /** The screen each page opens on. */
 const SCREENS = {
   dashboard: '/',
-  register: '/fitur/kasir',
-  kitchen: '/fitur/pesanan',
-  stock: '/fitur/stok',
-  reports: '/fitur/laporan',
-  customers: '/fitur/pelanggan',
-  schedule: '/fitur/tim',
-  assistant: '/fitur/ai',
+  register: '/features/register',
+  kitchen: '/features/orders',
+  stock: '/features/stock',
+  reports: '/features/reports',
+  customers: '/features/customers',
+  schedule: '/features/team',
+  assistant: '/features/ai',
 };
 const ONLY = process.argv[3];
 const SIZES = { small: 390, medium: 900, wide: 1440, full: 1920 };

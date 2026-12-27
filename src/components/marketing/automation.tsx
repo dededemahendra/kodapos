@@ -11,14 +11,14 @@ export function Automation() {
       </SectionTitle>
       <PanelGrid columns="halves">
         <Panel
-          feature="stok"
+          feature="stock"
           height="tall"
           scene={<LowStock all />}
           name={<Trans>Stok menipis.</Trans>}
           caption={<Trans>Email setiap pagi berisi bahan yang hampir habis.</Trans>}
         />
         <Panel
-          feature="laporan"
+          feature="reports"
           height="tall"
           scene={<ForecastPanel />}
           name={<Trans>Prakiraan.</Trans>}

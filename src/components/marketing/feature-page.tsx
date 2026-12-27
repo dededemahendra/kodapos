@@ -116,7 +116,8 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
             case 'flow':
               return (
                 <div key="flow" className="pb-[40px] md:pb-[32px]">
-                  <Section>
+                  {/* Follows the hero, so it keeps the distance the cards on other pages do. */}
+                  <Section className="pt-[48px] md:pt-[48px]">
                     <SectionTitle>{L(section.heading)}</SectionTitle>
                     <ol
                       ref={reveal}

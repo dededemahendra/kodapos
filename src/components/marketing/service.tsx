@@ -8,7 +8,7 @@ export function Service() {
     <>
       <FeatureRow
         side="left"
-        feature="pesanan"
+        feature="orders"
         title={<Trans>Dapur tahu apa yang dibuat.</Trans>}
         body={
           <Trans>Pesanan yang sudah dibayar langsung muncul, lengkap dengan tambahannya.</Trans>
@@ -21,7 +21,7 @@ export function Service() {
       />
       <FeatureRow
         side="right"
-        feature="laporan"
+        feature="reports"
         title={<Trans>Anda tahu berapa untungnya.</Trans>}
         body={<Trans>Penjualan, HPP, dan pengeluaran dalam satu laporan.</Trans>}
         stage={

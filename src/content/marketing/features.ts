@@ -22,7 +22,7 @@ const LIMITS_SUB = t('Supaya Anda tahu sebelum mendaftar.', 'So you know before 
 
 /** convex/lib/sale.ts, shifts.ts, cashMovements.ts, refunds.ts, whatsapp.ts */
 const KASIR: FeaturePageContent = {
-  slug: 'kasir',
+  slug: 'register',
   seoTitle: t('Kasir dan pembayaran', 'Register and payments'),
   seoDescription: t(
     'Kasir di browser dengan tunai, QRIS, bagi bayar, struk, dan shift kas.',
@@ -152,7 +152,7 @@ const KASIR: FeaturePageContent = {
 
 /** convex/ingredients.ts, recipes.ts, purchaseOrders.ts, waste.ts, alerts.ts */
 const STOK: FeaturePageContent = {
-  slug: 'stok',
+  slug: 'stock',
   seoTitle: t('Stok, resep, dan pembelian', 'Stock, recipes, and purchasing'),
   seoDescription: t(
     'Stok bahan yang berkurang dari setiap penjualan, resep dengan HPP, pembelian, dan peringatan stok menipis.',
@@ -283,7 +283,7 @@ const STOK: FeaturePageContent = {
 
 /** convex/reports.ts, accounting.ts, forecast.ts */
 const LAPORAN: FeaturePageContent = {
-  slug: 'laporan',
+  slug: 'reports',
   seoTitle: t('Laporan dan prakiraan', 'Reports and forecast'),
   seoDescription: t(
     'Penjualan, margin, laba rugi, dan prakiraan permintaan untuk kafe dan resto.',
@@ -516,7 +516,7 @@ const AI: FeaturePageContent = {
 
 /** convex/customers.ts, loyalty.ts, loyaltyRewards.ts, promotions.ts, giftCards.ts */
 const PELANGGAN: FeaturePageContent = {
-  slug: 'pelanggan',
+  slug: 'customers',
   seoTitle: t('Pelanggan dan loyalitas', 'Customers and loyalty'),
   seoDescription: t(
     'Poin, tingkatan anggota, promo, dan kartu hadiah untuk kafe dan resto.',
@@ -636,7 +636,7 @@ const PELANGGAN: FeaturePageContent = {
 
 /** convex/staff.ts, timeClock.ts, schedule.ts, invites.ts, reports.businessOverview */
 const TIM: FeaturePageContent = {
-  slug: 'tim',
+  slug: 'team',
   seoTitle: t('Tim dan outlet', 'Team and outlets'),
   seoDescription: t(
     'PIN staf, jadwal, jam kerja, perkiraan gaji, dan banyak outlet dalam satu akun.',

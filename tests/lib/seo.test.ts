@@ -4,13 +4,16 @@ import { breadcrumbJsonLd, faqJsonLd, SITE_URL } from '../../src/lib/seo';
 describe('breadcrumbJsonLd', () => {
   it('numbers positions from 1 and builds absolute urls', () => {
     const ld = breadcrumbJsonLd([
-      { name: 'Fitur', path: '/fitur' },
-      { name: 'Pesanan', path: '/fitur/pesanan' },
+      { name: 'Fitur', path: '/features' },
+      { name: 'Pesanan', path: '/features/orders' },
     ]);
     expect(ld['@type']).toBe('BreadcrumbList');
     expect(ld.itemListElement).toHaveLength(2);
-    expect(ld.itemListElement[0]).toMatchObject({ position: 1, item: `${SITE_URL}/fitur` });
-    expect(ld.itemListElement[1]).toMatchObject({ position: 2, item: `${SITE_URL}/fitur/pesanan` });
+    expect(ld.itemListElement[0]).toMatchObject({ position: 1, item: `${SITE_URL}/features` });
+    expect(ld.itemListElement[1]).toMatchObject({
+      position: 2,
+      item: `${SITE_URL}/features/orders`,
+    });
   });
 });
 

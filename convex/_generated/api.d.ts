@@ -80,6 +80,7 @@ import type * as menu_priceCategories from "../menu/priceCategories.js";
 import type * as menu_priceOverrides from "../menu/priceOverrides.js";
 import type * as menu_variants from "../menu/variants.js";
 import type * as multiOutlet from "../multiOutlet.js";
+import type * as newsletter from "../newsletter.js";
 import type * as offline from "../offline.js";
 import type * as orders from "../orders.js";
 import type * as otherIncome from "../otherIncome.js";
@@ -195,6 +196,7 @@ declare const fullApi: ApiFromModules<{
   "menu/priceOverrides": typeof menu_priceOverrides;
   "menu/variants": typeof menu_variants;
   multiOutlet: typeof multiOutlet;
+  newsletter: typeof newsletter;
   offline: typeof offline;
   orders: typeof orders;
   otherIncome: typeof otherIncome;

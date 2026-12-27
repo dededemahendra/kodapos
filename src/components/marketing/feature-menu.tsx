@@ -21,32 +21,32 @@ import { cn } from '~/lib/utils';
 /** The feature pages in the order a cafe meets them. The large menu adds a picture of each. */
 const ITEMS: { slug: string; icon: LucideIcon; text: ReactNode }[] = [
   {
-    slug: 'kasir',
+    slug: 'register',
     icon: CreditCard,
     text: <Trans>Kasir cepat, QRIS, struk, printer, dan shift kas.</Trans>,
   },
   {
-    slug: 'pesanan',
+    slug: 'orders',
     icon: QrCode,
     text: <Trans>Meja, pesan mandiri lewat QR, reservasi, dan layar dapur.</Trans>,
   },
   {
-    slug: 'stok',
+    slug: 'stock',
     icon: Boxes,
     text: <Trans>Inventaris, resep dan HPP, limbah, pembelian, dan pemasok.</Trans>,
   },
   {
-    slug: 'laporan',
+    slug: 'reports',
     icon: ChartNoAxesColumn,
     text: <Trans>Penjualan, margin, laba rugi, dan prakiraan.</Trans>,
   },
   {
-    slug: 'pelanggan',
+    slug: 'customers',
     icon: Heart,
     text: <Trans>Pelanggan, poin dan hadiah, promo, dan kartu hadiah.</Trans>,
   },
   {
-    slug: 'tim',
+    slug: 'team',
     icon: Users,
     text: <Trans>Staf, peran, jam kerja, shift, dan banyak outlet.</Trans>,
   },
@@ -74,7 +74,7 @@ export function FeatureMenu({ className }: { className: string }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const openedAt = useRef(0);
-  const here = pathname.startsWith('/fitur');
+  const here = pathname.startsWith('/features');
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new page closes the menu
   useEffect(() => setOpen(false), [pathname]);
@@ -158,7 +158,7 @@ export function FeatureMenu({ className }: { className: string }) {
                 {ITEMS.map(({ slug, icon: Icon, text }) => (
                   <li key={slug}>
                     <Link
-                      to="/fitur/$slug"
+                      to="/features/$slug"
                       params={{ slug }}
                       onClick={() => setOpen(false)}
                       onPointerEnter={() => setShown(slug)}
@@ -179,7 +179,7 @@ export function FeatureMenu({ className }: { className: string }) {
                 ))}
                 <li>
                   <Link
-                    to="/fitur"
+                    to="/features"
                     activeOptions={{ exact: true }}
                     onClick={() => setOpen(false)}
                     className="group flex h-full min-h-[64px] items-center gap-[14px] rounded-[10px] p-[12px] text-[14px]/[20px] font-medium text-foreground transition-colors duration-150 hover:bg-card hover:text-heading data-[status=active]:bg-card"
@@ -199,11 +199,13 @@ export function FeatureMenu({ className }: { className: string }) {
             <div
               aria-hidden="true"
               inert
-              className="mk-lit bg-card relative hidden min-h-[264px] overflow-clip rounded-[10px] select-none lg:block"
+              className="relative hidden min-h-[264px] overflow-clip rounded-[10px] bg-card select-none lg:block"
             >
-              <Suspense>
-                <MenuPicture key={shown} slug={shown} />
-              </Suspense>
+              <div className="mk-lit mk-lit-small absolute inset-0">
+                <Suspense>
+                  <MenuPicture key={shown} slug={shown} />
+                </Suspense>
+              </div>
             </div>
           </div>
         </div>
@@ -216,7 +218,7 @@ export function FeatureMenu({ className }: { className: string }) {
 export function FeatureList({ className, onPick }: { className: string; onPick: () => void }) {
   const { locale } = useLocale();
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(pathname.startsWith('/fitur'));
+  const [open, setOpen] = useState(pathname.startsWith('/features'));
   return (
     <div className="border-b">
       <button
@@ -241,7 +243,7 @@ export function FeatureList({ className, onPick }: { className: string; onPick: 
           {ITEMS.map(({ slug, icon: Icon }) => (
             <li key={slug}>
               <Link
-                to="/fitur/$slug"
+                to="/features/$slug"
                 params={{ slug }}
                 onClick={onPick}
                 className="flex h-[48px] items-center gap-[14px] text-[16px] text-muted-foreground active:text-heading data-[status=active]:text-heading"
@@ -253,7 +255,7 @@ export function FeatureList({ className, onPick }: { className: string; onPick: 
           ))}
           <li>
             <Link
-              to="/fitur"
+              to="/features"
               activeOptions={{ exact: true }}
               onClick={onPick}
               className="flex h-[48px] items-center gap-[14px] text-[16px] text-foreground active:text-heading"

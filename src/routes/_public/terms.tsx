@@ -2,6 +2,7 @@ import { msg } from '@lingui/core/macro';
 import { createFileRoute } from '@tanstack/react-router';
 import { LegalPage } from '~/components/legal/legal-page';
 import { useLocale } from '~/components/locale-provider';
+import { PRIVACY } from '~/content/legal/privacy';
 import { TERMS } from '~/content/legal/terms';
 import { seo } from '~/lib/seo';
 import { headTitle, usePageTitle } from '~/lib/use-page-title';
@@ -22,5 +23,7 @@ export const Route = createFileRoute('/_public/terms')({
 function TermsPage() {
   usePageTitle(TITLE);
   const { locale } = useLocale();
-  return <LegalPage doc={TERMS[locale]} />;
+  return (
+    <LegalPage doc={TERMS[locale]} sibling={{ title: PRIVACY[locale].title, to: '/privacy' }} />
+  );
 }
