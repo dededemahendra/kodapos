@@ -299,8 +299,8 @@ const LAPORAN: FeaturePageContent = {
       ),
       'reports',
       t(
-        'Penjualan 30 hari terakhir Rp 48.250.000, dengan grafik penjualan tiap hari.',
-        'Sales of Rp 48.250.000 over the last 30 days, with a chart of each day.'
+        'Laporan penjualan 30 hari terakhir, dengan grafik dan tabel tiap hari.',
+        'The sales report for the last 30 days, with a chart and a table of each day.'
       )
     ),
     {
@@ -431,8 +431,8 @@ const AI: FeaturePageContent = {
       ),
       'assistant',
       t(
-        'Asisten menjawab bahwa Es Kopi Susu adalah menu terlaris minggu ini dengan 214 terjual.',
-        'The assistant answering that Es Kopi Susu is the best seller this week with 214 sold.'
+        'Asisten menjawab item apa yang paling laku, dari data penjualan kafe contoh.',
+        'The assistant answering which items sell best, from the sample cafe’s sales.'
       )
     ),
     {

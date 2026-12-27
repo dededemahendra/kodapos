@@ -1,9 +1,8 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ArrowUp, CalendarDays, ChevronDown, MessageCircle } from 'lucide-react';
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { AiResponse } from '~/components/ai-response';
 import { RenderDriver } from '~/components/forecast/render-driver';
-import { ReportStats } from '~/components/reports/report-ui';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
 import { Spinner } from '~/components/ui/spinner';
@@ -11,14 +10,9 @@ import { StatusBadge } from '~/components/ui/status-badge';
 import { formatIDR } from '~/lib/money';
 import { cn } from '~/lib/utils';
 import { timing } from './motion';
-import { AppPanel, AppWindow, Centered, List, ListBar, Still } from './scene-shell';
+import { AppPanel, Centered, List, ListBar, Still } from './scene-shell';
 
 /** Reports, forecast, shopping list and the assistant. */
-
-const DAILY = [
-  42, 46, 40, 51, 62, 88, 80, 45, 48, 44, 55, 66, 93, 84, 47, 52, 49, 58, 70, 96, 88, 50, 54, 52,
-  61, 74, 100, 91, 56, 49,
-];
 
 /** The last week is 11.250.000 over 225 orders, also 50.000 an order. */
 type Period = 'month' | 'week';
@@ -58,83 +52,6 @@ function ReportBar({
         </Still>
       </div>
     </div>
-  );
-}
-
-const LAST_WEEK = DAILY.slice(-7);
-
-/** Bars that show their day's sales under the pointer, a finger or the arrow keys. */
-function DailySales({ bars, revenue }: { bars: number[]; revenue: number }) {
-  const { t } = useLingui();
-  const [day, setDay] = useState<number>();
-  const sum = bars.reduce((total, bar) => total + bar, 0);
-  const sales = (i: number) =>
-    formatIDR(Math.round((((bars[i] ?? 0) / sum) * revenue) / 1000) * 1000);
-  const last = bars.length - 1;
-  return (
-    <div className="relative rounded-[10px] border bg-card p-4">
-      <div className="mk-bars flex h-[260px] items-end gap-[6px]">
-        {bars.map((height, i) => (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: fixed drawing
-            key={i}
-            className={cn(
-              'flex-1 rounded-[4px] bg-chart-1 transition-opacity',
-              day !== undefined && day !== i && 'opacity-40'
-            )}
-            style={{ height: `${height}%`, '--n': i } as CSSProperties}
-          />
-        ))}
-      </div>
-      {day === undefined ? null : (
-        <span
-          className="pointer-events-none absolute top-3 -translate-x-1/2 rounded-[8px] border bg-popover px-2.5 py-1 text-[12px] font-medium whitespace-nowrap text-heading tabular-nums"
-          style={{ left: `clamp(64px, ${((day + 0.5) / bars.length) * 100}%, calc(100% - 64px))` }}
-        >
-          {sales(day)}
-        </span>
-      )}
-      <input
-        type="range"
-        min={0}
-        max={last}
-        value={day ?? last}
-        aria-label={t`Penjualan`}
-        aria-valuetext={sales(day ?? last)}
-        className="absolute inset-0 size-full cursor-default opacity-0"
-        onChange={(event) => setDay(Number(event.target.value))}
-        onFocus={() => setDay((was) => was ?? last)}
-        onBlur={() => setDay(undefined)}
-        onPointerMove={(event) => {
-          const box = event.currentTarget.getBoundingClientRect();
-          const at = Math.floor(((event.clientX - box.left - 16) / (box.width - 32)) * bars.length);
-          setDay(Math.max(0, Math.min(last, at)));
-        }}
-        onPointerLeave={() => setDay(undefined)}
-      />
-    </div>
-  );
-}
-
-/** 48.250.000 over 965 orders is 50.000 an order. */
-export function ReportsWindow() {
-  const [period, setPeriod] = useState<Period>('month');
-  const month = period === 'month';
-  const revenue = month ? 48_250_000 : 11_250_000;
-  return (
-    <AppWindow path="/settings/none" title={<Trans>Penjualan</Trans>}>
-      <ReportBar report={<Trans>Penjualan</Trans>} period={period} onPeriod={setPeriod} />
-      <div className="space-y-4">
-        <ReportStats
-          items={[
-            { key: 'revenue', label: <Trans>Pendapatan</Trans>, value: formatIDR(revenue) },
-            { key: 'orders', label: <Trans>Transaksi</Trans>, value: month ? 965 : 225 },
-            { key: 'aov', label: <Trans>Rata-rata/transaksi</Trans>, value: 'Rp 50.000' },
-          ]}
-        />
-        <DailySales key={period} bars={month ? DAILY : LAST_WEEK} revenue={revenue} />
-      </div>
-    </AppWindow>
   );
 }
 
@@ -484,15 +401,6 @@ function Chat({ question, thinking, touched, ask }: ReturnType<typeof useAssista
       </div>
       <Composer />
     </div>
-  );
-}
-
-export function AssistantWindow() {
-  const chat = useAssistant('best');
-  return (
-    <AppWindow path="/ai" title={<Trans>Asisten AI</Trans>}>
-      <Chat {...chat} />
-    </AppWindow>
   );
 }
 

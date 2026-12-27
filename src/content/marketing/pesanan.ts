@@ -29,10 +29,10 @@ export const PESANAN: FeaturePageContent = {
         id: 'Tamu memesan lewat kode QR di meja, staf menerimanya di kasir, dan dapur langsung melihatnya setelah dibayar.',
         en: 'Guests order from the QR code on their table, staff accept it at the register, and the kitchen sees it as soon as it is paid.',
       },
-      scene: 'tables',
+      scene: 'kitchen',
       sceneAlt: {
-        id: 'Layar enam belas meja dengan total pesanan berjalan, dan kode QR untuk meja yang dipilih.',
-        en: 'A screen of sixteen tables with their running totals, and the QR code for the chosen table.',
+        id: 'Layar dapur dengan pesanan yang sedang dibuat dan yang sudah siap.',
+        en: 'The kitchen screen, with orders being made and orders that are ready.',
       },
     },
     {

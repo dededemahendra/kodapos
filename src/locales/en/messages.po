@@ -235,6 +235,14 @@ msgstr "{0} points = {1}."
 msgid "{0} promo aktif"
 msgstr "{0} active promos"
 
+#. placeholder {0}: dateFmt.format(days[0]!)
+#. placeholder {0}: shift.startTime
+#. placeholder {1}: dateFmt.format(days[6]!)
+#. placeholder {1}: shift.endTime
+#: src/routes/_pos/schedule.tsx
+msgid "{0} s/d {1}"
+msgstr "{0} to {1}"
+
 #: src/components/forecast/render-driver.tsx
 #~ msgid "{0}% — biasanya sepi di hari {day}"
 #~ msgstr "{0}% — usually quiet on {day}"
@@ -261,8 +269,8 @@ msgid "{itemCount} item"
 msgstr "{itemCount} items"
 
 #: src/components/marketing/scene-operations.tsx
-msgid "{items} item"
-msgstr "{items} items"
+#~ msgid "{items} item"
+#~ msgstr "{items} items"
 
 #: src/components/notifications-menu.tsx
 #~ msgid "{lowStockCount} bahan perlu diisi ulang"
@@ -2073,7 +2081,6 @@ msgstr "Look it up first"
 msgid "Cari menu, varian atau tambahan"
 msgstr "Search menu, variants or add-ons"
 
-#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Cari nama atau telepon…"
 msgstr "Search name or phone…"
@@ -2217,7 +2224,6 @@ msgstr "Check your printer."
 msgid "Cetak"
 msgstr "Print"
 
-#: src/components/marketing/scene-operations.tsx
 #: src/components/sale/qr-print-dialog.tsx
 msgid "Cetak dan tempel di meja. Tamu pindai untuk memesan sendiri."
 msgstr "Print and stick it on the table. Guests scan to order themselves."
@@ -3440,7 +3446,6 @@ msgstr "Page not found"
 msgid "Hanya kalau Anda memakainya, dan dibayar langsung ke penyedianya."
 msgstr "Only if you use them, and paid straight to the provider."
 
-#: src/components/marketing/scene-people.tsx
 #: src/components/menu/modifier-group-form.tsx
 #: src/components/public/cart-review-sheet.tsx
 #: src/components/sale/customer-section.tsx
@@ -3729,7 +3734,6 @@ msgstr "Import"
 msgid "Impor bahan"
 msgstr "Import ingredients"
 
-#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/index.tsx
 #: src/routes/_pos/menu/index.tsx
 msgid "Impor CSV"
@@ -3906,7 +3910,6 @@ msgstr "Access permissions"
 #~ msgid "Jadikan harga standar sebagai harga tertinggi, lalu buat kategori yang lebih murah (misalnya Lokal). Layar menu dan halaman pesan mandiri selalu menampilkan harga standar, jadi kalau harga standar lebih murah, tamu membaca satu harga dan membayar harga lain."
 #~ msgstr "Make the standard price your highest price, then create a cheaper category (for example Local). The menu board and the self order page always show standard prices, so if the standard price is the cheaper one, a guest reads one price and pays another."
 
-#: src/components/marketing/scene-people.tsx
 #: src/lib/document-title.ts
 #: src/routes/_pos/schedule.tsx
 msgid "Jadwal"
@@ -4432,7 +4435,6 @@ msgstr "Manage cashiers, contact info, access permissions, and PINs."
 msgid "Kelola manajer outlet dan undangan yang tertunda."
 msgstr "Manage outlet managers and pending invitations."
 
-#: src/components/marketing/scene-operations.tsx
 #: src/components/tables/table-manage-dialog.tsx
 #: src/routes/_pos/tables.tsx
 msgid "Kelola meja"
@@ -4772,7 +4774,6 @@ msgstr "Coffee"
 msgid "Koreksi"
 msgstr "Correction"
 
-#: src/components/marketing/scene-operations.tsx
 #: src/routes/_pos/tables.tsx
 msgid "kosong"
 msgstr "empty"
@@ -4822,7 +4823,6 @@ msgstr "The key is used from your server and never shown again. Token cost is bi
 msgid "Kunci otomatis saat tidak aktif"
 msgstr "Auto-lock when idle"
 
-#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Kunjungan"
 msgstr "Visits"
@@ -5389,12 +5389,12 @@ msgid "Meja {0}"
 msgstr "Table {0}"
 
 #: src/components/marketing/scene-operations.tsx
-msgid "Meja {no}"
-msgstr "Table {no}"
+#~ msgid "Meja {no}"
+#~ msgstr "Table {no}"
 
 #: src/components/marketing/scene-operations.tsx
-msgid "Meja {open}"
-msgstr "Table {open}"
+#~ msgid "Meja {open}"
+#~ msgstr "Table {open}"
 
 #: src/components/marketing/scene-operations.tsx
 msgid "Meja {table}"
@@ -5671,7 +5671,6 @@ msgstr "Sunday"
 msgid "Minggu berikutnya"
 msgstr "Next week"
 
-#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/schedule.tsx
 msgid "Minggu ini"
 msgstr "This week"
@@ -6243,7 +6242,6 @@ msgstr "Learn more"
 #: src/components/app-shared.tsx
 #: src/components/command-palette.tsx
 #: src/components/customer/customer-detail-sheet.tsx
-#: src/components/marketing/scene-people.tsx
 #: src/components/reservations/reservation-form-dialog.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Pelanggan"
@@ -6551,7 +6549,6 @@ msgstr "Incoming delivery"
 
 #: src/components/app-shared.tsx
 #: src/components/inventory/movement-history-sheet.tsx
-#: src/components/marketing/scene-insights.tsx
 #: src/components/reports/report-picker.tsx
 #: src/components/reports/report-tabs.ts
 #: src/lib/document-title.test.ts
@@ -7463,8 +7460,8 @@ msgid "Rabu"
 msgstr "Wednesday"
 
 #: src/components/marketing/scene-people.tsx
-msgid "Rabu, 23 Des"
-msgstr "Wednesday, 23 Dec"
+#~ msgid "Rabu, 23 Des"
+#~ msgstr "Wednesday, 23 Dec"
 
 #: src/components/all-outlets/outlets-table.tsx
 #: src/components/marketing/scene-insights.tsx
@@ -7490,7 +7487,6 @@ msgstr "Rp 50.000 per order on average"
 msgid "Rata-rata transaksi"
 msgstr "Average transaction"
 
-#: src/components/marketing/scene-insights.tsx
 #: src/routes/_pos/reports/index.tsx
 msgid "Rata-rata/transaksi"
 msgstr "Avg / transaction"
@@ -7569,8 +7565,8 @@ msgid "Reservasi {0} · {1}"
 msgstr "Reservation {0} · {1}"
 
 #: src/components/marketing/scene-operations.tsx
-msgid "Reservasi {booked}"
-msgstr "Reserved {booked}"
+#~ msgid "Reservasi {booked}"
+#~ msgstr "Reserved {booked}"
 
 #: src/routes/_pos/reservations.tsx
 msgid "Reservasi dibatalkan."
@@ -7968,8 +7964,8 @@ msgid "Selasa"
 msgstr "Tuesday"
 
 #: src/components/marketing/scene-people.tsx
-msgid "Selasa, 22 Des"
-msgstr "Tuesday, 22 Dec"
+#~ msgid "Selasa, 22 Des"
+#~ msgstr "Tuesday, 22 Dec"
 
 #: src/components/latest-change.tsx
 #~ msgid "Selengkapnya"
@@ -8166,8 +8162,8 @@ msgid "Senin"
 msgstr "Monday"
 
 #: src/components/marketing/scene-people.tsx
-msgid "Senin, 21 Des"
-msgstr "Monday, 21 Dec"
+#~ msgid "Senin, 21 Des"
+#~ msgstr "Monday, 21 Dec"
 
 #: src/components/menu/category-table.tsx
 msgid "Seret untuk menata ulang"
@@ -8493,7 +8489,6 @@ msgstr "Low stock."
 
 #: src/components/inventory/stock-adjust-dialog.tsx
 #: src/components/inventory/stock-take-dialog.tsx
-#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/adjustments.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Stok opname"
@@ -8697,7 +8692,6 @@ msgstr "Add or correct stock."
 msgid "Tambah bahan"
 msgstr "Add ingredient"
 
-#: src/components/marketing/scene-catalog.tsx
 #: src/routes/_pos/inventory/index.tsx
 msgid "Tambah Bahan"
 msgstr "Add Ingredient"
@@ -8734,7 +8728,6 @@ msgstr "Add your first item to start selling."
 msgid "Tambah item, varian, atau modifier di menu terlebih dahulu untuk memberinya harga di kategori ini."
 msgstr "Add items, variants, or modifiers to the menu first so they can be priced in this category."
 
-#: src/components/marketing/scene-people.tsx
 #: src/components/schedule/shift-form-dialog.tsx
 #: src/routes/_pos/schedule.tsx
 msgid "Tambah jadwal"
@@ -8775,7 +8768,6 @@ msgid "Tambah outlet"
 msgstr "Add outlet"
 
 #: src/components/customer/customer-form-dialog.tsx
-#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Tambah pelanggan"
 msgstr "Add customer"
@@ -9124,7 +9116,6 @@ msgstr "Header text"
 msgid "Telepon"
 msgstr "Phone"
 
-#: src/components/marketing/scene-people.tsx
 #: src/routes/_pos/customers.tsx
 msgid "Telp"
 msgstr "Phone"
@@ -9846,7 +9837,6 @@ msgid "Uangnya sudah ada di laci, jadi {queuedCashText} sudah ditambahkan ke uan
 msgstr "That cash is already in the drawer, so {queuedCashText} has been added to the expected cash below."
 
 #: src/components/customer/customer-detail-sheet.tsx
-#: src/components/marketing/scene-people.tsx
 #: src/components/menu/price-category-table.tsx
 #: src/components/tables/table-manage-dialog.tsx
 #: src/routes/_pos/customers.tsx
@@ -10225,7 +10215,6 @@ msgstr "WITA (Makassar)"
 msgid "Ya. kodapos mendukung QRIS statis dan dinamis, plus tunai, split, dan kartu hadiah."
 msgstr "Yes. kodapos supports static and dynamic QRIS, plus cash, split, and gift cards."
 
-#: src/components/latest-change.tsx
 #: src/components/marketing/updates.tsx
 msgid "Yang baru"
 msgstr "What's new"

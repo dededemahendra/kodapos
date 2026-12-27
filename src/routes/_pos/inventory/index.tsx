@@ -13,6 +13,7 @@ import {
   PackagePlus,
   Pencil,
   Plus,
+  TriangleAlert,
   Upload,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -112,9 +113,10 @@ function InventoryIndex() {
           return (
             <span className="font-medium">
               {low ? (
-                <span aria-hidden="true" className="mr-1">
-                  ⚠
-                </span>
+                <TriangleAlert
+                  aria-hidden="true"
+                  className="mr-1.5 inline size-3.5 align-[-2px] text-warning"
+                />
               ) : null}
               {row.original.name}
             </span>
@@ -312,7 +314,6 @@ function InventoryIndex() {
         columns={columns}
         data={visible}
         emptyState={emptyState}
-        getRowClassName={(row) => (isLow(row) ? 'bg-destructive/10' : '')}
         initialSort={[{ id: 'name', desc: false }]}
       />
 

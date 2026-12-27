@@ -118,26 +118,6 @@
   height: 72px;
 }
 
-/* A window taller than its frame fades out completely, like a page that goes on. */
-.mk-runs-off > [data-app-scene] {
-  border-right: 0;
-  border-radius: 12px 0 0;
-}
-.mk-runs-off::after {
-  content: "";
-  position: absolute;
-  inset: auto -60px 0;
-  pointer-events: none;
-  z-index: 5;
-  height: 220px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    color-mix(in srgb, var(--background) 82%, transparent) 60%,
-    var(--background) 88%
-  );
-}
-
 /* Dialogs are small and sit in the middle; wide surfaces enlarge them. */
 @media (min-width: 80rem) {
   .mk-counter .mk-focus > * {
@@ -223,9 +203,10 @@
  * Depth. Inside a picture, layers drift past each other as the page scrolls:
  * `--depth` is how far one travels each way, and it is in place mid-screen. The
  * picture at the top of a page stands still. The browser ties this to
- * the scroll by itself; one that cannot, or a phone, shows the picture still.
+ * the scroll by itself; one that cannot, or that
+ * cannot divide a length by a length, or a phone, shows the picture still.
  */
-@supports (animation-timeline: view()) {
+@supports (animation-timeline: view()) and (width: calc(1px * (1px / 1px))) {
   @media screen and (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
     html:not([data-motion="reduced"]) {
       & :is(.mk-counter, .mk-lit) {
@@ -244,8 +225,8 @@
         --bar: 73px;
         --full: calc(100dvh - var(--bar));
         --side: calc((100cqw - min(100cqw, 1440px)) / 2 + 48px);
-        /* A length over a length, as a plain number. */
-        --rest: tan(atan2(100cqw - 2 * var(--side) - 96px, 100cqw));
+        /* Safari gets the older tan(atan2()) way of dividing two lengths wrong. */
+        --rest: calc((100cqw - 2 * var(--side) - 96px) / 100cqw);
         container-type: inline-size;
         max-width: none;
         height: calc(var(--full) + 80dvh);

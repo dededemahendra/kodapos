@@ -1,16 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
-import {
-  ChevronDown,
-  ChevronsUpDown,
-  ListFilter,
-  MoreHorizontal,
-  Search,
-  SlidersHorizontal,
-  SquarePen,
-  X,
-} from 'lucide-react';
-import { type ComponentProps, type CSSProperties, Fragment, type ReactNode, useState } from 'react';
-import { navGroups } from '~/components/app-shared';
+import { ChevronsUpDown, ListFilter, MoreHorizontal, SlidersHorizontal, X } from 'lucide-react';
+import { type ComponentProps, type CSSProperties, type ReactNode, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { pillActiveClass, pillClass, pillIdleClass } from '~/components/ui/pill';
 import {
@@ -35,89 +25,6 @@ export function Still(props: ComponentProps<typeof Button>) {
   return <Button inert {...props} />;
 }
 
-const ROW =
-  'flex h-[28px] items-center gap-[6px] rounded-[8px] px-[8px] text-[13px] [font-weight:500] [&>svg]:size-[14px]';
-
-function Caret({ open }: { open?: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 8 8"
-      className={cn('size-[8px]! shrink-0', !open && '-rotate-90')}
-    >
-      <path d="M1 2.5h6L4 6z" fill="currentColor" />
-    </svg>
-  );
-}
-
-function Sidebar({ path }: { path: string }) {
-  const { i18n } = useLingui();
-  return (
-    <div
-      inert
-      className="hidden w-[244px] shrink-0 overflow-hidden text-sidebar-foreground lg:block"
-    >
-      <div className="flex items-center gap-[4px] px-[12px] pt-[16px] pb-[17px]">
-        <span className="mr-auto flex h-[28px] items-center gap-[6px] rounded-[8px] bg-secondary/60 pr-[8px] pl-[4px] text-[13px] font-medium text-heading">
-          <span className="flex size-[20px] items-center justify-center rounded-full bg-selected text-[11px] font-semibold text-selected-foreground">
-            R
-          </span>
-          Rona Sore
-          <ChevronDown className="size-[12px] text-muted-foreground" />
-        </span>
-        <span className="flex size-[28px] items-center justify-center">
-          <Search className="size-[14px]" />
-        </span>
-        <span className="flex size-[28px] items-center justify-center rounded-full bg-secondary text-heading">
-          <SquarePen className="size-[14px]" />
-        </span>
-      </div>
-      {navGroups.map((group, index) => (
-        <div
-          key={group.label?.id ?? index}
-          className={cn('space-y-px px-[12px]', index > 0 && 'mt-[17px]')}
-        >
-          {index > 0 && group.label ? (
-            <p className="mb-[2px] flex h-[28px] items-center gap-[6px] px-[9px] text-[12px] font-medium">
-              {i18n._(group.label)}
-              <Caret open />
-            </p>
-          ) : null}
-          {group.items.map((item) => {
-            const nested = item.subItems && !item.opensAt ? item.subItems : null;
-            const open = nested?.some((sub) => sub.path === path) ?? false;
-            const active = (item.opensAt ?? item.path) === path;
-            return (
-              <Fragment key={item.title.id}>
-                <p className={cn(ROW, active && 'bg-sidebar-accent text-heading')}>
-                  {item.icon}
-                  {i18n._(item.title)}
-                  {nested ? <Caret open={open} /> : null}
-                </p>
-                {open
-                  ? nested?.map((sub) => (
-                      <p
-                        key={sub.title.id}
-                        className={cn(
-                          ROW,
-                          'ml-[18px]',
-                          sub.path === path && 'bg-sidebar-accent text-heading'
-                        )}
-                      >
-                        {sub.icon}
-                        {i18n._(sub.title)}
-                      </p>
-                    ))
-                  : null}
-              </Fragment>
-            );
-          })}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function PageBody({
   title,
   actions,
@@ -135,32 +42,6 @@ function PageBody({
       </div>
       <div className="p-4 sm:p-6">{children}</div>
     </>
-  );
-}
-
-/** A management screen with its sidebar. Fills the top of a page. */
-export function AppWindow({
-  path,
-  ...page
-}: {
-  path: string;
-  title: ReactNode;
-  actions?: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      data-app-scene
-      className="absolute top-0 left-0 flex h-[760px] w-[1000px] origin-top-left scale-[0.672] overflow-hidden rounded-[16px] border bg-sidebar md:h-full md:w-full md:scale-100"
-    >
-      <Sidebar path={path} />
-      <div
-        data-app-panel
-        className="m-[8px] min-w-0 flex-1 overflow-hidden rounded-[12px] border bg-background text-sm lg:ml-0"
-      >
-        <PageBody {...page} />
-      </div>
-    </div>
   );
 }
 

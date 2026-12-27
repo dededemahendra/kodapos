@@ -4,7 +4,7 @@ export type { Localized };
 export { localized };
 
 /**
- * User-facing "what's new" feed shown in the sidebar card and the /changelog
+ * User-facing "what's new" feed shown on the home page and the /changelog
  * page. This is curated owner-facing copy, deliberately separate from the
  * developer-facing CHANGELOG.md (which is too technical for the app).
  *
@@ -114,19 +114,3 @@ export const CHANGELOG: ChangelogEntry[] = [
     },
   },
 ];
-
-/**
- * Picks the entry with the newest date. Exported so the selection rule can be
- * tested against an out-of-order list: asserting on `LATEST_CHANGE` alone
- * cannot distinguish this from `CHANGELOG[0]` while CHANGELOG stays sorted.
- */
-export function latestOf(entries: ChangelogEntry[]): ChangelogEntry {
-  return entries.reduce((newest, entry) => (entry.date > newest.date ? entry : newest));
-}
-
-/**
- * The entry the sidebar card shows. Derived by date rather than array position
- * so that appending an entry to the end of `CHANGELOG` — the natural instinct —
- * still surfaces it instead of silently leaving the card on the old release.
- */
-export const LATEST_CHANGE: ChangelogEntry = latestOf(CHANGELOG);

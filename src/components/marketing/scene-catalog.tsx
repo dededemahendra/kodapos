@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/react/macro';
-import { ClipboardList, Plus, Trash2, TriangleAlert, Upload } from 'lucide-react';
+import { Trash2, TriangleAlert } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { StockSummary } from '~/components/inventory/stock-summary';
 import { Button } from '~/components/ui/button';
@@ -8,7 +8,7 @@ import { StatusBadge } from '~/components/ui/status-badge';
 import { formatIDR } from '~/lib/money';
 import { cn } from '~/lib/utils';
 import { timing } from './motion';
-import { AppPanel, AppWindow, Centered, List, ListBar, SidePanel, Still } from './scene-shell';
+import { AppPanel, Centered, List, ListBar, SidePanel, Still } from './scene-shell';
 
 /** Menu, recipes, stock and purchase orders. */
 
@@ -183,42 +183,6 @@ const stockFilters = [
 ];
 
 const showing = (filter: number) => [STOCK, LOW, []][filter] ?? STOCK;
-
-export function StockWindow() {
-  const [filter, setFilter] = useState(0);
-  return (
-    <AppWindow
-      path="/inventory"
-      title={<Trans>Stok</Trans>}
-      actions={
-        <>
-          <Still variant="outline">
-            <Upload />
-            <Trans>Impor CSV</Trans>
-          </Still>
-          <Still variant="outline">
-            <ClipboardList />
-            <Trans>Stok opname</Trans>
-          </Still>
-          <Still>
-            <Plus />
-            <Trans>Tambah Bahan</Trans>
-          </Still>
-        </>
-      }
-    >
-      <ListBar
-        search={<Trans>Cari bahan…</Trans>}
-        filters={stockFilters}
-        active={filter}
-        onPick={setFilter}
-      />
-      {/* The eight rows below, quantity times cost. */}
-      <StockSummary lowCount={2} stockValueIDR={2_424_300} />
-      <StockTable items={showing(filter)} />
-    </AppWindow>
-  );
-}
 
 export function StockPanel() {
   return (

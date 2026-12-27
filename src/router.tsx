@@ -1,5 +1,5 @@
 import { createRouter } from '@tanstack/react-router';
-import { demoOnly } from './lib/demo/frame';
+import { demoAllows, isDemoFrame } from './lib/demo/frame';
 import { routeTree } from './routeTree.gen';
 
 export function getRouter() {
@@ -11,10 +11,9 @@ export function getRouter() {
     scrollToTopSelectors: ['[data-app-scroll]'],
   });
   // On a feature page the app shows only the screen that page is about.
-  const only = demoOnly();
-  if (only) {
+  if (isDemoFrame()) {
     router.history.block({
-      blockerFn: ({ nextLocation }) => nextLocation.pathname !== only,
+      blockerFn: ({ nextLocation }) => !demoAllows(nextLocation.pathname),
       enableBeforeUnload: false,
     });
   }

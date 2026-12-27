@@ -1,9 +1,9 @@
 import { useLingui } from '@lingui/react/macro';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from '~/components/locale-provider';
-import { DEMO_ORDER } from '~/lib/demo/data';
 import { DEMO_FRAME } from '~/lib/demo/frame';
 import { cn } from '~/lib/utils';
+import { SCREENS } from './live-screens';
 
 /**
  * The real app on a sample cafe, not a drawing of it: every screen, menu and
@@ -11,10 +11,11 @@ import { cn } from '~/lib/utils';
  *
  * The page shows a picture of the screen at once, and only loads the app for
  * someone who points at it. Retake them with `node scripts/demo-poster.mjs`.
- * A `locked` app stays on its one screen; see router.tsx.
+ * Some stay on their one screen; see `SCREENS` and router.tsx.
  */
-export function LiveApp({ path, locked }: { path: string; locked: boolean }) {
-  const poster = `/demo${path}`;
+export function LiveApp({ screen }: { screen: keyof typeof SCREENS }) {
+  const { src, only, ask } = SCREENS[screen];
+  const poster = `/demo/${screen}`;
   const { t } = useLingui();
   const { locale } = useLocale();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -28,6 +29,7 @@ export function LiveApp({ path, locked }: { path: string; locked: boolean }) {
   useEffect(() => {
     if (!wanted || ready) return;
     let before = '';
+    let asked = false;
     const timer = setInterval(() => {
       const page = frame.current?.contentDocument;
       if (
@@ -38,6 +40,13 @@ export function LiveApp({ path, locked }: { path: string; locked: boolean }) {
         const settled = now === before;
         before = now;
         if (!settled) return;
+        if (ask && !asked) {
+          asked = true;
+          // The send button has no words on it; the suggestions do.
+          const suggestions = [...page.querySelectorAll<HTMLElement>('main main button')];
+          suggestions.filter((button) => button.innerText.trim())[1]?.click();
+          return;
+        }
         frame.current?.contentWindow?.addEventListener('click', () => setUsed(true));
         setReady(true);
         if (clicked.current) {
@@ -47,7 +56,7 @@ export function LiveApp({ path, locked }: { path: string; locked: boolean }) {
       }
     }, 250);
     return () => clearInterval(timer);
-  }, [wanted, ready]);
+  }, [wanted, ready, ask]);
 
   return (
     <div data-used={used || undefined} className="absolute inset-0">
@@ -56,8 +65,8 @@ export function LiveApp({ path, locked }: { path: string; locked: boolean }) {
           key={locale}
           ref={frame}
           name={DEMO_FRAME}
-          data-only={locked ? path : undefined}
-          src={path === '/sale' ? `/sale?recall=${DEMO_ORDER}` : path}
+          data-only={only}
+          src={src}
           title={t`Aplikasi kasir dengan data kafe contoh`}
           onFocus={() => setUsed(true)}
           className={cn('absolute inset-0 size-full border-0 bg-background', !ready && 'invisible')}

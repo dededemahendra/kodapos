@@ -5,7 +5,7 @@ import { ConvexReactClient } from 'convex/react';
 import { type FunctionReference, getFunctionName } from 'convex/server';
 import { CHANGE_EVENT, STORAGE_KEY } from '~/lib/active-cashier';
 import { type DemoAnswers, demoKey, moveDays } from './data';
-import { demoOnly } from './frame';
+import { demoAllows } from './frame';
 
 // biome-ignore lint/suspicious/noExplicitAny: recorded rows of every shape; the app's own types check their use
 type Any = any;
@@ -468,7 +468,7 @@ export class DemoClient extends ConvexReactClient {
   override async action(fn: Any, ..._rest: Any[]): Promise<Any> {
     // Signing out starts the sample over. The page is about to go.
     if (fn === 'auth:signOut') {
-      window.location.replace(demoOnly() ?? '/sale');
+      window.location.replace(demoAllows('/sale') ? '/sale' : window.location.href);
       return new Promise(() => {});
     }
     return this.change(getFunctionName(fn), {});

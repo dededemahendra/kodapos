@@ -2,25 +2,27 @@
 
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
 import { i18n } from '~/lib/i18n';
-import { DEFAULT_LOCALE, getStoredLocale, type Locale, storeLocale } from '~/lib/locale';
+import { getStoredLocale, type Locale, storeLocale } from '~/lib/locale';
 
 type LocaleContextValue = { locale: Locale; setLocale: (l: Locale) => void };
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
-export function LocaleProvider({ children }: { children: ReactNode }) {
-  // Always start with DEFAULT_LOCALE so server and client first render agree.
-  // This eliminates the SSR/hydration mismatch.
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+export function LocaleProvider({ first, children }: { first: Locale; children: ReactNode }) {
+  // Starts in the language the server rendered, so the first render agrees with it.
+  const [locale, setLocaleState] = useState<Locale>(first);
 
-  // After mount, read the persisted locale and switch if it differs.
-  // This runs only on the client, so it never affects the SSR or first render.
+  // The device has the last word, for when the server could not know (cookies off).
   useEffect(() => {
     const stored = getStoredLocale();
-    if (stored !== DEFAULT_LOCALE) {
+    if (stored && stored !== first) {
       i18n.activate(stored);
       setLocaleState(stored);
     }
-  }, []);
+  }, [first]);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   function setLocale(next: Locale) {
     i18n.activate(next); // <I18nProvider> re-renders <Trans>/useLingui consumers

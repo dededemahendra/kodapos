@@ -4,9 +4,15 @@
  */
 export const DEMO_FRAME = 'kodapos-demo';
 
-/** The one path a locked frame stays on, set by the page around it. */
-export function demoOnly(): string | undefined {
-  return isDemoFrame() ? (window.frameElement as HTMLElement | null)?.dataset.only : undefined;
+/**
+ * Whether the page around this frame lets it show `pathname`. The frame's
+ * `data-only` is the one path it stays on; ending in a slash, those below it too.
+ */
+export function demoAllows(pathname: string): boolean {
+  if (!isDemoFrame()) return true;
+  const only = (window.frameElement as HTMLElement | null)?.dataset.only;
+  if (!only) return true;
+  return only.endsWith('/') ? `${pathname}/`.startsWith(only) : pathname === only;
 }
 
 /** True inside that frame, and in the customer display it can open. */
@@ -56,7 +62,7 @@ var focus=HTMLElement.prototype.focus,used=false;
 HTMLElement.prototype.focus=function(o){if(used||!framed)focus.call(this,o)};
 ['pointerdown','keydown','focusin'].forEach(function(n){w.addEventListener(n,function(e){if(e.isTrusted)used=true},true)});
 if(framed){
-try{var css=new CSSStyleSheet(),only=w.frameElement.getAttribute('data-only');css.replaceSync((only?'a[href^="/"]:not([href="'+only+'"],[href^="'+only+'?"]){pointer-events:none}':'')+'html{--border:#131313!important;--input:#242424!important}*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}');document.adoptedStyleSheets=[css]}catch(e){}
+try{var css=new CSSStyleSheet(),only=w.frameElement.getAttribute('data-only');css.replaceSync((only?'a[href^="/"]:not([href="'+only.replace(/\\/$/,'')+'"],[href^="'+only.replace(/\\/$/,'')+'?"],[href^="'+(only.slice(-1)==='/'?only:only+'?')+'"]){pointer-events:none}':'')+'html{--border:#131313!important;--input:#242424!important}*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}');document.adoptedStyleSheets=[css]}catch(e){}
 var clicked=false;
 w.addEventListener('pointerdown',function(e){if(e.isTrusted)clicked=true},true);
 w.addEventListener('wheel',function(e){

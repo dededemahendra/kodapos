@@ -36,7 +36,7 @@ export function Hero() {
         </div>
       </div>
 
-      <HeroApp path="/dashboard" />
+      <HeroApp screen="dashboard" />
       <div className="mx-auto max-w-[1440px] md:px-[48px]">
         <p className="mt-[16px] px-[23px] text-[14px]/[24px] text-muted-foreground md:px-[12px]">
           <Trans>

@@ -1,8 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { CalendarClock, CalendarDays, ChevronDown, QrCode, Settings2 } from 'lucide-react';
-import { QRCodeSVG } from 'qrcode.react';
+import { CalendarClock, CalendarDays, ChevronDown } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
-import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
 import { Card } from '~/components/ui/card';
 import { pressClass } from '~/components/ui/press';
@@ -11,7 +9,7 @@ import { formatIDR } from '~/lib/money';
 import { cn } from '~/lib/utils';
 import { timing } from './motion';
 import { RegisterBar } from './scene-register';
-import { AppPanel, Centered, FULL_SCREEN, List, Popup, Still } from './scene-shell';
+import { AppPanel, FULL_SCREEN, List, Still } from './scene-shell';
 
 /** Tables, incoming orders, kitchen, reservations and the guest's phone. */
 
@@ -56,88 +54,6 @@ function Screen({
 
 const CROP =
   'mk-screen top-[40px] left-[16px] w-[760px] rounded-[12px] md:right-[40px] md:left-[40px] md:w-auto';
-
-const TABLES: { no: number; total?: number; items?: number; booked?: string }[] = [
-  { no: 1, total: 74_000, items: 3 },
-  { no: 2, total: 68_000, items: 2 },
-  { no: 3 },
-  { no: 4, total: 108_000, items: 4 },
-  { no: 5, booked: '19.00 · 4' },
-  { no: 6, total: 52_000, items: 2 },
-  { no: 7 },
-  { no: 8, total: 143_000, items: 6 },
-  { no: 9 },
-  { no: 10, booked: '19.30 · 2' },
-  { no: 11, total: 76_000, items: 2 },
-  { no: 12 },
-  { no: 13, total: 95_000, items: 3 },
-  { no: 14 },
-  { no: 15, total: 61_000, items: 2 },
-  { no: 16 },
-];
-
-export function TableFloor() {
-  const [open, setOpen] = useState<number>();
-  return (
-    <>
-      <Screen
-        bar="/tables"
-        title={<Trans>Meja</Trans>}
-        actions={
-          <Still variant="outline">
-            <Settings2 />
-            <Trans>Kelola meja</Trans>
-          </Still>
-        }
-      >
-        <div className="mk-list grid grid-cols-4 gap-3">
-          {TABLES.map(({ no, total, items, booked }) => (
-            <button
-              type="button"
-              key={no}
-              onClick={() => setOpen(no)}
-              className={cn(
-                'relative flex h-[128px] cursor-pointer flex-col gap-1 rounded-lg border bg-card p-4 pr-9 text-left transition-colors hover:bg-accent',
-                !total && 'border-dashed'
-              )}
-            >
-              <span className="flex items-center gap-1.5 font-medium">
-                {total ? <span>●</span> : null}
-                <Trans>Meja {no}</Trans>
-              </span>
-              {booked ? (
-                <Badge variant="secondary" className="w-fit font-normal whitespace-nowrap">
-                  <Trans>Reservasi {booked}</Trans>
-                </Badge>
-              ) : null}
-              {total ? <span className="tabular-nums">{formatIDR(total)}</span> : null}
-              <span className="text-xs text-muted-foreground">
-                {items ? <Trans>{items} item</Trans> : <Trans>kosong</Trans>}
-              </span>
-              <QrCode className="absolute top-3.5 right-3.5 size-4 text-foreground" />
-            </button>
-          ))}
-        </div>
-      </Screen>
-      {open ? (
-        <Centered>
-          <Popup
-            className="w-[320px]"
-            title={<Trans>Meja {open}</Trans>}
-            description={
-              <Trans>Cetak dan tempel di meja. Tamu pindai untuk memesan sendiri.</Trans>
-            }
-            onClose={() => setOpen(undefined)}
-          >
-            <div className="mx-auto rounded-md bg-white p-2">
-              <QRCodeSVG value={`https://kodapos.app/?meja=${open}`} size={200} marginSize={4} />
-            </div>
-          </Popup>
-        </Centered>
-      ) : null}
-    </>
-  );
-}
 
 type TicketLine = { qty: number; name: ReactNode; extra?: ReactNode };
 

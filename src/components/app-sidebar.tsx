@@ -5,17 +5,10 @@ import { Link } from '@tanstack/react-router';
 import { Search, SquarePen } from 'lucide-react';
 import type { SidebarNavItem } from '~/components/app-shared';
 import { navGroups } from '~/components/app-shared';
-import { LatestChange } from '~/components/latest-change';
 import { NavGroup } from '~/components/nav-group';
 import { OutletSwitcher } from '~/components/outlet-switcher';
 import { Button } from '~/components/ui/button';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  useSidebar,
-} from '~/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarHeader, useSidebar } from '~/components/ui/sidebar';
 import { openCommandPalette } from '~/lib/command-palette-open';
 import { usePermissions } from '~/lib/permissions';
 import { cn } from '~/lib/utils';
@@ -82,9 +75,6 @@ export function AppSidebar() {
           />
         ))}
       </SidebarContent>
-      <SidebarFooter className="gap-0 p-0">
-        <LatestChange />
-      </SidebarFooter>
     </Sidebar>
   );
 }

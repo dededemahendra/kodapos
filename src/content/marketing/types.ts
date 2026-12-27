@@ -2,30 +2,23 @@ import type { Localized } from '~/lib/localized';
 
 /** Drawings a feature page can show; feature-page.tsx maps each to a component. */
 export type SceneId =
-  | 'register'
   | 'split'
   | 'receipt'
   | 'shift'
-  | 'tables'
   | 'order-public'
   | 'self-orders'
   | 'kitchen'
   | 'reservations'
-  | 'stock'
   | 'recipe'
   | 'purchase'
   | 'low-stock'
-  | 'reports'
   | 'profit'
   | 'forecast'
   | 'outlet-sales'
-  | 'assistant'
   | 'restock'
-  | 'customers'
   | 'loyalty'
   | 'promo'
   | 'gift-card'
-  | 'schedule'
   | 'hours'
   | 'outlets';
 
@@ -38,11 +31,15 @@ export type SceneId =
  * The template's own chrome (buttons, nav labels) still uses <Trans> — those are
  * UI strings and belong in the catalog.
  */
-/** Screens the app itself can show at the top of a page. */
-export type HeroScene = Extract<
-  SceneId,
-  'register' | 'assistant' | 'tables' | 'stock' | 'reports' | 'customers' | 'schedule'
->;
+/** Screens of the app itself, for the top of a page; see live-screens.ts. */
+export type HeroScene =
+  | 'register'
+  | 'kitchen'
+  | 'stock'
+  | 'reports'
+  | 'customers'
+  | 'schedule'
+  | 'assistant';
 
 export interface HeroBlock {
   kind: 'hero';

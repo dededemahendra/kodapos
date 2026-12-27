@@ -1,12 +1,10 @@
 import { Trans } from '@lingui/react/macro';
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { Plus } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Badge } from '~/components/ui/badge';
-import { Button } from '~/components/ui/button';
 import { StatusBadge } from '~/components/ui/status-badge';
 import { formatIDR } from '~/lib/money';
-import { timing } from './motion';
-import { AppPanel, AppWindow, List, ListBar, Still } from './scene-shell';
+import { AppPanel, List, ListBar, Still } from './scene-shell';
 
 /** Customers, loyalty, promos, gift cards, schedule, pay and team. */
 
@@ -15,50 +13,6 @@ const active = (
     <Trans>Aktif</Trans>
   </StatusBadge>
 );
-
-export function CustomersWindow() {
-  const people: [string, string, number, number, number][] = [
-    ['Ayu', '0812-0000-0105', 60, 9, 512_000],
-    ['Bagas', '0812-0000-0102', 180, 19, 1_120_000],
-    ['Dimas', '0812-0000-0104', 310, 12, 740_000],
-    ['Putri', '0812-0000-0106', 45, 8, 468_000],
-    ['Rani', '0812-0000-0101', 240, 24, 1_480_000],
-    ['Sinta', '0812-0000-0103', 95, 17, 965_000],
-    ['Yoga', '0812-0000-0107', 35, 6, 390_000],
-  ];
-  return (
-    <AppWindow
-      path="/customers"
-      title={<Trans>Pelanggan</Trans>}
-      actions={
-        <Still>
-          <Plus />
-          <Trans>Tambah pelanggan</Trans>
-        </Still>
-      }
-    >
-      <ListBar
-        search={<Trans>Cari nama atau telepon…</Trans>}
-        filters={[{ label: <Trans>Aktif</Trans> }, { label: <Trans>Arsip</Trans> }]}
-      />
-      <List
-        menu
-        plain={[1]}
-        heads={[
-          <Trans key="name">Nama</Trans>,
-          <Trans key="phone">Telp</Trans>,
-          <Trans key="points">Poin</Trans>,
-          <Trans key="visits">Kunjungan</Trans>,
-          <Trans key="total">Total</Trans>,
-        ]}
-        rows={people.map(([name, phone, points, visits, spent]) => ({
-          id: name,
-          cells: [name, phone, points, visits, formatIDR(spent)],
-        }))}
-      />
-    </AppWindow>
-  );
-}
 
 export function LoyaltyPanel() {
   const rewards: [ReactNode, number, number][] = [
@@ -209,87 +163,6 @@ export function GiftCardPanel() {
         }))}
       />
     </AppPanel>
-  );
-}
-
-/** Can be taken off the schedule. */
-function Shift({ name, time }: { name: string; time: string }) {
-  const [removed, setRemoved] = useState(false);
-  if (removed) return null;
-  return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border bg-card p-3">
-      <p>
-        <span className="font-medium">{name}</span>
-        <span className="ml-2 text-muted-foreground tabular-nums">{time}</span>
-      </p>
-      <span className="flex gap-1">
-        <Still variant="ghost" size="sm">
-          <Trans>Ubah</Trans>
-        </Still>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="text-destructive"
-          onClick={() => setRemoved(true)}
-        >
-          <Trans>Hapus</Trans>
-        </Button>
-      </span>
-    </div>
-  );
-}
-
-function Day({ name, children }: { name: ReactNode; children: ReactNode }) {
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between border-b pb-1">
-        <p className="font-semibold">{name}</p>
-        <Still variant="ghost" size="sm">
-          <Trans>Tambah jadwal</Trans>
-        </Still>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-export function ScheduleWindow() {
-  return (
-    <AppWindow
-      path="/schedule"
-      title={<Trans>Jadwal</Trans>}
-      actions={
-        <Still>
-          <Trans>Tambah jadwal</Trans>
-        </Still>
-      }
-    >
-      <div className="mb-6 flex items-center gap-2">
-        <Still variant="outline" size="sm">
-          <ChevronLeft />
-        </Still>
-        <Still variant="outline" size="sm">
-          <ChevronRight />
-        </Still>
-        <Still variant="ghost" size="sm">
-          <Trans>Minggu ini</Trans>
-        </Still>
-      </div>
-      <div className="mk-list space-y-6" style={timing(250, 120)}>
-        <Day name={<Trans>Senin, 21 Des</Trans>}>
-          <Shift name="Bagas" time="07:00 s/d 15:00" />
-          <Shift name="Dimas" time="14:00 s/d 22:00" />
-        </Day>
-        <Day name={<Trans>Selasa, 22 Des</Trans>}>
-          <Shift name="Sinta" time="07:00 s/d 15:00" />
-          <Shift name="Dimas" time="14:00 s/d 22:00" />
-        </Day>
-        <Day name={<Trans>Rabu, 23 Des</Trans>}>
-          <Shift name="Sinta" time="07:00 s/d 15:00" />
-          <Shift name="Ayu" time="14:00 s/d 22:00" />
-        </Day>
-      </div>
-    </AppWindow>
   );
 }
 

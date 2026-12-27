@@ -9,7 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '~/components/ui/accordion';
-import type { FeaturePageContent, HeroScene, SceneId } from '~/content/marketing/types';
+import type { FeaturePageContent, SceneId } from '~/content/marketing/types';
 import { track } from '~/lib/analytics/track';
 import { type Localized, localized } from '~/lib/localized';
 import { cn } from '~/lib/utils';
@@ -20,87 +20,33 @@ import { MarketingFooter } from './marketing-footer';
 import { MarketingHeader } from './marketing-header';
 import { MoreFeatures } from './more-features';
 import { reveal, timing } from './motion';
-import { LowStock, PurchaseOrder, RecipeCard, StockWindow } from './scene-catalog';
-import {
-  AssistantPanel,
-  AssistantWindow,
-  ForecastPanel,
-  OutletSales,
-  ProfitReport,
-  ReportsWindow,
-  ShoppingList,
-} from './scene-insights';
-import {
-  GuestPhone,
-  KitchenBoard,
-  OrderQueue,
-  ReservationList,
-  TableFloor,
-} from './scene-operations';
-import {
-  CustomersWindow,
-  GiftCardPanel,
-  LoyaltyPanel,
-  PayrollPanel,
-  PromoPanel,
-  ScheduleWindow,
-  TeamPanel,
-} from './scene-people';
+import { LowStock, PurchaseOrder, RecipeCard } from './scene-catalog';
+import { ForecastPanel, OutletSales, ProfitReport, ShoppingList } from './scene-insights';
+import { GuestPhone, KitchenBoard, OrderQueue, ReservationList } from './scene-operations';
+import { GiftCardPanel, LoyaltyPanel, PayrollPanel, PromoPanel, TeamPanel } from './scene-people';
 import { ReceiptScene, ShiftClose, SplitPay } from './scene-register';
 
 const SCENES: Record<SceneId, ReactNode> = {
-  // Only ever the app itself; see LIVE.
-  register: null,
   split: <SplitPay />,
   receipt: <ReceiptScene />,
   shift: <ShiftClose />,
-  stock: <StockWindow />,
   recipe: <RecipeCard />,
   purchase: <PurchaseOrder />,
   'low-stock': <LowStock />,
-  reports: <ReportsWindow />,
   profit: <ProfitReport />,
   forecast: <ForecastPanel />,
   'outlet-sales': <OutletSales />,
-  // A phone shows only the left of a window, where the questions are missing.
-  assistant: (
-    <>
-      <div className="md:hidden">
-        <AssistantPanel />
-      </div>
-      <div className="absolute inset-0 max-md:hidden">
-        <AssistantWindow />
-      </div>
-    </>
-  ),
   restock: <ShoppingList />,
-  customers: <CustomersWindow />,
   loyalty: <LoyaltyPanel />,
   promo: <PromoPanel />,
   'gift-card': <GiftCardPanel />,
-  schedule: <ScheduleWindow />,
   hours: <PayrollPanel />,
   outlets: <TeamPanel />,
-  tables: <TableFloor />,
   'order-public': <GuestPhone />,
   'self-orders': <OrderQueue />,
   kitchen: <KitchenBoard />,
   reservations: <ReservationList />,
 };
-
-/** Each page opens on the screen of the app it is about, working. */
-const LIVE: Record<HeroScene, string> = {
-  register: '/sale',
-  assistant: '/ai',
-  tables: '/tables',
-  stock: '/inventory',
-  reports: '/reports',
-  customers: '/customers',
-  schedule: '/schedule',
-};
-
-/** Screens that fill their frame, and so need a margin around them. */
-const FULL: SceneId[] = ['assistant', 'tables', 'stock', 'reports', 'customers', 'schedule'];
 
 function Points({ items, icon }: { items: string[]; icon: 'yes' | 'no' }) {
   const Icon = icon === 'yes' ? Check : Minus;
@@ -162,7 +108,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                       </Link>
                     </div>
                   </div>
-                  <HeroApp path={LIVE[section.scene]} locked alt={L(section.sceneAlt)} />
+                  <HeroApp screen={section.scene} alt={L(section.sceneAlt)} />
                 </section>
               );
             }
@@ -198,11 +144,7 @@ export function FeaturePage({ content }: { content: FeaturePageContent }) {
                   title={L(section.heading)}
                   body={L(section.body)}
                   stage={
-                    <Stage
-                      alt={L(section.sceneAlt)}
-                      inset={FULL.includes(section.scene)}
-                      className="h-[520px] lg:h-[560px]"
-                    >
+                    <Stage alt={L(section.sceneAlt)} className="h-[520px] lg:h-[560px]">
                       {SCENES[section.scene]}
                     </Stage>
                   }

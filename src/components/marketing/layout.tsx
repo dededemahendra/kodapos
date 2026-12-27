@@ -163,30 +163,18 @@ export function Stage({
   alt,
   className,
   children,
-  inset,
 }: {
   alt?: string;
   className: string;
   children: ReactNode;
-  /** For screens that fill their frame: a margin on the left and top, and the bottom fades into the page. */
-  inset?: boolean;
 }) {
   return (
     <div
       {...(alt ? { role: 'group', 'aria-label': alt } : {})}
-      className={cn('relative min-w-0 overflow-clip rounded-[8px] select-none', className)}
+      className={cn('relative min-w-0 overflow-clip select-none', className)}
     >
       <div data-stage ref={reveal} className="mk-counter absolute inset-0">
-        <div
-          className={cn(
-            'mk-layer absolute',
-            inset
-              ? 'mk-runs-off top-[24px] right-0 bottom-[-24px] left-[24px] md:top-[56px] md:left-[56px]'
-              : 'inset-0'
-          )}
-        >
-          {children}
-        </div>
+        <div className="mk-layer absolute inset-0">{children}</div>
       </div>
     </div>
   );
@@ -220,7 +208,7 @@ export function FeatureRow({
       <div
         className={cn(
           CARD,
-          'grid gap-[8px] p-[8px] md:p-[12px]',
+          'grid overflow-clip',
           side === 'left' ? 'lg:grid-cols-[2fr_1fr]' : 'lg:grid-cols-[1fr_2fr]'
         )}
       >
@@ -228,7 +216,7 @@ export function FeatureRow({
           ref={reveal}
           style={timing(0, 80)}
           className={cn(
-            'mk-list flex flex-col justify-center px-[16px] py-[28px] md:px-[24px]',
+            'mk-list flex flex-col justify-center px-[24px] py-[36px] md:px-[36px]',
             side === 'left' && 'lg:order-2'
           )}
         >

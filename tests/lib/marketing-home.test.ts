@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { SCREENS } from '~/components/marketing/live-screens';
 
 const DIR = 'src/components/marketing';
 const read = (path: string) => readFileSync(path, 'utf8');
@@ -46,16 +47,16 @@ describe('marketing home page', () => {
   });
 
   it('runs the app itself at the top, on sample data only', () => {
-    expect(read(`${DIR}/hero.tsx`)).toContain('<HeroApp path="/dashboard" />');
+    expect(read(`${DIR}/hero.tsx`)).toContain('<HeroApp screen="dashboard" />');
     // Each feature page opens on its own screen and stays there.
     const page = read(`${DIR}/feature-page.tsx`);
-    expect(page).toContain('<HeroApp path={LIVE[section.scene]} locked');
-    const paths = [...page.matchAll(/^ {2}\w+: '(\/[a-z]+)',$/gm)].map((m) => m[1]);
-    expect(paths).toHaveLength(7);
-    for (const path of ['/dashboard', ...paths]) {
+    expect(page).toContain('<HeroApp screen={section.scene}');
+    expect(Object.keys(SCREENS)).toHaveLength(8);
+    for (const [name, { only }] of Object.entries(SCREENS)) {
+      expect(only !== undefined, name).toBe(name !== 'dashboard');
       for (const locale of ['id', 'en']) {
         for (const size of ['small', 'medium', 'wide', 'full']) {
-          const file = `public/demo${path}-${locale}-${size}.webp`;
+          const file = `public/demo/${name}-${locale}-${size}.webp`;
           expect(existsSync(file), file).toBe(true);
         }
       }

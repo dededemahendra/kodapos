@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { formatWeekday } from '~/lib/formater';
 
 // Structured driver shapes mirror convex/lib/forecast.ts (client copy; the
@@ -31,6 +31,7 @@ function HolidayText({ pct, hkey }: { pct: number; hkey: string }) {
 
 /** Renders a single forecast driver as a localized line. */
 export function RenderDriver({ driver }: { driver: ForecastDriver }) {
+  const { i18n } = useLingui();
   if (driver.code === 'holiday') return <HolidayText pct={driver.pct} hkey={driver.key} />;
   if (driver.code === 'weather') {
     if (driver.condition === 'rainy')
@@ -42,7 +43,7 @@ export function RenderDriver({ driver }: { driver: ForecastDriver }) {
       <Trans>Cuaca: perkiraan turun {Math.abs(driver.pct)}%</Trans>
     );
   }
-  const day = formatWeekday(driver.dow);
+  const day = formatWeekday(driver.dow, i18n.locale);
   return driver.code === 'dow_busy' ? (
     <Trans>
       +{driver.pct}%, biasanya ramai di hari {day}

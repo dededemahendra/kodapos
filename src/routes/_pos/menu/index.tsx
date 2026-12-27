@@ -13,6 +13,7 @@ import {
   Pencil,
   Plus,
   Power,
+  TriangleAlert,
   Upload,
   UtensilsCrossed,
 } from 'lucide-react';
@@ -140,9 +141,10 @@ function ItemsListPage() {
               className="font-medium hover:underline"
             >
               {isLow(row.original) ? (
-                <span aria-hidden="true" className="mr-1">
-                  ⚠
-                </span>
+                <TriangleAlert
+                  aria-hidden="true"
+                  className="mr-1.5 inline size-3.5 align-[-2px] text-warning"
+                />
               ) : null}
               {row.original.name}
             </Link>
@@ -420,7 +422,6 @@ function ItemsListPage() {
         columns={columns}
         data={visible}
         emptyState={emptyState}
-        getRowClassName={(row) => (isLow(row) ? 'bg-destructive/10' : '')}
         initialSort={[{ id: 'name', desc: false }]}
       />
 

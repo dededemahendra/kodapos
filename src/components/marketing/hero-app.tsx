@@ -1,11 +1,11 @@
 import { LiveApp } from './live-app';
+import type { SCREENS } from './live-screens';
 
 /**
  * The app at the top of a page, in its window on the painted dusk. Scrolling
- * pins it under the header and grows it to the whole screen. `locked` keeps it
- * on the one screen the page is about.
+ * pins it under the header and grows it to the whole screen.
  */
-export function HeroApp({ path, locked, alt }: { path: string; locked?: boolean; alt?: string }) {
+export function HeroApp({ screen, alt }: { screen: keyof typeof SCREENS; alt?: string }) {
   return (
     <div
       {...(alt ? { role: 'group', 'aria-label': alt } : {})}
@@ -18,7 +18,7 @@ export function HeroApp({ path, locked, alt }: { path: string; locked?: boolean;
         >
           {/* The app ends above the dark edge, so its lowest buttons stay in sight. */}
           <div className="mk-app-fit absolute inset-x-0 top-0 bottom-[64px]">
-            <LiveApp key={path} path={path} locked={locked ?? false} />
+            <LiveApp key={screen} screen={screen} />
           </div>
         </div>
       </div>
